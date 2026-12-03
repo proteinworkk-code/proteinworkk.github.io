@@ -1,18 +1,17 @@
-name: Deploy to GitHub Pages
+name: Build check
+
+# The live site is deployed by Cloudflare Pages (connected to this repo's main branch).
+# This workflow only builds and verifies the site; it no longer publishes to GitHub Pages,
+# so there is a single public copy of the site for search engines.
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
   build:
@@ -23,19 +22,9 @@ jobs:
       PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID || 'G-PDHH0XQZK2' }}
     steps:
       - uses: actions/checkout@v4
-      - name: Install, build and publish artifact
-        uses: withastro/action@v3
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Verify generated site
-        run: npm run verify
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          cache: npm
+      - run: npm ci
+      - run: npm run check
