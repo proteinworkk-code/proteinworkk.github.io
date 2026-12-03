@@ -24,13 +24,6 @@ const upcomingArticles = [
     date: 'Coming Soon',
   },
   {
-    title: 'Practical Nutrition for Busy Professionals: Protein, Balance and Zero Crash Diets',
-    tag: 'Nutrition & Habits',
-    excerpt: 'How to meet daily protein targets with everyday foods and manage energy intake without restrictive meal counting.',
-    readTime: '8 min read',
-    date: 'Coming Soon',
-  },
-  {
     title: 'Home Workouts vs Gym Memberships: What Equipment You Truly Need',
     tag: 'Workouts & Gear',
     excerpt: 'A realistic breakdown of bodyweight, resistance bands, adjustable dumbbells, and when a commercial gym is actually necessary.',
@@ -69,18 +62,18 @@ const upcomingArticles = [
   <Section id="featured-guide" tone="white" labelledby="featured-title">
     <div class="section__lead">
       <h2 id="featured-title">Featured Training Guide</h2>
-      <p class="lede">Our comprehensive, myth-free guide to women’s strength training, physiology, beginner weekly workouts, and nutrition.</p>
+      <p class="lede">Our evidence-based guide to daily protein: how much you need by weight and goal, the 2026 guidelines, and Indian food examples.</p>
     </div>
 
     <div class="blog-grid blog-grid--featured">
       <article class="blog-card blog-card--featured" aria-labelledby="featured-post-title">
         <div class="blog-card__media">
           <img
-            src="/images/blog/womens-strength-training-guide.jpg"
-            alt="Women's Strength Training Guide: Overcoming Myths and Building Resilient Strength"
+            src="/images/blog/how-much-protein-per-day.jpg"
+            alt="Chart of daily protein targets from 0.83 g/kg minimum to 2.2 g/kg for fat loss with strength training"
             class="blog-card__img"
-            width="1024"
-            height="576"
+            width="1600"
+            height="900"
             loading="eager"
             decoding="async"
           />
@@ -88,21 +81,21 @@ const upcomingArticles = [
         <div class="blog-card__body">
           <div class="blog-card__tags">
             <span class="tag-badge tag-badge--accent">Latest Guide</span>
-            <span class="tag-badge">Women’s Fitness</span>
+            <span class="tag-badge">Nutrition</span>
           </div>
           <h3 id="featured-post-title" class="blog-card__title">
-            <a href={ROUTES.blogWomensStrength.path}>Women’s Strength Training Guide: Overcoming Myths and Building Resilient Strength</a>
+            <a href={ROUTES.blogProteinPerDay.path}>How Much Protein Do You Need Per Day? 2026 Guide by Weight, Goal and Diet</a>
           </h3>
           <p class="blog-card__excerpt">
-            Learn how progressive resistance training builds lean muscle, bone health, and lasting confidence for women. Explore busted myths, female physiology, beginner routines, and everyday nutrition.
+            Calculate your daily protein target, see what the 2026 guidelines say for muscle gain and fat loss, and learn how to hit 100 g+ a day with everyday Indian vegetarian and non-vegetarian foods.
           </p>
           <div class="blog-card__meta">
             <span>By Proteinworkk Coaches</span>
-            <span>16 min read</span>
-            <span>November 2026</span>
+            <span>13 min read</span>
+            <span>December 2026</span>
           </div>
           <div style="margin-top: 1.25rem;">
-            <Button href={ROUTES.blogWomensStrength.path} variant="primary" location="blog-featured-card">
+            <Button href={ROUTES.blogProteinPerDay.path} variant="primary" location="blog-featured-card">
               Read Full Guide
             </Button>
           </div>
@@ -119,6 +112,42 @@ const upcomingArticles = [
     </div>
 
     <div class="blog-grid">
+      <!-- Card: How Much Protein Per Day -->
+      <article class="blog-card" aria-labelledby="card-protein-title">
+        <div class="blog-card__media">
+          <img
+            src="/images/blog/how-much-protein-per-day.jpg"
+            alt="Daily protein targets chart by goal"
+            class="blog-card__img"
+            width="800"
+            height="450"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="blog-card__body">
+          <div class="blog-card__tags">
+            <span class="tag-badge tag-badge--accent">New</span>
+            <span class="tag-badge">Nutrition</span>
+          </div>
+          <h3 id="card-protein-title" class="blog-card__title">
+            <a href={ROUTES.blogProteinPerDay.path}>How Much Protein Do You Need Per Day? 2026 Guide</a>
+          </h3>
+          <p class="blog-card__excerpt">
+            Protein targets in grams per kg for health, muscle gain and fat loss, with a free calculator and high-protein Indian meal examples.
+          </p>
+          <div class="blog-card__meta">
+            <span>13 min read</span>
+            <span>December 2026</span>
+          </div>
+          <div style="margin-top: 1rem;">
+            <Button href={ROUTES.blogProteinPerDay.path} variant="secondary" location="blog-card-protein">
+              Read Guide
+            </Button>
+          </div>
+        </div>
+      </article>
+
       <!-- Card: Women's Strength Training Guide -->
       <article class="blog-card" aria-labelledby="card-womens-strength-title">
         <div class="blog-card__media">
@@ -134,7 +163,6 @@ const upcomingArticles = [
         </div>
         <div class="blog-card__body">
           <div class="blog-card__tags">
-            <span class="tag-badge tag-badge--accent">New</span>
             <span class="tag-badge">Women’s Fitness</span>
           </div>
           <h3 id="card-womens-strength-title" class="blog-card__title">

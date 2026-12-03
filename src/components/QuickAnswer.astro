@@ -7,8 +7,10 @@ import { BRAND } from '../config/site';
 interface Props {
   label?: string;
   updated?: boolean;
+  /** Page-specific "Last updated" text (e.g. 'December 2026'); defaults to BRAND.lastUpdated */
+  updatedOn?: string;
 }
-const { label = 'Quick answer', updated = true } = Astro.props;
+const { label = 'Quick answer', updated = true, updatedOn = BRAND.lastUpdated } = Astro.props;
 ---
 <section class="quick" aria-label="Quick answer">
   <div class="container">
@@ -16,6 +18,6 @@ const { label = 'Quick answer', updated = true } = Astro.props;
       <p class="quick__label">{label}</p>
       <p class="quick__text"><slot /></p>
     </div>
-    {updated && <p class="updated">Last updated: {BRAND.lastUpdated}</p>}
+    {updated && <p class="updated">Last updated: {updatedOn}</p>}
   </div>
 </section>

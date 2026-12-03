@@ -16,6 +16,8 @@ export interface Route {
   description: string;
   /** false = noindex and excluded from the sitemap */
   indexable: boolean;
+  /** ISO date for this page's sitemap <lastmod>; falls back to BRAND.lastModified */
+  lastModified?: string;
 }
 
 const girl = programs['girl-power'];
@@ -26,6 +28,7 @@ export const ROUTES = {
     path: '/',
     name: 'Home',
     nav: 'Home',
+    lastModified: '2026-12-03',
     title: 'Online Personal Training & Fitness Coaching | Proteinworkk',
     description: `Online personal training from ₹${PRICES.oneToOneMonth.amount.toLocaleString('en-IN')} a month and group training from ₹${PRICES.group.amount.toLocaleString('en-IN')} a month. Bengaluru-based coaching, small groups, nutrition support.`,
     indexable: true,
@@ -92,6 +95,16 @@ export const ROUTES = {
     description:
       'Evidence-based guides on online personal training, muscle building, fat loss, and sustainable nutrition habits from certified fitness coaches.',
     indexable: true,
+    lastModified: '2026-12-03',
+  },
+  blogProteinPerDay: {
+    path: '/blog/how-much-protein-per-day/',
+    name: 'How Much Protein Do You Need Per Day?',
+    title: 'How Much Protein Per Day? Calculator, Chart & Indian Foods (2026)',
+    description:
+      'How much protein do you need per day? Free protein calculator, chart by weight, protein for weight loss and muscle gain, plus high-protein Indian foods.',
+    indexable: true,
+    lastModified: '2026-12-03',
   },
   blogWorthIt: {
     path: '/blog/is-online-personal-training-worth-it/',

@@ -76,6 +76,7 @@ const PAGES = {
   '/blog/is-online-personal-training-worth-it/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/blog/best-weight-loss-programs/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/blog/womens-strength-training-guide/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
+  '/blog/how-much-protein-per-day/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/bmi-calculator/': { jsonLd: ['WebPage', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/404/': { jsonLd: [], noindex: true },
 };
@@ -219,7 +220,7 @@ for (const file of htmlFiles) {
       const words = textOf(qa[1]).split(' ').filter(Boolean).length;
       if (words < 35 || words > 75) warn(route, `Quick answer is ${words} words (target about 40-70)`);
     }
-    if (route !== '/privacy-policy/' && !new RegExp(`Last updated: ${lastUpdated}`).test(text)) fail(route, 'missing "Last updated" line');
+    if (route !== '/privacy-policy/' && !new RegExp(`Last updated: (${lastUpdated}|[A-Z][a-z]+ \\d{4})`).test(text)) fail(route, 'missing "Last updated" line');
   }
 }
 

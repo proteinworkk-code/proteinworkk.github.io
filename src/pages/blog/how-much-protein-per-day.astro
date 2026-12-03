@@ -1,0 +1,1071 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import DataTable from '../../components/DataTable.astro';
+import MedicalNote from '../../components/MedicalNote.astro';
+import FAQ from '../../components/FAQ.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Button from '../../components/Button.astro';
+import { ROUTES, blogPostCrumbs } from '../../config/routes';
+import { WHATSAPP } from '../../config/site';
+import { blogPosting, breadcrumbs, faqPage, type FaqItem } from '../../lib/schema';
+import { PRICES, enquiryHref } from '../../data/programs';
+
+const route = ROUTES.blogProteinPerDay;
+
+const waGeneral = WHATSAPP.buildUrl(
+  'Hi Proteinworkk! I read your protein guide and would like help building a high-protein meal plan with training. Can you tell me more?',
+);
+const waWomen = WHATSAPP.buildUrl(
+  'Hi Proteinworkk! I read your protein guide. I am a woman looking for a protein and training plan for fat loss and strength. Can you help?',
+);
+
+const faqs: FaqItem[] = [
+  {
+    q: 'How much protein do I need per day?',
+    a: 'Most healthy adults need at least 0.8 g of protein per kg of body weight per day to avoid deficiency. If you exercise regularly, 1.2–1.6 g/kg is a better target, and people lifting weights for muscle gain or fat loss usually do best at 1.6–2.2 g/kg.',
+  },
+  {
+    q: 'How much protein do I need to build muscle?',
+    a: 'Around 1.6–2.0 g per kg of body weight per day covers most people who strength train. Research shows muscle gains level off near 1.6 g/kg on average, with little extra benefit above about 2.2 g/kg.',
+  },
+  {
+    q: 'How much protein should I eat to lose weight?',
+    a: 'During a calorie deficit, aim for about 1.8–2.2 g per kg of body weight and keep strength training. Higher protein protects muscle and keeps you fuller. If you carry a lot of excess weight, base the calculation on a realistic goal weight.',
+  },
+  {
+    q: 'How much protein should a woman eat a day?',
+    a: 'Protein needs depend on body weight and activity, not sex. A 60 kg woman needs at least 50 g a day, about 72–96 g if she is active, and roughly 96–132 g if she is strength training to lose fat or build muscle.',
+  },
+  {
+    q: 'How much protein does a 60 kg person need?',
+    a: 'A 60 kg adult needs at least 50 g of protein a day. If active, aim for 72–96 g. For muscle gain or fat loss with strength training, aim for about 96–132 g, spread over 3–4 meals.',
+  },
+  {
+    q: 'Is 100 g of protein a day too much?',
+    a: 'No, not for most healthy adults. 100 g a day is about 1.4 g/kg for a 70 kg person, which sits inside the 2026 US guideline range of 1.2–1.6 g/kg. People with kidney disease should follow their doctor’s advice.',
+  },
+  {
+    q: 'What are the new 2026 protein guidelines?',
+    a: 'The Dietary Guidelines for Americans 2025–2030, released on 7 January 2026, recommend prioritising protein at every meal and aiming for 1.2–1.6 g per kg of body weight per day, higher than the long-standing 0.8 g/kg minimum.',
+  },
+  {
+    q: 'How much protein do Indians need per day?',
+    a: 'ICMR-NIN sets the RDA for healthy Indian adults at 0.83 g per kg of body weight, about 54 g for a 65 kg adult. That is a minimum for inactive people; active adults and anyone strength training usually need 1.2–2.2 g/kg.',
+  },
+  {
+    q: 'How much protein is in one egg?',
+    a: 'One large whole egg has about 6 g of protein, split between the white (about 3.6 g) and the yolk (about 2.7 g). Three eggs give roughly 18 g.',
+  },
+  {
+    q: 'How much protein is in 100 g of paneer?',
+    a: 'Around 18 g, though it varies by brand. Low-fat paneer and tofu are also good options. Check the nutrition label for exact values.',
+  },
+  {
+    q: 'What is the best vegetarian protein source in India?',
+    a: 'Soya chunks are the most protein-dense (about 15 g per 30 g dry). Paneer, hung curd, tofu, dals, rajma, chana, besan, milk and peanuts are excellent everyday options. Combining several sources through the day works best.',
+  },
+  {
+    q: 'What are the signs of not eating enough protein?',
+    a: 'Common signs include constant hunger, slow recovery after workouts, loss of strength or muscle, brittle hair and nails, and getting ill more often. Severe deficiency can cause swelling. See a doctor if you have ongoing symptoms.',
+  },
+  {
+    q: 'How much protein can the body absorb in one meal?',
+    a: 'You absorb almost all the protein you eat. For muscle building, about 0.4 g/kg per meal (roughly 20–40 g for most adults) across three to four meals works well.',
+  },
+  {
+    q: 'Is too much protein bad for your kidneys?',
+    a: 'For people with healthy kidneys, intakes up to about 2 g/kg per day have not been shown to cause harm. People with chronic kidney disease, or at risk of it, should follow their doctor’s protein advice.',
+  },
+  {
+    q: 'Do I need protein powder?',
+    a: 'No. Protein powder is a convenience, not a requirement. ICMR-NIN guidance recommends meeting needs through food. If you use one, pick a tested product without added sugar.',
+  },
+  {
+    q: 'How much protein should I eat on GLP-1 weight-loss medication?',
+    a: 'Appetite drops on GLP-1 medicines such as semaglutide or tirzepatide, which can lead to muscle loss. Clinical guidance favours protein first at every meal plus resistance training several times a week. Your doctor or dietitian should set your target.',
+  },
+];
+
+const schema = [
+  blogPosting({
+    headline: 'How Much Protein Do You Need Per Day? Calculator, Chart and Indian Foods (2026)',
+    description: route.description,
+    path: route.path,
+    datePublished: '2026-12-03',
+    dateModified: '2026-12-03',
+    image: '/images/blog/how-much-protein-per-day.jpg',
+    authorName: 'Proteinworkk Coaching Team',
+    keywords: [
+      'how much protein per day',
+      'how much protein do I need',
+      'protein calculator',
+      'protein intake calculator',
+      'daily protein requirement',
+      'protein per kg body weight',
+      'protein for muscle gain',
+      'protein for weight loss',
+      'how much protein should a woman eat a day',
+      'protein for weight loss female',
+      'high protein foods',
+      'protein rich foods',
+      'high protein vegetarian foods India',
+      'vegetarian protein sources',
+      'protein rich Indian food',
+      'high protein Indian diet',
+      'protein in egg',
+      'protein in paneer',
+      'protein deficiency symptoms',
+      'protein per meal',
+      'protein after workout',
+      'protein guidelines 2026',
+    ],
+  }),
+  breadcrumbs(blogPostCrumbs(route)),
+  faqPage(faqs),
+];
+---
+
+<BaseLayout route={route} schema={schema}>
+  <header class="article-header" aria-labelledby="article-h1">
+    <div class="container article-header__inner">
+      <Breadcrumbs items={blogPostCrumbs(route)} />
+      <p class="hero__tag">2026 Nutrition Guide + Calculator</p>
+      <h1 id="article-h1" class="article-header__title">
+        How Much Protein Do You Need Per Day? Calculator, Chart and Indian Foods (2026)
+      </h1>
+      <p class="article-header__sub">
+        Calculate your daily protein requirement in seconds, see how much you need for weight loss or muscle gain, and get a high-protein Indian meal plan built around vegetarian, egg or non-vegetarian food.
+      </p>
+      <div class="article-header__meta">
+        <div class="article-author-tag">
+          <div class="article-author-avatar" aria-hidden="true">PW</div>
+          <span>Proteinworkk Coaching Team (K11 Certified)</span>
+        </div>
+        <span>Published: December 2026</span>
+        <span>Reading Time: 14 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <QuickAnswer label="Quick answer: how much protein do you need per day?" updatedOn="December 2026">
+    Healthy adults need at least 0.8 g of protein per kg of body weight daily (0.83 g/kg per ICMR-NIN). Active people should aim for 1.2–1.6 g/kg, the 2026 US guideline range. If you lift to build muscle or lose fat, target 1.6–2.2 g/kg. For a 70 kg adult, that is about 85–155 g a day, split into meals of 20–40 g.
+  </QuickAnswer>
+
+  <div class="container">
+    <!-- ===== Interactive protein calculator (lead magnet) ===== -->
+    <section class="pcalc" id="protein-calculator" aria-labelledby="pcalc-title" data-wa={WHATSAPP.numberDigits}>
+      <div class="pcalc__head">
+        <p class="pcalc__eyebrow">Free protein calculator</p>
+        <h2 id="pcalc-title" class="pcalc__title">Calculate Your Daily Protein Target</h2>
+        <p class="pcalc__lede">Move the slider to your weight, pick your goal and diet. Your target and a sample Indian meal plan update instantly.</p>
+      </div>
+
+      <div class="pcalc__grid">
+        <form class="pcalc__inputs" id="pcalc-form" novalidate aria-label="Protein calculator inputs">
+          <fieldset class="pcalc__group">
+            <legend class="pcalc__legend">1. Your body weight</legend>
+            <div class="pcalc__weight">
+              <div class="pcalc__weightval">
+                <input id="pc-weight" type="number" inputmode="decimal" min="35" max="150" step="1" value="70" aria-label="Body weight" />
+                <div class="pcalc__unit" role="radiogroup" aria-label="Weight unit">
+                  <label><input type="radio" name="pc-unit" value="kg" checked /><span>kg</span></label>
+                  <label><input type="radio" name="pc-unit" value="lb" /><span>lb</span></label>
+                </div>
+              </div>
+              <input id="pc-slider" class="pcalc__slider" type="range" min="35" max="150" step="1" value="70" aria-label="Body weight slider" />
+              <div class="pcalc__scale" aria-hidden="true"><span id="pc-min">35 kg</span><span id="pc-max">150 kg</span></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="pcalc__group">
+            <legend class="pcalc__legend">2. Your goal</legend>
+            <div class="pcalc__chips">
+              <label><input type="radio" name="pc-goal" value="1.8-2.2" data-label="Lose fat" /><span>Lose fat</span></label>
+              <label><input type="radio" name="pc-goal" value="1.6-2.0" data-label="Build muscle" /><span>Build muscle</span></label>
+              <label><input type="radio" name="pc-goal" value="1.2-1.6" data-label="Stay fit and active" checked /><span>Stay fit &amp; active</span></label>
+              <label><input type="radio" name="pc-goal" value="0.8-1.0" data-label="General health" /><span>General health</span></label>
+              <label><input type="radio" name="pc-goal" value="1.0-1.2" data-label="Healthy ageing (65+)" /><span>Age 65+</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="pcalc__group">
+            <legend class="pcalc__legend">3. Your diet</legend>
+            <div class="pcalc__chips">
+              <label><input type="radio" name="pc-diet" value="veg" data-label="Vegetarian" checked /><span>Vegetarian</span></label>
+              <label><input type="radio" name="pc-diet" value="egg" data-label="Eggetarian" /><span>Eggetarian</span></label>
+              <label><input type="radio" name="pc-diet" value="nonveg" data-label="Non-vegetarian" /><span>Non-veg</span></label>
+            </div>
+          </fieldset>
+          <p class="pcalc__hint">If your BMI is above 30, use a realistic goal weight for a more practical number. Not sure? Try our <a href={ROUTES.bmiCalculator.path}>BMI calculator</a>.</p>
+        </form>
+
+        <div class="pcalc__out" aria-live="polite">
+          <p class="pcalc__label">Your daily protein target</p>
+          <p class="pcalc__num"><span id="pc-target">100</span><small> g/day</small></p>
+          <p class="pcalc__range" id="pc-range">Range 84–112 g · about 21–28 g per meal</p>
+          <div class="pcalc__bar" aria-hidden="true"><span id="pc-bar"></span></div>
+          <p class="pcalc__barnote" id="pc-barnote"></p>
+
+          <p class="pcalc__label pcalc__label--plan">Sample day to hit it (<span id="pc-dietname">Vegetarian</span>)</p>
+          <ol class="pcalc__plan" id="pc-plan"></ol>
+          <p class="pcalc__total" id="pc-total"></p>
+
+          <div class="pcalc__lead">
+            <p class="pcalc__leadtitle">Want this as a full plan around your food?</p>
+            <p class="pcalc__leadtext">Send your numbers to a Proteinworkk coach on WhatsApp and get a personalised protein and training plan.</p>
+            <a id="pc-wa" class="btn btn--primary pcalc__wa" href={waGeneral} target="_blank" rel="noopener noreferrer" data-cta="primary" data-cta-location="protein-calculator-whatsapp">
+              Get My Protein Plan on WhatsApp
+            </a>
+            <a class="pcalc__alt" href={enquiryHref('nutrition')} data-cta="secondary" data-cta-location="protein-calculator-enquiry">or send an enquiry form</a>
+          </div>
+        </div>
+      </div>
+      <p class="pcalc__fine">Estimates for healthy adults, based on the evidence-based ranges in this guide. Not medical advice. Food values are approximate.</p>
+    </section>
+
+    <figure class="article-hero-media">
+      <img
+        src="/images/blog/how-much-protein-per-day.jpg"
+        alt="Protein per day chart: 0.83 g/kg minimum, 1.2 g/kg for active adults, 1.6 g/kg for muscle gain and up to 2.2 g/kg for fat loss with strength training"
+        width="1600"
+        height="900"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>
+        Daily protein requirement rises with activity: from the 0.83 g/kg minimum to 1.6–2.2 g/kg for people strength training to build muscle or lose fat.
+      </figcaption>
+    </figure>
+
+    <div class="article-layout">
+      <article class="article-main" aria-label="Article content">
+        <div class="article-body">
+          <h2 id="why-protein-matters">Why Everyone Is Asking “How Much Protein Do I Need?” in 2026</h2>
+          <p>
+            Protein has become the most talked-about nutrient of the year. Google searches for “protein” reached a record high in January 2026, high-protein labels now appear on everything from coffee to biscuits, and the US government raised its protein recommendation in its new dietary guidelines. At the same time, many Indians eat far less protein than they think, because typical meals are built around rice, roti and a small katori of dal.
+          </p>
+          <p>
+            The result is confusion. Should you follow the old 0.8 g rule, the new 1.2–1.6 g recommendation, or the “1 gram per pound” advice from the gym? The right daily protein intake depends on your body weight, your training and your goal. This guide explains each number, lists the best protein-rich foods, and shows exactly what a high-protein day looks like on an Indian plate.
+          </p>
+
+          <div class="callout callout--takeaway">
+            <p class="callout__title"><strong>Key Takeaway</strong></p>
+            <p>
+              <strong>The 0.8 g/kg RDA is a minimum, not a target.</strong> It prevents deficiency in inactive adults. If you train, want to lose weight, or are over 50, you will almost certainly do better between 1.2 and 2.2 g/kg, spread evenly across your meals.
+            </p>
+          </div>
+
+          <h2 id="by-goal">Protein Per Day by Goal: Weight Loss, Muscle Gain and Health</h2>
+          <p>
+            Protein targets are expressed in grams per kilogram of body weight (g/kg). Multiply your weight in kilograms by the number for your goal. To convert pounds to kilograms, divide by 2.2.
+          </p>
+
+          <DataTable
+            caption="Daily protein targets by goal in grams per kilogram of body weight"
+            headers={['Goal or situation', 'Grams per kg per day', 'Why this range']}
+            rows={[
+              ['Minimum for healthy, inactive adults', '0.8–0.83 g/kg', 'RDA set by ICMR-NIN (India), WHO/FAO/UNU, EFSA and the US. Prevents deficiency in nearly everyone.'],
+              ['Active adults and general fitness', '1.2–1.6 g/kg', 'US Dietary Guidelines 2025–2030 range. Supports recovery, energy and appetite control.'],
+              ['Muscle gain with strength training', '1.6–2.0 g/kg', 'Research shows muscle gains plateau around 1.6 g/kg on average; sports nutrition bodies suggest up to 2.0 g/kg.'],
+              ['Weight loss / fat loss while strength training', '1.8–2.2 g/kg', 'Higher intakes protect lean muscle in a calorie deficit and keep you fuller.'],
+              ['Adults over 65', '1.0–1.2 g/kg (1.2+ if active)', 'Expert recommendation to slow age-related muscle loss (sarcopenia).'],
+              ['Pregnancy or breastfeeding', 'Higher than baseline', 'Needs rise, especially in later pregnancy. Follow your obstetrician or dietitian.'],
+            ]}
+          />
+
+          <h3 id="protein-chart">Protein requirement chart by body weight</h3>
+          <p>Here is how much protein per day those ranges mean for common body weights:</p>
+          <DataTable
+            caption="Daily protein grams by body weight at different intake levels"
+            headers={['Body weight', 'Minimum (0.83 g/kg)', 'Active (1.2–1.6 g/kg)', 'Muscle gain / fat loss (1.6–2.2 g/kg)']}
+            rows={[
+              ['50 kg (110 lb)', '42 g', '60–80 g', '80–110 g'],
+              ['55 kg (121 lb)', '46 g', '66–88 g', '88–121 g'],
+              ['60 kg (132 lb)', '50 g', '72–96 g', '96–132 g'],
+              ['65 kg (143 lb)', '54 g', '78–104 g', '104–143 g'],
+              ['70 kg (154 lb)', '58 g', '84–112 g', '112–154 g'],
+              ['80 kg (176 lb)', '66 g', '96–128 g', '128–176 g'],
+              ['90 kg (198 lb)', '75 g', '108–144 g', '144–198 g'],
+              ['100 kg (220 lb)', '83 g', '120–160 g', '160–220 g'],
+            ]}
+          />
+
+          <aside class="lead-box" aria-label="Get coaching help">
+            <p class="lead-box__title">Knowing your number is easy. Hitting it every day is the hard part.</p>
+            <p>Our coaches turn your protein target into simple meals you already like, and pair it with live online strength training so the protein actually builds muscle and burns fat.</p>
+            <div class="lead-box__actions">
+              <a class="btn btn--primary" href={waGeneral} target="_blank" rel="noopener noreferrer" data-cta="primary" data-cta-location="protein-blog-inline-1-whatsapp">Chat with a Coach on WhatsApp</a>
+              <Button href={enquiryHref('nutrition')} variant="secondary" location="protein-blog-inline-1-enquiry">Ask About Nutrition Coaching</Button>
+            </div>
+          </aside>
+
+          <h2 id="guidelines-2026">Daily Protein Requirement: What the Official Guidelines Say in 2026</h2>
+          <p>
+            Different countries publish slightly different numbers because they measure different things. Most national figures are a <em>minimum</em> to avoid deficiency, while the new US guideline is an <em>optimal</em> range for health.
+          </p>
+          <DataTable
+            caption="Comparison of national and international protein recommendations for adults"
+            headers={['Country or body', 'Adult recommendation', 'What it represents']}
+            rows={[
+              ['United States (Dietary Guidelines 2025–2030, released January 2026)', '1.2–1.6 g/kg per day, protein at every meal', 'Optimal intake for health'],
+              ['India (ICMR-NIN)', '0.83 g/kg per day', 'RDA minimum for healthy adults'],
+              ['WHO/FAO/UNU and EFSA (Europe)', '0.83 g/kg per day', 'Safe population intake'],
+              ['United Kingdom', '0.75 g/kg per day', 'Reference nutrient intake'],
+              ['Australia and New Zealand', '0.84 g/kg (men), 0.75 g/kg (women)', 'Recommended dietary intake'],
+              ['Canada', '0.8 g/kg per day', 'RDA minimum'],
+            ]}
+          />
+          <p>
+            Whether you live in Bengaluru, London, Toronto or Sydney, your government’s number keeps you from becoming deficient. It was never designed for someone who lifts weights three times a week or wants to lose 10 kg without losing muscle.
+          </p>
+
+          <h2 id="why-more">Why Active People Need More Protein Than the RDA</h2>
+          <h3>Muscle repair and muscle gain</h3>
+          <p>
+            Strength training creates small amounts of damage in muscle fibres. Protein supplies the amino acids, especially leucine, that switch on muscle protein synthesis and rebuild those fibres stronger. Without enough protein, the same workout produces less muscle. Read our <a href={ROUTES.blogWomensStrength.path}>women’s strength training guide</a> to see how progressive overload and protein work together.
+          </p>
+          <h3>Protein for weight loss: protecting muscle in a calorie deficit</h3>
+          <p>
+            When you eat fewer calories than you burn, your body can break down muscle as well as fat. A high-protein diet combined with resistance training shifts more of the weight you lose towards fat, so you look leaner and keep your metabolism working. That is why every sensible plan in our <a href={ROUTES.blogWeightLoss.path}>best weight loss programs guide</a> puts protein first.
+          </p>
+          <h3>Fullness and fewer cravings</h3>
+          <p>
+            Protein is the most filling macronutrient and takes more energy to digest than carbohydrate or fat. A protein-rich breakfast such as moong dal chilla with hung curd keeps most people fuller for longer than poha or toast alone.
+          </p>
+          <h3>Healthy ageing</h3>
+          <p>
+            From around 40 onwards, muscle mass declines each year unless you train and eat enough protein. Older muscle is also less responsive to small doses, which is why experts recommend older adults eat more protein per meal, not less.
+          </p>
+
+          <h2 id="women">How Much Protein Should a Woman Eat a Day?</h2>
+          <p>
+            Protein needs are set by body weight and activity, not by sex. But many women eat the least protein of anyone in the household, often 40–50 g a day, and then struggle with fatigue, cravings and slow progress in the gym.
+          </p>
+          <ul>
+            <li><strong>55 kg woman, mostly inactive:</strong> about 46–55 g a day.</li>
+            <li><strong>55 kg woman, active or doing yoga/walking:</strong> about 66–88 g a day.</li>
+            <li><strong>55 kg woman lifting weights for fat loss:</strong> about 99–121 g a day.</li>
+          </ul>
+          <p>
+            <strong>Protein for weight loss (female):</strong> aim for the higher end of the range, eat 25–30 g at each meal, and strength train two to three times a week. Higher protein will not make you bulky; it helps you keep firm, toned muscle while fat comes off. Pregnancy and breastfeeding raise needs, so follow your doctor’s guidance. Our women-only <a href={ROUTES.girlPower.path}>Girl Power online group training</a> combines strength workouts with practical nutrition support.
+          </p>
+          <p>
+            <a class="inline-wa" href={waWomen} target="_blank" rel="noopener noreferrer" data-cta="whatsapp" data-cta-location="protein-blog-women-whatsapp">Ask our women’s coaching team on WhatsApp →</a>
+          </p>
+
+          <h2 id="per-meal">How Much Protein Per Meal, and When to Eat It</h2>
+          <p>
+            Spreading protein across the day works better for muscle than eating most of it at dinner, which is the typical Indian pattern. Aim for about <strong>0.4 g/kg per meal across three to four meals</strong>. For most adults that is <strong>20–40 g per meal</strong>.
+          </p>
+          <ul>
+            <li><strong>Breakfast:</strong> the meal most Indians under-eat on protein. Add eggs, paneer, hung curd, besan or moong dal.</li>
+            <li><strong>Lunch and dinner:</strong> make the protein portion the size of your palm or bigger, not a side dish.</li>
+            <li><strong>Protein after workout:</strong> 20–40 g within a couple of hours, such as milk with roasted chana, a paneer roll or a protein shake.</li>
+            <li><strong>Before bed:</strong> a glass of milk or a bowl of curd adds slow-digesting protein overnight.</li>
+          </ul>
+          <p>
+            The idea that your body “can only absorb 30 g at once” is a myth. You absorb almost all of it; larger servings simply contribute less to muscle and more to other uses. Total daily protein matters most.
+          </p>
+
+          <h2 id="high-protein-foods">High-Protein Foods List: Vegetarian and Non-Vegetarian (India)</h2>
+          <p>
+            These are approximate values for common portions of protein-rich Indian foods. Exact amounts vary by brand and recipe, so check labels where you can.
+          </p>
+          <h3 id="veg-protein">High-protein vegetarian foods</h3>
+          <DataTable
+            caption="Protein content of common Indian vegetarian protein sources"
+            headers={['Vegetarian food and portion', 'Protein (approx.)']}
+            rows={[
+              ['Soya chunks, 30 g dry', '15 g'],
+              ['Hung curd or Greek yogurt, 200 g', '18–20 g'],
+              ['Paneer, 100 g', '18 g'],
+              ['Rajma or chole (chickpeas), cooked, 1 cup', '13–15 g'],
+              ['Firm tofu, 100 g', '12–15 g'],
+              ['Moong dal chilla, 2 (50 g dal)', '12 g'],
+              ['Besan chilla, 2 (50 g besan)', '11 g'],
+              ['Pumpkin seeds, 30 g', '9 g'],
+              ['Dal, cooked, 1 katori (150 g)', '7–9 g'],
+              ['Milk, 250 ml', '8 g'],
+              ['Quinoa, cooked, 1 cup', '8 g'],
+              ['Soya milk, 250 ml', '7–8 g'],
+              ['Peanuts, 30 g, or peanut butter, 2 tbsp', '7 g'],
+              ['Curd, 200 g', '6–7 g'],
+              ['Roasted chana, 30 g', '6 g'],
+              ['Almonds, 30 g', '6 g'],
+              ['Whole wheat roti, 1 medium', '3 g'],
+            ]}
+          />
+          <h3 id="nonveg-protein">High-protein non-vegetarian foods</h3>
+          <DataTable
+            caption="Protein content of common non-vegetarian and egg protein sources"
+            headers={['Non-vegetarian food and portion', 'Protein (approx.)']}
+            rows={[
+              ['Chicken breast, cooked, 100 g', '31 g'],
+              ['Mutton (lean), cooked, 100 g', '25 g'],
+              ['Tuna, canned in water, 100 g', '25 g'],
+              ['Prawns, cooked, 100 g', '24 g'],
+              ['Fish (rohu, salmon, seer), cooked, 100 g', '20–22 g'],
+              ['Whole egg, 1 large', '6 g'],
+              ['Egg white, 1 large', '3.6 g'],
+              ['Whey protein, 1 scoop (30 g)', '20–25 g'],
+            ]}
+          />
+
+          <h3>Tips for a high-protein vegetarian diet</h3>
+          <ul>
+            <li><strong>Combine cereals and pulses.</strong> Dal-rice, rajma-chawal and idli-sambar complement each other’s amino acids.</li>
+            <li><strong>Upgrade your curd.</strong> Hung curd has roughly three times the protein of regular curd for the same weight.</li>
+            <li><strong>Use soya and tofu.</strong> They are among the most protein-dense vegetarian foods in India.</li>
+            <li><strong>Double the dal.</strong> Two katoris, or a thicker dal, adds more protein than any garnish.</li>
+          </ul>
+
+          <h2 id="sample-day">High-Protein Indian Diet Plan: What 110 g Looks Like</h2>
+          <p>
+            Two sample days for a 70 kg person aiming for about 1.6 g/kg. Adjust portions to your own target, or use the calculator above to generate a plan for your weight and diet.
+          </p>
+          <DataTable
+            caption="Sample high-protein Indian vegetarian diet plan, about 110 grams of protein"
+            headers={['Meal', 'Vegetarian day', 'Protein']}
+            rows={[
+              ['Breakfast', '2 besan chillas + 200 g hung curd', '~30 g'],
+              ['Lunch', '2 rotis + 1 katori dal + 100 g paneer bhurji + salad', '~32 g'],
+              ['Snack', '30 g roasted chana + 250 ml milk', '~14 g'],
+              ['Dinner', 'Soya chunk curry (30 g dry) + 1 cup rajma + small bowl of rice', '~33 g'],
+              ['Total', '', '~109 g'],
+            ]}
+          />
+          <DataTable
+            caption="Sample high-protein Indian non-vegetarian diet plan, about 120 grams of protein"
+            headers={['Meal', 'Non-vegetarian day', 'Protein']}
+            rows={[
+              ['Breakfast', '3-egg omelette + 250 ml milk', '~26 g'],
+              ['Lunch', '120 g chicken curry + 1 katori dal + 2 rotis', '~51 g'],
+              ['Snack', '200 g curd + 30 g peanuts', '~14 g'],
+              ['Dinner', '120 g grilled fish + vegetables + small bowl of rice', '~29 g'],
+              ['Total', '', '~120 g'],
+            ]}
+          />
+
+          <aside class="lead-box lead-box--dark" aria-label="Personalised plan offer">
+            <p class="lead-box__title">Want a plan like this built for your weight, goal and food?</p>
+            <p>Message a Proteinworkk coach. We build protein targets into everyday Indian meals and combine them with live online training: one-to-one, small groups of up to 12, or women-only Girl Power classes.</p>
+            <div class="lead-box__actions">
+              <a class="btn btn--primary" href={waGeneral} target="_blank" rel="noopener noreferrer" data-cta="primary" data-cta-location="protein-blog-inline-2-whatsapp">Get My Plan on WhatsApp</a>
+              <Button href={ROUTES.oneToOne.path} variant="onDark" location="protein-blog-inline-2-pt">See Online Personal Training</Button>
+            </div>
+          </aside>
+
+          <h2 id="deficiency">Signs You Are Not Eating Enough Protein</h2>
+          <p>
+            Serious protein deficiency is uncommon in healthy adults, but low intake is common, especially on vegetarian diets built around rice and roti. Watch for these signs:
+          </p>
+          <ul>
+            <li>Feeling hungry soon after meals and craving sweets or snacks.</li>
+            <li>Slow recovery and lasting soreness after workouts.</li>
+            <li>Losing strength or muscle even though you exercise.</li>
+            <li>Brittle nails, thinning hair or dry skin.</li>
+            <li>Getting ill more often, or cuts that heal slowly.</li>
+            <li>In severe cases, swelling (oedema) in the legs or feet.</li>
+          </ul>
+          <p>These symptoms have many possible causes, so speak to a doctor if they persist.</p>
+
+          <h2 id="glp1">Protein on GLP-1 Weight-Loss Medication (Ozempic, Mounjaro)</h2>
+          <p>
+            GLP-1 medicines such as semaglutide and tirzepatide have made rapid weight loss common, but they reduce appetite so much that many users under-eat protein. Studies show a meaningful share of the weight lost can come from lean mass. Current clinical guidance points in two directions: put protein first at every meal, and do structured resistance training at least two to three times a week. If you use these medicines, ask your doctor or dietitian to set your protein target.
+          </p>
+
+          <h2 id="myths">Protein Myths, Answered</h2>
+          <DataTable
+            caption="Common protein myths compared with what the evidence says"
+            headers={['Myth', 'What the evidence says']}
+            rows={[
+              ['High protein damages healthy kidneys', 'Intakes up to about 2 g/kg have not been shown to harm healthy kidneys. People with kidney disease need medical advice.'],
+              ['You need 1 g of protein per pound', 'That is about 2.2 g/kg, the upper end of useful intake. Most people get the full benefit closer to 1.6 g/kg.'],
+              ['Vegetarians cannot build muscle', 'Plant and dairy proteins build muscle well when total intake is high enough and meals combine sources.'],
+              ['Protein powder is essential', 'It is a convenience. Food can meet your needs.'],
+              ['Women will bulk up on high protein', 'Protein supports recovery and tone. Muscle size depends on training, calories and hormones, not protein alone.'],
+              ['More protein always means more muscle', 'Beyond roughly 1.6–2.2 g/kg, extra protein adds little muscle. Training and consistency matter more.'],
+            ]}
+          />
+
+          <h2 id="how-to-start">How to Increase Protein Intake Without Overthinking It</h2>
+          <ol>
+            <li><strong>Calculate once.</strong> Use the <a href="#protein-calculator">protein calculator</a> above and note your daily target.</li>
+            <li><strong>Track for three days.</strong> Most people find they eat 40–60 g, far below what they assumed.</li>
+            <li><strong>Fix breakfast first.</strong> Adding 20–30 g in the morning closes most of the gap.</li>
+            <li><strong>Anchor every meal.</strong> Pick the protein first, then add grains and vegetables around it.</li>
+            <li><strong>Keep easy snacks around.</strong> Roasted chana, peanuts, hung curd and milk need no cooking.</li>
+            <li><strong>Pair it with strength training.</strong> Protein without training produces far smaller results.</li>
+          </ol>
+
+          <h2 id="proteinworkk-coaching">How Proteinworkk Helps You Hit Your Protein Target</h2>
+          <p>
+            Knowing your number is the easy part. Hitting it every day with your food preferences, budget and a busy schedule is where most people struggle. Our coaches build protein targets into a practical plan around foods you already eat, whether you are vegetarian, eggetarian or non-vegetarian, and pair it with structured online strength training. We coach clients across India, the UK, Canada and Australia.
+          </p>
+          <ul>
+            <li><strong>Nutrition coaching</strong> with practical meal guidance: {PRICES.nutrition.label}.</li>
+            <li><strong>Virtual 1:1 personal training</strong> with live sessions and a custom plan: {PRICES.oneToOneMonth.label}. Wondering if remote coaching works? Read <a href={ROUTES.blogWorthIt.path}>is online personal training worth it</a>.</li>
+            <li><strong>Small online group training</strong> for strength and accountability: {PRICES.group.label}.</li>
+          </ul>
+          <div class="lead-box__actions" style="margin: 1.25rem 0 0.5rem;">
+            <a class="btn btn--primary" href={waGeneral} target="_blank" rel="noopener noreferrer" data-cta="primary" data-cta-location="protein-blog-coaching-whatsapp">Message Us on WhatsApp</a>
+            <Button href={enquiryHref('nutrition')} variant="secondary" location="protein-blog-coaching-enquiry">Send an Enquiry</Button>
+          </div>
+
+          <h2 id="conclusion">Conclusion: Find Your Number, Then Stay Consistent</h2>
+          <p>
+            For most healthy adults, 0.8 g/kg is the floor, 1.2–1.6 g/kg is a smart everyday target, and 1.6–2.2 g/kg is where you want to be if you are lifting to build muscle or lose weight. Spread it across three or four meals, build each meal around a protein-rich food, and combine it with regular strength training. Small, consistent changes such as a better breakfast and a second katori of dal add up to real results over months.
+          </p>
+
+          <MedicalNote>
+            This article is for general educational purposes and is not a substitute for individual medical advice. Consult a qualified healthcare professional before changing your diet, especially if you have kidney or liver disease, diabetes, are pregnant or breastfeeding, or take weight-loss medication.
+          </MedicalNote>
+
+          <div class="author-card">
+            <div class="author-card__avatar">PW</div>
+            <div>
+              <p class="author-card__name">Proteinworkk Coaching Team</p>
+              <p class="author-card__role">K11 Certified Personal Trainers & Nutrition Coaches</p>
+              <p class="author-card__bio">
+                Based in Bengaluru, India, and coaching clients online across India, the UK, Canada and Australia. We specialise in evidence-based strength training, small group classes and practical nutrition built around real Indian food.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <aside class="article-sidebar" aria-label="Article navigation and programs">
+        <div class="sidebar-box sidebar-toc">
+          <p class="sidebar-box__title">In This Guide</p>
+          <ul>
+            <li><a href="#protein-calculator">Protein Calculator</a></li>
+            <li><a href="#by-goal">Protein by Goal</a></li>
+            <li><a href="#protein-chart">Protein Chart by Weight</a></li>
+            <li><a href="#guidelines-2026">2026 Official Guidelines</a></li>
+            <li><a href="#why-more">Why Active People Need More</a></li>
+            <li><a href="#women">Protein for Women</a></li>
+            <li><a href="#per-meal">Protein Per Meal &amp; Timing</a></li>
+            <li><a href="#high-protein-foods">High-Protein Foods List</a></li>
+            <li><a href="#sample-day">High-Protein Indian Diet Plan</a></li>
+            <li><a href="#deficiency">Signs of Low Protein</a></li>
+            <li><a href="#glp1">Protein on GLP-1 Medication</a></li>
+            <li><a href="#myths">Protein Myths Answered</a></li>
+            <li><a href="#how-to-start">How to Increase Protein</a></li>
+            <li><a href="#faq">Frequently Asked Questions</a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-box" style="background: var(--olive-100); border-color: var(--olive-700);">
+          <p class="sidebar-box__title" style="color: var(--olive-700);">Get a Protein Plan That Fits Your Food</p>
+          <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+            Vegetarian, eggetarian or non-veg: our coaches build your daily protein target into meals you actually enjoy.
+          </p>
+          <ul style="list-style: none; padding: 0; margin: 0 0 1rem; font-size: 0.88rem;">
+            <li style="margin-bottom: 0.4rem;"><strong>Nutrition Coaching:</strong> {PRICES.nutrition.label}</li>
+            <li style="margin-bottom: 0.4rem;"><strong>1-on-1 Training:</strong> {PRICES.oneToOneMonth.label}</li>
+            <li><strong>Group Training:</strong> {PRICES.group.label}</li>
+          </ul>
+          <a class="btn btn--primary" style="width: 100%; justify-content: center; margin-bottom: 0.6rem;" href={waGeneral} target="_blank" rel="noopener noreferrer" data-cta="primary" data-cta-location="sidebar-blog-protein-whatsapp">Chat on WhatsApp</a>
+          <Button href={enquiryHref('nutrition')} variant="secondary" location="sidebar-blog-protein">
+            Ask About Nutrition Support
+          </Button>
+        </div>
+
+        <div class="sidebar-box">
+          <p class="sidebar-box__title">Explore Proteinworkk</p>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem;">
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.bmiCalculator.path}>Free BMI Calculator</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.oneToOne.path}>One-to-One Training</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.group.path}>Online Group Classes</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.girlPower.path}>Girl Power Women’s Training</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.blogWeightLoss.path}>Best Weight Loss Programs</a></li>
+            <li><a href={ROUTES.blog.path}>More Fitness Articles</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="faq">
+    <FAQ items={faqs} tone="light" />
+  </div>
+
+  <CtaBand
+    headline="Know your protein number? Let us help you hit it every day."
+    primary={{ label: 'Ask About Nutrition Coaching', href: enquiryHref('nutrition') }}
+    secondary={{ label: 'Start One-to-One Training', href: ROUTES.oneToOne.path }}
+  >
+    Proteinworkk coaches combine practical Indian meal guidance with structured online strength training, so your protein actually turns into results.
+  </CtaBand>
+</BaseLayout>
+
+<style>
+  /* ---------- Calculator ---------- */
+  .pcalc {
+    margin: 0 0 2.5rem;
+    padding: clamp(1.25rem, 3.5vw, 2.25rem);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: 0 18px 50px -24px rgba(32, 41, 27, 0.35);
+  }
+  .pcalc__eyebrow {
+    margin: 0 0 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--olive-700);
+  }
+  .pcalc__title {
+    margin: 0;
+    font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+  }
+  .pcalc__lede {
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+    max-width: 60ch;
+  }
+  .pcalc__grid {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 960px) {
+    .pcalc__grid {
+      grid-template-columns: 1fr 1.05fr;
+      align-items: start;
+    }
+  }
+  .pcalc__group {
+    border: 0;
+    padding: 0;
+    margin: 0 0 1.4rem;
+    min-width: 0;
+  }
+  .pcalc__legend {
+    font-weight: 700;
+    color: var(--forest);
+    margin-bottom: 0.65rem;
+    padding: 0;
+  }
+  .pcalc__weightval {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .pcalc__weightval input[type='number'] {
+    width: 6.5rem;
+    font: inherit;
+    font-family: var(--font-head);
+    font-size: 1.6rem;
+    font-weight: 700;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  .pcalc__unit,
+  .pcalc__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .pcalc__unit label,
+  .pcalc__chips label {
+    position: relative;
+    cursor: pointer;
+  }
+  .pcalc__unit input,
+  .pcalc__chips input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
+  .pcalc__unit span,
+  .pcalc__chips span {
+    display: inline-block;
+    padding: 0.55rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--paper);
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--forest);
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .pcalc__unit label:hover span,
+  .pcalc__chips label:hover span {
+    border-color: var(--forest);
+  }
+  .pcalc__unit input:checked + span,
+  .pcalc__chips input:checked + span {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: var(--lime);
+  }
+  .pcalc__unit input:focus-visible + span,
+  .pcalc__chips input:focus-visible + span {
+    outline: 3px solid var(--orange);
+    outline-offset: 2px;
+  }
+  .pcalc__slider {
+    width: 100%;
+    accent-color: var(--orange);
+    height: 2rem;
+    cursor: pointer;
+  }
+  .pcalc__scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .pcalc__hint {
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin: 0;
+  }
+  .pcalc__out {
+    background: var(--forest);
+    color: var(--paper);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.1rem, 3vw, 1.75rem);
+  }
+  .pcalc__label {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--lime);
+  }
+  .pcalc__label--plan {
+    margin-top: 1.4rem;
+  }
+  .pcalc__num {
+    margin: 0.15rem 0 0;
+    font-family: var(--font-head);
+    font-size: clamp(3rem, 8vw, 4.25rem);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--white);
+  }
+  .pcalc__num small {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--lime);
+  }
+  .pcalc__range {
+    margin: 0.5rem 0 0.9rem;
+    color: #dfe4cf;
+  }
+  .pcalc__bar {
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+  }
+  .pcalc__bar span {
+    display: block;
+    height: 100%;
+    width: 50%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--lime), var(--orange));
+    transition: width 0.4s ease;
+  }
+  .pcalc__barnote {
+    margin: 0.45rem 0 0;
+    font-size: 0.82rem;
+    color: #c9d0b6;
+  }
+  .pcalc__plan {
+    list-style: none;
+    padding: 0;
+    margin: 0.6rem 0 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .pcalc__plan :global(li) {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr auto;
+    gap: 0.6rem;
+    align-items: baseline;
+    padding: 0.6rem 0.75rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.07);
+    font-size: 0.9rem;
+  }
+  .pcalc__plan :global(b) {
+    color: var(--lime);
+    font-weight: 700;
+  }
+  .pcalc__plan :global(em) {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--white);
+    white-space: nowrap;
+  }
+  .pcalc__total {
+    margin: 0.6rem 0 0;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .pcalc__lead {
+    margin-top: 1.25rem;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    background: rgba(210, 211, 90, 0.12);
+    border: 1px solid rgba(210, 211, 90, 0.4);
+  }
+  .pcalc__leadtitle {
+    margin: 0;
+    font-weight: 700;
+    color: var(--white);
+    font-size: 1.05rem;
+  }
+  .pcalc__leadtext {
+    margin: 0.3rem 0 0.85rem;
+    font-size: 0.9rem;
+    color: #dfe4cf;
+  }
+  .pcalc__wa {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+  .pcalc__alt {
+    display: block;
+    margin-top: 0.6rem;
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--lime);
+  }
+  .pcalc__fine {
+    margin: 1rem 0 0;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  @media (max-width: 480px) {
+    .pcalc__plan :global(li) {
+      grid-template-columns: 1fr auto;
+    }
+    .pcalc__plan :global(b) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* ---------- Inline lead boxes ---------- */
+  .lead-box {
+    margin: 2rem 0;
+    padding: 1.4rem 1.5rem;
+    border-radius: var(--radius-lg);
+    background: var(--orange-100);
+    border: 1px solid rgba(255, 154, 26, 0.45);
+  }
+  .lead-box p {
+    margin: 0 0 0.6rem;
+  }
+  .lead-box__title {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--forest);
+  }
+  .lead-box--dark {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: var(--paper);
+  }
+  .lead-box--dark .lead-box__title {
+    color: var(--white);
+  }
+  .lead-box__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.9rem;
+  }
+  .inline-wa {
+    font-weight: 700;
+  }
+</style>
+
+<script>
+  type Item = [string, number];
+  const PLANS: Record<string, Record<string, Item[]>> = {
+    veg: {
+      Breakfast: [['2 moong dal chillas', 12], ['200 g hung curd', 19], ['250 ml milk', 8], ['30 g peanuts', 7], ['100 g paneer', 18]],
+      Lunch: [['1 katori dal', 8], ['2 rotis', 6], ['100 g paneer sabzi', 18], ['1 cup rajma', 14], ['200 g curd', 7]],
+      Snack: [['30 g roasted chana', 6], ['250 ml milk', 8], ['200 g hung curd', 19], ['30 g pumpkin seeds', 9]],
+      Dinner: [['Soya chunk curry (30 g dry)', 15], ['1 cup chole', 14], ['100 g tofu', 13], ['1 katori dal', 8], ['2 rotis', 6]],
+    },
+    egg: {
+      Breakfast: [['3-egg omelette', 18], ['250 ml milk', 8], ['200 g hung curd', 19], ['2 extra egg whites', 7]],
+      Lunch: [['2-egg curry', 12], ['1 katori dal', 8], ['2 rotis', 6], ['100 g paneer sabzi', 18], ['200 g curd', 7]],
+      Snack: [['2 boiled eggs', 12], ['30 g roasted chana', 6], ['250 ml milk', 8]],
+      Dinner: [['Soya chunk curry (30 g dry)', 15], ['1 cup rajma', 14], ['1 katori dal', 8], ['100 g tofu', 13], ['2 rotis', 6]],
+    },
+    nonveg: {
+      Breakfast: [['3-egg omelette', 18], ['250 ml milk', 8], ['200 g hung curd', 19]],
+      Lunch: [['2 rotis', 6], ['120 g chicken curry', 37], ['1 katori dal', 8], ['200 g curd', 7], ['Extra 80 g chicken', 25]],
+      Snack: [['200 g curd', 7], ['30 g peanuts', 7], ['2 boiled eggs', 12], ['30 g roasted chana', 6]],
+      Dinner: [['120 g grilled fish', 25], ['1 katori dal', 8], ['Small bowl of rice', 4], ['100 g chicken', 31]],
+    },
+  };
+  const SHARE: Record<string, number> = { Breakfast: 0.25, Lunch: 0.3, Snack: 0.15, Dinner: 0.3 };
+
+  const root = document.getElementById('protein-calculator');
+  if (root) {
+    const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const num = $<HTMLInputElement>('pc-weight');
+    const slider = $<HTMLInputElement>('pc-slider');
+    const targetEl = $('pc-target');
+    const rangeEl = $('pc-range');
+    const bar = $('pc-bar');
+    const barNote = $('pc-barnote');
+    const planEl = $('pc-plan');
+    const totalEl = $('pc-total');
+    const dietName = $('pc-dietname');
+    const wa = $<HTMLAnchorElement>('pc-wa');
+    const waNumber = root.dataset.wa || '';
+    const checked = (name: string) => document.querySelector(`input[name="${name}"]:checked`) as HTMLInputElement;
+    let unit = 'kg';
+    let tracked = false;
+    let shown = Number(targetEl.textContent) || 0;
+
+    const animate = (to: number) => {
+      const from = shown;
+      const start = performance.now();
+      const step = (t: number) => {
+        const p = Math.min(1, (t - start) / 350);
+        targetEl.textContent = String(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      shown = to;
+    };
+
+    const setUnitRange = () => {
+      const [min, max] = unit === 'kg' ? [35, 150] : [77, 330];
+      for (const el of [num, slider]) {
+        el.min = String(min);
+        el.max = String(max);
+      }
+      $('pc-min').textContent = `${min} ${unit}`;
+      $('pc-max').textContent = `${max} ${unit}`;
+    };
+
+    const update = () => {
+      const raw = parseFloat(num.value);
+      if (!isFinite(raw)) return;
+      const kg = unit === 'lb' ? raw / 2.2046 : raw;
+      if (kg < 30 || kg > 250) return;
+      const goal = checked('pc-goal');
+      const diet = checked('pc-diet');
+      const [lo, hi] = goal.value.split('-').map(Number);
+      const gLo = Math.round(kg * lo);
+      const gHi = Math.round(kg * hi);
+      const target = Math.round((kg * (lo + hi)) / 2 / 5) * 5;
+      animate(target);
+      rangeEl.textContent = `Range ${gLo}–${gHi} g · about ${Math.round(gLo / 4)}–${Math.round(gHi / 4)} g per meal (${lo}–${hi} g/kg)`;
+      const typical = 50;
+      bar.style.width = `${Math.min(100, (target / 220) * 100)}%`;
+      barNote.textContent =
+        target > typical + 10
+          ? `Many Indian adults eat around ${typical} g a day. You need about ${target - typical} g more than that.`
+          : 'You can reach this with balanced everyday meals.';
+
+      const plan = PLANS[diet.value];
+      let total = 0;
+      planEl.innerHTML = '';
+      for (const meal of Object.keys(SHARE)) {
+        const goalG = target * SHARE[meal];
+        const picked: Item[] = [];
+        let sum = 0;
+        // Add items in order, skipping ones that would overshoot the meal's share too much.
+        for (const item of plan[meal]) {
+          if (sum >= goalG - 3) break;
+          if (picked.length === 0 || sum + item[1] <= goalG + 6) {
+            picked.push(item);
+            sum += item[1];
+          }
+        }
+        // Still short? Add the unused item that lands closest to the meal's share, if it helps.
+        if (sum < goalG - 3) {
+          let best: Item | undefined;
+          for (const it of plan[meal]) {
+            if (picked.includes(it)) continue;
+            if (!best || Math.abs(sum + it[1] - goalG) < Math.abs(sum + best[1] - goalG)) best = it;
+          }
+          if (best && Math.abs(sum + best[1] - goalG) < goalG - sum) {
+            picked.push(best);
+            sum += best[1];
+          }
+        }
+        total += sum;
+        const li = document.createElement('li');
+        const b = document.createElement('b');
+        b.textContent = meal;
+        const span = document.createElement('span');
+        span.textContent = picked.map((p) => p[0]).join(' + ');
+        const em = document.createElement('em');
+        em.textContent = `~${sum} g`;
+        li.append(b, span, em);
+        planEl.append(li);
+      }
+      totalEl.textContent = `Total: about ${total} g of protein`;
+      dietName.textContent = diet.dataset.label || '';
+
+      const weightTxt = `${Math.round(raw)} ${unit}`;
+      const msg = `Hi Proteinworkk! I used your protein calculator. My weight: ${weightTxt}. Goal: ${goal.dataset.label}. Diet: ${diet.dataset.label}. My target: ${target} g protein a day (${gLo}–${gHi} g). Please help me with a personalised protein and training plan.`;
+      if (waNumber) wa.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`;
+    };
+
+    const trackUse = () => {
+      if (tracked) return;
+      tracked = true;
+      window.pwTrack?.('protein_calculator_use', { page_path: window.location.pathname });
+    };
+
+    slider.addEventListener('input', () => {
+      num.value = slider.value;
+      update();
+      trackUse();
+    });
+    num.addEventListener('input', () => {
+      const v = parseFloat(num.value);
+      if (isFinite(v)) slider.value = String(v);
+      update();
+      trackUse();
+    });
+    document.querySelectorAll('input[name="pc-unit"]').forEach((el) =>
+      el.addEventListener('change', (e) => {
+        const next = (e.target as HTMLInputElement).value;
+        if (next === unit) return;
+        const v = parseFloat(num.value) || 70;
+        const conv = next === 'lb' ? v * 2.2046 : v / 2.2046;
+        unit = next;
+        setUnitRange();
+        num.value = String(Math.round(conv));
+        slider.value = num.value;
+        update();
+        trackUse();
+      }),
+    );
+    document.querySelectorAll('input[name="pc-goal"], input[name="pc-diet"]').forEach((el) =>
+      el.addEventListener('change', () => {
+        update();
+        trackUse();
+      }),
+    );
+    document.getElementById('pcalc-form')?.addEventListener('submit', (e) => e.preventDefault());
+    update();
+  }
+</script>

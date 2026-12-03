@@ -389,6 +389,42 @@ const schema = [organization(), website(), faqPage(faqs)];
       </p>
     </div>
     <div class="blog-grid">
+      <article class="blog-card" aria-labelledby="home-protein-title">
+        <div class="blog-card__media">
+          <img
+            src="/images/blog/how-much-protein-per-day.jpg"
+            alt="Chart of daily protein targets by goal in grams per kilogram of body weight"
+            class="blog-card__img"
+            width="800"
+            height="450"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="blog-card__body">
+          <div class="blog-card__tags">
+            <span class="tag-badge tag-badge--accent">Latest Guide</span>
+            <span class="tag-badge">Nutrition</span>
+          </div>
+          <h3 id="home-protein-title" class="blog-card__title">
+            <a href={ROUTES.blogProteinPerDay.path}>How Much Protein Do You Need Per Day? 2026 Guide</a>
+          </h3>
+          <p class="blog-card__excerpt">
+            Your daily protein target by weight and goal, the new 2026 guidelines, and how to hit it with everyday Indian foods.
+          </p>
+          <div class="blog-card__meta">
+            <span>By Proteinworkk Coaches</span>
+            <span>13 min read</span>
+            <span>December 2026</span>
+          </div>
+          <div style="margin-top: 1rem;">
+            <Button href={ROUTES.blogProteinPerDay.path} variant="primary" location="home-blog-card-protein">
+              Read Guide
+            </Button>
+          </div>
+        </div>
+      </article>
+
       <article class="blog-card" aria-labelledby="home-womens-strength-title">
         <div class="blog-card__media">
           <img
@@ -403,7 +439,6 @@ const schema = [organization(), website(), faqPage(faqs)];
         </div>
         <div class="blog-card__body">
           <div class="blog-card__tags">
-            <span class="tag-badge tag-badge--accent">Latest Guide</span>
             <span class="tag-badge">Women’s Fitness</span>
           </div>
           <h3 id="home-womens-strength-title" class="blog-card__title">
@@ -418,7 +453,7 @@ const schema = [organization(), website(), faqPage(faqs)];
             <span>November 2026</span>
           </div>
           <div style="margin-top: 1rem;">
-            <Button href={ROUTES.blogWomensStrength.path} variant="primary" location="home-blog-card-womens-strength">
+            <Button href={ROUTES.blogWomensStrength.path} variant="secondary" location="home-blog-card-womens-strength">
               Read Guide
             </Button>
           </div>
@@ -454,42 +489,6 @@ const schema = [organization(), website(), faqPage(faqs)];
           </div>
           <div style="margin-top: 1rem;">
             <Button href={ROUTES.blogWeightLoss.path} variant="secondary" location="home-blog-card-weight-loss">
-              Read Guide
-            </Button>
-          </div>
-        </div>
-      </article>
-
-      <article class="blog-card" aria-labelledby="home-worth-it-title">
-        <div class="blog-card__media">
-          <img
-            src="/images/blog/online-personal-training-worth-it.png"
-            alt="Woman performing plank during online fitness training session"
-            class="blog-card__img"
-            width="800"
-            height="450"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div class="blog-card__body">
-          <div class="blog-card__tags">
-            <span class="tag-badge">Coaching Guide</span>
-            <span class="tag-badge">Personal Training</span>
-          </div>
-          <h3 id="home-worth-it-title" class="blog-card__title">
-            <a href={ROUTES.blogWorthIt.path}>Online Personal Training: Is It Worth It? Benefits, Cost, and Results</a>
-          </h3>
-          <p class="blog-card__excerpt">
-            An honest evaluation of remote coaching: how it works, what it costs in Rupees and Dollars, research on supervision, and what produces lasting fitness results.
-          </p>
-          <div class="blog-card__meta">
-            <span>By Proteinworkk Coaches</span>
-            <span>9 min read</span>
-            <span>November 2026</span>
-          </div>
-          <div style="margin-top: 1rem;">
-            <Button href={ROUTES.blogWorthIt.path} variant="primary" location="home-blog-card-worth-it">
               Read Guide
             </Button>
           </div>
