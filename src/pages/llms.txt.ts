@@ -30,6 +30,7 @@ export const GET: APIRoute = () => {
 - [Contact ${BRAND.name}](${abs(ROUTES.contact.path)}): Email ${BRAND.email} or send an enquiry.
 - [Fitness Blog and Training Guides](${abs(ROUTES.blog.path)}): Evidence-based fitness guides, coaching insights, and nutrition habits.
 - [How Much Protein Do You Need Per Day? 2026 Guide](${abs(ROUTES.blogProteinPerDay.path)}): Daily protein targets in g/kg by goal (0.83 g/kg minimum, 1.2–1.6 g/kg active, 1.6–2.2 g/kg muscle gain and fat loss), 2026 guideline comparison, protein per meal, Indian vegetarian and non-vegetarian protein foods, and an interactive calculator.
+- [Proteinmaxxing: Is It Worth It?](${abs(ROUTES.blogProteinmaxxing.path)}): What the proteinmaxxing trend gets right and wrong: muscle gains plateau near 1.6 g/kg/day, risks of cutting carbs and fibre, how to judge protein-fortified snacks, and kidney safety.
 - [Best Weight Loss Programs: Find a Plan That Works](${abs(ROUTES.blogWeightLoss.path)}): Evidence-based guide comparing weight loss programs, calorie deficits, strength training, and sustainable habits.
 - [Women's Strength Training Guide: Overcoming Myths and Building Resilient Strength](${abs(ROUTES.blogWomensStrength.path)}): Complete evidence-based guide covering weightlifting myths, female physiology, beginner workouts, bone health, and nutrition.
 - [Is Online Personal Training Worth It?](${abs(ROUTES.blogWorthIt.path)}): Comprehensive guide on online coaching benefits, costs, weight loss and muscle results.

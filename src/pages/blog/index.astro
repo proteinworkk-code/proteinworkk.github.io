@@ -112,6 +112,42 @@ const upcomingArticles = [
     </div>
 
     <div class="blog-grid">
+      <!-- Card: Proteinmaxxing -->
+      <article class="blog-card" aria-labelledby="card-proteinmaxxing-title">
+        <div class="blog-card__media">
+          <img
+            src="/images/blog/how-much-protein-per-day.jpg"
+            alt="High-protein foods illustrating the proteinmaxxing trend"
+            class="blog-card__img"
+            width="800"
+            height="450"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="blog-card__body">
+          <div class="blog-card__tags">
+            <span class="tag-badge tag-badge--accent">New</span>
+            <span class="tag-badge">Nutrition</span>
+          </div>
+          <h3 id="card-proteinmaxxing-title" class="blog-card__title">
+            <a href={ROUTES.blogProteinmaxxing.path}>Proteinmaxxing: Is It Worth It? What the Science Says</a>
+          </h3>
+          <p class="blog-card__excerpt">
+            The trend gets one thing right. Here is where more protein stops helping, and how to tell if protein snacks are worth the money.
+          </p>
+          <div class="blog-card__meta">
+            <span>6 min read</span>
+            <span>December 2026</span>
+          </div>
+          <div style="margin-top: 1rem;">
+            <Button href={ROUTES.blogProteinmaxxing.path} variant="secondary" location="blog-card-proteinmaxxing">
+              Read Article
+            </Button>
+          </div>
+        </div>
+      </article>
+
       <!-- Card: How Much Protein Per Day -->
       <article class="blog-card" aria-labelledby="card-protein-title">
         <div class="blog-card__media">

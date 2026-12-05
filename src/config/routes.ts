@@ -95,7 +95,7 @@ export const ROUTES = {
     description:
       'Evidence-based guides on online personal training, muscle building, fat loss, and sustainable nutrition habits from certified fitness coaches.',
     indexable: true,
-    lastModified: '2026-12-03',
+    lastModified: '2026-12-05',
   },
   blogProteinPerDay: {
     path: '/blog/how-much-protein-per-day/',
@@ -105,6 +105,15 @@ export const ROUTES = {
       'How much protein do you need per day? Free protein calculator, chart by weight, protein for weight loss and muscle gain, plus high-protein Indian foods.',
     indexable: true,
     lastModified: '2026-12-03',
+  },
+  blogProteinmaxxing: {
+    path: '/blog/proteinmaxxing/',
+    name: 'Proteinmaxxing: Is It Worth It?',
+    title: 'Proteinmaxxing: Is It Worth It? What the Science Says',
+    description:
+      'Proteinmaxxing searches are up 1,142%. What the trend gets right, where it goes wrong, and whether protein snacks are worth it, from Proteinworkk coaches.',
+    indexable: true,
+    lastModified: '2026-12-05',
   },
   blogWorthIt: {
     path: '/blog/is-online-personal-training-worth-it/',

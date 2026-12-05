@@ -1,0 +1,307 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import DataTable from '../../components/DataTable.astro';
+import MedicalNote from '../../components/MedicalNote.astro';
+import FAQ from '../../components/FAQ.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Button from '../../components/Button.astro';
+import { ROUTES, blogPostCrumbs } from '../../config/routes';
+import { WHATSAPP } from '../../config/site';
+import { blogPosting, breadcrumbs, faqPage, type FaqItem } from '../../lib/schema';
+import { PRICES, enquiryHref } from '../../data/programs';
+
+const route = ROUTES.blogProteinmaxxing;
+const guide = ROUTES.blogProteinPerDay.path;
+
+const waGeneral = WHATSAPP.buildUrl(
+  'Hi Proteinworkk team! I read your proteinmaxxing article and would like help setting my protein target.'
+);
+
+const faqs: FaqItem[] = [
+  {
+    q: 'What does proteinmaxxing mean?',
+    a: 'Proteinmaxxing is a social media trend about eating as much protein as possible, often 2 to 3 g per kg of body weight a day, to build muscle, lose fat or stay full.',
+  },
+  {
+    q: 'Is proteinmaxxing healthy?',
+    a: 'Eating more protein than the minimum is healthy for most active adults. The problems come from extreme targets, cutting out carbohydrates and fibre, and relying on processed protein snacks.',
+  },
+  {
+    q: 'Does proteinmaxxing help with weight loss?',
+    a: 'Higher protein helps you stay full and keep muscle while dieting. Your total calories still decide whether you lose fat, and protein snacks can add calories quickly.',
+  },
+  {
+    q: 'Are protein snacks worth it?',
+    a: 'Some are. Check the label: about 10 g of protein per 100 kcal is a good sign. Many protein cookies, crisps and cereals fall well short and cost more than whole foods.',
+  },
+  {
+    q: 'What is the difference between proteinmaxxing and fibremaxxing?',
+    a: 'Proteinmaxxing focuses on muscle and fullness. Fibremaxxing focuses on gut health and digestion. A balanced diet built on beans, lentils, dairy, lean meat, fruit and whole grains covers both.',
+  },
+  {
+    q: 'How much protein do I actually need?',
+    a: 'It depends on your weight, goal and training. For most people who lift, about 1.6 g per kg of body weight a day is enough. Our complete protein guide has a calculator and targets by goal.',
+  },
+];
+
+const schema = [
+  blogPosting({
+    headline: 'Proteinmaxxing: Is It Worth It? What the Science Says',
+    description: route.description,
+    path: route.path,
+    datePublished: '2026-12-05',
+    dateModified: '2026-12-05',
+    image: '/images/blog/how-much-protein-per-day.jpg',
+    authorName: 'Proteinworkk Coaching Team',
+    inLanguage: 'en-GB',
+    keywords: [
+      'proteinmaxxing',
+      'protein maxxing',
+      'is proteinmaxxing healthy',
+      'proteinmaxxing for weight loss',
+      'protein snacks worth it',
+      'fibremaxxing vs proteinmaxxing',
+    ],
+  }),
+  breadcrumbs(blogPostCrumbs(route)),
+  faqPage(faqs),
+];
+---
+
+<BaseLayout route={route} schema={schema}>
+  <header class="article-header" aria-labelledby="article-h1">
+    <div class="container article-header__inner">
+      <Breadcrumbs items={blogPostCrumbs(route)} />
+      <p class="hero__tag">Nutrition Trend Check</p>
+      <h1 id="article-h1" class="article-header__title">
+        Proteinmaxxing: Is It Worth It? What the Science Says About 2027’s Biggest Protein Trend
+      </h1>
+      <p class="article-header__sub">
+        What the trend gets right, where it goes wrong, and what our coaches tell clients to do instead.
+      </p>
+      <div class="article-header__meta">
+        <div class="article-author-tag">
+          <div class="article-author-avatar" aria-hidden="true">PW</div>
+          <span>Proteinworkk Coaching Team</span>
+        </div>
+        <span>Published: December 2026</span>
+        <span>Reading Time: 6 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <QuickAnswer label="Quick answer: is proteinmaxxing worth it?">
+    Partly. Most people who train benefit from eating more protein than the official minimum. But muscle gains level off at about 1.6 g per kg of body weight a day, so the trend’s 2–3 g/kg targets, carb-cutting and processed protein snacks mostly add cost, not muscle.
+  </QuickAnswer>
+
+  <div class="container">
+    <figure class="article-hero-media">
+      <img
+        src="/images/blog/how-much-protein-per-day.jpg"
+        alt="High-protein foods on a table, illustrating the proteinmaxxing trend"
+        width="1600"
+        height="900"
+        loading="eager"
+        decoding="async"
+      />
+      <figcaption>
+        Proteinmaxxing gets one thing right: most active people need more protein than the minimum. The rest is where it goes wrong.
+      </figcaption>
+    </figure>
+
+    <div class="article-layout">
+      <article class="article-main" aria-label="Article content">
+        <div class="article-body">
+          <p>
+            <strong>Proteinmaxxing</strong> is half right. Most people who train do need more protein than the official minimum. But past a certain point, more protein stops building muscle and just costs you money and crowds out other foods.
+          </p>
+          <p>
+            It is also one of the fastest-growing fitness searches on Google. PureGym’s 2026/27 Fitness Report found search interest in the term rose <strong>1,142%</strong> year on year (July to September 2026 compared with the same months of 2025). Supermarkets have noticed: pancakes, mac and cheese, cereal, popcorn and even water now come with added protein.
+          </p>
+          <p>
+            Here is what the trend gets right, where it goes wrong, and what we tell our clients to do instead.
+          </p>
+
+          <h2 id="what-is-proteinmaxxing">What Proteinmaxxing Means</h2>
+          <p>
+            Proteinmaxxing means fitting as much protein as possible into every meal and snack. Online versions often aim for <strong>2–3 g of protein per kg of body weight a day</strong>. Some cut carbohydrates almost completely to make room.
+          </p>
+          <p>
+            The “-maxxing” label comes from internet slang for pushing one thing to the limit. The same suffix now shows up as sleepmaxxing, fibremaxxing and strengthmaxxing.
+          </p>
+
+          <h2 id="what-it-gets-right">What the Trend Gets Right</h2>
+          <p>
+            <strong>Most active people eat too little protein for their goals.</strong> Government guidelines (about 0.8 g/kg a day) are set to prevent deficiency, not to build muscle. Research backs a higher target for people who lift:
+          </p>
+          <ul>
+            <li>A 2018 McMaster University meta-analysis of <strong>49 trials and 1,863 people</strong> found extra protein improved muscle and strength gains during weight training.</li>
+            <li>The International Society of Sports Nutrition recommends <strong>1.4–2.0 g/kg a day</strong> for people who exercise.</li>
+            <li>Higher protein also helps you feel full and protects muscle while you are losing fat.</li>
+          </ul>
+          <p>
+            So if you train and have been eating well below that range, the trend is pushing you in the right direction. <strong>Want your exact number?</strong> Use the calculator in our <a href={`${guide}#protein-calculator`}>complete protein guide</a>. It gives targets by body weight and goal.
+          </p>
+
+          <h2 id="where-it-goes-wrong">Where Proteinmaxxing Goes Wrong</h2>
+
+          <h3>1. More stops helping at about 1.6 g/kg</h3>
+          <p>
+            The same McMaster study found muscle gains <strong>levelled off at about 1.62 g/kg a day</strong>. Above that, extra protein built no more lean mass. Eating 2.2 g/kg gives a safety margin. Eating 3 g/kg every day mostly gives you expensive fuel.
+          </p>
+          <p>
+            There is one exception. The ISSN notes that <strong>2.3–3.1 g/kg</strong> can help lean, trained people hold on to muscle during an aggressive diet. That is a short-term tool, not a lifestyle.
+          </p>
+
+          <h3>2. Cutting carbs to make room</h3>
+          <p>
+            Carbohydrate fuels hard training. Proteinmaxxers who drop it often find their sessions feel flat and their progress stalls. For most people, protein should be added to a balanced plate, not swapped in for everything else.
+          </p>
+
+          <h3>3. Crowding out fibre and plants</h3>
+          <p>
+            When bars and shakes replace fruit, vegetables, beans and whole grains, fibre intake drops. That is partly why <strong>fibremaxxing</strong> is now trending as the counterweight. You do not need to choose between the two: lentils, beans, Greek yoghurt with oats and berries, and tofu stir-fries give you both.
+          </p>
+
+          <h3>4. Paying for processed “protein” foods</h3>
+          <p>
+            A protein cookie is still a cookie. Many fortified snacks add only a few grams of protein to an otherwise ultra-processed product, then charge a premium for it.
+          </p>
+          <div class="callout callout--takeaway">
+            <p class="callout__title"><strong>A quick label check (our rule of thumb)</strong></p>
+            <p>
+              Aim for at least <strong>10 g of protein per 100 kcal</strong>. A pot of plain Greek yoghurt usually passes. Most protein crisps, cookies and cereals do not.
+            </p>
+          </div>
+
+          <h3>5. Forgetting the training</h3>
+          <p>
+            Protein supports muscle growth, but <strong>resistance training is what drives it</strong>. More protein without the training does very little for your strength or shape.
+          </p>
+
+          <h2 id="is-it-safe">Is Proteinmaxxing Safe?</h2>
+          <p>
+            For healthy adults, high protein intake has not been shown to harm kidney function. A 2018 meta-analysis of 28 studies found no adverse effect. People with <strong>kidney disease</strong> usually need to limit protein, so check with your doctor first if you have a kidney condition, diabetes or high blood pressure.
+          </p>
+          <p>
+            Our <a href={`${guide}#myths`}>protein guide</a> covers kidney safety, protein powder and <a href={`${guide}#glp1`}>protein on GLP-1 medication</a> in more detail.
+          </p>
+
+          <h2 id="what-to-do-instead">What to Do Instead: Protein-Smart, Not Protein-Maxxed</h2>
+          <DataTable
+            caption="Proteinmaxxing habits compared with an evidence-based approach"
+            headers={['Proteinmaxxing habit', 'Do this instead']}
+            rows={[
+              ['2–3 g/kg every day', 'About 1.6 g/kg (up to 2.2 g/kg for margin or while dieting)'],
+              ['Protein at any cost, all day', '25–40 g in each of three or four meals'],
+              ['Cutting carbs to fit protein in', 'Keep carbohydrates around training'],
+              ['Protein bars and fortified snacks', 'Whole foods first, a shake to fill gaps'],
+              ['Protein as the whole plan', 'Protein plus 3 strength sessions a week'],
+            ]}
+          />
+          <p>
+            For meal-by-meal targets and food lists, see <a href={`${guide}#per-meal`}>how much protein per meal</a> and the <a href={`${guide}#high-protein-foods`}>high-protein foods list</a> in our main guide.
+          </p>
+
+          <h2 id="verdict">The Verdict</h2>
+          <p>
+            Keep the good part of proteinmaxxing: <strong>eat enough protein, spread across your meals</strong>. Skip the rest: the extreme targets, the carb-cutting and the expensive fortified snacks.
+          </p>
+          <p>
+            The people who get the best results are not the ones eating the most protein. They are the ones who hit a sensible target consistently and train hard enough to use it.
+          </p>
+
+          <h2 id="how-proteinworkk-helps">Get a Protein Target That Fits Your Life</h2>
+          <p>
+            Proteinworkk coaches run live online training and nutrition support for clients around the world. We will set your protein target, build meals you will actually stick to and pair them with a strength plan.
+          </p>
+          <ul>
+            <li><strong><a href={enquiryHref('nutrition')}>Nutrition Support</a> ({PRICES.nutrition.label}):</strong> practical meal planning and habit guidance.</li>
+            <li><strong><a href={ROUTES.oneToOne.path}>Virtual 1:1 Personal Training</a> ({PRICES.oneToOneMonth.label}):</strong> 3 live sessions a week, a personalised plan and nutrition guidance.</li>
+            <li><strong><a href={waGeneral} target="_blank" rel="noopener noreferrer">Chat with a coach on WhatsApp</a></strong> if you would rather ask a quick question first.</li>
+          </ul>
+
+          <MedicalNote>
+            This article is for general education and is not medical advice. Talk to a qualified health professional before making major diet changes, especially if you have a medical condition, take medication or are pregnant.
+          </MedicalNote>
+
+          <div class="author-card">
+            <div class="author-card__avatar">PW</div>
+            <div>
+              <p class="author-card__name">Proteinworkk Coaching Team</p>
+              <p class="author-card__role">Personal Trainers &amp; Nutrition Coaches</p>
+              <p class="author-card__bio">
+                Based in Bengaluru, India, and coaching clients online around the world. We focus on evidence-based strength training and practical nutrition for real life.
+              </p>
+            </div>
+          </div>
+
+          <section class="article-references" aria-labelledby="references-heading" style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line);">
+            <h3 id="references-heading" style="font-size: 1.15rem; margin-bottom: 0.75rem;">References</h3>
+            <ul style="font-size: 0.85rem; color: var(--text-muted); padding-left: 1.25rem; line-height: 1.6;">
+              <li>PureGym Fitness Report 2026/27, reported by <a href="https://www.ausleisure.com.au/news/puregym-reveals-fitness-trends-set-to-shape-2027" target="_blank" rel="noopener noreferrer">Australasian Leisure Management</a> (30 November 2026).</li>
+              <li>Morton RW, et al. A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength. <em>Br J Sports Med</em>. 2018;52(6):376–384.</li>
+              <li>Jäger R, et al. International Society of Sports Nutrition Position Stand: protein and exercise. <em>J Int Soc Sports Nutr</em>. 2017;14:20.</li>
+              <li>Devries MC, et al. Changes in kidney function do not differ between healthy adults consuming higher- compared with lower- or normal-protein diets: a systematic review and meta-analysis. <em>J Nutr</em>. 2018;148(11):1760–1775.</li>
+              <li>Center for Science in the Public Interest. <a href="https://www.cspi.org/article/what-know-about-healthmaxxing-trends-social-media" target="_blank" rel="noopener noreferrer">What to know about “maxxing” trends on social media</a>.</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <aside class="article-sidebar" aria-label="Article navigation and programs">
+        <div class="sidebar-box sidebar-toc">
+          <p class="sidebar-box__title">In This Article</p>
+          <ul>
+            <li><a href="#what-is-proteinmaxxing">What Proteinmaxxing Means</a></li>
+            <li><a href="#what-it-gets-right">What It Gets Right</a></li>
+            <li><a href="#where-it-goes-wrong">Where It Goes Wrong</a></li>
+            <li><a href="#is-it-safe">Is It Safe?</a></li>
+            <li><a href="#what-to-do-instead">What to Do Instead</a></li>
+            <li><a href="#verdict">The Verdict</a></li>
+            <li><a href="#faq">Frequently Asked Questions</a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-box" style="background: var(--olive-100); border-color: var(--olive-700);">
+          <p class="sidebar-box__title" style="color: var(--olive-700);">Get Your Protein Plan</p>
+          <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+            Work with our coaches online, from anywhere in the world.
+          </p>
+          <ul style="list-style: none; padding: 0; margin: 0 0 1rem; font-size: 0.88rem;">
+            <li style="margin-bottom: 0.4rem;"><strong>Nutrition Support:</strong> {PRICES.nutrition.label}</li>
+            <li style="margin-bottom: 0.4rem;"><strong>1-on-1 Personal:</strong> {PRICES.oneToOneMonth.label}</li>
+            <li><strong>Group Classes:</strong> {PRICES.group.label}</li>
+          </ul>
+          <Button href={enquiryHref('nutrition')} variant="primary" location="sidebar-proteinmaxxing">
+            Ask About Nutrition
+          </Button>
+        </div>
+
+        <div class="sidebar-box">
+          <p class="sidebar-box__title">Related Guides</p>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem;">
+            <li style="margin-bottom: 0.5rem;"><a href={guide}>How Much Protein Per Day?</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.blogWeightLoss.path}>Best Weight Loss Programs</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.blogWomensStrength.path}>Women’s Strength Training Guide</a></li>
+            <li><a href={ROUTES.blog.path}>More Fitness Articles</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="faq">
+    <FAQ items={faqs} tone="light" />
+  </div>
+
+  <CtaBand
+    headline="Want a protein target that actually fits your life?"
+    primary={{ label: 'Ask About Nutrition Support', href: enquiryHref('nutrition') }}
+    secondary={{ label: 'See Online Personal Training', href: ROUTES.oneToOne.path }}
+  >
+    Get a personalised protein target, meals you will stick to and a strength plan that turns protein into muscle.
+  </CtaBand>
+</BaseLayout>
