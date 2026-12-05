@@ -103,6 +103,7 @@ const schema = [
 ---
 <BaseLayout route={ROUTES.home} schema={schema}>
 <style is:global>
+.pw .rec::after{content:"LIVE"}
 .pw{font-family:var(--font-body);color:var(--ink);background:var(--bg);overflow-x:clip;line-height:1.6;font-size:16px}
 .pw *,.pw *::before,.pw *::after{box-sizing:border-box;min-width:0}
 .pw p,.pw ul,.pw h1,.pw h2,.pw h3,.pw h4{margin:0}
@@ -495,7 +496,7 @@ const schema = [
     <g class="r3"><circle cx="400" cy="400" r="240" stroke="rgba(15,26,12,.06)" stroke-dasharray="40 14"/></g>
   </svg>
   <p class="badge fade" style="transition-delay:.1s"><b>K11</b>Certified coaches · 5 years of real client results</p>
-  <h1 id="h1"><span class="rec fade" style="transition-delay:.3s" aria-hidden="true">LIVE</span><span data-split>Online fitness coaching,</span> <span class="l2" data-split>built around your life.</span></h1>
+  <h1 id="h1"><span class="rec fade" style="transition-delay:.3s" aria-hidden="true"></span><span data-split>Online fitness coaching,</span> <span class="l2" data-split>built around your life.</span></h1>
   <p class="lead fade" style="transition-delay:1.05s">Personal 1:1, dual 2:1 and small-group training, coached live over Zoom. Your coach plans every session, corrects your form in real time and fits training, nutrition and recovery around the life you already have.</p>
   <div class="modes fade" style="transition-delay:1.15s" aria-label="Training formats"><span class="mode"><b>1:1</b>Personal</span><span class="mode"><b>2:1</b>Dual</span><span class="mode"><b>≤6</b>Group</span><span class="mode zoom"><b>Zoom</b>Live sessions</span></div>
   <div class="ctas fade" style="transition-delay:1.3s">
