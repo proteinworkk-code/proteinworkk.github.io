@@ -4,7 +4,7 @@
  * structured data stay consistent. Paths match the content pack (Part 9) exactly.
  */
 import { BRAND, abs } from './site';
-import { programs, PRICES, GROUP_CAP, enquiryHref } from '../data/programs';
+import { programs, PRICES, GROUP_CAP, SMALL_GROUP_CAP, enquiryHref } from '../data/programs';
 
 export interface Route {
   path: string;
@@ -28,9 +28,10 @@ export const ROUTES = {
     path: '/',
     name: 'Home',
     nav: 'Home',
-    lastModified: '2026-12-03',
-    title: 'Online Personal Training & Fitness Coaching | Proteinworkk',
-    description: `Online personal training from ₹${PRICES.oneToOneMonth.amount.toLocaleString('en-IN')} a month and group training from ₹${PRICES.group.amount.toLocaleString('en-IN')} a month. Bengaluru-based coaching, small groups, nutrition support.`,
+    lastModified: '2026-12-05',
+    title: 'Live Online Personal Training & Fitness Coaching | Proteinworkk',
+    description:
+      'Live 1:1, dual and small-group fitness coaching on Zoom with K11-certified coaches. Fat loss, muscle, fatty liver and hormone support from ₹9,999 a month.',
     indexable: true,
   },
   about: {
@@ -47,7 +48,7 @@ export const ROUTES = {
     name: 'Online Personal Training',
     nav: 'One-to-One Training',
     title: 'Live Online Personal Training, Worldwide | Proteinworkk',
-    description: `Virtual 1:1 online personal training: 3 live sessions/week, custom plan and accountability for ${PRICES.oneToOneMonth.label}. Virtual dual training available.`,
+    description: `Virtual 1:1 online personal training on Zoom: 12 or 16 live sessions a month, custom plan and accountability from ₹9,999 a month. Dual 2:1 available.`,
     indexable: true,
   },
   group: {
@@ -64,8 +65,8 @@ export const ROUTES = {
     nav: 'Girl Power',
     title: 'Women’s Online Fitness Classes | Girl Power | Proteinworkk',
     description: girl.priceConfirmed
-      ? `Girl Power is a women-only online group training program with up to ${GROUP_CAP} members per group. Build strength and consistency for ${girl.priceLabel.replace('per month', 'a month')}.`
-      : `Girl Power is a women-only online group training program with up to ${GROUP_CAP} members per group. Build strength, confidence and consistency. Beginners welcome.`,
+      ? `Girl Power is a women-only online group training program with up to ${SMALL_GROUP_CAP} members per group. Build strength and consistency for ${girl.priceLabel.replace('per month', 'a month')}.`
+      : `Girl Power is a women-only online group training program with up to ${SMALL_GROUP_CAP} members per group. Build strength, confidence and consistency. Beginners welcome.`,
     indexable: true,
   },
   mens: {
@@ -74,8 +75,8 @@ export const ROUTES = {
     nav: 'Men’s Training',
     title: 'Online Fitness Training for Men | Proteinworkk',
     description: men.priceConfirmed
-      ? `Men’s online group training for strength, muscle and conditioning. Structured workouts, groups of up to ${GROUP_CAP} and nutrition guidance. ${men.priceLabel}.`
-      : `Men’s online group training for strength, muscle and conditioning. Structured workouts, groups of up to ${GROUP_CAP} and nutrition guidance.`,
+      ? `Men’s online group training for strength, muscle and conditioning. Structured workouts, groups of up to ${SMALL_GROUP_CAP} and nutrition guidance. ${men.priceLabel}.`
+      : `Men’s online group training for strength, muscle and conditioning. Structured workouts, groups of up to ${SMALL_GROUP_CAP} and nutrition guidance.`,
     indexable: true,
   },
   contact: {
@@ -175,7 +176,7 @@ export interface NavItem {
 }
 
 export const TRAINING_SERVICES: SubNavItem[] = [
-  { label: 'Virtual 1:1 Personal Training', path: ROUTES.oneToOne.path, desc: '3 live sessions/week, custom plan & 1:1 coaching' },
+  { label: 'Virtual 1:1 Personal Training', path: ROUTES.oneToOne.path, desc: '12 or 16 live sessions a month, custom plan & 1:1 coaching' },
   { label: 'Virtual Dual Training (2:1)', path: `${ROUTES.oneToOne.path}#dual-training`, desc: '1 trainer coaching 2 clients together live' },
   { label: 'Online Group Training', path: ROUTES.group.path, desc: `Small groups capped at ${GROUP_CAP} members` },
   { label: 'Girl Power (Women’s Training)', path: ROUTES.girlPower.path, desc: 'Women-only online group training & strength' },

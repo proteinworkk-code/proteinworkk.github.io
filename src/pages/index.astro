@@ -1,541 +1,907 @@
 ---
+/**
+ * Homepage (December 2026 redesign): white premium theme, interactive health explorer,
+ * consistency slider, program panel with packages and 4 currencies, live-session videos.
+ * Styles are scoped under .pw so they never leak into the shared header/footer.
+ * Prices come from the owner (December 2026); keep them in sync with src/data/programs.ts.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Button from '../components/Button.astro';
-import Section from '../components/Section.astro';
-import QuickAnswer from '../components/QuickAnswer.astro';
-import DataTable from '../components/DataTable.astro';
-import ProgramCard from '../components/ProgramCard.astro';
-import MedicalNote from '../components/MedicalNote.astro';
-import FAQ from '../components/FAQ.astro';
-import CtaBand from '../components/CtaBand.astro';
-import TrainerProfiles from '../components/TrainerProfiles.astro';
-import Testimonials from '../components/Testimonials.astro';
 import { ROUTES } from '../config/routes';
-import { BRAND } from '../config/site';
-import { programs, programList, PRICES, GROUP_CAP, enquiryHref } from '../data/programs';
+import { abs } from '../config/site';
 import { organization, website, faqPage, type FaqItem } from '../lib/schema';
 
 const faqs: FaqItem[] = [
   {
-    q: 'What is online personal training?',
-    a: 'Online personal training is one-to-one fitness coaching delivered over the internet instead of in a gym. A trainer plans your workouts, guides your sessions and tracks your progress remotely, so you can train at home or in any suitable space. At Proteinworkk, it is built around your goals, schedule and experience.',
+    "q": "What is online personal training?",
+    "a": "Live coaching over Zoom. Your certified trainer plans each workout, coaches your form in real time and adjusts your program every week."
   },
   {
-    q: 'How much does online personal training and coaching cost?',
-    a: `At Proteinworkk, Virtual 1:1 personal training costs ${PRICES.oneToOneMonth.label} (including 3 live sessions per week, personalised exercise plan, weekly progress review, nutrition guidance, and trainer accountability), Virtual Dual Personal Training (2:1) is ${PRICES.dualTraining.label} for 12 sessions, online group classes cost ${PRICES.group.label}, and nutrition support costs ${PRICES.nutrition.label}. We state all pricing clearly in both Indian Rupees (₹) and US Dollars ($). We are working with clients all across the world from all countries, and fees can be settled in either currency.`,
+    "q": "How much does online personal training cost at Proteinworkk?",
+    "a": "Virtual 1:1 training is ₹11,999 a month for 16 sessions or ₹9,999 a month for 12 sessions. Packages of 16 sessions a month cost ₹24,999 quarterly, ₹54,999 half-yearly and ₹99,000 yearly. Dual 2:1, Girl Power and Men's group pricing is shared on request."
   },
   {
-    q: 'Is online personal training effective?',
-    a: 'It can be, when the plan is structured, the trainer provides real guidance and you stay consistent. Online coaching suits people who can train at home or in a suitable space. Results depend on consistency, nutrition, recovery and individual health, and no coach can guarantee outcomes.',
+    "q": "Who are the coaches?",
+    "a": "K11 and internationally certified coaches, each with 5+ years of experience. Over five years we've trained 50+ clients, with 30+ documented results."
   },
   {
-    q: 'What is the difference between personal and group training?',
-    a: `In one-to-one training, the plan and the trainer’s attention are focused on you alone. In group training, members follow a shared structured program with community accountability, at a lower monthly price. Proteinworkk groups are capped at ${GROUP_CAP} members, and group training is not one-to-one coaching.`,
+    "q": "Can lifestyle changes reverse fatty liver?",
+    "a": "Often, yes, especially early on. Losing around 5% of body weight lowers liver fat, and 7–10% can reduce inflammation. Weight training, better eating and steady fat loss are the core of the approach."
   },
   {
-    q: 'How many members are in a Proteinworkk group?',
-    a: `Each Proteinworkk group has a maximum of ${GROUP_CAP} members. This is a cap, not a target, and it helps the trainer give meaningful attention.`,
+    "q": "Which hormones change with weight training and a good diet?",
+    "a": "The most reliable change is better insulin sensitivity. Consistent training, nutrition and sleep also help normalise cortisol rhythm, hunger hormones (leptin and ghrelin) and adiponectin. Testosterone, growth hormone and, in women with PCOS, androgen levels can improve more modestly. Over-training or crash dieting can push hormones the wrong way."
   },
   {
-    q: 'Can beginners join?',
-    a: 'Yes. Beginners are welcome in every Proteinworkk program. Tell us your experience level when you get in touch and we will help you choose a starting point. If you have an injury or medical condition, please speak to your doctor first.',
+    "q": "Can you help with blood sugar, thyroid or PCOS?",
+    "a": "Yes, on the lifestyle side. Coaches adapt training and nutrition around diagnosed conditions, alongside your doctor's care. We don't replace medical treatment."
   },
   {
-    q: 'Does Proteinworkk offer in-person training in Bangalore, and can international clients join?',
-    a: 'No in-person training — all coaching is delivered 100% online. We are working with clients all across the world from all countries. Whether you live in India, the USA, the UK, Canada, Australia, the UAE, or anywhere else, our coaching schedules and trainer time slots accommodate your time zone seamlessly.',
+    "q": "Should I choose 1:1, dual or group training?",
+    "a": "Choose 1:1 for a fully personal plan or specific health needs. Choose dual 2:1 to train with a partner or friend and chase the same goal together. Choose a group for the energy of training with others."
   },
   {
-    q: 'Is there a women-only group?',
-    a: `Yes. Girl Power is Proteinworkk’s women-only online group training program, with a maximum of ${GROUP_CAP} women per group.`,
+    "q": "Can I switch from 1:1 to dual training?",
+    "a": "Yes. Dual 2:1 training puts two people with one coach on the same Zoom call. Bring a partner, friend or family member, or switch from 1:1 to dual whenever you like."
   },
   {
-    q: 'Can online training help with fat loss and muscle building?',
-    a: 'Yes, our programs are designed to support both through structured training, practical nutrition guidance and consistency. Outcomes vary and are not guaranteed, because they depend on consistency, nutrition, recovery and personal circumstances.',
+    "q": "How many people are in each group?",
+    "a": "Girl Power and Men's Online Training are capped at 6 people per group, all on the same Zoom call, so your coach can see and correct everyone."
   },
   {
-    q: 'Do I need equipment?',
-    a: 'Your trainer plans around what you have. Tell us what equipment you have when you get in touch.',
+    "q": "Can complete beginners join?",
+    "a": "Yes. Every plan starts at your current level, and Girl Power is designed to be beginner-friendly."
   },
   {
-    q: 'Does Proteinworkk support people with PCOS or thyroid conditions?',
-    a: 'People with PCOS, PCOD or thyroid conditions are welcome to train with Proteinworkk. We provide fitness coaching, not medical care, and we do not diagnose or treat any condition. Please consult your doctor first and share their guidance with your trainer.',
+    "q": "Can I join from the UK, Australia, Canada or elsewhere?",
+    "a": "Yes. All coaching is live online, scheduled in your local time zone. We're based in Bengaluru but don't offer in-person training."
   },
   {
-    q: 'How do I get started or contact Proteinworkk?',
-    a: `Use the contact form or email ${BRAND.email} with your goals and preferred program. The team will help you choose the right format.`,
+    "q": "Do I need equipment?",
+    "a": "No. Plans can use bodyweight, a pair of dumbbells or a full gym."
   },
+  {
+    "q": "How do I get started?",
+    "a": "Message us on WhatsApp or send an enquiry through the contact page. We'll suggest a program and schedule your first session."
+  }
 ];
 
-const challenges = [
-  ['Losing body fat', 'Progress is rarely a straight line. We combine structured training, practical nutrition guidance and realistic expectations.'],
-  ['Building muscle and strength', 'Strength grows from progressive training done consistently. You get a clear plan and guidance on how to perform it.'],
-  ['Staying consistent', 'Starting is easy. Showing up in week six is the hard part. Coaching, structure and accountability make it easier.'],
-  ['Having very little time', 'Online training removes travel time, and a well-planned session can fit into a demanding day.'],
-  ['Feeling unsure about nutrition', 'We keep it practical: protein, balance, portions and habits that fit your life.'],
-  ['Women’s fitness needs', 'Our women-only Girl Power program offers a supportive space to train at your own pace.'],
-  ['Energy, endurance and mobility', 'Fitness is about more than appearance. Many members want to feel stronger, move better and have more energy.'],
+const videos = [["group-session", "Group session on Zoom", "Two clients, one coach, every rep watched.", "PT15S"], ["training-reel", "Clients training with us", "Home, gym or office: coached live wherever you train.", "PT21S"], ["dumbbell-press", "Incline dumbbell press", "Tempo, range and elbow path coached rep by rep.", "PT16S"], ["gym-warmup", "Gym session on video call", "Warm-up and mobility, coached live in the gym.", "PT5S"], ["home-workout", "Home workout, coached live", "Dumbbells in the living room. No gym needed.", "PT24S"]];
+
+const service = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Live online personal training and fitness coaching',
+  serviceType: 'Online fitness coaching',
+  description: 'Live 1:1, dual 2:1 and small-group fitness coaching over Zoom with nutrition and lifestyle support.',
+  provider: { '@type': 'Organization', name: 'Proteinworkk', url: abs('/') },
+  url: abs('/'),
+  offers: [
+    { '@type': 'Offer', name: 'Virtual 1:1 Personal Training, 16 sessions a month', price: '11999', priceCurrency: 'INR', url: abs('/#programs') },
+    { '@type': 'Offer', name: 'Virtual 1:1 Personal Training, 12 sessions a month', price: '9999', priceCurrency: 'INR', url: abs('/#programs') },
+    { '@type': 'Offer', name: '1:1 quarterly package, 16 sessions a month', price: '24999', priceCurrency: 'INR', url: abs('/#packages') },
+    { '@type': 'Offer', name: '1:1 half-yearly package, 16 sessions a month', price: '54999', priceCurrency: 'INR', url: abs('/#packages') },
+    { '@type': 'Offer', name: '1:1 yearly package, 16 sessions a month', price: '99000', priceCurrency: 'INR', url: abs('/#packages') },
+  ],
+};
+
+const schema = [
+  organization(),
+  website(),
+  service,
+  faqPage(faqs),
+  ...videos.map(([k, name, description, duration]) => ({
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name,
+    description,
+    thumbnailUrl: abs(`/media/${k}.jpg`),
+    contentUrl: abs(`/media/${k}.mp4`),
+    uploadDate: '2026-12-05',
+    duration,
+  })),
 ];
-
-const whyChoose = [
-  ['Structured coaching', 'Every session has a purpose, and your effort builds on itself.'],
-  ['Guidance that responds to you', 'We consider your experience, schedule, preferences and goals, then adjust as you progress.'],
-  ['Small groups, real attention', `Group training is capped at ${GROUP_CAP} members, so you get community energy without disappearing into a crowd.`],
-  ['Nutrition alongside training', 'Practical guidance on protein, balance and habits that fit your training goals.'],
-  ['Accountability', 'A coach, or a group, that notices when you show up and when you do not.'],
-  ['Planned around real life', 'Work, travel and family are part of life. Your plan should be, too.'],
-];
-
-const steps = [
-  ['Choose a program.', 'One-to-one, group, Girl Power or men’s training. Not sure? Ask our team.'],
-  ['Share your goals.', 'Tell us about your goals, schedule, experience and preferences.'],
-  ['Begin training.', 'Start your structured online program with a trainer guiding the way.'],
-  ['Track, review, adjust.', 'Review your consistency and progress, and adjust the plan when appropriate.'],
-];
-
-const g = programs['girl-power'];
-const m = programs.mens;
-
-const schema = [organization(), website(), faqPage(faqs)];
 ---
 <BaseLayout route={ROUTES.home} schema={schema}>
-  <!-- Hero -->
-  <section class="hero hero--home" aria-labelledby="home-title">
-    <div class="container hero__grid">
-      <div class="hero__copy">
-        <h1 id="home-title" class="hero__title">Online Personal Training and Fitness Coaching, Built Around Your Life</h1>
-        <p class="hero__sub">
-          Proteinworkk is an online fitness coaching and nutrition brand working with clients all across the world from all countries. Train one-to-one or in small group classes of up to {GROUP_CAP},
-          with structured programs, trainer guidance and practical nutrition support.
-        </p>
-        <div class="hero__actions">
-          <Button href={enquiryHref('not-sure')} variant="primary" location="hero">Start Your Fitness Journey</Button>
-          <Button href="#programs" variant="onDark" location="hero">Explore Training Programs</Button>
-        </div>
-        <ul class="facts">
-          <li>Working with clients all across the world from all countries</li>
-          <li>Virtual 1:1: {PRICES.oneToOneMonth.label}</li>
-          <li>Dual (2:1): {PRICES.dualTraining.label}</li>
-          <li>Group classes: {PRICES.group.label}</li>
-          <li>Nutrition support: {PRICES.nutrition.label}</li>
-        </ul>
-      </div>
+<style is:global>
+.pw{font-family:var(--font-body);color:var(--ink);background:var(--bg);overflow-x:clip;line-height:1.6;font-size:16px}
+.pw *,.pw *::before,.pw *::after{box-sizing:border-box;min-width:0}
+.pw p,.pw ul,.pw h1,.pw h2,.pw h3,.pw h4{margin:0}
+.pw a{color:inherit;text-decoration:none}.pw a:hover{color:inherit}
+.pw button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.pw .cc-inline a,.pw .more-link{color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.pw .lk{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.pw .pc2.feat .lk{color:var(--lime)}
+.pw .gc .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}.pw .gc:hover .art img{transform:scale(1.06)}
 
-      <aside class="finder" aria-labelledby="finder-title">
-        <p class="finder__title" id="finder-title">Training programs & nutrition</p>
-        <ul class="finder__list">
-          {programList.map((p) => (
-            <li>
-              <a class="finder__item" href={p.href}>
-                <span class="finder__name">{p.name}</span>
-                <span class="finder__meta">{p.audience}</span>
-                <span class="finder__price">{p.priceLabel}</span>
-              </a>
-            </li>
-          ))}
-          <li>
-            <a class="finder__item" href={enquiryHref('nutrition')}>
-              <span class="finder__name">Nutrition Support & Guidance</span>
-              <span class="finder__meta">Personalized meal planning and habit coaching</span>
-              <span class="finder__price">{PRICES.nutrition.label}</span>
-            </a>
-          </li>
-        </ul>
+
+.pw{--bg:#fff;--bg2:#f5f8f2;--ink:#0f1a0c;--mute:#5d6a58;--line:rgba(15,26,12,.09);--line2:rgba(15,26,12,.14);--green:#2f7a12;--lime:#c8ff4d;--mint:#0fb98a;--forest:#142010;--panel:#fff;--sh:0 1px 2px rgba(15,26,12,.04),0 12px 32px -12px rgba(15,26,12,.12);--sh2:0 2px 4px rgba(15,26,12,.04),0 30px 60px -20px rgba(15,26,12,.22);--ease:cubic-bezier(.2,0,0,1)}
+
+
+
+
+.pw h1,.pw h2,.pw h3{font-family:var(--font-head);font-weight:500;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+.pw h2{font-size:clamp(28px,3.9vw,50px)}.pw h3{font-size:clamp(17px,1.4vw,20px);line-height:1.25}
+.pw .g{background:linear-gradient(100deg,#2f7a12,#0fb98a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pw .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.pw .band{padding:clamp(56px,7vw,104px) 0;position:relative}
+.pw .lead{color:var(--mute);font-size:clamp(16px,1.2vw,18px);max-width:62ch}
+.pw .pbtn{display:inline-flex;align-items:center;gap:.6em;height:52px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap;transition:transform .35s var(--ease),background .2s,box-shadow .3s,border-color .2s}
+.pw .pbtn-p{background:var(--forest);color:#fff;box-shadow:0 10px 24px -10px rgba(20,32,16,.6)}
+.pw .pbtn-p:hover{background:#1d2e17;box-shadow:0 16px 34px -10px rgba(47,122,18,.55)}
+.pw .pbtn-p .dot{width:22px;height:22px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:var(--forest)}
+.pw .pbtn-p .dot svg{width:12px;height:12px}
+.pw .pbtn-g{border:1px solid var(--line2);background:#fff}.pw .pbtn-g:hover{border-color:var(--green)}
+.pw .pbtn svg{width:16px;height:16px;transition:transform .3s var(--ease)}.pw .pbtn:hover svg{transform:translateX(3px)}
+.pw .pbtn:focus-visible,.pw a:focus-visible,.pw button:focus-visible,.pw input:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.pw .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.pw .rv.in{opacity:1;transform:none}
+.pw .head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.pw .head .lead,.pw .head>div .lead{max-width:60ch;margin-inline:auto}
+.pw .head h2{max-width:22ch;margin-inline:auto}
+.pw .wrap>h2.rv,.pw .wrap>h2.rv+.lead,.pw .wrap>.lead.rv{text-align:center;margin-inline:auto}
+.pw .wrap>h2.rv{max-width:22ch}
+@media (prefers-reduced-motion:reduce){.pw *, .pw,.pw *::before, .pw::before,.pw *::after, .pw::after{animation:none!important;transition:none!important}.pw .rv{opacity:1;transform:none}}
+
+
+.pw .nav{position:fixed;inset:14px 0 auto;z-index:50;display:flex;justify-content:center;padding:0 14px;pointer-events:none}
+.pw .nav-in{pointer-events:auto;display:flex;align-items:center;gap:22px;width:100%;max-width:1240px;height:62px;padding:0 8px 0 20px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.6);box-shadow:var(--sh)}
+.pw .logo{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-weight:600;font-size:17px;letter-spacing:-.02em}
+.pw .logo img{width:38px;height:38px;object-fit:contain;transition:transform .5s var(--ease)}.pw .logo:hover img{transform:rotate(-8deg) scale(1.08)}
+.pw .links{display:flex;gap:26px;margin-left:auto;font-size:14.5px;color:var(--mute)}
+.pw .links a{transition:color .2s}.pw .links a:hover{color:var(--ink)}
+.pw .nav .pbtn{height:46px;padding:0 20px;font-size:14px}
+.pw .burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);margin-left:auto}
+.pw .burger span{display:block;width:16px;height:1.5px;background:var(--ink);margin:4px auto}
+.pw .mnav{display:none}
+@media(max-width:900px){.pw .links,.pw .nav .pbtn{display:none}.pw .burger{display:block}
+.pw .mnav.open{display:flex;flex-direction:column;gap:4px;position:fixed;inset:86px 14px auto;z-index:49;padding:16px;border-radius:24px;border:1px solid var(--line);background:rgba(255,255,255,.96);backdrop-filter:blur(18px);box-shadow:var(--sh2)}
+.pw .mnav a{padding:12px 10px;border-bottom:1px solid var(--line);font-size:16px}.pw .mnav .pbtn{margin-top:10px;justify-content:center;border:0}}
+
+
+.pw .phero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:128px max(5vw,18px) 40px;overflow:hidden;isolation:isolate}
+.pw #field{position:absolute;inset:0;width:100%;height:100%;z-index:-3}
+.pw .scrim{position:absolute;inset:0;z-index:-2;background:radial-gradient(62% 56% at 50% 44%,rgba(255,255,255,.94) 0%,rgba(255,255,255,.7) 55%,rgba(255,255,255,0) 100%),linear-gradient(to bottom,transparent 78%,#fff)}
+.pw .hud{position:absolute;z-index:-1;left:50%;top:46%;width:min(880px,130vw);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.pw .hud g{transform-origin:50% 50%}.pw .hud .r1{animation:spin 60s linear infinite}.pw .hud .r2{animation:spin 38s linear infinite reverse}.pw .hud .r3{animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pw .badge{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 8px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.8);backdrop-filter:blur(10px);font-size:13.5px;color:var(--mute);box-shadow:var(--sh)}
+.pw .badge b{display:grid;place-items:center;height:24px;padding:0 9px;border-radius:999px;background:var(--forest);color:var(--lime);font-size:11.5px;font-weight:600}
+.pw .phero h1{font-size:clamp(34px,5.6vw,84px);margin-top:26px;max-width:20ch;line-height:1;letter-spacing:-.04em}
+.pw .phero h1 .l2{display:block}
+.pw .rec{display:inline-flex;align-items:center;gap:.3em;vertical-align:.34em;margin-right:.25em;padding:.16em .45em .16em .34em;border-radius:999px;background:#fff0f0;border:1px solid #ffd0d0;font-family:var(--font-body);font-weight:600;font-size:.2em;letter-spacing:.04em;color:#d22}
+.pw .rec::before{content:"";width:.62em;height:.62em;border-radius:50%;background:#ff3b3b;box-shadow:0 0 8px #ff3b3b;animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.pw .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.pw .w>span{display:inline-block;transform:translateY(110%);transition:transform 1s var(--ease)}
+.pw .go .w>span{transform:none}
+.pw .l2 .w>span{background:linear-gradient(100deg,#2f7a12,#0fb98a 70%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+.pw .phero .lead{margin:22px auto 0;max-width:56ch}
+.pw .modes{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.pw .mode{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 7px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:500;box-shadow:var(--sh)}
+.pw .mode b{font-family:var(--font-head);font-weight:500;font-size:11.5px;color:var(--forest);background:var(--lime);border-radius:999px;padding:3px 8px}
+.pw .mode.zoom b{background:#2d8cff;color:#fff}
+.pw .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.pw .fade{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.pw .go .fade{opacity:1;transform:none}
+.pw .dock{position:relative;width:min(940px,100%);margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:28px;border:1px solid var(--line);background:rgba(255,255,255,.82);backdrop-filter:blur(18px);text-align:left;overflow:hidden;box-shadow:var(--sh2)}
+.pw .dk{padding:22px 26px;border-right:1px solid var(--line)}.pw .dk:nth-child(2){border-right:0}
+.pw .dk .dkh{font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--mute);letter-spacing:0;margin-bottom:12px}
+.pw .cert{display:flex;gap:14px;align-items:center}
+.pw .seal{flex:none;width:60px;height:60px;position:relative}.pw .seal svg{width:100%;height:100%;animation:spin 18s linear infinite}
+.pw .seal span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-head);font-size:13px;font-weight:600;color:var(--green)}
+.pw .cert strong{font-family:var(--font-head);font-weight:500;font-size:15.5px;line-height:1.3;display:block}
+.pw .cert p{font-size:13.5px;color:var(--mute);margin-top:4px}
+.pw .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pw .stat strong{display:block;font-family:var(--font-head);font-weight:500;font-size:clamp(24px,2.4vw,32px);line-height:1;white-space:nowrap}
+.pw .stat small{display:block;font-size:12.5px;color:var(--mute);margin-top:6px;line-height:1.35}
+.pw .pledge{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:14px 26px;border-top:1px solid var(--line);background:var(--bg2);font-size:14.5px}
+.pw .pledge q{quotes:none;font-weight:500}.pw .pledge q b{color:var(--green);font-weight:600}
+.pw .pledge small{color:var(--mute);font-size:12.5px}
+@media(max-width:640px){.pw .dock{grid-template-columns:1fr;border-radius:22px}.pw .dk{border-right:0;border-bottom:1px solid var(--line);padding:18px 20px}.pw .pledge{padding:14px 20px}.pw .rec{font-size:.26em}}
+
+
+.pw .hx{padding:clamp(40px,5vw,72px) 0 clamp(56px,7vw,100px)}
+.pw .seg{display:flex;width:max-content;max-width:100%;margin-inline:auto;position:relative;padding:5px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);margin-top:30px}
+.pw .seg button{position:relative;z-index:1;height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:14px;color:var(--mute);transition:color .3s;white-space:nowrap}
+.pw .seg button[aria-selected=true]{color:#fff}
+.pw .seg .k{position:absolute;top:5px;bottom:5px;left:5px;border-radius:999px;background:var(--forest);transition:transform .5s var(--ease),width .5s var(--ease)}
+.pw .ex{margin-top:22px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.pw .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pw .tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left;padding:18px 16px;border-radius:20px;border:1px solid var(--line);background:#fff;min-height:128px;transition:transform .45s var(--ease),border-color .3s,box-shadow .4s,background .3s;overflow:hidden}
+.pw .tile:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.pw .tile[aria-selected=true]{border-color:var(--forest);background:var(--forest);color:#fff;box-shadow:var(--sh2)}
+.pw .tile .ti{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--bg2);transition:background .3s}
+.pw .tile .ti svg{width:21px;height:21px;stroke:var(--green)}
+.pw .tile[aria-selected=true] .ti{background:rgba(200,255,77,.15)}.pw .tile[aria-selected=true] .ti svg{stroke:var(--lime)}
+.pw .tile h3{font-family:var(--font-body);font-weight:600;font-size:15.5px;letter-spacing:0;line-height:1.3}
+.pw .tile .more{display:none}
+.pw .tiles[hidden]{display:none}
+.pw .tiles{grid-auto-flow:dense}.pw .tile.wide{grid-column:span 2;background:linear-gradient(135deg,#f3faec,#fff)}.pw .tile.wide[aria-selected=true]{background:var(--forest)}
+@media(max-width:600px){.pw .tile.wide{grid-column:auto}}
+.pw .drawer{position:sticky;top:96px;border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh2);overflow:hidden}
+.pw .dr-top{position:relative;height:150px;background:linear-gradient(135deg,#eef7e6,#e3f6ef)}
+.pw .dr-top svg{position:absolute;inset:0;width:100%;height:100%}
+.pw .dr-top .ico{position:absolute;left:24px;bottom:-26px;width:64px;height:64px;border-radius:20px;background:var(--forest);display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(20,32,16,.6)}
+.pw .dr-top .ico svg{position:static;width:30px;height:30px;stroke:var(--lime)}
+.pw .dr-tag{position:absolute;right:18px;top:16px;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:#fff;color:var(--green);box-shadow:var(--sh)}
+.pw .dr-b{padding:42px 26px 26px}
+.pw .dr-b h3{font-size:clamp(20px,1.9vw,26px)}
+.pw .dr-b>p{color:var(--mute);margin-top:10px}
+.pw .how{margin-top:18px;display:grid;gap:8px}
+.pw .how div{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:14px;background:var(--bg2);font-size:14.5px}
+.pw .how b{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#fff;color:var(--green);font-size:12px;font-family:var(--font-head)}
+.pw .dr-b .pbtn{width:100%;justify-content:center;margin-top:20px}
+.pw .dr-b small{display:block;margin-top:12px;color:var(--mute);font-size:12.5px;text-align:center}
+.pw .swap{animation:sw .5s var(--ease)}@keyframes sw{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:1000px){.pw .ex{grid-template-columns:1fr}.pw .drawer{position:relative;top:0;order:-1}.pw .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pw .tiles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.pw .tile{flex:0 0 46%;scroll-snap-align:start;min-height:118px}.pw .seg{display:flex;width:100%}.pw .seg button{flex:1;padding:0 8px;font-size:13px}}
+
+
+.pw .cs{padding:clamp(56px,7vw,100px) 0;background:var(--bg2);border-block:1px solid var(--line);position:relative;overflow:hidden}
+.pw .cs::before{content:"";position:absolute;width:700px;height:700px;right:-250px;top:-300px;border-radius:50%;background:radial-gradient(circle,rgba(200,255,77,.35),transparent 65%);pointer-events:none}
+.pw .csx{margin-top:36px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:18px;align-items:stretch}
+.pw .ctrl{position:relative;padding:30px;border-radius:28px;background:var(--forest);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:26px;overflow:hidden;box-shadow:var(--sh2)}
+.pw .ctrl::after{content:"";position:absolute;inset:auto -40% -60% -40%;height:300px;background:radial-gradient(closest-side,rgba(200,255,77,.25),transparent);pointer-events:none}
+.pw .ctrl small{color:rgba(255,255,255,.6);font-size:13.5px}
+.pw .wk{font-family:var(--font-head);font-weight:500;font-size:clamp(64px,8vw,112px);line-height:.95;letter-spacing:-.04em}
+.pw .wk span{color:var(--lime)}
+.pw .ring{align-self:center;width:min(190px,60%);height:auto;aspect-ratio:1;filter:drop-shadow(0 0 24px rgba(200,255,77,.25))}
+.pw .ring circle{fill:none;stroke-width:6}.pw .ring .bgc{stroke:rgba(255,255,255,.1)}.pw .ring .fg{stroke:var(--lime);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset .3s}
+.pw .rng{position:relative;z-index:1}
+.pw input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
+.pw input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--lime) var(--p,0%),rgba(255,255,255,.15) var(--p,0%))}
+.pw input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--lime) var(--p,0%),rgba(255,255,255,.15) var(--p,0%))}
+.pw input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff;border:6px solid var(--lime);box-shadow:0 0 0 6px rgba(200,255,77,.2)}
+.pw input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:6px solid var(--lime)}
+.pw .ticks{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.5);margin-top:2px}
+.pw .ctrl .play{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);font-size:13.5px;font-weight:600}
+.pw .ctrl .play:hover{border-color:var(--lime)}
+.pw .meters{padding:12px;border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);display:grid;gap:4px;align-content:start}
+.pw .mt{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr) 4.4em;align-items:center;gap:14px;padding:11px 14px;border-radius:14px;text-align:left;transition:background .25s}
+.pw .mt:hover{background:var(--bg2)}
+.pw .mt[aria-expanded=true]{background:var(--bg2)}
+.pw .mt strong{display:block;font-size:14.5px;font-weight:600;line-height:1.25}.pw .mt small{font-size:12px;color:var(--mute)}
+.pw .tr{height:10px;border-radius:10px;background:#eef1ec;overflow:hidden;position:relative}
+.pw .tr i{position:absolute;inset:0 auto 0 0;width:5%;border-radius:10px;background:linear-gradient(90deg,#0fb98a,#9bdc2a);transition:width .35s var(--ease)}
+.pw .tr.mod i{background:linear-gradient(90deg,#7fd3b8,#c2e889)}
+.pw .mt em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--green);text-align:right;white-space:nowrap}
+.pw .mt-d{padding:4px 14px 14px;color:var(--mute);font-size:14.5px;max-width:70ch}
+.pw .mt-d[hidden]{display:none}
+.pw .lgd{display:flex;flex-wrap:wrap;gap:16px;padding:10px 14px 4px;font-size:12.5px;color:var(--mute)}
+.pw .lgd span{display:flex;align-items:center;gap:6px}.pw .lgd i{width:22px;height:8px;border-radius:8px;background:linear-gradient(90deg,#0fb98a,#9bdc2a)}.pw .lgd i.m{background:linear-gradient(90deg,#7fd3b8,#c2e889)}
+.pw .bk{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:20px;align-items:center;padding:24px 28px;border-radius:24px;background:#fff;border:1px solid #f4d6cc}
+.pw .bk h3{font-size:19px}.pw .bk p{color:var(--mute);font-size:14.5px;margin-top:6px}
+.pw .bk ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pw .bk li{padding:12px;border-radius:14px;background:#fff6f3;font-size:13.5px;line-height:1.35}
+.pw .bk li b{display:block;font-family:var(--font-head);font-weight:500;font-size:18px;color:#d0532e}
+.pw .pnote{margin-top:14px;font-size:12.5px;color:var(--mute)}
+@media(max-width:1000px){.pw .csx,.pw .bk{grid-template-columns:1fr}.pw .bk ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pw .mt{grid-template-columns:minmax(0,1fr) 4.4em;row-gap:8px}.pw .mt .tr{grid-column:1/-1;grid-row:2}.pw .ring{width:130px}}
+
+
+.pw .cur{display:flex;width:max-content;max-width:100%;margin:26px auto 0;padding:5px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);position:relative}
+.pw .cur button{position:relative;z-index:1;height:42px;min-width:64px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14px;color:var(--mute);transition:color .3s;white-space:nowrap}
+.pw .cur button[aria-pressed=true]{color:#fff}
+.pw .cur .k{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;background:var(--forest);transition:transform .45s var(--ease),width .45s var(--ease)}
+.pw .pgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:30px}
+.pw .pc2{grid-column:span 2;position:relative;display:flex;flex-direction:column;padding:26px;border-radius:26px;border:1px solid var(--line);background:#fff;overflow:hidden;transition:transform .45s var(--ease),box-shadow .4s,border-color .3s}
+.pw .pc2.w3{grid-column:span 3}
+.pw .pc2:hover{transform:translateY(-4px);box-shadow:var(--sh2);border-color:transparent}
+.pw .pc2 .orb{position:absolute;width:260px;height:260px;right:-100px;top:-110px;border-radius:50%;filter:blur(40px);opacity:.55;pointer-events:none;transition:transform .8s var(--ease)}
+.pw .pc2:hover .orb{transform:scale(1.25)}
+.pw .pc2 .tag{align-self:flex-start;position:relative;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--bg2);color:var(--green)}
+.pw .pc2 h3{position:relative;font-size:clamp(19px,1.7vw,23px);margin:18px 0 8px}
+.pw .pc2>p{position:relative;color:var(--mute);font-size:15px}
+.pw .pc2 ul{position:relative;list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:7px;font-size:14.5px}
+.pw .pc2 li{display:flex;gap:10px}
+.pw .pc2 li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:#eaf6dc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%232f7a12' stroke-width='2.4'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.pw .pc2 .ft{position:relative;margin-top:auto;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.pw .amt{font-family:var(--font-head);font-weight:500;font-size:clamp(22px,2.1vw,28px);line-height:1;white-space:nowrap}
+.pw .amt small{display:block;font-family:var(--font-body);font-size:13px;color:var(--mute);margin-top:6px;font-weight:400}
+.pw .pc2 .pbtn{height:44px;padding:0 18px;font-size:14px}
+.pw .pc2.feat{background:var(--forest);color:#fff;border-color:var(--forest)}
+.pw .pc2.feat>p,.pw .pc2.feat .amt small{color:rgba(255,255,255,.65)}.pw .pc2.feat .tag{background:var(--lime);color:var(--forest)}
+.pw .pc2.feat li::before{background-color:rgba(200,255,77,.18);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23c8ff4d' stroke-width='2.4'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5'/%3E%3C/svg%3E")}
+.pw .pc2.feat .ft{border-color:rgba(255,255,255,.12)}.pw .pc2.feat .pbtn-p{background:var(--lime);color:var(--forest)}
+.pw .cap{display:flex;gap:5px;margin-top:14px;position:relative}.pw .cap i{width:22px;height:22px;border-radius:50%;background:#eaf6dc;border:1px solid #cfe9b5}.pw .cap i{background:var(--green);border-color:var(--green);opacity:.85}
+.pw .cap span{font-size:12.5px;color:var(--mute);margin-left:6px;align-self:center}
+
+.pw .pkg{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border-radius:30px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh2);background:#fff}
+.pw .pk-l{padding:clamp(24px,3.5vw,40px);background:radial-gradient(90% 80% at 0% 0%,#eef9e4,transparent 70%)}
+.pw .pk-l h3{font-size:clamp(22px,2.3vw,30px)}.pw .pk-l>p{color:var(--mute);margin-top:12px;max-width:44ch}
+.pw .pk-l ul{list-style:none;padding:0;margin-top:20px;display:grid;gap:10px;font-size:15px}
+.pw .pk-l li{display:flex;gap:10px;align-items:center}.pw .pk-l li b{width:26px;height:26px;flex:none;border-radius:8px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);color:var(--green);font-size:13px}
+.pw .pk-r{padding:clamp(24px,3.5vw,40px);background:var(--forest);color:#fff;position:relative;overflow:hidden}
+.pw .pk-r::after{content:"";position:absolute;right:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(200,255,77,.22),transparent);pointer-events:none}
+.pw .terms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:5px;border-radius:18px;background:rgba(255,255,255,.07)}
+.pw .terms button{height:46px;border-radius:14px;font-size:14px;font-weight:600;color:rgba(255,255,255,.7);transition:background .3s,color .3s;position:relative}
+.pw .terms button[aria-pressed=true]{background:#fff;color:var(--forest)}
+.pw .terms button em{position:absolute;top:-9px;right:6px;font-style:normal;font-size:10.5px;padding:2px 7px;border-radius:999px;background:var(--lime);color:var(--forest)}
+.pw .pk-big{margin-top:28px;font-family:var(--font-head);font-weight:500;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.03em}
+.pw .pk-big small{font-family:var(--font-body);font-size:15px;color:rgba(255,255,255,.6);letter-spacing:0;font-weight:400}
+.pw .pk-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
+.pw .pk-meta div{padding:14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.pw .pk-meta strong{display:block;font-family:var(--font-head);font-weight:500;font-size:18px;white-space:nowrap}.pw .pk-meta small{font-size:12.5px;color:rgba(255,255,255,.6)}
+.pw .pk-meta .sv strong{color:var(--lime)}
+.pw .pk-r .pbtn{margin-top:24px;width:100%;justify-content:center;background:var(--lime);color:var(--forest)}
+.pw .pk-r .fine{display:block;margin-top:12px;font-size:12.5px;color:rgba(255,255,255,.55);text-align:center}
+.pw .flip{animation:sw .45s var(--ease)}
+@media(max-width:1000px){.pw .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pw .pc2,.pw .pc2.w3{grid-column:span 1}.pw .pc2.feat{grid-column:1/-1}.pw .pkg{grid-template-columns:1fr}}
+@media(max-width:620px){.pw .pgrid{grid-template-columns:1fr}.pw .terms{grid-template-columns:repeat(2,minmax(0,1fr))}.pw .pk-meta{grid-template-columns:1fr 1fr}.pw .pk-meta div:last-child{grid-column:1/-1}.pw .cur button{min-width:0;padding:0 12px}}
+
+
+.pw .tbl{margin-top:30px;border-radius:24px;border:1px solid var(--line);overflow:hidden;background:#fff;box-shadow:var(--sh)}
+.pw table{width:100%;border-collapse:collapse}
+.pw th,.pw td{padding:17px 22px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:15.5px}
+.pw thead th{font-family:var(--font-head);font-weight:500;font-size:14.5px;background:var(--bg2)}
+.pw tbody th{color:var(--mute);font-weight:500;width:22%}
+.pw tr:last-child>*{border-bottom:0}
+.pw tbody tr{transition:background .2s}.pw tbody tr:hover{background:#fafcf8}
+.pw .num{text-align:right;font-family:var(--font-head);white-space:nowrap}
+.pw .tbl th.dl,.pw .tbl td.dl{background:#f3faec}.pw .tbl thead th.dl{background:var(--forest);color:var(--lime)}
+.pw .duo{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:center;padding:clamp(24px,3.5vw,40px);border-radius:28px;background:radial-gradient(80% 100% at 100% 0%,#e2f7ef,transparent 60%),radial-gradient(80% 100% at 0% 100%,#eef9e4,transparent 60%),#fff;border:1px solid var(--line);box-shadow:var(--sh)}
+.pw .duo h3{font-size:clamp(22px,2.4vw,32px)}.pw .duo>div>p{color:var(--mute);margin-top:12px}
+.pw .duo-s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pw .duo-s div{padding:18px;border-radius:18px;background:rgba(255,255,255,.85);border:1px solid var(--line)}
+.pw .duo-s b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--forest);color:var(--lime);font-family:var(--font-head);font-size:13px;margin-bottom:10px}
+.pw .duo-s h4{font-size:15.5px;font-weight:600}.pw .duo-s p{color:var(--mute);font-size:14px;margin-top:4px}
+.pw .pair{display:flex;align-items:center;gap:0;margin-top:20px}.pw .pair i{width:44px;height:44px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;font-style:normal;font-family:var(--font-head);font-size:13px;box-shadow:var(--sh)}
+.pw .pair i:first-child{background:#d8f5a6}.pw .pair i:nth-child(2){background:#b9efd9;margin-left:-12px}.pw .pair span{margin-left:12px;font-size:13.5px;color:var(--mute)}
+@media(max-width:900px){.pw .duo{grid-template-columns:1fr}.pw .duo-s{grid-template-columns:1fr}}
+@media(max-width:600px){.pw .tbl td.dl{background:#f3faec;margin:4px -16px;padding:6px 16px 6px calc(8em + 16px)}}
+@media(max-width:600px){.pw table{font-size:13px}.pw .pstack thead{display:none}.pw .pstack tr{display:grid;padding:12px 16px;border-bottom:1px solid var(--line)}.pw .pstack th,.pw .pstack td{display:flow-root;border:0;padding:4px 0;padding-inline-start:8em;text-align:start}.pw .pstack tbody th{width:auto;padding-inline-start:0;color:var(--green);font-family:var(--font-head);font-size:14px}.pw .pstack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-family:var(--font-body);font-size:12.5px;line-height:1.4}}
+
+
+.pw .psteps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:50px}
+.pw .track{position:absolute;left:0;right:0;top:27px;height:2px;background:var(--line)}
+.pw .track i{position:absolute;inset:0;transform-origin:left;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#2f7a12,#0fb98a)}
+.pw .st .dot{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line2);font-family:var(--font-head);font-size:18px;transition:background .5s,color .5s,box-shadow .5s,border-color .5s}
+.pw .st.on .dot{background:var(--forest);color:var(--lime);border-color:var(--forest);box-shadow:0 12px 26px -10px rgba(20,32,16,.6)}
+.pw .st h3{margin:20px 0 8px}.pw .st p{color:var(--mute);font-size:15px}
+@media(max-width:820px){.pw .psteps{grid-template-columns:1fr;gap:32px;padding-left:76px}.pw .track{left:27px;right:auto;top:0;bottom:0;width:2px;height:auto}.pw .track i{transform-origin:top;transform:scaleY(var(--p,0))}.pw .st{position:relative}.pw .st .dot{position:absolute;left:-76px;top:-6px}.pw .st h3{margin-top:0}}
+
+
+.pw .gp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(28px,5vw,60px);border-radius:34px;background:radial-gradient(90% 100% at 100% 0%,#ffe6f1,transparent 60%),radial-gradient(80% 90% at 0% 100%,#e2f7ef,transparent 60%),#fff;border:1px solid var(--line);box-shadow:var(--sh)}
+.pw .gp ul{list-style:none;padding:0;display:grid;gap:10px;margin:24px 0 28px}
+.pw .gp li{padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.75);border:1px solid var(--line)}
+.pw .gp-vis{max-width:400px;width:100%;justify-self:center;aspect-ratio:1}.pw .gp-vis svg{width:100%;height:100%}
+.pw .gp-vis .pulse{transform-origin:200px 200px;animation:beat 2.4s var(--ease) infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.06)}30%{transform:scale(.99)}45%{transform:scale(1.03)}}
+.pw .gp small{display:block;color:var(--mute);font-size:13px;margin-top:14px}
+@media(max-width:860px){.pw .gp{grid-template-columns:1fr}.pw .gp-vis{max-width:260px;order:-1}}
+
+
+.pw .why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;margin-top:40px}
+.pw .big12{border-radius:28px;background:var(--forest);color:#fff;padding:30px;display:flex;flex-direction:column;justify-content:space-between;min-height:330px}
+.pw .big12 .n{font-family:var(--font-head);font-size:clamp(100px,12vw,170px);line-height:.9;color:var(--lime)}
+.pw .seats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:18px;max-width:300px}
+.pw .seats i{aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.2);transition:background .4s}.pw .seats i.f{background:var(--lime);border-color:var(--lime)}
+.pw .whyg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pw .wy{padding:22px;border-radius:22px;border:1px solid var(--line);background:#fff;transition:box-shadow .4s,transform .4s var(--ease)}
+.pw .wy:hover{box-shadow:var(--sh);transform:translateY(-3px)}
+.pw .wy h3{margin-bottom:8px;font-size:16.5px}.pw .wy p{color:var(--mute);font-size:14.5px}
+.pw .nut{margin-top:16px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;padding:clamp(24px,4vw,44px);border-radius:28px;background:linear-gradient(120deg,#eef9e4,#fff 70%);border:1px solid var(--line)}
+.pw .bar{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:12px;font-size:14px;color:var(--mute);margin-bottom:10px}
+.pw .bar div{height:10px;border-radius:9px;background:#e8ede5;overflow:hidden}
+.pw .bar div i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#0fb98a,#9bdc2a);transition:width 1.6s var(--ease)}
+.pw .in .bar div i{width:var(--w)}
+@media(max-width:960px){.pw .why,.pw .nut{grid-template-columns:1fr}.pw .whyg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pw .whyg{grid-template-columns:1fr}}
+
+
+.pw .ls{padding:clamp(56px,7vw,100px) 0;overflow:hidden}
+.pw .vrow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px max(5vw,18px) 18px;scroll-padding-inline:max(5vw,18px);scrollbar-width:none;max-width:1400px;margin:0 auto}
+.pw .vrow::-webkit-scrollbar{display:none}
+.pw .vc{position:relative;flex:none;height:clamp(300px,34vw,440px);border-radius:26px;overflow:hidden;scroll-snap-align:start;background:var(--forest);box-shadow:var(--sh2);transition:transform .5s var(--ease);text-align:left}
+.pw .vc.w{aspect-ratio:16/9}.pw .vc.w .vmeta,.pw .vc.w::after{display:none}.pw .vc.w .vdur{top:auto;bottom:14px}.pw .vc.v{aspect-ratio:9/16}
+.pw .vc:hover{transform:translateY(-6px)}
+.pw .vc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.pw .vc:hover video{transform:scale(1.03)}
+.pw .vc::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,16,8,.85),rgba(10,16,8,0) 45%);pointer-events:none}
+.pw .vplay{position:absolute;z-index:2;left:50%;top:50%;translate:-50% -50%;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:var(--forest);box-shadow:0 10px 30px -8px rgba(0,0,0,.5);transition:transform .35s var(--ease),background .3s}
+.pw .vplay::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(255,255,255,.55);animation:ring 2s var(--ease) infinite}
+@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.pw .vplay svg{position:absolute;left:50%;top:50%;width:26px;height:26px;transform:translate(-42%,-50%)}
+.pw .vc:hover .vplay{transform:scale(1.08);background:var(--lime)}
+.pw .vmeta{position:absolute;z-index:2;left:20px;right:20px;bottom:18px;color:#fff}
+.pw .vmeta strong{display:block;font-family:var(--font-head);font-weight:500;font-size:clamp(15px,1.4vw,19px);line-height:1.25}
+.pw .vmeta small{display:block;color:rgba(255,255,255,.75);font-size:13.5px;margin-top:4px;max-width:44ch}
+.pw .vdur{position:absolute;z-index:2;right:14px;top:14px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(10,16,8,.6);color:#fff;backdrop-filter:blur(8px)}
+.pw .vnav{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:10px}
+.pw .vnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;background:#fff;transition:background .25s,border-color .25s}
+.pw .vnav button:hover{background:var(--forest);color:var(--lime);border-color:var(--forest)}
+.pw .vnav svg{width:18px;height:18px}
+.pw .vdots{display:flex;gap:6px}.pw .vdots i{width:8px;height:8px;border-radius:8px;background:var(--line2);transition:width .4s var(--ease),background .3s}.pw .vdots i.on{width:26px;background:var(--forest)}
+.pw .lb{position:fixed;inset:0;margin:auto;height:fit-content;border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%;overflow:visible}
+@media(max-width:700px){.pw .vc.w{height:auto;width:86vw}.pw .vc.v{height:auto;width:58vw}.pw .vplay{width:56px;height:56px}}
+.pw .lb::backdrop{background:rgba(8,12,6,.82);backdrop-filter:blur(6px)}
+.pw .lb-in{position:relative;border-radius:22px;overflow:hidden;background:#000}
+.pw .lb video{display:block;width:100%;max-height:82vh;background:#000}
+.pw .lb.vert{max-width:min(440px,92vw)}
+.pw .lb-x{position:absolute;z-index:3;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--forest);display:grid;place-items:center}
+.pw .lb-x svg{width:18px;height:18px}
+.pw .lb-cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 4px 0;color:#fff}
+.pw .lb-cap strong{font-family:var(--font-head);font-weight:500}
+.pw .lb-cap .pbtn{height:44px;font-size:14px;background:var(--lime);color:var(--forest)}
+.pw .lsn{text-align:center;font-size:12.5px;color:var(--mute);margin-top:14px}
+
+
+.pw .tog{display:inline-flex;padding:5px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);position:relative}
+.pw .tog button{position:relative;z-index:1;height:42px;padding:0 20px;border-radius:999px;font-weight:600;font-size:14px;color:var(--mute);transition:color .3s}
+.pw .tog button[aria-pressed=true]{color:#fff}
+.pw .tog .k{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--forest);transition:transform .45s var(--ease)}
+.pw .tog.usd .k{transform:translateX(100%)}
+.pw .num.sw{animation:sw .5s var(--ease)}
+.pw .pt tbody th{color:var(--ink);font-weight:600;width:auto}
+
+
+.pw .chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:34px}
+.pw .ck{display:flex;gap:14px;padding:20px;border-radius:20px;border:1px solid var(--line);background:#fff}
+.pw .ck b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#eaf6dc;color:var(--green)}
+.pw .ck b svg{width:15px;height:15px}.pw .ck h3{font-size:16px;margin-bottom:4px}.pw .ck p{color:var(--mute);font-size:14.5px}
+.pw .gd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.pw .gc{display:flex;flex-direction:column;border-radius:24px;border:1px solid var(--line);background:#fff;overflow:hidden;transition:transform .5s var(--ease),box-shadow .4s}
+.pw .gc:hover{transform:translateY(-5px);box-shadow:var(--sh2)}
+.pw .gc .art{height:150px;position:relative;overflow:hidden;background:var(--bg2)}.pw .gc .art svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s var(--ease)}.pw .gc:hover .art svg{transform:scale(1.06)}
+.pw .gc .b{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}.pw .gc small{color:var(--mute);font-size:13px}.pw .gc .rd{margin-top:auto;color:var(--green);font-weight:600;font-size:14px}
+@media(max-width:900px){.pw .gd{grid-template-columns:1fr}}
+
+
+.pw .pfaq{display:grid;gap:28px;max-width:900px}
+.pw .faq-l{text-align:center}.pw .faq-l .lead{margin-inline:auto}
+.pw details{border-bottom:1px solid var(--line)}
+.pw summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0;font-family:var(--font-head);font-size:clamp(15px,1.25vw,17px);font-weight:500}
+.pw summary::-webkit-details-marker{display:none}
+.pw summary i{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);position:relative;transition:transform .4s var(--ease),background .3s}
+.pw summary i::before,.pw summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--ink);translate:-50% -50%}
+.pw summary i::after{transform:rotate(90deg);transition:transform .4s var(--ease)}
+.pw details[open] summary i{background:var(--forest);border-color:var(--forest);transform:rotate(180deg)}
+.pw details[open] summary i::before,.pw details[open] summary i::after{background:var(--lime)}.pw details[open] summary i::after{transform:rotate(0)}
+.pw details p{color:var(--mute);padding:0 50px 22px 0;max-width:64ch}
+@media(max-width:860px){.pw details p{padding-right:0}}
+
+
+.pw .fin{position:relative;text-align:center;padding:clamp(56px,8vw,110px) 24px;border-radius:38px;overflow:hidden;background:var(--forest);color:#fff;isolation:isolate}
+.pw .fin::before{content:"";position:absolute;inset:-40%;z-index:-1;background:conic-gradient(from 0deg,transparent,rgba(200,255,77,.35),transparent 30%,rgba(15,185,138,.3),transparent 60%);animation:spin 14s linear infinite}
+.pw .fin::after{content:"";position:absolute;inset:1px;z-index:-1;border-radius:37px;background:radial-gradient(70% 90% at 50% 0%,#24361c,#111b0d)}
+.pw .fin h2{font-size:clamp(30px,5vw,66px);max-width:16ch;margin:0 auto}.pw .fin h2 span{color:var(--lime)}
+.pw .fin .lead{margin:18px auto 0;color:rgba(255,255,255,.7)}
+.pw .fin .pbtn-p{background:var(--lime);color:var(--forest)}.pw .fin .pbtn-p .dot{background:var(--forest);color:var(--lime)}
+.pw .fin .pbtn-g{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
+
+
+.pw footer{border-top:1px solid var(--line);padding:56px 0 28px;color:var(--mute);font-size:14.5px;background:var(--bg2)}
+.pw .fg{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:30px}
+.pw .fg h4{color:var(--ink);font-size:14px;margin-bottom:14px;font-weight:600}
+.pw .fg ul{list-style:none;padding:0;display:grid;gap:9px}.pw .fg a:hover{color:var(--green)}
+.pw .fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:13px}
+.pw .wa{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25d366;box-shadow:0 10px 30px -8px rgba(37,211,102,.7);transition:transform .3s var(--ease)}
+.pw .wa:hover{transform:scale(1.08)}.pw .wa svg{width:28px;height:28px}
+@media(max-width:760px){.pw .fg{grid-template-columns:1fr 1fr}.pw .fg>div:first-child{grid-column:1/-1}}
+
+.pw .qa-wrap{padding:8px 0 0}.pw .qa-box{max-width:900px;margin:0 auto;padding:22px 26px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(135deg,#f3faec,#fff 60%);box-shadow:var(--sh)}.pw .qa-label{font-size:13px;font-weight:600;color:var(--green);margin-bottom:6px}.pw .quick__text{font-size:16.5px;line-height:1.6;color:var(--ink);margin:0;max-width:none;font-family:var(--font-body)}.pw .qa-upd{font-size:12.5px;color:var(--mute);margin-top:10px}
+
+</style>
+<div class="pw">
+
+
+
+<!-- ============ HERO ============ -->
+
+<section class="phero" id="top" aria-labelledby="h1">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="scrim" aria-hidden="true"></div>
+  <svg class="hud" viewBox="0 0 800 800" fill="none" aria-hidden="true">
+    <g class="r1"><circle cx="400" cy="400" r="380" stroke="rgba(47,122,18,.16)" stroke-dasharray="2 10"/><path d="M400 20a380 380 0 0 1 329 190" stroke="#2f7a12" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/></g>
+    <g class="r2"><circle cx="400" cy="400" r="310" stroke="rgba(15,185,138,.18)"/><path d="M90 400a310 310 0 0 1 90-219" stroke="#0fb98a" stroke-width="2" stroke-linecap="round"/><circle cx="90" cy="400" r="5" fill="#0fb98a"/></g>
+    <g class="r3"><circle cx="400" cy="400" r="240" stroke="rgba(15,26,12,.06)" stroke-dasharray="40 14"/></g>
+  </svg>
+  <p class="badge fade" style="transition-delay:.1s"><b>K11</b>Certified coaches · 5 years of real client results</p>
+  <h1 id="h1"><span class="rec fade" style="transition-delay:.3s" aria-hidden="true">LIVE</span><span data-split>Online fitness coaching,</span> <span class="l2" data-split>built around your life.</span></h1>
+  <p class="lead fade" style="transition-delay:1.05s">Personal 1:1, dual 2:1 and small-group training, coached live over Zoom. Your coach plans every session, corrects your form in real time and fits training, nutrition and recovery around the life you already have.</p>
+  <div class="modes fade" style="transition-delay:1.15s" aria-label="Training formats"><span class="mode"><b>1:1</b>Personal</span><span class="mode"><b>2:1</b>Dual</span><span class="mode"><b>≤6</b>Group</span><span class="mode zoom"><b>Zoom</b>Live sessions</span></div>
+  <div class="ctas fade" style="transition-delay:1.3s">
+    <a class="pbtn pbtn-p magnetic" data-cta="primary" data-cta-location="hero" href="https://wa.me/919831153184?text=Hi%20Proteinworkk%2C%20I%27m%20ready%20to%20start%20my%20fitness%20journey" target="_blank" rel="noopener noreferrer"><span class="dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span>Start your fitness journey</a>
+    <a class="pbtn pbtn-g magnetic" href="#programs">Explore programs <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+  </div>
+  <div class="dock fade" style="transition-delay:1.5s">
+    <div class="dk"><p class="dkh">Who coaches you</p><div class="cert"><div class="seal" aria-hidden="true"><svg viewBox="0 0 62 62" fill="none"><circle cx="31" cy="31" r="29" stroke="#2f7a12" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="31" cy="31" r="22" stroke="rgba(15,185,138,.5)"/></svg><span>K11</span></div><div><strong>K11 &amp; internationally certified coaches</strong><p>Each with 5+ years of hands-on coaching experience.</p></div></div></div>
+    <div class="dk"><p class="dkh">Our track record</p><div class="stats"><div class="stat"><strong data-count="5" data-suf="+">0</strong><small>years coaching</small></div><div class="stat"><strong data-count="50" data-suf="+">0</strong><small>clients trained</small></div><div class="stat"><strong data-count="30" data-suf="+">0</strong><small>clients with documented results</small></div></div></div>
+    <div class="pledge"><q>Commit to yourself, and <b>your coach will never step back.</b> We stick to your routine until the goal is yours.</q><small>Coaching supports, never replaces, your doctor's care.</small></div>
+  </div>
+</section>
+
+<section class="qa-wrap" aria-label="Quick answer"><div class="wrap"><div class="qa-box rv"><p class="qa-label">What is Proteinworkk?</p><p class="quick__text">Proteinworkk is an online fitness coaching and nutrition brand based in Bengaluru, India. K11 and internationally certified coaches run live 1:1, dual 2:1 and small-group training (up to 6 people) over Zoom, plus food-first nutrition support, for clients in India, the UK, Australia, Canada, the UAE and beyond. 1:1 plans start at ₹9,999 a month.</p><p class="qa-upd">Last updated: December 2026</p></div></div></section>
+<!-- ============ HEALTH EXPLORER ============ -->
+
+<section class="hx" id="health" aria-labelledby="hx-h">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 id="hx-h">Fitness coaching that improves <span class="g">how you live</span>, not just how you look</h2>
+      <p class="lead">Many common health problems are driven by lifestyle, and many respond to it. Pick what matters to you and see how our coaches work on it.</p>
+    </div>
+    <div class="seg rv" role="tablist" aria-label="Condition groups" id="seg"><span class="k"></span><button role="tab" aria-selected="true" data-g="a">Often reversible with lifestyle</button><button role="tab" aria-selected="false" data-g="b">Managed alongside your doctor</button></div>
+    <div class="ex rv">
+      <div>
+        <div class="tiles" id="ga" role="listbox" aria-label="Often reversible with lifestyle">
+          <button class="tile wide" role="option" data-i="liver"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10c0-3 3-5 8-5s10 1 10 4-4 8-9 9c-4 1-9-4-9-8z"/><path d="M11 5v8"/></svg></span><h3>Fatty liver</h3><div class="more" data-tag="Often reversible early" data-a="Lower liver fat through steady fat loss and better eating" data-s="Strength training 3x a week|Fewer sugary drinks and refined carbs|Steady 5–10% fat loss"><p>Losing around 5% of body weight lowers liver fat, and 7–10% can reduce inflammation. Lifting, better food choices and steady fat loss are the core of the approach.</p></div></button>
+          <button class="tile wide" role="option" data-i="drop"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></span><h3>Insulin resistance &amp; blood sugar balance</h3><div class="more" data-tag="Strongest evidence" data-s="Strength training that builds muscle|Protein and fibre at every meal|Walks after meals"><p>Working muscle pulls sugar out of the blood, and more muscle means more places to store it. Insulin sensitivity improves within weeks of consistent training.</p></div></button>
+          <button class="tile" role="option" data-i="grid"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><h3>Metabolic syndrome</h3><div class="more" data-tag="Often reversible" data-s="Waist-focused fat loss|Blood-pressure-friendly habits|Training that improves blood fats"><p>Belly fat, blood pressure, blood sugar and blood fats tend to move together, and so does their improvement. We work on all four with one plan.</p></div></button>
+          <button class="tile" role="option" data-i="scale"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8 10a4 4 0 0 1 8 0M12 10l2-2"/></svg></span><h3>Obesity &amp; excess body fat</h3><div class="more" data-tag="Often reversible" data-s="Sustainable calorie targets|Muscle-preserving strength work|Weekly progress reviews"><p>Sustainable fat loss without crash diets: you keep your muscle, your energy and the results.</p></div></button>
+          <button class="tile" role="option" data-i="heart"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/><path d="M7 12h3l1.5-3 2 5 1.5-2H17"/></svg></span><h3>High blood pressure</h3><div class="more" data-tag="Often improves" data-s="Regular cardio and strength|Less salt, less alcohol|Weight and sleep habits"><p>Exercise, weight loss, less salt and less alcohol can lower blood pressure by roughly 5–10 points in the early stages.</p></div></button>
+          <button class="tile" role="option" data-i="drops"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4c2 3 4 5 4 8a4 4 0 0 1-8 0c0-3 2-5 4-8zM17 9c1.5 2 3 3.5 3 5.5a3 3 0 0 1-6 0c0-2 1.5-3.5 3-5.5z"/></svg></span><h3>High triglycerides</h3><div class="more" data-tag="Often improves" data-s="Fewer refined carbs and sugars|More daily movement|Healthy fats and fibre"><p>Triglycerides respond quickly to fewer refined carbs, less alcohol and more movement, often within weeks.</p></div></button>
+          <button class="tile" role="option" data-i="arm"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg></span><h3>Age-related muscle loss</h3><div class="more" data-tag="Reversible at any age" data-s="Progressive strength training|Enough protein, spread over the day|Balance and mobility work"><p>Muscle loss with age isn't inevitable. Strength training rebuilds muscle and strength in your 40s, 50s, 60s and beyond.</p></div></button>
+          <button class="tile" role="option" data-i="bolt"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span><h3>Poor fitness &amp; deconditioning</h3><div class="more" data-tag="Fully reversible" data-s="Start-where-you-are programming|Stamina and mobility blocks|Small weekly progressions"><p>We rebuild stamina, strength and mobility step by step, starting exactly where you are today.</p></div></button>
+          <button class="tile" role="option" data-i="moon"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15a8 8 0 1 1-6-12 6 6 0 0 0 6 12z"/></svg></span><h3>Weight-related snoring &amp; mild sleep apnoea</h3><div class="more" data-tag="Often improves" data-s="Fat loss around the neck and waist|Sleep routine coaching|Less alcohol in the evening"><p>When snoring and mild sleep apnoea are linked to excess weight, they often ease as weight comes down.</p></div></button>
+          <button class="tile" role="option" data-i="up"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><h3>Low testosterone linked to weight</h3><div class="more" data-tag="Often improves" data-s="Fat loss for men|Heavy compound lifts|Deep, regular sleep"><p>In men carrying extra weight, losing fat often raises testosterone, sometimes meaningfully. Sleep and body-fat levels matter more than any supplement.</p></div></button>
+        </div>
+        <div class="tiles" id="gb" role="listbox" aria-label="Managed alongside your doctor" hidden>
+          <button class="tile wide" role="option" data-i="wave"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span><h3>Cortisol &amp; chronic stress</h3><div class="more" data-tag="Lifestyle-led" data-s="Managed training load|7–9 hour sleep routine|Breathing and stress-release work"><p>Regular training, enough sleep and steady eating bring chronically high cortisol back toward a healthy rhythm: high in the morning, low at night.</p></div></button>
+          <button class="tile" role="option" data-i="venus"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></span><h3>Hormonal balance &amp; PCOS</h3><div class="more" data-tag="With your doctor" data-s="Women's strength programming|Balanced, protein-rich eating|Gradual fat loss"><p>Better insulin sensitivity and losing 5–10% of body weight can lower androgen levels and help regular cycles return in many women with PCOS.</p></div></button>
+          <button class="tile" role="option" data-i="thy"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c-3 0-5 3-5 7s1 7 5 9c4-2 5-5 5-9s-2-7-5-7z"/><path d="M12 4v16"/></svg></span><h3>Thyroid support</h3><div class="more" data-tag="With your doctor" data-s="Energy-matched training|Adequate calories, never crash diets|Works with your medication plan"><p>Training and nutrition don't replace thyroid treatment, but they help with the weight gain, low energy and sluggish metabolism that often come with it.</p></div></button>
+          <button class="tile" role="option" data-i="drop"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/><path d="M9 14h6"/></svg></span><h3>Long-term blood sugar care</h3><div class="more" data-tag="With your doctor" data-s="Muscle-building strength work|Balanced meals and portions|Shared progress with your doctor"><p>Lifestyle support for prediabetes and type 2, alongside your prescribed plan. Consistent training and steady eating help keep numbers in a healthier range.</p></div></button>
+          <button class="tile" role="option" data-i="heart"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg></span><h3>Cholesterol &amp; heart health</h3><div class="more" data-tag="With your doctor" data-s="Cardio fitness building|Heart-friendly eating|Weight and waist reduction"><p>Better fitness and eating lower heart-disease risk and can modestly improve cholesterol. Many people still need medication, and that's fine.</p></div></button>
+          <button class="tile" role="option" data-i="bone"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7a2.5 2.5 0 1 1 3-3l7 7a2.5 2.5 0 1 1 3 3 2.5 2.5 0 1 1-3 3l-7-7a2.5 2.5 0 1 1-3-3z"/></svg></span><h3>Bone density</h3><div class="more" data-tag="Lifestyle-led" data-s="Progressive resistance training|Protein and calcium-rich foods|Impact and balance work"><p>Loading bones safely with weight training, plus enough protein and calcium, helps slow and partly reverse bone loss.</p></div></button>
+          <button class="tile" role="option" data-i="back"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M9 6h6M8 10h8M9 14h6M10 18h4"/></svg></span><h3>Joint &amp; back pain</h3><div class="more" data-tag="Lifestyle-led" data-s="Technique-first strength work|Core and hip strength|Weight that eases joint load"><p>Stronger muscles and less body weight take load off knees, hips and the lower back, which often means less pain.</p></div></button>
+          <button class="tile" role="option" data-i="sun"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></span><h3>Menopause transition</h3><div class="more" data-tag="Lifestyle-led" data-s="Strength to protect muscle and bone|Sleep and mood routines|Nutrition for midlife changes"><p>Strength training, protein and sleep routines protect muscle, bone, mood and waistline through the menopause transition.</p></div></button>
+        </div>
+      </div>
+      <aside class="drawer" aria-live="polite">
+        <div class="dr-top"><svg viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true"><path id="drw" d="M0 110 C 80 60, 160 140, 240 80 S 360 40, 400 70" fill="none" stroke="#2f7a12" stroke-opacity=".35" stroke-width="2"/><path d="M0 125 C 90 90, 170 150, 250 100 S 360 70, 400 95" fill="none" stroke="#0fb98a" stroke-opacity=".3" stroke-width="2"/></svg><span class="ico" id="drIco"></span><span class="dr-tag" id="drTag"></span></div>
+        <div class="dr-b" id="drB"><h3 id="drH">Fatty liver</h3><p id="drP"></p><div class="how" id="drHow"></div>
+          <a class="pbtn pbtn-p magnetic" id="drCta" href="https://wa.me/919831153184" target="_blank" rel="noopener noreferrer"><span class="dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span>Ask a coach about this</a>
+          <small>Free first chat on WhatsApp · Coaching supports, never replaces, your doctor's care</small></div>
       </aside>
     </div>
-  </section>
-
-  <QuickAnswer label="Quick answer: what is Proteinworkk?">
-    <strong>Proteinworkk</strong> is an online fitness coaching and nutrition support brand working with clients all across the world from all countries.
-    It offers Virtual 1:1 personal training ({PRICES.oneToOneMonth.label}), Virtual Dual Personal Training ({PRICES.dualTraining.label}), online group classes ({PRICES.group.label}, maximum {GROUP_CAP} members per group), and nutrition support ({PRICES.nutrition.label}). All coaching is delivered online across global time zones.
-  </QuickAnswer>
-
-  <!-- The Proteinworkk approach -->
-  <Section id="approach" labelledby="approach-title">
-    <div class="two-col two-col--wide-left">
-      <div>
-        <h2 id="approach-title">Fitness that fits the person, not the other way around</h2>
-        <p>
-          Proteinworkk exists to make fitness accessible to everyone. We start from a simple idea: two people with the same goal
-          rarely need the same plan. Your experience, schedule, stress levels and starting point all shape what good training looks
-          like for you.
-        </p>
-        <p>
-          Online coaching makes this practical. There is no commute, no waiting for equipment and no need to plan your day around a
-          gym. You train at home or in any suitable space, a trainer guides the structure, and the plan progresses as you do. We
-          focus on guidance and accountability, not quick fixes.
-        </p>
-      </div>
-      <div>
-        <h3>Five foundations of our coaching</h3>
-        <ul class="checklist">
-          <li><strong>Strength</strong> builds capability.</li>
-          <li><strong>Consistency</strong> makes progress repeatable.</li>
-          <li><strong>Endurance</strong> lifts everyday stamina.</li>
-          <li><strong>Recovery</strong> lets your body adapt.</li>
-          <li><strong>Nutrition</strong> supports the work you put in.</li>
-        </ul>
-      </div>
-    </div>
-  </Section>
-
-  <!-- Common challenges -->
-  <Section id="challenges" tone="white" labelledby="challenges-title">
-    <div class="section__lead">
-      <h2 id="challenges-title">Where do most fitness journeys get stuck?</h2>
-      <p class="lede">Most journeys stall on a handful of familiar challenges. Here is how Proteinworkk approaches each one.</p>
-    </div>
-    <ul class="ruled ruled--2">
-      {challenges.map(([title, body]) => (
-        <li class="ruled__item"><h3>{title}</h3><p>{body}</p></li>
-      ))}
-    </ul>
-    <MedicalNote />
-  </Section>
-
-  <!-- Programs -->
-  <Section id="programs" tone="tint" labelledby="programs-title">
-    <div class="section__lead">
-      <h2 id="programs-title">Which online training program is right for me?</h2>
-      <p class="lede">Proteinworkk offers four ways to train. Pick the format that matches how you like to work.</p>
-    </div>
-    <div class="program-grid">
-      {programList.map((p) => <ProgramCard program={p} />)}
-    </div>
-  </Section>
-
-  <!-- One-to-one vs group -->
-  <Section id="choose-format" labelledby="format-title">
-    <div class="section__lead">
-      <h2 id="format-title">Which is right for me: one-to-one or online group training?</h2>
-      <p class="lede">
-        Choose one-to-one if you want an individual plan and a trainer’s full attention. Choose group training if you enjoy
-        structure and company at a lower monthly cost.
-      </p>
-    </div>
-    <DataTable
-      caption="Online group training compared with online one-to-one training"
-      headers={['', 'Online group training', 'Online one-to-one training']}
-      rows={[
-        ['Plan', 'A shared, structured program followed by the group', 'A program built for your goals and level'],
-        ['Attention', `Shared among a maximum of ${GROUP_CAP} members`, 'Fully focused on you'],
-        ['Motivation', 'Community energy and group accountability', 'Direct, individual accountability'],
-        ['Price', PRICES.group.label, `${PRICES.oneToOneMonth.label} (or ${PRICES.dualTraining.label} for Dual 2:1)`],
-        ['Best for', 'People who enjoy structure and company', 'People who want an individual plan or private coaching'],
-      ]}
-    />
-    <p style="margin-top:1.25rem">
-      Online group training is not one-to-one personal training. Read more about
-      <a href={programs['one-to-one'].href}>online one-to-one personal training</a> or
-      <a href={programs.group.href}>online group training</a>.
-    </p>
-  </Section>
-
-  <!-- How to choose a trainer -->
-  <Section id="choose-trainer" tone="white" labelledby="trainer-title">
-    <div class="section__lead">
-      <h2 id="trainer-title">How do you choose an online personal trainer?</h2>
-      <p class="lede">
-        A reliable online coach should be able to answer yes to most of the checks below. A few simple questions can help you avoid
-        disappointment, whichever coach you choose.
-      </p>
-    </div>
-    <DataTable
-      caption="What to check when choosing an online personal trainer"
-      headers={['What to check', 'Why it matters']}
-      rows={[
-        ['Is the price clear?', 'You should know what a session or month costs and what it includes before you commit.'],
-        ['Is there a plan with progression?', 'Random workouts rarely build strength. Look for a structured plan that gets gradually harder.'],
-        ['Does the coach explain who it is not for?', 'Honest limits are a sign of care. Online coaching cannot replace medical care or hands-on physiotherapy.'],
-        ['Are group sizes stated?', 'A group of 12 and a group of 80 are very different experiences.'],
-        ['Are credentials real and checkable?', 'Ask who your trainer is and what qualifications they hold.'],
-        ['Do claims sound realistic?', 'Be wary of guaranteed results or very fast transformations.'],
-        ['Is nutrition guidance included or clearly separate?', 'Training and nutrition work best together, so know what you are getting.'],
-      ]}
-    />
-    <p style="margin-top:1.25rem">
-      Proteinworkk is built around these principles: stated prices, a stated group cap, structured progression and honest limits.
-    </p>
-  </Section>
-
-  <!-- Why choose -->
-  <Section id="why" tone="dark" labelledby="why-title">
-    <div class="section__lead">
-      <h2 id="why-title">Why choose Proteinworkk for online fitness coaching?</h2>
-      <p class="lede">Proteinworkk combines structure, honest guidance and small groups, planned around real life.</p>
-    </div>
-    <ul class="ruled ruled--3">
-      {whyChoose.map(([title, body]) => (
-        <li class="ruled__item"><h3>{title}</h3><p>{body}</p></li>
-      ))}
-    </ul>
-  </Section>
-
-  <!-- Goals supported -->
-  <Section id="goals" labelledby="goals-title">
-    <div class="section__lead">
-      <h2 id="goals-title">What fitness goals can Proteinworkk support?</h2>
-      <p class="lede">Our programs support fat loss, muscle building, strength, endurance and mobility.</p>
-    </div>
-    <ul class="ruled ruled--3">
-      <li class="ruled__item">
-        <h3>Can online coaching help with fat loss?</h3>
-        <p>
-          Yes, when it combines structured training, practical nutrition guidance and consistency over time. Proteinworkk’s online
-          fat loss coaching focuses on habits you can keep and weight management training that fits your routine. Results vary and
-          cannot be guaranteed.
-        </p>
-      </li>
-      <li class="ruled__item">
-        <h3>Can online coaching help with muscle building?</h3>
-        <p>
-          Yes. Muscle building workouts rely on progressive resistance training, enough protein and recovery. Our programs build
-          these into a structured plan, with technique guidance and progression.
-        </p>
-      </li>
-      <li class="ruled__item">
-        <h3>What about strength, endurance and mobility?</h3>
-        <p>
-          Online strength training teaches fundamental movement patterns and builds capability step by step. Conditioning work
-          supports stamina, and mobility work supports everyday movement, especially if you sit for long hours.
-        </p>
-      </li>
-    </ul>
-    <MedicalNote>
-      Individual outcomes vary according to training consistency, nutrition, recovery, health history and personal circumstances.
-      Proteinworkk does not guarantee specific results.
-    </MedicalNote>
-  </Section>
-
-  <!-- Girl Power -->
-  <div data-theme="women">
-    <Section id="girl-power" tone="tint" labelledby="gp-title">
-      <div class="two-col two-col--wide-left">
-        <div>
-          <h2 id="gp-title">Strong is a skill. Learn it with women who get it.</h2>
-          <p>
-            Girl Power is Proteinworkk’s women-only online group training program. It is a supportive space to build strength,
-            confidence and consistency, with a trainer guiding the structure and a group of up to {GROUP_CAP} women that celebrates
-            your progress. Beginners are welcome.
-          </p>
-          <p>
-            Many women ask about PCOS, PCOD and hormonal health. Regular exercise and healthy habits may support general health,
-            but these conditions need individualized medical care. Proteinworkk is a fitness service, not a medical provider, and
-            we do not diagnose, treat or promise to resolve any condition. Please talk to your doctor and share their guidance with
-            your trainer.
-          </p>
-          <Button href={g.href} variant="primary" location="girl-power-section">Explore Girl Power Training</Button>
-        </div>
-        <ul class="checklist">
-          <li>Women-only and beginner-friendly</li>
-          <li>Groups of up to {GROUP_CAP} women</li>
-          <li>Progressive strength and conditioning</li>
-          <li>Practical habits you can maintain</li>
-        </ul>
-      </div>
-    </Section>
   </div>
+</section>
 
-  <!-- Nutrition support -->
-  <Section id="nutrition" tone="white" labelledby="nutrition-title">
-    <div class="two-col two-col--wide-left">
-      <div>
-        <h2 id="nutrition-title">What does nutrition support at Proteinworkk involve?</h2>
-        <p>
-          Proteinworkk’s nutrition support complements your workouts with practical meal-planning guidance, protein and
-          balanced-nutrition education, and sustainable eating habits aligned with your goals. Training provides the signal for your
-          body to adapt. Nutrition provides the material.
-        </p>
-        <p>
-          Dedicated nutrition coaching is available for <strong>{PRICES.nutrition.label}</strong>. We are working with clients all across the world from all countries, tailoring sustainable, food-first guidance to your local ingredients and lifestyle.
-        </p>
-        <p>
-          We take a food-first approach, and we do not promote supplements, testosterone boosters or hormone-related products as
-          treatments or guaranteed solutions.
-        </p>
-        <Button href={enquiryHref('nutrition')} variant="primary" location="nutrition-section">Ask About Nutrition Support</Button>
+<!-- ============ CONSISTENCY SLIDER ============ -->
+
+<section class="cs" id="consistency" aria-labelledby="cs-h">
+  <div class="wrap">
+    <div class="head rv"><h2 id="cs-h">What changes inside your body when you <span class="g">stay consistent?</span></h2><p class="lead">Drag through 12 weeks of training, good food, sleep and stress habits. Tap any row to read what's happening.</p></div>
+    <div class="csx rv">
+      <div class="ctrl">
+        <div><small>Consistent weeks</small><div class="wk" aria-live="polite"><span id="wkN">0</span><small style="font-family:Onest;font-size:16px;color:rgba(255,255,255,.6);letter-spacing:0"> / 12</small></div></div>
+        <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="bgc" cx="50" cy="50" r="42"/><circle class="fg" id="ringFg" cx="50" cy="50" r="42"/></svg>
+        <div class="rng"><label for="wkR" style="font-size:13.5px;color:rgba(255,255,255,.75)">Weeks of training, nutrition and sleep habits</label><input id="wkR" type="range" min="0" max="12" step="0.1" value="0"><div class="ticks"><span>Start</span><span>Week 4</span><span>Week 8</span><span>Week 12</span></div></div>
+        <button class="play" id="play" type="button"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>Play 12 weeks</button>
       </div>
-      <MedicalNote>
-        Nutrition support is education and habit guidance, not medical advice. If you have a medical condition or are considering
-        a supplement, speak to your doctor.
-      </MedicalNote>
+      <div class="meters" id="meters">
+        <div class="lgd"><span><i></i>Strongest evidence</span><span><i class="m"></i>Real but more modest</span></div>
+        <button class="mt" aria-expanded="false" data-f="1" data-t="3"><span><strong>Insulin sensitivity</strong><small>Blood sugar control</small></span><span class="tr"><i></i></span><em>↑ improves</em></button>
+        <p class="mt-d" hidden>The biggest, most reliable change. Working muscles pull sugar from the blood, and more muscle means more places to store it. That's why strength training and good nutrition sit at the centre of long-term blood sugar care, alongside any treatment your doctor prescribes.</p>
+        <button class="mt" aria-expanded="false" data-f="1" data-t="4"><span><strong>Cortisol rhythm</strong><small>Stress hormone</small></span><span class="tr"><i></i></span><em>↻ rebalances</em></button>
+        <p class="mt-d" hidden>Regular exercise, enough sleep and steady eating bring chronically high cortisol back toward a healthy daily rhythm: high in the morning, low at night. Over-training, under-sleeping or dieting too hard push it the other way.</p>
+        <button class="mt" aria-expanded="false" data-f="1" data-t="3.5"><span><strong>Leptin &amp; ghrelin</strong><small>Fullness and hunger</small></span><span class="tr"><i></i></span><em>⇅ steadies</em></button>
+        <p class="mt-d" hidden>Losing fat and eating enough protein and fibre help these signals work properly again, so hunger becomes easier to manage.</p>
+        <button class="mt" aria-expanded="false" data-f=".95" data-t="6"><span><strong>Adiponectin</strong><small>Anti-inflammatory signal</small></span><span class="tr"><i></i></span><em>↑ improves</em></button>
+        <p class="mt-d" hidden>A helpful hormone made by fat tissue. It rises as body fat falls, improving insulin sensitivity and lowering inflammation.</p>
+        <button class="mt" aria-expanded="false" data-f=".95" data-t=".8"><span><strong>Endorphins, dopamine &amp; serotonin</strong><small>Mood and stress release</small></span><span class="tr"><i></i></span><em>↑ lifts</em></button>
+        <p class="mt-d" hidden>These rise with exercise from the very first weeks. It's the feel-good, stress-relief effect clients notice after a session.</p>
+        <button class="mt" aria-expanded="false" data-f=".85" data-t="2"><span><strong>Melatonin &amp; sleep</strong><small>Sleep timing</small></span><span class="tr"><i></i></span><em>↻ aligns</em></button>
+        <p class="mt-d" hidden>Works better with a regular sleep schedule and morning daylight, which in turn helps cortisol and appetite.</p>
+        <button class="mt" aria-expanded="false" data-f=".6" data-t="6" data-m><span><strong>Testosterone</strong><small>Strength and drive</small></span><span class="tr mod"><i></i></span><em>↑ modest</em></button>
+        <p class="mt-d" hidden>In men who are overweight, losing fat often raises testosterone. Lifting causes short spikes after sessions, but the long-term rise from training alone is small: sleep and body fat matter more.</p>
+        <button class="mt" aria-expanded="false" data-f=".6" data-t="2" data-m><span><strong>Growth hormone &amp; IGF-1</strong><small>Repair and recovery</small></span><span class="tr mod"><i></i></span><em>↟ pulses</em></button>
+        <p class="mt-d" hidden>Heavy lifting and deep sleep cause short-term rises that support recovery and muscle repair.</p>
+        <button class="mt" aria-expanded="false" data-f=".6" data-t="8" data-m><span><strong>Oestrogen, progesterone &amp; PCOS</strong><small>Cycle health</small></span><span class="tr mod"><i></i></span><em>⇅ balances</em></button>
+        <p class="mt-d" hidden>In women with PCOS, better insulin sensitivity and losing about 5–10% of body weight can lower androgen levels and help regular cycles return in many cases.</p>
+        <button class="mt" aria-expanded="false" data-f=".5" data-t="5" data-m><span><strong>Thyroid energy (T3)</strong><small>Metabolism</small></span><span class="tr mod"><i></i></span><em>— protected</em></button>
+        <p class="mt-d" hidden>Exercise and diet don't fix hypothyroidism, which needs medication, but they help with the weight gain and low energy that come with it. Very low-calorie dieting can lower active T3, so we never crash diet.</p>
+        <button class="mt" aria-expanded="false" data-f=".8" data-t="2.5"><span><strong>Myokines (irisin)</strong><small>Muscle messengers</small></span><span class="tr"><i></i></span><em>↑ released</em></button>
+        <p class="mt-d" hidden>Working muscles release signalling molecules called myokines, irisin among them, linked to better metabolism and lower inflammation.</p>
+      </div>
     </div>
-  </Section>
-
-  <!-- How it works -->
-  <Section id="how-it-works" tone="light" labelledby="how-title">
-    <div class="section__lead">
-      <h2 id="how-title">How does Proteinworkk work?</h2>
-      <p class="lede">You choose a program, share your goals, start training online and review your progress as you go.</p>
+    <div class="bk rv">
+      <div><h3>When a lifestyle backfires</h3><p>Too much training without recovery, eating far too little or sleeping badly pushes hormones the wrong way. Your coach balances load, food and rest so it doesn't happen.</p></div>
+      <ul><li><b>↑</b>Cortisol rises</li><li><b>↓</b>Testosterone drops</li><li><b>↓</b>Active thyroid (T3) falls</li><li><b>≁</b>Periods become irregular or stop</li></ul>
     </div>
-    <ol class="steps steps--4">
-      {steps.map(([title, body]) => (
-        <li><strong>{title}</strong><span>{body}</span></li>
-      ))}
-    </ol>
-    <p style="margin-top:2rem">
-      <Button href={enquiryHref('not-sure')} variant="primary" location="how-it-works">Find Your Training Program</Button>
-    </p>
-  </Section>
+    <p class="pnote">Bars are an illustration of typical direction and pace, not patient data. Individual results vary. Proteinworkk provides fitness and nutrition coaching that supports, and never replaces, medical care for any diagnosed condition.</p>
+  </div>
+</section>
 
-  <TrainerProfiles />
-  <Testimonials />
+<!-- ============ PROGRAMS ============ -->
 
-  <!-- Blog & Guides Section -->
-  <Section id="blog-guides" tone="tint" labelledby="blog-section-title">
-    <div class="section__lead">
-      <h2 id="blog-section-title">Evidence-Based Fitness & Coaching Guides</h2>
-      <p class="lede">
-        Read our in-depth guides on remote training, progressive overload, and sustainable nutrition to make informed decisions for your health.
-      </p>
+<section class="band" id="programs" aria-labelledby="pg-h">
+  <div class="wrap">
+    <div class="head rv"><h2 id="pg-h">Which online training program <span class="g">is right for me?</span></h2>
+    <p class="lead">Proteinworkk offers five live Zoom programs: Virtual 1:1 training with 16 or 12 sessions a month, Dual 2:1 training for two people with one coach, and two small groups capped at 6, Girl Power for women and Men's Online Training. Every plan can be customised to your goal, schedule and lifestyle.</p></div>
+    <div class="cur rv" id="cur" role="group" aria-label="Show prices in"><span class="k"></span><button data-c="INR" aria-pressed="true">₹ INR</button><button data-c="GBP" aria-pressed="false">£ GBP</button><button data-c="USD" aria-pressed="false">$ USD</button><button data-c="AED" aria-pressed="false">AED</button></div>
+
+    <div class="pgrid">
+      <article class="pc2 feat rv"><span class="tag">Most complete</span><h3>Virtual 1:1 personal training · 16 sessions</h3>
+        <p>Four live Zoom sessions a week with your own coach. The plan, the pace and every correction are built around you alone.</p>
+        <ul><li>16 live 1:1 sessions a month</li><li>Personalised training and nutrition plan</li><li>Weekly progress review and adjustments</li><li>Direct WhatsApp accountability with your coach</li></ul>
+        <div class="ft"><div class="amt"><span class="px" data-k="p16">₹11,999</span><small>per month · 16 sessions</small></div><a class="pbtn pbtn-p" href="https://wa.me/919831153184?text=Hi%20Proteinworkk%2C%20I%27m%20interested%20in%20Virtual%201%3A1%20training%20%2816%20sessions%29" target="_blank" rel="noopener noreferrer">Start 1:1 training</a></div><a class="lk" href="/online-personal-training/" style="position:relative;margin-top:14px">Program details →</a></article>
+      <article class="pc2 rv"><span class="orb" style="background:#d8f5a6"></span><span class="tag">Lighter schedule</span><h3>Virtual 1:1 personal training · 12 sessions</h3>
+        <p>The same one-to-one coaching on three sessions a week, for busy schedules or a gentler start.</p>
+        <ul><li>12 live 1:1 sessions a month</li><li>Personalised plan and form coaching</li><li>Weekly check-ins</li></ul>
+        <div class="ft"><div class="amt"><span class="px" data-k="p12">₹9,999</span><small>per month · 12 sessions</small></div><a class="pbtn pbtn-g" href="https://wa.me/919831153184?text=Hi%20Proteinworkk%2C%20I%27m%20interested%20in%20Virtual%201%3A1%20training%20%2812%20sessions%29" target="_blank" rel="noopener noreferrer">Choose 12 sessions</a></div><a class="lk" href="/online-personal-training/" style="position:relative;margin-top:14px">Program details →</a></article>
+      <article class="pc2 rv"><span class="orb" style="background:#b9efd9"></span><span class="tag">Train as a pair</span><h3>Virtual Dual training (2:1)</h3>
+        <p>One coach, two people, one Zoom call. Bring a partner, friend or family member, or switch from 1:1 to dual whenever you like.</p>
+        <ul><li>Two people trained together, live</li><li>Plans adapted for each person</li><li>Switch from 1:1 to dual at any time</li></ul>
+        <div class="ft"><div class="amt"><span>On request</span><small>shared between two people</small></div><a class="pbtn pbtn-g" href="https://wa.me/919831153184?text=Hi%20Proteinworkk%2C%20I%27d%20like%20to%20know%20about%20Dual%202%3A1%20training" target="_blank" rel="noopener noreferrer">Ask about dual</a></div><a class="lk" href="/online-personal-training/#dual-training" style="position:relative;margin-top:14px">Program details →</a></article>
+      <article class="pc2 w3 rv"><span class="orb" style="background:#ffd3e6"></span><span class="tag" style="color:#c42a6d;background:#fff0f6">Women only</span><h3>Girl Power women's group</h3>
+        <p>Up to 6 women on the same Zoom call, with your coach on the other side watching your form, tracking your progress and guiding every session.</p>
+        <div class="cap" aria-label="Capped at 6 people"><i></i><i></i><i></i><i></i><i></i><i></i><span>Max 6 per group</span></div>
+        <ul><li>Women-only, beginner-friendly strength training</li><li>Plans that adapt to energy, cycles and busy weeks</li><li>Small, consistent group you train with every week</li></ul>
+        <div class="ft"><div class="amt"><span>On request</span><small>per month</small></div><a class="pbtn pbtn-g" href="https://wa.me/919831153184?text=Hi%20Proteinworkk%2C%20I%27d%20like%20to%20join%20the%20Girl%20Power%20women%27s%20group" target="_blank" rel="noopener noreferrer">Join Girl Power</a></div><a class="lk" href="/girl-power-womens-online-fitness/" style="position:relative;margin-top:14px">Program details →</a></article>
+      <article class="pc2 w3 rv"><span class="orb" style="background:#cfe7ff"></span><span class="tag" style="color:#1b62b8;background:#eef5ff">Men's group</span><h3>Men's online group training</h3>
+        <p>Up to 6 men training live together for strength, muscle, endurance and conditioning, coached and tracked session by session.</p>
+        <div class="cap" aria-label="Capped at 6 people"><i></i><i></i><i></i><i></i><i></i><i></i><span>Max 6 per group</span></div>
+        <ul><li>Strength and muscle-building blocks</li><li>Conditioning and endurance work</li><li>Progress tracked every week</li></ul>
+        <div class="ft"><div class="amt"><span>On request</span><small>per month</small></div><a class="pbtn pbtn-g" href="https://wa.me/919831153184?text=Hi%20Proteinworkk%2C%20I%27d%20like%20to%20join%20the%20Men%27s%20online%20group" target="_blank" rel="noopener noreferrer">Join the men's group</a></div><a class="lk" href="/mens-online-fitness-training/" style="position:relative;margin-top:14px">Program details →</a></article>
     </div>
-    <div class="blog-grid">
-      <article class="blog-card" aria-labelledby="home-protein-title">
-        <div class="blog-card__media">
-          <img
-            src="/images/blog/how-much-protein-per-day.jpg"
-            alt="Chart of daily protein targets by goal in grams per kilogram of body weight"
-            class="blog-card__img"
-            width="800"
-            height="450"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div class="blog-card__body">
-          <div class="blog-card__tags">
-            <span class="tag-badge tag-badge--accent">Latest Guide</span>
-            <span class="tag-badge">Nutrition</span>
-          </div>
-          <h3 id="home-protein-title" class="blog-card__title">
-            <a href={ROUTES.blogProteinPerDay.path}>How Much Protein Do You Need Per Day? 2026 Guide</a>
-          </h3>
-          <p class="blog-card__excerpt">
-            Your daily protein target by weight and goal, the new 2026 guidelines, and how to hit it with everyday Indian foods.
-          </p>
-          <div class="blog-card__meta">
-            <span>By Proteinworkk Coaches</span>
-            <span>13 min read</span>
-            <span>December 2026</span>
-          </div>
-          <div style="margin-top: 1rem;">
-            <Button href={ROUTES.blogProteinPerDay.path} variant="primary" location="home-blog-card-protein">
-              Read Guide
-            </Button>
-          </div>
-        </div>
-      </article>
 
-      <article class="blog-card" aria-labelledby="home-womens-strength-title">
-        <div class="blog-card__media">
-          <img
-            src="/images/blog/womens-strength-training-guide.jpg"
-            alt="Women's Strength Training Guide: Overcoming Myths and Building Resilient Strength"
-            class="blog-card__img"
-            width="800"
-            height="450"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div class="blog-card__body">
-          <div class="blog-card__tags">
-            <span class="tag-badge">Women’s Fitness</span>
-          </div>
-          <h3 id="home-womens-strength-title" class="blog-card__title">
-            <a href={ROUTES.blogWomensStrength.path}>Women’s Strength Training Guide: Overcoming Myths & Building Resilient Strength</a>
-          </h3>
-          <p class="blog-card__excerpt">
-            Why lifting weights will not make you bulky, and how progressive resistance training supports bone density, metabolic health, and lasting confidence.
-          </p>
-          <div class="blog-card__meta">
-            <span>By Proteinworkk Coaches</span>
-            <span>16 min read</span>
-            <span>November 2026</span>
-          </div>
-          <div style="margin-top: 1rem;">
-            <Button href={ROUTES.blogWomensStrength.path} variant="secondary" location="home-blog-card-womens-strength">
-              Read Guide
-            </Button>
-          </div>
-        </div>
-      </article>
-
-      <article class="blog-card" aria-labelledby="home-weight-loss-title">
-        <div class="blog-card__media">
-          <img
-            src="/images/blog/best-weight-loss-programs.jpg"
-            alt="Woman tracking waist measurements alongside healthy nutrition and progressive strength workouts"
-            class="blog-card__img"
-            width="800"
-            height="450"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div class="blog-card__body">
-          <div class="blog-card__tags">
-            <span class="tag-badge">Weight Loss</span>
-          </div>
-          <h3 id="home-weight-loss-title" class="blog-card__title">
-            <a href={ROUTES.blogWeightLoss.path}>Best Weight Loss Programs: Find a Plan That Works</a>
-          </h3>
-          <p class="blog-card__excerpt">
-            Compare weight loss programs, energy balance science, progressive strength workouts, and sustainable nutritional habits that last.
-          </p>
-          <div class="blog-card__meta">
-            <span>By Proteinworkk Coaches</span>
-            <span>14 min read</span>
-            <span>November 2026</span>
-          </div>
-          <div style="margin-top: 1rem;">
-            <Button href={ROUTES.blogWeightLoss.path} variant="secondary" location="home-blog-card-weight-loss">
-              Read Guide
-            </Button>
-          </div>
-        </div>
-      </article>
+    <div class="pkg rv" id="packages">
+      <div class="pk-l"><h3>Commit longer, <span class="g">pay less</span></h3>
+        <p>Our 16-sessions-a-month 1:1 coaching is available as a monthly plan or as a quarterly, half-yearly or yearly package. Every package is customised to your goal, your lifestyle and your schedule.</p>
+        <ul><li><b>✓</b>16 live 1:1 Zoom sessions every month</li><li><b>✓</b>Training, nutrition and lifestyle plan</li><li><b>✓</b>Reviewed and adjusted every week</li><li><b>✓</b>Customised to your goal, lifestyle and needs</li></ul></div>
+      <div class="pk-r">
+        <div class="terms" id="terms" role="group" aria-label="Package length"><button data-t="m" aria-pressed="false">Monthly</button><button data-t="q" aria-pressed="false">Quarterly</button><button data-t="h" aria-pressed="false">Half-yearly</button><button data-t="y" aria-pressed="true">Yearly<em>Best value</em></button></div>
+        <div id="pkOut"><div class="pk-big"><span id="pkPrice">₹99,000</span> <small id="pkPer">/ 12 months</small></div>
+        <div class="pk-meta"><div><strong id="pkMo">₹8,250</strong><small>works out per month</small></div><div><strong id="pkSes">192</strong><small>live sessions</small></div><div class="sv"><strong id="pkSave">31%</strong><small>saved vs monthly</small></div></div></div>
+        <a class="pbtn magnetic" id="pkCta" href="https://wa.me/919831153184?text=Hi%20Proteinworkk%2C%20I%27m%20interested%20in%20the%20yearly%201%3A1%20package" target="_blank" rel="noopener noreferrer">Choose this package <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <span class="fine">Prices outside India are shown in local currency, rounded. <a href="/online-personal-training/" style="text-decoration:underline">See full 1:1 details</a></span>
+      </div>
     </div>
-    <div style="text-align: center; margin-top: 2rem;">
-      <Button href={ROUTES.blog.path} variant="secondary" location="home-blog-all">
-        View All Blog Guides
-      </Button>
+  </div>
+</section>
+
+<!-- ============ COMPARE ============ -->
+
+<section class="band" aria-labelledby="cmp-h" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="cmp-h" class="rv">One-to-one, dual or <span class="g">group training?</span></h2>
+    <p class="lead rv" style="margin-top:14px"><strong style="color:var(--ink)">Short answer:</strong> pick 1:1 if you want every minute focused on you or have specific health needs. Pick dual if you'd rather train with someone you know and chase the same goal together. Pick a group if you love the energy of training with others.</p>
+    <div class="tbl rv"><table class="pstack"><thead><tr><th>Compare</th><th>1:1 personal training</th><th class="dl">Dual training (2:1)</th><th><a href="/girl-power-womens-online-fitness/">Girl Power</a> or <a href="/mens-online-fitness-training/">Men's group</a></th></tr></thead><tbody><tr><th scope="row">Plan</th><td>Built entirely around you</td><td class="dl">One coach, two personal plans, trained side by side</td><td>Group plan, scaled for each person</td></tr><tr><th scope="row">Coach attention</th><td>100% of every session</td><td class="dl">Shared between just the two of you</td><td>Shared across up to 6</td></tr><tr><th scope="row">Motivation</th><td>Your coach keeps you accountable</td><td class="dl">A partner chasing the same goal. A little friendly competition, and neither of you lets the other skip</td><td>Your coach plus the energy of the group</td></tr><tr><th scope="row">How it feels</th><td>Focused, private, all about you</td><td class="dl">Like training with your best friend: you talk, you laugh between sets, you push each other, and the hour flies by</td><td>Lively team atmosphere, new faces become training mates</td></tr><tr><th scope="row">Price</th><td>From ₹9,999 a month (12 sessions)</td><td class="dl">On request</td><td>On request</td></tr><tr><th scope="row">Best for</th><td>Specific goals, health needs, busy schedules</td><td class="dl">Couples, friends, siblings or colleagues, and anyone who gets bored training alone</td><td>Community, beginners, women-only or men-only training</td></tr></tbody></table></div>
+    <div class="duo rv">
+      <div><h3>How does <span class="g">dual training</span> work?</h3>
+        <p>Two of you, one coach, one Zoom call. You're never training alone, never bored, and never short of someone to cheer you on. It feels less like a workout and more like time well spent together.</p>
+        <div class="pair" aria-hidden="true"><i>You</i><i>+1</i><span>Bring anyone, or switch from 1:1 anytime</span></div></div>
+      <div class="duo-s">
+        <div><b>1</b><h4>Bring your person</h4><p>A partner, friend, sibling or colleague. Already training 1:1? Switch to dual whenever you like.</p></div>
+        <div><b>2</b><h4>Train side by side</h4><p>Your coach runs one session with two plans, correcting each of you live. Talk, laugh, push through the last rep together.</p></div>
+        <div><b>3</b><h4>Chase it together</h4><p>Same goal, a little friendly rivalry, and someone who notices when you miss a day. That's how consistency sticks.</p></div>
+      </div>
     </div>
-  </Section>
+  </div>
+</section>
 
-  <!-- Pricing -->
-  <Section id="pricing" tone="white" labelledby="pricing-title">
-    <div class="section__lead">
-      <h2 id="pricing-title">How much does online coaching cost at Proteinworkk?</h2>
-      <p class="lede">
-        We are working with clients all across the world from all countries, offering clear and transparent pricing in Indian Rupees (₹) and US Dollars ($).
-      </p>
+<!-- ============ HOW IT WORKS ============ -->
+
+<section class="band" id="how" aria-labelledby="how-h" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head rv"><h2 id="how-h">How does <span class="g">Proteinworkk work?</span></h2><p class="lead">From first message to first session usually takes a few days.</p></div>
+    <div class="psteps" id="steps"><div class="track"><i id="trackBar"></i></div><div class="st"><div class="dot">1</div><h3>Message us</h3><p>Say hi on WhatsApp, or tell us you're not sure where to start.</p></div><div class="st"><div class="dot">2</div><h3>Share your goals</h3><p>A short consultation on goals, health history, equipment and schedule.</p></div><div class="st"><div class="dot">3</div><h3>Begin training</h3><p>Live Zoom sessions at times that suit your time zone.</p></div><div class="st"><div class="dot">4</div><h3>Track, review, adjust</h3><p>Weekly check-ins keep the plan moving as you progress.</p></div></div>
+  </div>
+</section>
+
+<!-- ============ GIRL POWER ============ -->
+
+<section class="band" aria-labelledby="gp-h">
+  <div class="wrap"><div class="gp rv">
+    <div>
+      <h2 id="gp-h">Strong is a skill. <span style="color:#d6337a">Learn it with women who get it.</span></h2>
+      <p class="lead" style="margin-top:16px">Girl Power is a women-only online group of up to 6 on the same Zoom call, built for beginners and returners as much as regular lifters. Your coach watches your form, tracks your progress and guides every session.</p>
+      <ul><li>Strength training without the intimidation of a crowded gym floor</li><li>Coaches who plan around energy, cycles and busy weeks</li><li>A small, consistent group you train with every week</li><li>Form coaching from day one, so confidence comes from technique</li></ul>
+      <a class="pbtn pbtn-p magnetic" href="/girl-power-womens-online-fitness/">Explore Girl Power <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <small>PCOS/PCOD, thyroid or other hormonal conditions? Coaches adapt training around them, alongside your doctor's guidance.</small>
     </div>
-    <DataTable
-      caption="Proteinworkk programs, prices and group sizes"
-      headers={['Program', 'Pricing (Rupees & Dollars)', 'Group size / Format']}
-      rows={[
-        [{ text: 'Virtual 1:1 Personal Training', href: programs['one-to-one'].href }, PRICES.oneToOneMonth.label, 'Virtual 1:1 private coaching (3 live sessions/week, personalised plan, reviews & nutrition)'],
-        [{ text: 'Virtual Dual Personal Training (2:1)', href: `${programs['one-to-one'].href}#dual-training` }, PRICES.dualTraining.label, '12 sessions — 1 trainer coaching exactly 2 clients together in live sessions'],
-        [{ text: programs.group.name, href: programs.group.href }, PRICES.group.label, `Maximum ${GROUP_CAP} members per group`],
-        [{ text: 'Nutrition Support', href: enquiryHref('nutrition') }, PRICES.nutrition.label, 'One-to-one nutrition & habit coaching'],
-        [{ text: g.name, href: g.href }, g.priceLabel, `Maximum ${GROUP_CAP} women`],
-        [{ text: m.name, href: m.href }, m.priceLabel, `Maximum ${GROUP_CAP} men`],
-      ]}
-    />
-    <p style="margin-top:1.25rem">
-      For Virtual 1:1 personal training, the price is {PRICES.oneToOneMonth.label}. For Virtual Dual Personal Training (2:1), pricing is {PRICES.dualTraining.label}. For group classes, the pricing is {PRICES.group.label}. For nutrition support, the pricing is {PRICES.nutrition.label}. We are working with clients all across the world from all countries with schedules adapted to your local time zone.
-    </p>
-    <Button href={enquiryHref('not-sure')} variant="primary" location="pricing">Request a Consultation</Button>
-  </Section>
+    <div class="gp-vis" aria-hidden="true"><svg viewBox="0 0 400 400" fill="none"><defs><linearGradient id="gpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0448a"/><stop offset="1" stop-color="#0fb98a"/></linearGradient></defs>
+      <g class="pulse"><circle cx="200" cy="200" r="150" stroke="url(#gpg)" stroke-width="2"/><circle cx="200" cy="200" r="110" stroke="rgba(15,26,12,.1)" stroke-dasharray="3 8"/></g>
+      <path d="M60 210h70l20-50 30 100 28-140 26 120 18-30h88" stroke="url(#gpg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="620" stroke-dashoffset="620"><animate attributeName="stroke-dashoffset" values="620;0;0;-620" keyTimes="0;.45;.6;1" dur="3.6s" repeatCount="indefinite"/></path>
+      <text x="200" y="330" text-anchor="middle" fill="#0f1a0c" font-family="Unbounded" font-size="22">max 6 women</text></svg></div>
+  </div></div>
+</section>
 
-  <FAQ items={faqs} tone="light" />
+<!-- ============ WHY ============ -->
 
-  <CtaBand
-    headline="Start where you are. We’ll build from there."
-    primary={{ label: 'Get Started with Proteinworkk', href: enquiryHref('not-sure') }}
-    secondary={{ label: 'Contact Our Team', href: ROUTES.contact.path }}
-  >
-    You do not need to be fit to begin, and you do not need a perfect schedule. You need a clear plan, a coach who pays attention
-    and a routine you can keep. Proteinworkk helps you build all three, one session at a time.
-  </CtaBand>
+<section class="band" aria-labelledby="why-h" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="why-h" class="rv">Why choose <span class="g">Proteinworkk?</span></h2>
+    <div class="why">
+      <div class="big12 rv" id="big12"><div><span class="n" id="n12">0</span><p style="font-family:Unbounded;font-size:17px;margin-top:6px">people per group, maximum</p></div><div><div class="seats" id="seats"><i></i><i></i><i></i><i></i><i></i><i></i></div><p style="color:rgba(255,255,255,.65);font-size:14px;margin-top:12px">Small enough for your coach to see every rep and correct it live.</p></div></div>
+      <div class="whyg" id="whyg"><div class="wy rv"><h3>Certified expertise</h3><p>K11 and internationally certified coaches with 5+ years of experience.</p></div><div class="wy rv"><h3>Guidance that responds</h3><p>Your program changes when your progress, energy or schedule does.</p></div><div class="wy rv"><h3>Small groups</h3><p>Six people at most, so nobody hides at the back.</p></div><div class="wy rv"><h3>Nutrition alongside</h3><p>Training and eating guided together, not in isolation.</p></div><div class="wy rv"><h3>Accountability</h3><p>A coach who checks in, and notices when you don't.</p></div><div class="wy rv"><h3>Planned around real life</h3><p>Sessions in your time zone, built for work and family weeks.</p></div></div>
+    </div>
+    <div class="nut rv">
+      <div><h3 style="font-size:clamp(22px,2.6vw,34px)">What does nutrition support involve?</h3><p class="lead" style="margin-top:14px">Practical, food-first guidance that fits how you already eat: meal planning, protein and portion education, and habits you can keep. We don't sell or promote supplements, testosterone boosters or hormone products as treatments.</p><div class="ctas" style="justify-content:flex-start;margin-top:22px"><a class="pbtn pbtn-g magnetic" href="/contact/?program=nutrition#enquiry">Ask about nutrition · ₹2,999 a month</a></div></div>
+      <div aria-label="What a coaching week covers"><div class="bar">Meal planning<div><i style="--w:92%"></i></div></div><div class="bar">Protein targets<div><i style="--w:84%"></i></div></div><div class="bar">Portion habits<div><i style="--w:76%"></i></div></div><div class="bar">Weekly review<div><i style="--w:88%"></i></div></div><p style="font-size:12.5px;color:var(--mute)">Illustrative emphasis, not measured data.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIVE SESSIONS ============ -->
+
+<section class="ls" id="live" aria-labelledby="ls-h">
+  <div class="wrap"><div class="head rv"><h2 id="ls-h">See what a <span class="g">live session</span> really looks like</h2><p class="lead">Real recordings from our Zoom and video-call sessions. Your coach is on the other side of the screen, watching your form, counting your reps and pushing you through the last set. Tap any video to watch.</p></div></div>
+  <div class="vrow" id="vrow"><button class="vc w" data-src="/media/group-session.mp4" data-t="Group session on Zoom" aria-label="Play: Group session on Zoom"><video muted playsinline loop preload="none" poster="/media/group-session.jpg" data-src="/media/group-session.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Group session on Zoom</strong><small>Two clients, one coach, every rep watched.</small></span><span class="vdur">0:15</span></button><button class="vc v" data-src="/media/training-reel.mp4" data-t="Clients training with us" aria-label="Play: Clients training with us"><video muted playsinline loop preload="none" poster="/media/training-reel.jpg" data-src="/media/training-reel.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Clients training with us</strong><small>Home, gym or office: coached live wherever you train.</small></span><span class="vdur">0:21</span></button><button class="vc w" data-src="/media/dumbbell-press.mp4" data-t="Incline dumbbell press" aria-label="Play: Incline dumbbell press"><video muted playsinline loop preload="none" poster="/media/dumbbell-press.jpg" data-src="/media/dumbbell-press.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Incline dumbbell press</strong><small>Tempo, range and elbow path coached rep by rep.</small></span><span class="vdur">0:16</span></button><button class="vc w" data-src="/media/gym-warmup.mp4" data-t="Gym session on video call" aria-label="Play: Gym session on video call"><video muted playsinline loop preload="none" poster="/media/gym-warmup.jpg" data-src="/media/gym-warmup.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Gym session on video call</strong><small>Warm-up and mobility, coached live in the gym.</small></span><span class="vdur">0:05</span></button><button class="vc w" data-src="/media/home-workout.mp4" data-t="Home workout, coached live" aria-label="Play: Home workout, coached live"><video muted playsinline loop preload="none" poster="/media/home-workout.jpg" data-src="/media/home-workout.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Home workout, coached live</strong><small>Dumbbells in the living room. No gym needed.</small></span><span class="vdur">0:24</span></button></div>
+  <div class="vnav"><button id="vprev" aria-label="Previous video"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button><span class="vdots" id="vdots"></span><button id="vnext" aria-label="Next video"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
+  <dialog class="lb" id="lb" aria-label="Session video"><div class="lb-in"><button class="lb-x" id="lbx" aria-label="Close video"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3l10 10M13 3L3 13"/></svg></button><video id="lbv" controls playsinline></video></div>
+    <div class="lb-cap"><strong id="lbt"></strong><a class="pbtn pbtn-p" href="https://wa.me/919831153184?text=Hi%20Proteinworkk%2C%20I%20watched%20your%20live%20session%20videos%20and%20I%27d%20like%20to%20start" target="_blank" rel="noopener noreferrer">Train like this · Chat on WhatsApp</a></div></dialog>
+</section>
+
+<!-- ============ PRICING ============ -->
+
+<section class="band" id="pricing" aria-labelledby="pr-h" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head rv"><div><h2 id="pr-h">How much does <span class="g">online coaching cost?</span></h2><p class="lead" style="margin-top:12px">Virtual 1:1 training starts at ₹9,999 a month for 12 sessions, and long-term packages bring 16 sessions a month down to ₹8,250 a month. Prices shown in rupees, pounds, dollars and dirhams.</p></div><div class="cur" id="cur2" role="group" aria-label="Show prices in" style="margin-top:4px"><span class="k"></span><button data-c="INR" aria-pressed="true">₹ INR</button><button data-c="GBP" aria-pressed="false">£ GBP</button><button data-c="USD" aria-pressed="false">$ USD</button><button data-c="AED" aria-pressed="false">AED</button></div></div>
+    <div class="tbl pt rv"><table class="pstack"><thead><tr><th>Program</th><th>Sessions</th><th>People</th><th style="text-align:right">Price</th></tr></thead><tbody id="ptBody"><tr><th scope="row">Virtual 1:1 personal training</th><td>16 / month</td><td>1</td><td class="num"><span class="px" data-k="p16">₹11,999 / mo</span></td></tr><tr><th scope="row">Virtual 1:1 personal training</th><td>12 / month</td><td>1</td><td class="num"><span class="px" data-k="p12">₹9,999 / mo</span></td></tr><tr><th scope="row">1:1 quarterly package</th><td>16 / month · 3 months</td><td>1</td><td class="num"><span class="px" data-k="q">₹24,999</span></td></tr><tr><th scope="row">1:1 half-yearly package</th><td>16 / month · 6 months</td><td>1</td><td class="num"><span class="px" data-k="hy">₹54,999</span></td></tr><tr><th scope="row">1:1 yearly package</th><td>16 / month · 12 months</td><td>1</td><td class="num"><span class="px" data-k="y">₹99,000</span></td></tr><tr><th scope="row">Virtual dual training (2:1)</th><td>Live, shared</td><td>2</td><td class="num">On request</td></tr><tr><th scope="row">Girl Power women's group</th><td>Live group</td><td>Up to 6</td><td class="num">On request</td></tr><tr><th scope="row">Men's online group</th><td>Live group</td><td>Up to 6</td><td class="num">On request</td></tr><tr><th scope="row">Nutrition support</th><td>Monthly guidance</td><td>1</td><td class="num"><span class="px" data-k="nu">₹2,999 / mo</span></td></tr></tbody></table></div>
+  </div>
+</section>
+
+<!-- ============ CHECKLIST + GUIDES ============ -->
+
+<section class="band" aria-labelledby="ck-h">
+  <div class="wrap">
+    <h2 id="ck-h" class="rv">How do you choose an <span class="g">online personal trainer?</span></h2>
+    <p class="lead rv" style="margin-top:14px">Use this seven-point checklist on any coach, including us.</p>
+    <div class="chk" id="chk"><div class="ck rv"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3.5 8.5l3 3L12.5 5"/></svg></b><div><h3>Clear pricing</h3><p>You know the monthly cost before the first call.</p></div></div><div class="ck rv"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3.5 8.5l3 3L12.5 5"/></svg></b><div><h3>Visible progression</h3><p>There's a plan for how training gets harder over time.</p></div></div><div class="ck rv"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3.5 8.5l3 3L12.5 5"/></svg></b><div><h3>Honest limits</h3><p>They say what they can't help with, such as medical treatment.</p></div></div><div class="ck rv"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3.5 8.5l3 3L12.5 5"/></svg></b><div><h3>Real group size</h3><p>Group sessions have a stated cap, not 'unlimited'.</p></div></div><div class="ck rv"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3.5 8.5l3 3L12.5 5"/></svg></b><div><h3>Verifiable credentials</h3><p>Qualifications you can check, like K11, not follower counts.</p></div></div><div class="ck rv"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3.5 8.5l3 3L12.5 5"/></svg></b><div><h3>Realistic claims</h3><p>No promised kilos in promised weeks.</p></div></div><div class="ck rv"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3.5 8.5l3 3L12.5 5"/></svg></b><div><h3>Nutrition included</h3><p>Training and food are coached together.</p></div></div></div>
+    <div class="head rv" style="margin-top:clamp(56px,7vw,96px)"><h2 id="gd-h">Evidence-based fitness and nutrition guides</h2><a class="pbtn pbtn-g" href="/blog/">View all guides</a></div>
+    <div class="gd" id="gd"><a class="gc rv" href="/blog/how-much-protein-per-day/"><div class="art"><img src="/images/blog/how-much-protein-per-day.jpg" alt="" loading="lazy" width="800" height="450"></div><div class="b"><small>Nutrition · 13 min read</small><h3>How much protein do you need per day? 2026 guide</h3><span class="rd">Read the guide →</span></div></a><a class="gc rv" href="/blog/womens-strength-training-guide/"><div class="art"><img src="/images/blog/womens-strength-training-guide.jpg" alt="" loading="lazy" width="800" height="450"></div><div class="b"><small>Women's training · 16 min read</small><h3>Women's strength training guide: myths and building resilient strength</h3><span class="rd">Read the guide →</span></div></a><a class="gc rv" href="/blog/best-weight-loss-programs/"><div class="art"><img src="/images/blog/best-weight-loss-programs.jpg" alt="" loading="lazy" width="800" height="450"></div><div class="b"><small>Weight loss · 14 min read</small><h3>Best weight loss programs: how to find a plan that works</h3><span class="rd">Read the guide →</span></div></a></div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+
+<section class="band" id="faq" aria-labelledby="faq-h" style="padding-top:0">
+  <div class="wrap pfaq">
+    <div class="faq-l rv"><h2 id="faq-h">Frequently asked <span class="g">questions</span></h2><p class="lead" style="margin-top:14px">Can't see your question? Message us on WhatsApp or <a class="more-link" href="/contact/?program=not-sure#enquiry">send an enquiry</a> and a coach will reply.</p></div>
+    <div id="faqList"><details class="rv" open><summary>What is online personal training?<i aria-hidden="true"></i></summary><p>Live coaching over Zoom. Your certified trainer plans each workout, coaches your form in real time and adjusts your program every week.</p></details><details class="rv"><summary>How much does online personal training cost at Proteinworkk?<i aria-hidden="true"></i></summary><p>Virtual 1:1 training is ₹11,999 a month for 16 sessions or ₹9,999 a month for 12 sessions. Packages of 16 sessions a month cost ₹24,999 quarterly, ₹54,999 half-yearly and ₹99,000 yearly. Dual 2:1, Girl Power and Men's group pricing is shared on request.</p></details><details class="rv"><summary>Who are the coaches?<i aria-hidden="true"></i></summary><p>K11 and internationally certified coaches, each with 5+ years of experience. Over five years we've trained 50+ clients, with 30+ documented results.</p></details><details class="rv"><summary>Can lifestyle changes reverse fatty liver?<i aria-hidden="true"></i></summary><p>Often, yes, especially early on. Losing around 5% of body weight lowers liver fat, and 7–10% can reduce inflammation. Weight training, better eating and steady fat loss are the core of the approach.</p></details><details class="rv"><summary>Which hormones change with weight training and a good diet?<i aria-hidden="true"></i></summary><p>The most reliable change is better insulin sensitivity. Consistent training, nutrition and sleep also help normalise cortisol rhythm, hunger hormones (leptin and ghrelin) and adiponectin. Testosterone, growth hormone and, in women with PCOS, androgen levels can improve more modestly. Over-training or crash dieting can push hormones the wrong way.</p></details><details class="rv"><summary>Can you help with blood sugar, thyroid or PCOS?<i aria-hidden="true"></i></summary><p>Yes, on the lifestyle side. Coaches adapt training and nutrition around diagnosed conditions, alongside your doctor's care. We don't replace medical treatment.</p></details><details class="rv"><summary>Should I choose 1:1, dual or group training?<i aria-hidden="true"></i></summary><p>Choose 1:1 for a fully personal plan or specific health needs. Choose dual 2:1 to train with a partner or friend and chase the same goal together. Choose a group for the energy of training with others.</p></details><details class="rv"><summary>Can I switch from 1:1 to dual training?<i aria-hidden="true"></i></summary><p>Yes. Dual 2:1 training puts two people with one coach on the same Zoom call. Bring a partner, friend or family member, or switch from 1:1 to dual whenever you like.</p></details><details class="rv"><summary>How many people are in each group?<i aria-hidden="true"></i></summary><p>Girl Power and Men's Online Training are capped at 6 people per group, all on the same Zoom call, so your coach can see and correct everyone.</p></details><details class="rv"><summary>Can complete beginners join?<i aria-hidden="true"></i></summary><p>Yes. Every plan starts at your current level, and Girl Power is designed to be beginner-friendly.</p></details><details class="rv"><summary>Can I join from the UK, Australia, Canada or elsewhere?<i aria-hidden="true"></i></summary><p>Yes. All coaching is live online, scheduled in your local time zone. We're based in Bengaluru but don't offer in-person training.</p></details><details class="rv"><summary>Do I need equipment?<i aria-hidden="true"></i></summary><p>No. Plans can use bodyweight, a pair of dumbbells or a full gym.</p></details><details class="rv"><summary>How do I get started?<i aria-hidden="true"></i></summary><p>Message us on WhatsApp or send an enquiry through the contact page. We'll suggest a program and schedule your first session.</p></details></div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+
+<section class="band" aria-labelledby="fin-h" style="padding-top:0">
+  <div class="wrap"><div class="fin rv">
+    <h2 id="fin-h">Start where you are. <span>We'll build from there.</span></h2>
+    <p class="lead">Tell us your goal, schedule and health history. We'll recommend a program, and you can start training this week.</p>
+    <div class="ctas"><a class="pbtn pbtn-p magnetic" href="https://wa.me/919831153184?text=Hi%20Proteinworkk%2C%20I%27m%20ready%20to%20get%20started" target="_blank" rel="noopener noreferrer"><span class="dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span>Chat with a coach</a><a class="pbtn pbtn-g magnetic" href="/contact/?program=not-sure#enquiry">Send an enquiry</a></div>
+  </div></div>
+</section>
+
+</div>
+<script is:inline>
+
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const WA='https://wa.me/919831153184?text=';
+
+document.querySelectorAll('.pstack').forEach(t=>{const hd=[...t.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>{if(c.tagName==='TD')c.dataset.l=hd[i]}))});
+// ---- hero split + counters
+let k=0;
+const wrapW=n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(' ');return}const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.textContent=t;s.style.transitionDelay=(.35+k++*.08)+'s';w.append(s);f.append(w)});n.replaceWith(f)}else[...n.childNodes].forEach(wrapW)};
+$$('[data-split]').forEach(h=>[...h.childNodes].forEach(wrapW));
+requestAnimationFrame(()=>requestAnimationFrame(()=>$('.phero').classList.add('go')));
+setTimeout(()=>$$('[data-count]').forEach(el=>{const to=+el.dataset.count,suf=el.dataset.suf||'';let t0=null;const st=t=>{t0??=t;const p=Math.min((t-t0)/1600,1);el.textContent=Math.round(to*(1-(1-p)**3))+suf;if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)}),1700);
+
+// ---- health explorer
+const seg=$('#seg'),segK=seg.querySelector('.k'),segB=[...seg.querySelectorAll('button')];
+const moveK=b=>{segK.style.width=b.offsetWidth+'px';segK.style.transform=`translateX(${b.offsetLeft-5}px)`};
+const groups={a:$('#ga'),b:$('#gb')};
+const drIco=$('#drIco'),drTag=$('#drTag'),drH=$('#drH'),drP=$('#drP'),drHow=$('#drHow'),drCta=$('#drCta'),drB=$('#drB');
+const pick=(t,scroll)=>{const g=t.parentElement;g.querySelectorAll('.tile').forEach(x=>x.setAttribute('aria-selected',x===t));
+ const m=t.querySelector('.more'),name=t.querySelector('h3').textContent;
+ drIco.innerHTML=t.querySelector('.ti').innerHTML;drTag.textContent=m.dataset.tag;drH.textContent=name;drP.textContent=m.querySelector('p').textContent;
+ drHow.innerHTML=m.dataset.s.split('|').map((s,i)=>`<div><b>${i+1}</b>${s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</div>`).join('');
+ drCta.href=WA+encodeURIComponent(`Hi Proteinworkk, I'd like help with ${name.toLowerCase()}. Can a coach guide me?`);
+ drB.classList.remove('swap');void drB.offsetWidth;drB.classList.add('swap');
+ if(scroll&&matchMedia('(max-width:1000px)').matches)$('.drawer').scrollIntoView({behavior:'smooth',block:'nearest'})};
+$$('.tile').forEach(t=>t.addEventListener('click',()=>pick(t,true)));
+segB.forEach(b=>b.addEventListener('click',()=>{segB.forEach(x=>x.setAttribute('aria-selected',x===b));moveK(b);for(const g in groups)groups[g].hidden=g!==b.dataset.g;const g=groups[b.dataset.g];pick(g.querySelector('.tile[aria-selected=true]')||g.querySelector('.tile'))}));
+moveK(segB[0]);addEventListener('resize',()=>moveK(segB.find(b=>b.getAttribute('aria-selected')==='true')));
+pick($('#ga .tile'));
+
+// ---- consistency slider
+const rng=$('#wkR'),wkN=$('#wkN'),ring=$('#ringFg'),mts=$$('.mt');
+const setW=w=>{w=+w;rng.value=w;rng.style.setProperty('--p',(w/12*100)+'%');wkN.textContent=Math.round(w);ring.style.strokeDashoffset=264*(1-w/12);
+ mts.forEach(m=>{const f=+m.dataset.f,t=+m.dataset.t;m.querySelector('.tr i').style.width=(5+95*f*(1-Math.exp(-w/t)))+'%'})};
+rng.addEventListener('input',()=>{stop();setW(rng.value)});
+let anim=null;const stop=()=>{if(anim)cancelAnimationFrame(anim);anim=null};
+const play=()=>{stop();let t0=null;const from=+rng.value>=11.9?0:+rng.value;const step=t=>{t0??=t;const p=Math.min((t-t0)/4200,1);setW(from+(12-from)*p);if(p<1)anim=requestAnimationFrame(step);else anim=null};anim=requestAnimationFrame(step)};
+$('#play').addEventListener('click',play);
+mts.forEach(m=>m.addEventListener('click',()=>{const d=m.nextElementSibling,o=m.getAttribute('aria-expanded')==='true';mts.forEach(x=>{x.setAttribute('aria-expanded','false');x.nextElementSibling.hidden=true});if(!o){m.setAttribute('aria-expanded','true');d.hidden=false}}));
+setW(0);
+const cio=new IntersectionObserver(es=>{if(es[0].isIntersecting){cio.disconnect();if(reduce)setW(12);else setTimeout(play,400)}},{threshold:.35});cio.observe($('#meters'));
+
+
+
+
+
+
+
+
+
+// ---- currency + packages
+const P={p16:{INR:'₹11,999',GBP:'£95',USD:'$129',AED:'AED 469'},p12:{INR:'₹9,999',GBP:'£79',USD:'$105',AED:'AED 389'},q:{INR:'₹24,999',GBP:'£199',USD:'$265',AED:'AED 975'},hy:{INR:'₹54,999',GBP:'£429',USD:'$579',AED:'AED 2,139'},y:{INR:'₹99,000',GBP:'£779',USD:'$1,049',AED:'AED 3,849'},nu:{INR:'₹2,999',GBP:'£29',USD:'$36',AED:'AED 129'}};
+const NUM={INR:[11999,24999,54999,99000],GBP:[95,199,429,779],USD:[129,265,579,1049],AED:[469,975,2139,3849]};
+const SYM={INR:'₹',GBP:'£',USD:'$',AED:'AED '};
+const fmt=(c,v)=>SYM[c]+Math.round(v).toLocaleString(c==='INR'?'en-IN':'en-US');
+const T={m:[0,1,'Monthly','/ month'],q:[1,3,'Quarterly','/ 3 months'],h:[2,6,'Half-yearly','/ 6 months'],y:[3,12,'Yearly','/ 12 months']};
+let CUR='INR',TERM='y';
+const sufx=el=>{const t=el.textContent,i=t.indexOf(' / ');return i>-1?t.slice(i):''};
+const drawPk=()=>{const [i,mo,name,per]=T[TERM],n=NUM[CUR],price=n[i],pm=price/mo,base=n[0];
+ $('#pkPrice').textContent=fmt(CUR,price);$('#pkPer').textContent=per;$('#pkMo').textContent=fmt(CUR,pm);$('#pkSes').textContent=16*mo;
+ $('#pkSave').textContent=TERM==='m'?'—':Math.max(0,Math.round((1-pm/base)*100))+'%';
+ $('#pkCta').href=WA+encodeURIComponent(`Hi Proteinworkk, I'm interested in the ${name.toLowerCase()} 1:1 package (16 sessions a month)`);
+ const o=$('#pkOut');o.classList.remove('flip');void o.offsetWidth;o.classList.add('flip')};
+$$('#terms button').forEach(b=>b.addEventListener('click',()=>{TERM=b.dataset.t;$$('#terms button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawPk()}));
+const curs=[$('#cur'),$('#cur2')];
+const moveCK=g=>{const b=g.querySelector('[aria-pressed=true]'),k=g.querySelector('.k');k.style.width=b.offsetWidth+'px';k.style.transform=`translateX(${b.offsetLeft}px)`};
+const setCur=c=>{CUR=c;curs.forEach(g=>{g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c));moveCK(g)});
+ $$('.px').forEach(el=>{const s=sufx(el);el.textContent=P[el.dataset.k][c]+s;el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip')});drawPk();try{localStorage.setItem('pw-cur2',c)}catch(_){}};
+curs.forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCur(b.dataset.c)}));
+addEventListener('resize',()=>curs.forEach(moveCK));
+let saved=null;try{saved=localStorage.getItem('pw-cur2')}catch(_){}
+const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
+const guess=saved||(/London|Europe\/(Belfast|Jersey|Guernsey|Isle_of_Man)/.test(tz)?'GBP':/Dubai|Muscat/.test(tz)?'AED':/Kolkata|Calcutta/.test(tz)?'INR':/^(America|Australia|Pacific)/.test(tz)?'USD':'INR');
+setCur(P.p16[guess]?guess:'INR');
+
+
+// ---- live sessions carousel
+{const row=$('#vrow'),vcs=$$('.vc'),dots=$('#vdots');dots.innerHTML=vcs.map(()=>'<i></i>').join('');const di=[...dots.children];
+const cur=()=>{let b=0,bd=1e9;vcs.forEach((v,i)=>{const d=Math.abs(v.offsetLeft-row.scrollLeft-row.offsetLeft-parseFloat(getComputedStyle(row).scrollPaddingLeft||0));if(d<bd){bd=d;b=i}});return b};
+const upd=()=>{const c=cur();di.forEach((d,i)=>d.classList.toggle('on',i===c))};
+row.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});upd();
+const go=s=>{const i=Math.max(0,Math.min(vcs.length-1,cur()+s));row.scrollTo({left:vcs[i].offsetLeft-row.offsetLeft-parseFloat(getComputedStyle(row).scrollPaddingLeft||0),behavior:'smooth'})};
+$('#vprev').addEventListener('click',()=>go(-1));$('#vnext').addEventListener('click',()=>go(1));
+row.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');if(e.isIntersecting&&e.intersectionRatio>.6&&!reduce){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:[0,.6]});
+vcs.forEach(c=>vio.observe(c));
+const lb=$('#lb'),lbv=$('#lbv');
+vcs.forEach(c=>c.addEventListener('click',()=>{lbv.src=c.dataset.src;$('#lbt').textContent=c.dataset.t;lb.classList.toggle('vert',c.classList.contains('v'));lbv.muted=false;try{lb.showModal()}catch(_){lb.setAttribute('open','')}lbv.play().catch(()=>{lbv.muted=true;lbv.play().catch(()=>{})})}));
+const close=()=>{lbv.pause();lbv.removeAttribute('src');lbv.load();lb.close?lb.close():lb.removeAttribute('open')};
+$('#lbx').addEventListener('click',close);lb.addEventListener('click',e=>{if(e.target===lb)close()});lb.addEventListener('cancel',()=>{lbv.pause()});}
+
+// ---- reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.06+'s';io.observe(el)});
+
+const io12=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io12.disconnect();const n=$('#n12'),seats=$$('#seats i');let t0=null;const tk=t=>{t0??=t;const p=Math.min((t-t0)/1400,1),v=Math.round(6*(1-(1-p)**3));n.textContent=v;seats.forEach((s,i)=>s.classList.toggle('f',i<v));if(p<1)requestAnimationFrame(tk)};requestAnimationFrame(tk)},{threshold:.4});
+io12.observe($('#big12'));
+
+const stEls=$$('.st'),bar=$('#trackBar'),stWrap=$('#steps');
+const onScroll=()=>{const r=stWrap.getBoundingClientRect(),vh=innerHeight,p=Math.max(0,Math.min(1,(vh*.75-r.top)/(r.height+vh*.2)));bar.style.setProperty('--p',p);stEls.forEach((s,i)=>s.classList.toggle('on',p>=i/stEls.length+.02))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+ $$('.tilt').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(1000px) rotateY(${x*5}deg) rotateX(${-y*5}deg)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
+ $$('.magnetic').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.15}px,${(e.clientY-r.top-r.height/2)*.25}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+}
+
+
+// ---- hero GPU field (light)
+const cv=$('#field');const gl=cv.getContext('webgl',{antialias:false,alpha:false});
+if(gl){
+ const vs=`attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+ const fs=`precision highp float;uniform vec2 R;uniform float T;uniform vec2 M;uniform float B;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+ float fb(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<5;i++){v+=a*n(p);p=m*p;a*=.5;}return v;}
+ void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;vec2 mo=(M-.5*R)/R.y;float t=T*.06;
+  float d=length(uv-mo);uv+=(uv-mo)*.12*exp(-d*4.);
+  vec2 q=vec2(fb(uv*1.4+t),fb(uv*1.4-t+3.1));float f=fb(uv*1.2+q*1.8+vec2(t*.6,-t*.4));
+  float l=abs(fract(f*14.)-.5);float line=smoothstep(.06,0.,l)*.85+smoothstep(.2,0.,l)*.12;
+  vec3 g1=vec3(.18,.48,.07),g2=vec3(.06,.72,.54);vec3 c=mix(g2,g1,smoothstep(.35,.7,f));
+  float glow=exp(-d*2.4);float vig=smoothstep(1.3,.2,length(uv*vec2(.75,1.)));
+  vec3 col=vec3(1.);col=mix(col,vec3(.93,1.,.82),glow*.35*B);col=mix(col,c,line*(.32+glow*.3)*vig*B);
+  gl_FragColor=vec4(col,1.);}`;
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ const uR=gl.getUniformLocation(pr,'R'),uT=gl.getUniformLocation(pr,'T'),uM=gl.getUniformLocation(pr,'M'),uB=gl.getUniformLocation(pr,'B');
+ const dpr=Math.min(devicePixelRatio||1,1.5);let mx=0,my=0,tx=null,ty=null,vis=true,start=performance.now();
+ const size=()=>{cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr;gl.viewport(0,0,cv.width,cv.height);if(!mx){mx=cv.width/2;my=cv.height*.5}};
+ new ResizeObserver(size).observe(cv);size();
+ addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();tx=(e.clientX-r.left)*dpr;ty=(r.height-(e.clientY-r.top))*dpr},{passive:true});
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(cv);
+ const loop=now=>{if(vis){const t=(now-start)/1000;const ax=cv.width/2+Math.cos(t*.35)*cv.width*.22,ay=cv.height*.5+Math.sin(t*.5)*cv.height*.18;mx+=((tx??ax)-mx)*.05;my+=((ty??ay)-my)*.05;gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,reduce?20:t+20);gl.uniform2f(uM,mx,my);gl.uniform1f(uB,Math.min(1,t/1.6));gl.drawArrays(gl.TRIANGLES,0,3)}if(!reduce)requestAnimationFrame(loop)};
+ requestAnimationFrame(loop);
+}
+}
+
+</script>
 </BaseLayout>

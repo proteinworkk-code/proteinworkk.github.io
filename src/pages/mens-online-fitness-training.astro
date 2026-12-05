@@ -10,7 +10,7 @@ import CtaBand from '../components/CtaBand.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import Button from '../components/Button.astro';
 import { ROUTES, crumbsFor } from '../config/routes';
-import { programs, PRICES, GROUP_CAP, enquiryHref } from '../data/programs';
+import { programs, PRICES, GROUP_CAP, SMALL_GROUP_CAP, enquiryHref } from '../data/programs';
 import { breadcrumbs, faqPage, service, type FaqItem } from '../lib/schema';
 
 const p = programs.mens;
@@ -33,11 +33,11 @@ const faqs: FaqItem[] = [
     q: 'Do I need a gym?',
     a: 'No. Training is delivered online, so you can train at home or anywhere suitable. Tell us what equipment you have when you get in touch.',
   },
-  { q: 'How many men are in each group?', a: `A maximum of ${GROUP_CAP}.` },
+  { q: 'How many men are in each group?', a: `A maximum of ${SMALL_GROUP_CAP}.` },
   {
     q: 'How much does it cost?',
     a: priced
-      ? `${p.priceLabel}, with a maximum of ${GROUP_CAP} men per group.`
+      ? `${p.priceLabel}, with a maximum of ${SMALL_GROUP_CAP} men per group.`
       : 'Pricing for the men’s program is being finalised. Send an enquiry and the team will share current pricing and what is included.',
   },
   {
@@ -50,7 +50,7 @@ const schema = [
   service({
     program: p,
     serviceType: 'Men’s online group fitness training',
-    description: `Men’s online group training from Proteinworkk, focused on strength, muscle development, endurance and conditioning, in groups of up to ${GROUP_CAP} men.`,
+    description: `Men’s online group training from Proteinworkk, focused on strength, muscle development, endurance and conditioning, in groups of up to ${SMALL_GROUP_CAP} men.`,
   }),
   breadcrumbs(crumbsFor(ROUTES.mens)),
   faqPage(faqs),
@@ -63,15 +63,15 @@ const schema = [
     crumbs={crumbsFor(ROUTES.mens)}
     primary={{ label: 'Start Men’s Training', href: enquiryHref('mens') }}
     secondary={{ label: 'Compare Programs', href: `${ROUTES.home.path}#programs` }}
-    trust={['Strength and muscle focus', `Max ${GROUP_CAP} members`, ...(priced ? [p.priceLabel] : [])]}
+    trust={['Strength and muscle focus', `Max ${SMALL_GROUP_CAP} members`, ...(priced ? [p.priceLabel] : [])]}
   >
-    Structured online group training built on progression, not ego. Train in a small group of up to {GROUP_CAP} with a trainer who
+    Structured online group training built on progression, not ego. Train in a small group of up to {SMALL_GROUP_CAP} with a trainer who
     tracks what matters.
   </PageHero>
 
   <QuickAnswer>
     <strong>Men’s Online Group Training at Proteinworkk</strong> is a structured group program focused on strength, muscle
-    development, endurance and conditioning. Groups have a maximum of {GROUP_CAP} members, a trainer guides the program, and
+    development, endurance and conditioning. Groups have a maximum of {SMALL_GROUP_CAP} members, a trainer guides the program, and
     nutrition guidance supports your goals.{priced ? ` It costs ${p.priceLabel}.` : ' Ask the team for current pricing.'}
   </QuickAnswer>
 
@@ -146,7 +146,7 @@ const schema = [
       <div>
         <h2 id="group-title">What is the group experience like?</h2>
         <p>
-          In a group of up to {GROUP_CAP} men, you train alongside others with similar goals. The trainer leads the program, and
+          In a group of up to {SMALL_GROUP_CAP} men, you train alongside others with similar goals. The trainer leads the program, and
           the group adds accountability and a little healthy competition. Group training is not one-to-one coaching. For individual
           planning, see <a href={programs['one-to-one'].href}>Online One-to-One Personal Training</a>.
         </p>
@@ -161,8 +161,8 @@ const schema = [
         <h2 id="cost-title">How much does the men’s program cost?</h2>
         <p>
           {priced
-            ? `Men’s Online Group Training costs ${p.priceLabel}, with a maximum of ${GROUP_CAP} men per group.`
-            : `Men’s program pricing is being finalised. Send an enquiry and the team will share current pricing and what is included. Each group has a maximum of ${GROUP_CAP} men.`}
+            ? `Men’s Online Group Training costs ${p.priceLabel}, with a maximum of ${SMALL_GROUP_CAP} men per group.`
+            : `Men’s program pricing is being finalised. Send an enquiry and the team will share current pricing and what is included. Each group has a maximum of ${SMALL_GROUP_CAP} men.`}
         </p>
         <p>Session counts, session length, frequency and other plan details are confirmed when you enquire.</p>
         <Button href={enquiryHref('mens')} variant="primary" location="pricing">{priced ? 'Start Men’s Training' : 'Ask About Men’s Program Pricing'}</Button>

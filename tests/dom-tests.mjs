@@ -120,9 +120,10 @@ console.log('9. Mobile menu');
 
 console.log('10. Analytics click events are privacy-safe');
 { const { w, doc, tracked } = load('index.html', { url: 'https://proteinworkk.com/', fetchImpl: async () => ({ ok: true }) });
-  doc.querySelector('.hero a.btn--primary').click();
+  doc.querySelector('.phero a[data-cta="primary"]').click();
+  doc.querySelector('a[href^="/contact/?program="]').click();
   doc.querySelector('.site-footer a[href^="mailto:"]').click();
-  const names = tracked.map((t) => t[1]); ok(names.includes('cta_click') && names.includes('email_click') && names.includes('program_enquiry_click'), 'cta/email/program events: ' + names.join(','));
+  const names = tracked.map((t) => t[1]); ok(names.includes('cta_click') && names.includes('whatsapp_click') && names.includes('email_click') && names.includes('program_enquiry_click'), 'cta/whatsapp/email/program events: ' + names.join(','));
   ok(!JSON.stringify(tracked).includes('@'), 'no email address in events'); }
 
 console.log('11. WhatsApp floating button integration and analytics');

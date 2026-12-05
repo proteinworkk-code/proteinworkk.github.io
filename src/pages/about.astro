@@ -8,7 +8,7 @@ import CtaBand from '../components/CtaBand.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import { ROUTES, crumbsFor } from '../config/routes';
 import { BRAND } from '../config/site';
-import { programs, programList, PRICES, GROUP_CAP, enquiryHref } from '../data/programs';
+import { programs, programList, PRICES, GROUP_CAP, SMALL_GROUP_CAP, enquiryHref } from '../data/programs';
 import { aboutPage, breadcrumbs } from '../lib/schema';
 
 const g = programs['girl-power'];
@@ -47,7 +47,7 @@ const schema = [aboutPage(ROUTES.about.path, ROUTES.about.description), breadcru
         ['How training is delivered', BRAND.delivery],
         ['Personal training pricing', programs['one-to-one'].priceLabel],
         ['Group pricing', `${PRICES.group.label}, maximum ${GROUP_CAP} members per group.`],
-        ['Girl Power and men’s program', g.priceConfirmed && m.priceConfirmed ? `${g.priceLabel}, maximum ${GROUP_CAP} members per group.` : `Pricing on enquiry, maximum ${GROUP_CAP} members per group.`],
+        ['Girl Power and men’s program', g.priceConfirmed && m.priceConfirmed ? `${g.priceLabel}, maximum ${SMALL_GROUP_CAP} members per group.` : `Pricing on enquiry, maximum ${SMALL_GROUP_CAP} members per group.`],
         ['Who it is for', 'Beginners, working professionals, women seeking a women-only space, and men seeking strength and muscle training.'],
         ['What it is not', 'Proteinworkk is not a medical provider and does not diagnose, treat or cure any condition.'],
         ['Contact', { text: BRAND.email, href: `mailto:${BRAND.email}` }],

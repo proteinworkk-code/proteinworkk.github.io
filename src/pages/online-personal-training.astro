@@ -18,7 +18,7 @@ const p = programs['one-to-one'];
 const faqs: FaqItem[] = [
   {
     q: 'What does Proteinworkk’s Virtual 1:1 personal training include?',
-    a: `Virtual 1:1 personal training costs ${PRICES.oneToOneMonth.label}. It includes 3 live sessions per week, a personalised exercise plan, weekly progress review, nutrition guidance, and trainer accountability.`,
+    a: `Virtual 1:1 personal training costs ${PRICES.oneToOneMonth.label}. It includes 12 or 16 live sessions a month, a personalised exercise plan, weekly progress review, nutrition guidance, and trainer accountability.`,
   },
   {
     q: 'What is Virtual Dual Personal Training (2:1)?',
@@ -62,7 +62,7 @@ const schema = [
     program: p,
     serviceType: 'Online personal training',
     description:
-      'Virtual 1:1 and dual personal training delivered online by Proteinworkk, with 3 live sessions per week, custom exercise plan, nutrition guidance, and trainer accountability.',
+      'Virtual 1:1 and dual personal training delivered online by Proteinworkk, with 12 or 16 live sessions a month, custom exercise plan, nutrition guidance, and trainer accountability.',
   }),
   breadcrumbs(crumbsFor(ROUTES.oneToOne)),
   faqPage(faqs),
@@ -81,7 +81,7 @@ const schema = [
   </PageHero>
 
   <QuickAnswer>
-    <strong>Online personal training at Proteinworkk</strong> is private, live coaching delivered online. Virtual 1:1 personal training costs {PRICES.oneToOneMonth.label} and includes 3 live sessions per week, a personalised exercise plan, weekly progress review, nutrition guidance and trainer accountability. We also offer <strong>Virtual Dual Personal Training (2:1)</strong> at {PRICES.dualTraining.label} for 12 sessions where one trainer coaches exactly two clients together live.
+    <strong>Online personal training at Proteinworkk</strong> is private, live coaching delivered online. Virtual 1:1 personal training costs {PRICES.oneToOneMonth.label} and includes 12 or 16 live sessions a month, a personalised exercise plan, weekly progress review, nutrition guidance and trainer accountability. We also offer <strong>Virtual Dual Personal Training (2:1)</strong> at {PRICES.dualTraining.label} for 12 sessions where one trainer coaches exactly two clients together live.
   </QuickAnswer>
 
   <Section id="what-is" labelledby="what-title">
@@ -214,7 +214,7 @@ const schema = [
       caption="Online personal training pricing options"
       headers={['Option', 'Price', 'Inclusions & Format']}
       rows={[
-        ['Virtual 1:1 personal training', PRICES.oneToOneMonth.label, '3 live sessions per week, personalised exercise plan, weekly progress review, nutrition guidance, trainer accountability'],
+        ['Virtual 1:1 personal training', PRICES.oneToOneMonth.label, '12 or 16 live sessions a month, personalised exercise plan, weekly progress review, nutrition guidance, trainer accountability'],
         ['Virtual Dual Personal Training (2:1)', PRICES.dualTraining.label, '12 sessions — one trainer coaching exactly two clients together in the same live session'],
       ]}
     />
