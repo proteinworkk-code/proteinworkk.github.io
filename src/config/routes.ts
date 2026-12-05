@@ -46,7 +46,7 @@ export const ROUTES = {
     path: '/online-personal-training/',
     name: 'Online Personal Training',
     nav: 'One-to-One Training',
-    title: 'Online Personal Training in India | Proteinworkk',
+    title: 'Live Online Personal Training, Worldwide | Proteinworkk',
     description: `Virtual 1:1 online personal training: 3 live sessions/week, custom plan and accountability for ${PRICES.oneToOneMonth.label}. Virtual dual training available.`,
     indexable: true,
   },
