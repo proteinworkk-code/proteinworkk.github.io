@@ -36,6 +36,7 @@ export const ROUTES = {
   },
   about: {
     path: '/about/',
+    lastModified: '2026-12-05',
     name: 'About Proteinworkk',
     nav: 'About',
     title: 'About Proteinworkk | Online Fitness Coaching from Bengaluru',
@@ -45,6 +46,7 @@ export const ROUTES = {
   },
   oneToOne: {
     path: '/online-personal-training/',
+    lastModified: '2026-12-05',
     name: 'Online Personal Training',
     nav: 'One-to-One Training',
     title: 'Live Online Personal Training, Worldwide | Proteinworkk',
@@ -61,6 +63,7 @@ export const ROUTES = {
   },
   girlPower: {
     path: '/girl-power-womens-online-fitness/',
+    lastModified: '2026-12-05',
     name: 'Girl Power Women’s Online Group Training',
     nav: 'Girl Power',
     title: 'Women’s Online Fitness Classes | Girl Power | Proteinworkk',
@@ -71,6 +74,7 @@ export const ROUTES = {
   },
   mens: {
     path: '/mens-online-fitness-training/',
+    lastModified: '2026-12-05',
     name: 'Men’s Online Group Training',
     nav: 'Men’s Training',
     title: 'Online Fitness Training for Men | Proteinworkk',
@@ -81,6 +85,7 @@ export const ROUTES = {
   },
   contact: {
     path: '/contact/',
+    lastModified: '2026-12-05',
     name: 'Contact',
     nav: 'Contact',
     title: 'Contact Proteinworkk | Online Fitness Consultation',
@@ -118,6 +123,7 @@ export const ROUTES = {
   },
   blogWorthIt: {
     path: '/blog/is-online-personal-training-worth-it/',
+    lastModified: '2026-12-05',
     name: 'Is Online Personal Training Worth It?',
     title: 'Is Online Personal Training Worth It? Cost, Benefits & Results',
     description:
@@ -126,6 +132,7 @@ export const ROUTES = {
   },
   blogWeightLoss: {
     path: '/blog/best-weight-loss-programs/',
+    lastModified: '2026-12-05',
     name: 'Best Weight Loss Programs',
     title: 'Best Weight Loss Programs: Find a Plan That Works | Proteinworkk',
     description:
