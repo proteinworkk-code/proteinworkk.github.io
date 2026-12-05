@@ -11,20 +11,20 @@ import RelatedLinks from '../components/RelatedLinks.astro';
 import Button from '../components/Button.astro';
 import { ROUTES, crumbsFor } from '../config/routes';
 import { BRAND } from '../config/site';
-import { programs, PRICES, GROUP_CAP, enquiryHref } from '../data/programs';
+import { programs, PRICES, GROUP_CAP, SMALL_GROUP_CAP, enquiryHref } from '../data/programs';
 import { breadcrumbs, faqPage, service, type FaqItem } from '../lib/schema';
 
 const p = programs['girl-power'];
 const priced = p.priceConfirmed;
 
 const priceFaq = priced
-  ? `${p.priceLabel}, with a maximum of ${GROUP_CAP} women per group.`
+  ? `${p.priceLabel}, with a maximum of ${SMALL_GROUP_CAP} women per group.`
   : `Girl Power pricing is being finalised. Send an enquiry or email ${BRAND.email} and the team will share current pricing and what is included.`;
 
 const faqs: FaqItem[] = [
   {
     q: 'Is Girl Power only for women?',
-    a: `Yes. Girl Power is a women-only online group training program, with a maximum of ${GROUP_CAP} women per group.`,
+    a: `Yes. Girl Power is a women-only online group training program, with a maximum of ${SMALL_GROUP_CAP} women per group.`,
   },
   {
     q: 'I am a complete beginner. Can I join?',
@@ -53,7 +53,7 @@ const schema = [
   service({
     program: p,
     serviceType: 'Women’s online group fitness training',
-    description: `Girl Power is Proteinworkk’s women-only online group training program, with trainer-led workouts in groups of up to ${GROUP_CAP} women.`,
+    description: `Girl Power is Proteinworkk’s women-only online group training program, with trainer-led workouts in groups of up to ${SMALL_GROUP_CAP} women.`,
   }),
   breadcrumbs(crumbsFor(ROUTES.girlPower)),
   faqPage(faqs),
@@ -66,15 +66,15 @@ const schema = [
     crumbs={crumbsFor(ROUTES.girlPower)}
     primary={{ label: 'Join Girl Power', href: enquiryHref('girl-power') }}
     secondary={{ label: 'Ask a Question First', href: enquiryHref('girl-power') }}
-    trust={['Women-only', 'Beginner-friendly', `Max ${GROUP_CAP} members`, ...(priced ? [p.priceLabel] : [])]}
+    trust={['Women-only', 'Beginner-friendly', `Max ${SMALL_GROUP_CAP} members`, ...(priced ? [p.priceLabel] : [])]}
   >
-    A women-only online group training program with trainer-led workouts, small groups of up to {GROUP_CAP} and a community that
+    A women-only online group training program with trainer-led workouts, small groups of up to {SMALL_GROUP_CAP} and a community that
     backs your progress.
   </PageHero>
 
   <QuickAnswer>
     <strong>Girl Power</strong> is Proteinworkk’s women-only online group training program. Women train in small, trainer-led groups
-    of up to {GROUP_CAP}, with progressive strength and conditioning workouts and practical nutrition guidance. Beginners are welcome.
+    of up to {SMALL_GROUP_CAP}, with progressive strength and conditioning workouts and practical nutrition guidance. Beginners are welcome.
     {priced ? ` It costs ${p.priceLabel}.` : ' Ask the team for current pricing.'}
   </QuickAnswer>
 
@@ -219,8 +219,8 @@ const schema = [
         <h2 id="cost-title">How much does Girl Power cost?</h2>
         <p>
           {priced
-            ? `Girl Power costs ${p.priceLabel}, with a maximum of ${GROUP_CAP} women per group.`
-            : `Girl Power pricing is being finalised. Send an enquiry and the team will share current pricing and what is included. Each group has a maximum of ${GROUP_CAP} women.`}
+            ? `Girl Power costs ${p.priceLabel}, with a maximum of ${SMALL_GROUP_CAP} women per group.`
+            : `Girl Power pricing is being finalised. Send an enquiry and the team will share current pricing and what is included. Each group has a maximum of ${SMALL_GROUP_CAP} women.`}
         </p>
         <p>Session counts, session length, frequency and other plan details are confirmed when you enquire.</p>
         <Button href={enquiryHref('girl-power')} variant="primary" location="pricing">{priced ? 'Join Girl Power' : 'Ask About Girl Power Pricing'}</Button>

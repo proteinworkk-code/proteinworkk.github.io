@@ -2,7 +2,10 @@
  * Programs, prices and group size: the single source for every page, card, table and JSON-LD offer.
  *
  * PRICE CONFIRMATION
- * - Confirmed: Virtual 1:1 (₹7,999 / $99 per month), Virtual Dual (₹11,999 / $600 for 12 sessions), online group (₹3,999 / $49 per month), and nutrition support (₹2,999 / $36 per month).
+ * - Confirmed (December 2026): Virtual 1:1 ₹11,999 per month for 16 sessions or ₹9,999 per month for 12 sessions;
+ *   1:1 packages of 16 sessions a month: ₹24,999 quarterly, ₹54,999 half-yearly, ₹99,000 yearly.
+ *   Girl Power and Men's groups are capped at 6 (SMALL_GROUP_CAP).
+ * - Previously confirmed: Virtual Dual (₹11,999 / $600 for 12 sessions), online group (₹3,999 / $49 per month), and nutrition support (₹2,999 / $36 per month).
  * - Provisional (NOT shown publicly, NOT in JSON-LD): Girl Power and Men's, ₹3,999 per month.
  *   When the owner confirms a price, set the matching `...Confirmed` constant below to true.
  *   The price then appears on the page, in FAQs, in the meta description and in the Offer
@@ -11,8 +14,16 @@
 
 export const GROUP_CAP = 12;
 
+/** Girl Power and Men's groups: up to 6 people on the same Zoom call. */
+export const SMALL_GROUP_CAP = 6;
+
 export const PRICES = {
-  oneToOneMonth: { amount: 7999, label: '₹7,999 / $99 per month' },
+  oneToOneMonth: { amount: 11999, label: '₹9,999–₹11,999 per month (12 or 16 sessions)' },
+  oneToOne16: { amount: 11999, label: '₹11,999 per month for 16 sessions' },
+  oneToOne12: { amount: 9999, label: '₹9,999 per month for 12 sessions' },
+  packageQuarterly: { amount: 24999, label: '₹24,999 for 3 months' },
+  packageHalfYearly: { amount: 54999, label: '₹54,999 for 6 months' },
+  packageYearly: { amount: 99000, label: '₹99,000 for 12 months' },
   dualTraining: { amount: 11999, label: '₹11,999 / $600 for 12 sessions' },
   group: { amount: 3999, label: '₹3,999 / $49 per month' },
   nutrition: { amount: 2999, label: '₹2,999 / $36 per month' },
@@ -59,17 +70,17 @@ export const programs: Record<ProgramId, Program> = {
     summary:
       'Private online coaching built around your goals, schedule and experience. Choose dedicated Virtual 1:1 coaching or Virtual Dual Personal Training (2:1) coached live by a certified trainer.',
     benefits: [
-      '3 live sessions per week',
+      '12 or 16 live sessions a month',
       'Personalised exercise plan',
       'Weekly progress review',
       'Nutrition guidance',
       'Trainer accountability',
     ],
     priceConfirmed: true,
-    priceLabel: `${PRICES.oneToOneMonth.label} (Virtual 1:1) or ${PRICES.dualTraining.label} (Dual 2:1)`,
+    priceLabel: `${PRICES.oneToOne16.label} or ${PRICES.oneToOne12.label} (Virtual 1:1), or ${PRICES.dualTraining.label} (Dual 2:1)`,
     offers: [
-      { name: 'Virtual 1:1 Personal Training', amount: PRICES.oneToOneMonth.amount },
-      { name: 'Virtual Dual Personal Training (2:1)', amount: PRICES.dualTraining.amount },
+      { name: 'Virtual 1:1 Personal Training, 16 sessions a month', amount: PRICES.oneToOne16.amount },
+      { name: 'Virtual 1:1 Personal Training, 12 sessions a month', amount: PRICES.oneToOne12.amount },
     ],
     cta: 'Choose Personal Training',
     tone: 'one',
@@ -99,13 +110,13 @@ export const programs: Record<ProgramId, Program> = {
     short: 'Girl Power',
     href: '/girl-power-womens-online-fitness/',
     audience: 'A women-only, beginner-friendly space',
-    format: `Women-only group of up to ${GROUP_CAP}, delivered online`,
+    format: `Women-only group of up to ${SMALL_GROUP_CAP}, delivered online`,
     summary:
       'A women-only online community focused on strength, confidence, conditioning and habits you can maintain. Beginners are welcome and training progresses at a sensible pace.',
     benefits: [
       'Women-only and beginner-friendly',
       'Strength, confidence, conditioning and sustainable habits',
-      `Groups capped at ${GROUP_CAP} women`,
+      `Groups capped at ${SMALL_GROUP_CAP} women`,
     ],
     priceConfirmed: girlPowerConfirmed,
     priceLabel: girlPowerConfirmed ? PROVISIONAL.label : PRICE_ON_ENQUIRY,
@@ -119,13 +130,13 @@ export const programs: Record<ProgramId, Program> = {
     short: 'Men’s Training',
     href: '/mens-online-fitness-training/',
     audience: 'Strength, muscle and conditioning in a group',
-    format: `Men’s group of up to ${GROUP_CAP}, delivered online`,
+    format: `Men’s group of up to ${SMALL_GROUP_CAP}, delivered online`,
     summary:
       'Structured group workouts centered on strength, muscle development, endurance and conditioning, with a practical approach to weight management. Built on progression, not ego lifting.',
     benefits: [
       'Strength, muscle development, endurance and conditioning',
       'A practical approach to weight management',
-      `Groups capped at ${GROUP_CAP} men`,
+      `Groups capped at ${SMALL_GROUP_CAP} men`,
     ],
     priceConfirmed: mensConfirmed,
     priceLabel: mensConfirmed ? PROVISIONAL.label : PRICE_ON_ENQUIRY,

@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { BRAND, abs } from '../config/site';
 import { ROUTES } from '../config/routes';
-import { programs, PRICES, GROUP_CAP } from '../data/programs';
+import { programs, PRICES, GROUP_CAP, SMALL_GROUP_CAP } from '../data/programs';
 
 /**
  * Optional llms.txt (a proposed convention; no search engine has confirmed it affects results).
@@ -16,12 +16,12 @@ export const GET: APIRoute = () => {
 
 ## Programs
 
-- [${programs['one-to-one'].name}](${abs(ROUTES.oneToOne.path)}): Private online coaching. ${PRICES.oneToOneMonth.label} (3 live sessions/week, personalised exercise plan, weekly review, nutrition guidance & trainer accountability).
+- [${programs['one-to-one'].name}](${abs(ROUTES.oneToOne.path)}): Private online coaching. ${PRICES.oneToOneMonth.label} (12 or 16 live sessions/month, personalised exercise plan, weekly review, nutrition guidance & trainer accountability).
 - [Virtual Dual Personal Training (2:1)](${abs(`${ROUTES.oneToOne.path}#dual-training`)}): One trainer coaching two clients together in live sessions. ${PRICES.dualTraining.label}.
 - [${programs.group.name}](${abs(ROUTES.group.path)}): Trainer-guided online groups, maximum ${GROUP_CAP} members. ${PRICES.group.label}.
 - Nutrition Support: Practical nutrition education and habit coaching. ${PRICES.nutrition.label}. Working with clients all across the world from all countries.
-- [Girl Power - Women's Online Group Training](${abs(ROUTES.girlPower.path)}): Women-only online group training, maximum ${GROUP_CAP} members.${g.priceConfirmed ? ` ${g.priceLabel}.` : ''}
-- [Men's Online Group Training](${abs(ROUTES.mens.path)}): Online group training for strength and muscle, maximum ${GROUP_CAP} members.${m.priceConfirmed ? ` ${m.priceLabel}.` : ''}
+- [Girl Power - Women's Online Group Training](${abs(ROUTES.girlPower.path)}): Women-only online group training, maximum ${SMALL_GROUP_CAP} members.${g.priceConfirmed ? ` ${g.priceLabel}.` : ''}
+- [Men's Online Group Training](${abs(ROUTES.mens.path)}): Online group training for strength and muscle, maximum ${SMALL_GROUP_CAP} members.${m.priceConfirmed ? ` ${m.priceLabel}.` : ''}
 
 ## About and contact
 
