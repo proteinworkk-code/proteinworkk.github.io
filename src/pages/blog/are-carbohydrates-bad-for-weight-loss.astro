@@ -1,0 +1,609 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import DataTable from '../../components/DataTable.astro';
+import MedicalNote from '../../components/MedicalNote.astro';
+import FAQ from '../../components/FAQ.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Button from '../../components/Button.astro';
+import { ROUTES, blogPostCrumbs } from '../../config/routes';
+import { WHATSAPP } from '../../config/site';
+import { blogPosting, breadcrumbs, faqPage, type FaqItem } from '../../lib/schema';
+import { PRICES, enquiryHref } from '../../data/programs';
+
+const route = ROUTES.blogCarbsWeightLoss;
+const proteinGuide = ROUTES.blogProteinPerDay.path;
+
+const waGeneral = WHATSAPP.buildUrl(
+  'Hi Proteinworkk! I read your carbs and weight loss guide and would like help planning my carbs and meals for fat loss. Can you tell me more?',
+);
+const waMuscle = WHATSAPP.buildUrl(
+  'Hi Proteinworkk! I read your carbs guide. I want to build muscle and need help with carbs and protein around my workouts. Can you help?',
+);
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Are carbohydrates bad for weight loss?',
+    a: 'No. Weight loss depends on an overall calorie deficit. Carbohydrates from whole grains, dal, vegetables and fruit fit well into a fat-loss diet. Refined carbs and added sugar are the ones to limit.',
+  },
+  {
+    q: 'How many carbs should I eat daily to lose weight?',
+    a: 'It depends on your size, activity and health. Many sedentary adults do well with roughly 130 to 200 g a day during fat loss; active people need more. Health guidelines suggest 45 to 65% of calories from carbs, mostly from high-quality sources.',
+  },
+  {
+    q: 'Is rice good for weight loss?',
+    a: 'Rice can be part of a weight-loss diet. Keep it to about 1 cup cooked per meal, eat it with dal, vegetables and protein, and try brown or hand-pounded rice on some days for extra fibre.',
+  },
+  {
+    q: 'Is roti better than rice?',
+    a: 'Whole-wheat roti has more fibre and slightly more protein than white rice for similar carbs, so it often keeps you fuller. Both can work; portion size and what is on the rest of the plate matter more.',
+  },
+  {
+    q: 'Which carbohydrates are best for fat loss?',
+    a: 'High fibre foods: vegetables, dal and legumes, whole fruits, oats, millets, whole-wheat roti and brown rice. They are filling, nutrient-dense and digest more slowly.',
+  },
+  {
+    q: 'Can I eat carbohydrates at night?',
+    a: 'Yes. Total daily intake matters more than timing. A sensible dinner with roti or rice will not cause fat gain on its own; repeated late-night overeating might.',
+  },
+  {
+    q: 'What happens when you stop eating carbohydrates?',
+    a: 'You usually lose water weight quickly as glycogen stores empty. Some people feel tired, foggy or irritable at first, and fibre intake often drops. Very low-carb diets are not suitable for everyone, so talk to a professional first if you have a medical condition.',
+  },
+  {
+    q: 'Are carbohydrates necessary for muscle building?',
+    a: 'They are not strictly required, but they help a lot. Carbs fuel hard training sessions and refill muscle glycogen, which supports better workouts and recovery. Protein is what directly builds muscle.',
+  },
+  {
+    q: 'Which Indian foods are high in carbohydrates?',
+    a: 'Rice, wheat roti and paratha, poha, upma, idli, dosa, millets, potatoes, sweet potatoes, bananas, mangoes, dal and legumes, and sweets made with sugar or jaggery.',
+  },
+  {
+    q: 'What is the difference between simple and complex carbohydrates?',
+    a: 'Simple carbs are one or two sugar units (sugar, honey, fruit sugar, milk sugar) and digest quickly. Complex carbs are long starch chains (grains, legumes, vegetables) and usually digest more slowly, especially when they are whole and fibre-rich.',
+  },
+];
+
+const schema = [
+  blogPosting({
+    headline: 'Are Carbohydrates Bad for Weight Loss? The Science Behind Good Carbs, Bad Carbs and Fat Loss',
+    description: route.description,
+    path: route.path,
+    datePublished: '2026-12-06',
+    dateModified: '2026-12-06',
+    image: '/images/blog/carbohydrates-weight-loss.jpg',
+    authorName: 'Proteinworkk Coaching Team',
+    keywords: [
+      'carbohydrates',
+      'are carbohydrates bad for weight loss',
+      'carbs per day for weight loss',
+      'good carbs vs bad carbs',
+      'healthy high carb foods',
+      'simple vs complex carbohydrates',
+      'complex carbohydrate foods',
+      'carbohydrates and weight loss',
+      'carbohydrates and fat loss',
+      'carbohydrates for muscle building',
+      'carbs before workout',
+      'carbs after workout',
+      'low carb diet',
+      'glycemic index',
+      'low glycemic foods',
+      'high fiber foods',
+      'carbs in 1 cup cooked rice',
+      'carbs in 1 roti',
+      'carbs in dosa',
+      'carbs in idli',
+      'carbs in poha',
+      'carbs in oats',
+      'is rice good for weight loss',
+      'is roti better than rice',
+      'low carb Indian breakfast',
+      'high carb foods to avoid for weight loss',
+    ],
+  }),
+  breadcrumbs(blogPostCrumbs(route)),
+  faqPage(faqs),
+];
+---
+
+<BaseLayout route={route} schema={schema}>
+  <header class="article-header" aria-labelledby="article-h1">
+    <div class="container article-header__inner">
+      <Breadcrumbs items={blogPostCrumbs(route)} />
+      <p class="hero__tag">Nutrition Science Guide</p>
+      <h1 id="article-h1" class="article-header__title">
+        Are Carbohydrates Bad for Weight Loss? The Science Behind Good Carbs, Bad Carbs and Fat Loss
+      </h1>
+      <p class="article-header__sub">
+        What the research really says about carbs and fat loss, how many carbs you need per day, and how rice, roti, idli, dosa and poha fit into a weight-loss diet.
+      </p>
+      <div class="article-header__meta">
+        <div class="article-author-tag">
+          <div class="article-author-avatar" aria-hidden="true">PW</div>
+          <span>Proteinworkk Coaching Team (K11 Certified)</span>
+        </div>
+        <span>Published: December 2026</span>
+        <span>Reading Time: 15 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <QuickAnswer label="Quick answer: are carbohydrates bad for weight loss?" updatedOn="December 2026">
+    No. Carbohydrates do not make you gain weight on their own; eating more calories than you burn does. In a 12-month trial of 609 adults, a healthy low-carb diet and a healthy low-fat diet led to similar weight loss. Choose fibre-rich carbs like dal, vegetables, fruit and whole grains, watch portions, and limit sugar and refined snacks.
+  </QuickAnswer>
+
+  <div class="container">
+    <figure class="article-hero-media">
+      <img
+        src="/images/blog/carbohydrates-weight-loss.jpg"
+        alt="Good carbs vs bad carbs comparison showing whole foods versus refined sugary foods for weight loss"
+        width="1600"
+        height="900"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>
+        Good carbs vs bad carbs: whole grains, fruit and vegetables on one side; refined, sugary foods on the other.
+      </figcaption>
+    </figure>
+
+    <div class="article-layout">
+      <article class="article-main" aria-label="Article content">
+        <div class="article-body">
+          <h2 id="introduction">Why Carbohydrates Get Blamed for Weight Gain</h2>
+          <p>
+            If you have ever started a diet by giving up rice first, you are not alone. In most Indian homes the first “weight loss rule” is no rice at night, no potatoes and no sweets. The scale moves for a week or two, and carbohydrates get the blame.
+          </p>
+          <p>
+            Here is what is actually happening. When you cut carbs sharply, your body uses up its stored glycogen. Each gram of glycogen is stored with water, so the first few kilos are largely water, not fat. That early drop feels like proof that carbs were the problem. It is not.
+          </p>
+          <p>
+            Ask any coach or dietitian and you will hear the same thing: the people who struggle most are not the ones eating rice. They are the ones eating large portions, very little protein and vegetables, and a lot of packaged snacks, sweets and sugary drinks. Carbohydrate <em>quality</em> and <em>quantity</em> matter far more than whether carbs are on the plate at all.
+          </p>
+
+          <div class="callout callout--takeaway">
+            <p class="callout__title"><strong>Key Takeaway</strong></p>
+            <p>
+              <strong>Fat loss comes from a calorie deficit, not from cutting carbs.</strong> You can lose weight while eating rice or roti every day if your portions, protein and food quality are right.
+            </p>
+          </div>
+
+          <h2 id="what-are-carbohydrates">What Are Carbohydrates?</h2>
+          <p>
+            Carbohydrates are one of the three macronutrients, along with protein and fat. They come in three main forms: <strong>sugars, starches and dietary fibre</strong>. Digestible carbohydrates provide about 4 kcal per gram.
+          </p>
+          <h3>How your body digests and uses carbs</h3>
+          <p>
+            When you eat a bowl of rice or a roti, enzymes break the starch down into <strong>glucose</strong>, which enters your blood. From there, glucose goes three ways:
+          </p>
+          <ul>
+            <li><strong>Used right away for energy.</strong> Your brain, nervous system and red blood cells rely heavily on glucose.</li>
+            <li><strong>Stored as glycogen.</strong> Your liver and muscles store glucose as glycogen, a ready fuel tank for fasting periods and exercise.</li>
+            <li><strong>Converted to fat.</strong> Only when you eat more total energy than you need over time does surplus energy, from any macronutrient, end up as body fat.</li>
+          </ul>
+          <h3>Glucose, glycogen and fibre in plain words</h3>
+          <ul>
+            <li><strong>Glucose</strong> is the fuel your cells burn.</li>
+            <li><strong>Glycogen</strong> is stored glucose. Muscles hold most of it, which is why it matters so much for workouts.</li>
+            <li><strong>Dietary fibre</strong> is the part of plant carbohydrates your body cannot digest. It keeps you full, slows the rise in blood sugar, feeds healthy gut bacteria and supports regular digestion.</li>
+          </ul>
+          <p>
+            The US Institute of Medicine set the RDA for carbohydrate at <strong>130 g per day</strong> for adults, based on the glucose the brain needs. Most people eat more than that, and that is normal and healthy when the sources are good.
+          </p>
+
+          <h2 id="types-of-carbohydrates">Types of Carbohydrates: Simple vs Complex, Refined vs Fibre-Rich</h2>
+          <p>Not all carbs behave the same way in your body. These are the four groups you will hear about most.</p>
+          <DataTable
+            caption="Types of carbohydrates with examples and how they behave in the body"
+            headers={['Type', 'What it is', 'Common examples', 'How it behaves']}
+            rows={[
+              ['Simple carbohydrates', 'One or two sugar units (glucose, fructose, sucrose, lactose)', 'Sugar, jaggery, honey, fruit, milk, sweets, soft drinks', 'Digested fast. Fine in fruit and milk, less so as added sugar'],
+              ['Complex carbohydrates', 'Long chains of glucose (starch)', 'Rice, wheat, millets, oats, potatoes, dal, rajma, chana', 'Digested more slowly, especially when the grain is whole'],
+              ['Refined carbohydrates', 'Grains or sugars with the bran, germ and fibre removed', 'Maida, white bread, biscuits, bakery items, instant noodles', 'Easy to overeat, low in fibre, quick blood sugar rise'],
+              ['Fibre-rich carbohydrates', 'Carbs that come with plenty of fibre', 'Whole wheat, brown rice, millets, oats, legumes, vegetables, whole fruit', 'Filling, slower digestion, better for gut health'],
+            ]}
+          />
+          <p>
+            The textbook rule “simple = bad, complex = good” is too neat. A banana contains simple sugars, yet it also brings fibre, potassium and vitamin B6. Maida noodles are technically complex carbohydrates, yet they are highly processed and low in fibre. A better question is: <strong>how processed is this food, and how much fibre and nutrition comes with its carbs?</strong>
+          </p>
+
+          <h2 id="good-carbs-vs-bad-carbs">Good Carbs vs Bad Carbs: What It Really Means</h2>
+          <p>
+            “Good carbs” and “bad carbs” are shorthand for high-quality and low-quality carbohydrate sources. The World Health Organization’s 2023 guideline says carbohydrate intake should come primarily from whole grains, vegetables, fruits and pulses.
+          </p>
+          <h3>Carbs to build your meals around</h3>
+          <ul>
+            <li><strong>Whole grains:</strong> whole-wheat atta, brown or hand-pounded rice, oats, millets (jowar, bajra, ragi), dalia</li>
+            <li><strong>Pulses and legumes:</strong> moong, masoor, toor dal, rajma, chana, lobia</li>
+            <li><strong>Vegetables:</strong> leafy greens, gourds, beans, carrots, and starchy ones like sweet potato in sensible portions</li>
+            <li><strong>Whole fruits:</strong> banana, guava, apple, papaya, orange, berries</li>
+          </ul>
+          <h3>Carbs to keep occasional</h3>
+          <ul>
+            <li>Maida-based foods: white bread, pav, biscuits, cakes, pastries, samosas</li>
+            <li>Sugary drinks: soft drinks, packaged juices, sweetened tea and coffee</li>
+            <li>Mithai and desserts with added sugar and ghee</li>
+            <li>Fried and ultra-processed snacks: namkeen, chips, instant noodles</li>
+          </ul>
+          <h3>The three things that make a carb “good”</h3>
+          <ol>
+            <li><strong>Fibre.</strong> More fibre means more fullness and a gentler blood sugar curve. WHO recommends at least 25 g of naturally occurring fibre per day for adults.</li>
+            <li><strong>Processing.</strong> The closer a food is to its natural form, the better. Whole wheat beats maida; whole fruit beats juice.</li>
+            <li><strong>Overall nutrition.</strong> Dal gives you carbs and protein; a cold drink gives you only sugar.</li>
+          </ol>
+          <p>
+            Rice, roti and potatoes are not “bad”. They are everyday staples. How much you eat and what you eat them with matters more.
+          </p>
+
+          <h2 id="carbs-and-weight-loss">Are Carbohydrates Bad for Weight Loss? What the Research Shows</h2>
+          <p>
+            No. Fat loss depends on a sustained <strong>calorie deficit</strong>: eating less energy than you burn over weeks and months. Carbohydrates, fats and protein all contribute calories, and no single macronutrient is uniquely fattening.
+          </p>
+          <h3>Low-carb vs low-fat, head to head</h3>
+          <p>
+            The DIETFITS trial from Stanford, published in <em>JAMA</em> in 2018, randomised 609 adults with overweight or obesity to a healthy low-fat or a healthy low-carbohydrate diet for 12 months. Both groups were coached to eat whole, minimally processed foods.
+          </p>
+          <p>
+            The result: <strong>no significant difference in weight loss</strong>. Each group lost roughly 5 to 6 kg on average, and genetics or insulin levels did not predict who would do better on which diet. Food quality and a diet you can stick with matter more than the carb-to-fat ratio.
+          </p>
+          <h3>Why carbs still get blamed</h3>
+          <ul>
+            <li><strong>Portion size.</strong> Three heaped serving spoons of rice with very little dal or sabzi adds up quickly.</li>
+            <li><strong>Low satiety foods.</strong> Refined snacks and sweet drinks are low in fibre and protein, so they do not keep you full.</li>
+            <li><strong>Hidden fat.</strong> Puri, ghee-heavy paratha, fried snacks and mithai are high in both carbs and fat. The fat often adds more calories than the carbs.</li>
+            <li><strong>Liquid calories.</strong> Sweetened chai, juices and cold drinks add calories without making you feel full.</li>
+          </ul>
+          <h3>Do carbohydrates cause belly fat?</h3>
+          <p>
+            Not directly. Belly fat is driven by an overall calorie surplus, genetics, hormones, sleep, stress and activity. Diets heavy in added sugar and refined grains make a surplus easier to reach, so swapping them for fibre-rich carbs, enough protein and regular strength training helps reduce abdominal fat.
+          </p>
+          <h3>Can you lose weight without cutting carbs?</h3>
+          <p>Yes. You can lose weight while eating rice or roti daily if you:</p>
+          <ul>
+            <li>Keep portions matched to your activity level</li>
+            <li>Fill half your plate with vegetables and a quarter with protein</li>
+            <li>Choose whole grains and pulses most of the time</li>
+            <li>Limit sugary drinks, sweets and fried snacks</li>
+          </ul>
+          <p>
+            Low-carb diets can work for some people, mainly because they cut out many easy-to-overeat foods. They are one option, not a requirement.
+          </p>
+
+          <aside class="lead-box" aria-label="Get coaching help">
+            <p class="lead-box__title">Want to lose fat without giving up rice or roti?</p>
+            <p>Our coaches build your carbs, protein and portions around the Indian food you already eat, and pair it with live online strength training so the fat comes off and stays off.</p>
+            <div class="lead-box__actions">
+              <a class="btn btn--primary" href={waGeneral} target="_blank" rel="noopener noreferrer" data-cta="primary" data-cta-location="carbs-blog-inline-1-whatsapp">Chat with a Coach on WhatsApp</a>
+              <Button href={enquiryHref('nutrition')} variant="secondary" location="carbs-blog-inline-1-enquiry">Ask About Nutrition Coaching</Button>
+            </div>
+          </aside>
+
+          <h2 id="carbs-per-day">How Many Carbs Per Day for Weight Loss?</h2>
+          <p>
+            There is no single magic number. The right amount depends on your body size, age, activity, health and goal. Major guidelines agree on a wide, healthy range, with quality as the priority.
+          </p>
+          <h3>What the guidelines say</h3>
+          <ul>
+            <li><strong>WHO (2023):</strong> roughly 40 to 70% of total energy from carbs is compatible with a healthy diet, as long as it comes mainly from whole grains, vegetables, fruits and pulses.</li>
+            <li><strong>US Institute of Medicine:</strong> an acceptable range of 45 to 65% of calories, with a minimum RDA of 130 g per day.</li>
+            <li><strong>ICMR-NIN Dietary Guidelines for Indians (2024):</strong> cereals should provide no more than about 45% of daily energy. Cereals supply 50 to 70% of energy in many Indian diets, so most of us have room to shift some cereal toward dal, vegetables, fruit, nuts and dairy.</li>
+          </ul>
+          <h3>A practical way to estimate your carbs per day</h3>
+          <p>
+            On a 2,000 kcal diet, 45 to 55% of calories from carbs works out to about <strong>225 to 275 g per day</strong>. During a fat-loss phase, when total calories drop, carb grams usually drop too.
+          </p>
+          <DataTable
+            caption="Approximate daily carbohydrate intake by activity level"
+            headers={['Who you are', 'Daily carbs (approx.)', 'Notes']}
+            rows={[
+              ['Sedentary adult aiming for fat loss', '2–3 g per kg (often 130–180 g)', 'Prioritise vegetables, dal and whole grains; keep refined carbs minimal'],
+              ['Moderately active (gym 3–5 days a week)', '3–5 g per kg', 'Place more of your carbs around training'],
+              ['Moderate exercise about 1 hour a day', '5–7 g per kg', 'Sports nutrition range from ACSM and the Academy of Nutrition and Dietetics'],
+              ['Endurance athletes, 1–3 hours a day', '6–10 g per kg', 'Runners, cyclists and footballers in heavy training'],
+            ]}
+          />
+          <p>
+            The sports ranges come from the joint position statement of the American College of Sports Medicine, the Academy of Nutrition and Dietetics and Dietitians of Canada. The sedentary range is a common practical starting point rather than a formal guideline.
+          </p>
+          <p>
+            <strong>Example:</strong> a 70 kg office worker trying to lose fat might start around 140 to 200 g of carbs a day, then adjust based on hunger, energy and progress.
+          </p>
+          <p>
+            If you have a blood sugar condition, PCOS or kidney disease, are pregnant or take medication, your carbohydrate needs should be set with your doctor or a registered dietitian.
+          </p>
+
+          <h2 id="carbs-in-indian-foods">Carbohydrates in Indian Foods: Rice, Roti, Idli, Dosa, Poha and More</h2>
+          <p>
+            One cup of cooked white rice and two medium rotis carry roughly the same carbs, about 40 to 45 g. The real difference is fibre: roti and brown rice bring several times more.
+          </p>
+          <DataTable
+            caption="Approximate carbohydrate, fibre and calorie content of common Indian foods"
+            headers={['Food', 'Serving (approx.)', 'Total carbs', 'Fibre', 'Calories']}
+            rows={[
+              ['Cooked white rice', '1 cup (about 158 g)', '~45 g', '~0.6 g', '~205 kcal'],
+              ['Cooked brown rice', '1 cup (about 195 g)', '~46 g', '~3.5 g', '~218 kcal'],
+              ['Whole-wheat roti, no ghee', '1 medium (from about 30 g atta)', '~20–22 g', '~3 g', '~100 kcal'],
+              ['Idli', '1 medium (about 40 g)', '~8 g', '~0.5 g', '~40 kcal'],
+              ['Plain dosa, little oil', '1 medium (about 80 g)', '~17–20 g', '~1 g', '~120–135 kcal'],
+              ['Poha, cooked', '1 cup, from about 40 g dry flakes', '~30 g', '~1 g', '~180–250 kcal'],
+              ['Rolled oats, dry', '40 g (about ½ cup)', '~27 g', '~4 g', '~150 kcal'],
+              ['Banana', '1 medium (about 118 g)', '~27 g', '~3 g', '~105 kcal'],
+              ['Sweet potato, baked', '1 medium (about 114 g)', '~24 g', '~4 g', '~103 kcal'],
+              ['Lentils (dal), cooked', '1 cup (about 198 g)', '~40 g', '~15.6 g', '~230 kcal'],
+            ]}
+          />
+          <p>
+            Values are approximate, based on USDA FoodData Central and the ICMR-NIN Indian Food Composition Tables 2017. Home recipes vary, especially with oil, ghee, peanuts and serving size. Total carbs include fibre.
+          </p>
+          <h3>What this table tells you</h3>
+          <ul>
+            <li><strong>Is roti better than rice?</strong> For similar carbs, roti brings more fibre and a little more protein. Rice is not “worse”, but roti and brown rice keep many people fuller.</li>
+            <li><strong>Idli is portion-friendly.</strong> Three idlis with sambar make a balanced, moderate-carb breakfast.</li>
+            <li><strong>Dal is a double win.</strong> It gives carbs, plenty of fibre and useful plant protein (about 18 g per cooked cup).</li>
+            <li><strong>Poha’s calories depend on the cook.</strong> The oil, peanuts and sev decide how heavy it gets.</li>
+            <li><strong>Oats are filling</strong> thanks to their soluble fibre, especially cooked with milk or curd and topped with nuts.</li>
+          </ul>
+
+          <h2 id="carbs-and-workouts">Carbs Before Workout and Carbs After Workout</h2>
+          <p>
+            Carbohydrates are your muscles’ preferred fuel for hard training. Stored muscle glycogen powers sprints, heavy sets and long runs. When it runs low, workouts feel harder and recovery slows.
+          </p>
+          <h3>Carbs before workout</h3>
+          <p>Eating some carbs 1 to 3 hours before training tops up your fuel. Pair them with a little protein, and keep fat and fibre moderate so the meal sits comfortably.</p>
+          <ul>
+            <li>1 banana with a handful of roasted chana (30 to 45 minutes before)</li>
+            <li>2 to 3 idlis with a little sambar (1.5 to 2 hours before)</li>
+            <li>Vegetable poha with a few peanuts (about 2 hours before)</li>
+            <li>Oats cooked in milk with a sliced banana</li>
+            <li>2 rotis with dal or paneer bhurji (2 to 3 hours before)</li>
+          </ul>
+          <h3>Carbs after workout</h3>
+          <p>
+            After training, carbs refill glycogen and protein repairs and builds muscle. For most gym-goers, a normal balanced meal within a couple of hours does the job. Athletes who train again within 4 hours need faster refuelling: sports nutrition guidelines suggest about 1 to 1.2 g of carbs per kg of body weight per hour in that window.
+          </p>
+          <ul>
+            <li>Rice with dal or rajma and a bowl of curd</li>
+            <li>2 to 3 rotis with chicken, egg bhurji, paneer or soya curry</li>
+            <li>Banana with a glass of milk or a curd smoothie</li>
+            <li>Besan or moong dal chilla with curd</li>
+            <li>Sprouts chaat with a fruit</li>
+          </ul>
+          <p>
+            Pair your post-workout carbs with enough protein. See our guide on <a href={`${proteinGuide}#per-meal`}>how much protein per meal</a> for targets.
+          </p>
+          <h3>Endurance vs strength vs general fitness</h3>
+          <DataTable
+            caption="Carbohydrate priority by training type"
+            headers={['Training type', 'Carb priority', 'Practical approach']}
+            rows={[
+              ['Endurance (running, cycling, football)', 'High', 'Carbs at every meal, carbs before long sessions, refuel quickly after'],
+              ['Strength training (weights, muscle building)', 'Moderate', 'Carbs before and after sessions support training volume; protein through the day'],
+              ['General fitness (walking, yoga, home workouts)', 'Moderate to lower', 'Balanced meals are enough; no special timing needed'],
+            ]}
+          />
+
+          <h2 id="healthy-carb-sources">Best Sources of Healthy High Carb Foods</h2>
+          <p>These complex carbohydrate foods give you energy along with fibre, vitamins and minerals. Most are already in an Indian kitchen.</p>
+          <DataTable
+            caption="Healthy high carb foods, their benefits and easy ways to eat them"
+            headers={['Food', 'Why it is worth eating', 'Easy ways to add it']}
+            rows={[
+              ['Oats', 'Soluble fibre (beta-glucan) supports fullness and healthy cholesterol', 'Oats upma, oats chilla, overnight oats with curd and fruit'],
+              ['Sweet potatoes', 'Fibre, potassium and beta-carotene', 'Roasted shakarkandi chaat, boiled with lemon and chaat masala'],
+              ['Fruits', 'Natural sugars with fibre, water, vitamin C and antioxidants', 'One fruit as a mid-morning snack'],
+              ['Whole grains', 'More fibre, B vitamins, iron and magnesium', 'Whole-wheat roti, dalia khichdi, multigrain atta'],
+              ['Brown rice', 'More fibre and magnesium than polished white rice', 'Mix half-and-half with white rice to start'],
+              ['Beans and lentils', 'High in fibre and plant protein; low glycemic index', 'Dal with every main meal, rajma, chole, sprouts salad'],
+              ['Vegetables', 'Very low in calories, high in fibre and micronutrients', 'Fill half your plate with sabzi, salad or raita'],
+              ['Millets', 'Ragi is rich in calcium; jowar and bajra add fibre and minerals', 'Ragi dosa, jowar bhakri, bajra roti, millet khichdi'],
+            ]}
+          />
+
+          <h2 id="glycemic-index">Glycemic Index, Glycemic Load and Blood Sugar</h2>
+          <p>
+            The <strong>glycemic index (GI)</strong> ranks carbohydrate foods by how quickly and how high they raise blood sugar compared with pure glucose (GI 100). Low GI is 55 or below, medium is 56 to 69, and high is 70 or above. The <strong>glycemic load (GL)</strong> also considers how much carbohydrate is in your actual serving, so a small portion of a high-GI food can still have a low GL.
+          </p>
+          <DataTable
+            caption="Approximate glycemic index of common foods"
+            headers={['Food', 'Glycemic index (approx.)', 'Category']}
+            rows={[
+              ['Cornflakes', '81', 'High'],
+              ['Instant oat porridge', '79', 'High'],
+              ['White rice, boiled', '73', 'High'],
+              ['Brown rice, boiled', '68', 'Medium'],
+              ['Wheat roti', '62', 'Medium'],
+              ['Rolled oats porridge', '55', 'Low'],
+              ['Chapatti', '52', 'Low'],
+              ['Banana', '51', 'Low'],
+              ['Lentils', '32', 'Low'],
+              ['Chickpeas', '28', 'Low'],
+            ]}
+          />
+          <p>Average values from the international GI tables (Atkinson, Foster-Powell and Brand-Miller, 2008). Your own response can differ.</p>
+          <h3>What changes a food’s blood sugar response</h3>
+          <ul>
+            <li><strong>Processing and cooking:</strong> instant oats raise blood sugar faster than rolled or steel-cut oats, and overcooked rice digests faster than firm rice.</li>
+            <li><strong>Fibre:</strong> whole grains, dal and vegetables slow glucose absorption.</li>
+            <li><strong>Portion size:</strong> one katori of rice and three katoris are very different glycemic loads.</li>
+            <li><strong>Meal combinations:</strong> rice with dal, sabzi, curd and some protein lowers the response of the whole meal.</li>
+            <li><strong>Cooling:</strong> cooked white rice refrigerated for 24 hours and reheated forms more resistant starch; in one small study this lowered the blood sugar response compared with freshly cooked rice.</li>
+          </ul>
+          <h3>Low glycemic foods to lean on</h3>
+          <p>Dal, rajma, chana, most vegetables, apples, guava, oranges, rolled oats, barley, millet rotis and curd are good low glycemic choices.</p>
+          <h3>GI is a tool, not a verdict</h3>
+          <p>
+            Glycemic index alone does not decide whether a food is healthy. Some chocolate bars have a lower GI than many whole foods, while watermelon has a high GI but a low GL per normal serving. Use GI alongside fibre, protein, processing and portion size, never instead of them.
+          </p>
+
+          <h2 id="carb-myths">6 Common Carbohydrate Myths, Busted</h2>
+          <h3>Myth 1: “Carbohydrates cause weight gain.”</h3>
+          <p><strong>Fact:</strong> A long-term calorie surplus causes weight gain. In the 12-month DIETFITS trial, healthy low-carb and healthy low-fat diets led to similar weight loss.</p>
+          <h3>Myth 2: “Rice should be avoided during weight loss.”</h3>
+          <p><strong>Fact:</strong> Rice fits comfortably into a fat-loss diet. Keep it to about 1 cup cooked per meal, pair it with dal, sabzi and protein, and choose brown, red or hand-pounded rice on some days.</p>
+          <h3>Myth 3: “Eating carbs at night causes fat gain.”</h3>
+          <p><strong>Fact:</strong> Your body does not switch to fat-storing mode after sunset. Total intake across the day matters far more than the clock. The real issue is usually late-night snacking on top of a full day’s food.</p>
+          <h3>Myth 4: “Fruits contain sugar, so avoid them.”</h3>
+          <p><strong>Fact:</strong> Whole fruit sugar comes with fibre, water and nutrients, and WHO recommends at least 400 g of fruits and vegetables a day. Added sugar and fruit juice deserve limits, not a whole guava or apple.</p>
+          <h3>Myth 5: “Low-carb diets are always better.”</h3>
+          <p><strong>Fact:</strong> Low-carb diets help some people with appetite or blood sugar control, but they are not superior for everyone. When calories and protein are matched, weight loss is broadly similar. The best diet is the one you can follow for years.</p>
+          <h3>Myth 6: “Carbohydrates are unnecessary for muscle building.”</h3>
+          <p><strong>Fact:</strong> Protein builds muscle, but carbs fuel the training that stimulates growth. Enough glycogen lets you lift with more volume and intensity, and very low-carb diets often make hard training feel worse.</p>
+
+          <aside class="lead-box lead-box--dark" aria-label="Personalised plan offer">
+            <p class="lead-box__title">Building muscle and not sure how many carbs you need?</p>
+            <p>Message a Proteinworkk coach. We set your carbs and protein around your training days and combine them with live online coaching: one-to-one, dual or small groups.</p>
+            <div class="lead-box__actions">
+              <a class="btn btn--primary" href={waMuscle} target="_blank" rel="noopener noreferrer" data-cta="primary" data-cta-location="carbs-blog-inline-2-whatsapp">Get My Plan on WhatsApp</a>
+              <Button href={ROUTES.oneToOne.path} variant="secondary" location="carbs-blog-inline-2-programs">See Personal Training</Button>
+            </div>
+          </aside>
+
+          <h2 id="practical-tips">Practical Tips for Managing Carbohydrates</h2>
+          <h3>For fat loss</h3>
+          <ul>
+            <li>Use the <strong>plate method</strong>: half vegetables, a quarter protein (dal, paneer, eggs, chicken, fish, tofu), a quarter grains (rice, roti, millet).</li>
+            <li>Keep cooked rice to about 1 cup per meal, or roti to 2 medium, and adjust based on hunger and progress.</li>
+            <li>Get protein at every meal; it keeps you full and protects muscle while you lose fat.</li>
+            <li>Cut liquid sugar first: cold drinks, packaged juices and heavily sweetened chai.</li>
+            <li>Swap maida snacks for roasted chana, makhana, fruit, sprouts or buttermilk.</li>
+          </ul>
+          <h3>For muscle building</h3>
+          <ul>
+            <li>Do not go very low-carb; carbs fuel heavier, longer sessions.</li>
+            <li>Eat a carb and protein meal 1 to 3 hours before training and another within a couple of hours after.</li>
+            <li>Rice, rotis, potatoes, oats and fruit are all useful when you are trying to gain muscle.</li>
+            <li>Spread protein across 3 to 4 meals a day.</li>
+          </ul>
+          <h3>For general fitness</h3>
+          <ul>
+            <li>Aim for whole grains in most meals and at least one serving of dal or legumes a day.</li>
+            <li>Eat at least 400 g of fruits and vegetables daily.</li>
+            <li>Stay active: a short walk after meals is a simple habit that helps your body handle carbs.</li>
+          </ul>
+          <h3>Better meal planning and portion control</h3>
+          <ul>
+            <li>Plan your week’s breakfasts: idli-sambar, moong chilla, oats upma, poha with sprouts, egg bhurji with one roti.</li>
+            <li>Use the same katori and serving spoon every day so portions are easy to track.</li>
+            <li>Serve vegetables and dal first, then add grains.</li>
+            <li>Eat slowly and stop at comfortably full, not stuffed.</li>
+          </ul>
+          <h3>Low carb Indian breakfast ideas</h3>
+          <p>
+            For a lighter-carb morning: paneer or tofu bhurji with vegetables, moong dal or besan chilla with curd, a vegetable omelette, sprouts chaat, or hung curd with nuts and seeds.
+          </p>
+          <h3>A balanced Indian thali for fat loss</h3>
+          <DataTable
+            caption="Balanced Indian thali portions for fat loss"
+            headers={['Plate section', 'Example', 'Approx. amount']}
+            rows={[
+              ['Vegetables (half)', 'Mixed sabzi, salad, cucumber raita', '1.5–2 katoris'],
+              ['Protein (quarter)', 'Dal, rajma, paneer, chicken or fish curry', '1 katori dal + 1 protein portion'],
+              ['Grains (quarter)', '2 rotis, or 1 cup rice, or 1 millet roti + ½ cup rice', 'As listed'],
+              ['Extras', 'Curd, a little ghee, a piece of fruit', 'Small portions'],
+            ]}
+          />
+          <h3>High carb foods to avoid (or keep occasional) for weight loss</h3>
+          <p>
+            Sugary drinks, packaged juices, sweets and mithai, bakery items, white bread and pav, biscuits, chips and namkeen, instant noodles and sugary breakfast cereals. They are not forbidden, but they are easy to overeat and add little nutrition.
+          </p>
+
+          <h2 id="conclusion">Do Not Fear Carbs, Choose Them Well</h2>
+          <p>
+            Carbohydrates are not the enemy of weight loss. What moves the needle is your total calorie intake, the quality of your carbs, your portions and how well you can stick with your plan.
+          </p>
+          <p>
+            Keep rice and roti. Build your plate around vegetables, dal and protein. Choose whole grains, millets and whole fruit most of the time, and save refined carbs and sugary drinks for occasional treats. That is a way of eating you can follow for life, not just for a month.
+          </p>
+          <p>
+            <strong>Your practical takeaway:</strong> at your next meal, fill half your plate with vegetables, a quarter with protein and a quarter with a whole-grain carb. Do that consistently, alongside regular training and good sleep, and you set yourself up for steady, lasting progress.
+          </p>
+
+          <h2 id="how-proteinworkk-helps">Get a Carb and Calorie Plan Built Around Your Food</h2>
+          <p>
+            Proteinworkk coaches run live online training and nutrition support for clients around the world. We will set your carbs, protein and portions around the meals you already love, and pair them with a strength plan that fits your week.
+          </p>
+          <ul>
+            <li><strong><a href={enquiryHref('nutrition')}>Nutrition Support</a> ({PRICES.nutrition.label}):</strong> practical meal planning and habit guidance.</li>
+            <li><strong><a href={ROUTES.oneToOne.path}>Virtual 1:1 Personal Training</a> ({PRICES.oneToOneMonth.label}):</strong> live sessions, a personalised plan and nutrition guidance.</li>
+            <li><strong><a href={waGeneral} target="_blank" rel="noopener noreferrer">Chat with a coach on WhatsApp</a></strong> if you would rather ask a quick question first.</li>
+          </ul>
+
+          <MedicalNote>
+            This article is for general education and is not medical advice. Talk to a qualified health professional before making major diet changes, especially if you have a medical condition, take medication or are pregnant.
+          </MedicalNote>
+
+          <div class="author-card">
+            <div class="author-card__avatar">PW</div>
+            <div>
+              <p class="author-card__name">Proteinworkk Coaching Team</p>
+              <p class="author-card__role">Personal Trainers &amp; Nutrition Coaches</p>
+              <p class="author-card__bio">
+                Based in Bengaluru, India, and coaching clients online around the world. We focus on evidence-based strength training and practical nutrition for real life.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <aside class="article-sidebar" aria-label="Article navigation and programs">
+        <div class="sidebar-box sidebar-toc">
+          <p class="sidebar-box__title">In This Article</p>
+          <ul>
+            <li><a href="#what-are-carbohydrates">What Are Carbohydrates?</a></li>
+            <li><a href="#types-of-carbohydrates">Types of Carbohydrates</a></li>
+            <li><a href="#good-carbs-vs-bad-carbs">Good Carbs vs Bad Carbs</a></li>
+            <li><a href="#carbs-and-weight-loss">Carbs and Weight Loss</a></li>
+            <li><a href="#carbs-per-day">Carbs Per Day</a></li>
+            <li><a href="#carbs-in-indian-foods">Carbs in Indian Foods</a></li>
+            <li><a href="#carbs-and-workouts">Carbs and Workouts</a></li>
+            <li><a href="#healthy-carb-sources">Healthy Carb Sources</a></li>
+            <li><a href="#glycemic-index">Glycemic Index</a></li>
+            <li><a href="#carb-myths">Carb Myths</a></li>
+            <li><a href="#practical-tips">Practical Tips</a></li>
+            <li><a href="#faq">Frequently Asked Questions</a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-box" style="background: var(--olive-100); border-color: var(--olive-700);">
+          <p class="sidebar-box__title" style="color: var(--olive-700);">Get Your Nutrition Plan</p>
+          <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+            Work with our coaches online, from anywhere in the world.
+          </p>
+          <ul style="list-style: none; padding: 0; margin: 0 0 1rem; font-size: 0.88rem;">
+            <li style="margin-bottom: 0.4rem;"><strong>Nutrition Support:</strong> {PRICES.nutrition.label}</li>
+            <li style="margin-bottom: 0.4rem;"><strong>1-on-1 Personal:</strong> {PRICES.oneToOneMonth.label}</li>
+            <li><strong>Group Classes:</strong> {PRICES.group.label}</li>
+          </ul>
+          <Button href={enquiryHref('nutrition')} variant="primary" location="sidebar-carbs">
+            Ask About Nutrition
+          </Button>
+        </div>
+
+        <div class="sidebar-box">
+          <p class="sidebar-box__title">Related Guides</p>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem;">
+            <li style="margin-bottom: 0.5rem;"><a href={proteinGuide}>How Much Protein Per Day?</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.blogWeightLoss.path}>Best Weight Loss Programs</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.blogProteinmaxxing.path}>Proteinmaxxing: Is It Worth It?</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.bmiCalculator.path}>BMI Calculator</a></li>
+            <li><a href={ROUTES.blog.path}>More Fitness Articles</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="faq">
+    <FAQ items={faqs} tone="light" />
+  </div>
+
+  <CtaBand
+    headline="Want to lose fat without giving up the foods you love?"
+    primary={{ label: 'Ask About Nutrition Support', href: enquiryHref('nutrition') }}
+    secondary={{ label: 'See Online Personal Training', href: ROUTES.oneToOne.path }}
+  >
+    Get a carb, protein and portion plan built around your everyday Indian meals, plus a strength plan that turns it into results.
+  </CtaBand>
+</BaseLayout>

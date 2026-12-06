@@ -112,6 +112,15 @@ export const ROUTES = {
     indexable: true,
     lastModified: '2026-12-03',
   },
+  blogCarbsWeightLoss: {
+    path: '/blog/are-carbohydrates-bad-for-weight-loss/',
+    name: 'Are Carbohydrates Bad for Weight Loss?',
+    title: 'Are Carbs Bad for Weight Loss? Good vs Bad Carbs Explained',
+    description:
+      'Are carbohydrates bad for weight loss? Learn the science of good vs bad carbs, carbs per day, rice vs roti and Indian food carb values.',
+    indexable: true,
+    lastModified: '2026-12-06',
+  },
   blogProteinmaxxing: {
     path: '/blog/proteinmaxxing/',
     name: 'Proteinmaxxing: Is It Worth It?',
