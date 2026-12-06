@@ -103,6 +103,17 @@ const schema = [
 ---
 <BaseLayout route={ROUTES.home} schema={schema}>
 <style is:global>
+.pw .head h2.two{max-width:none}
+.pw .strip{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;align-items:center;width:min(860px,100%);margin-top:40px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.85);backdrop-filter:blur(14px);box-shadow:var(--sh);text-align:left}
+.pw .si{padding:16px 22px;border-left:1px solid var(--line)}.pw .si:first-child{border-left:0}
+.pw .si strong{display:block;font-family:var(--font-head);font-weight:500;font-size:clamp(22px,2.2vw,28px);line-height:1;white-space:nowrap}
+.pw .si small{display:block;font-size:12.5px;color:var(--mute);margin-top:5px}
+.pw .si-cert{display:flex;align-items:center;gap:12px}.pw .si-cert strong{font-size:15px;font-family:var(--font-body);font-weight:600}
+.pw .si-cert .seal{flex:none;width:44px;height:44px;position:relative}.pw .si-cert .seal svg{width:100%;height:100%;animation:spin 18s linear infinite}
+.pw .si-cert .seal b{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:var(--green);font-family:var(--font-head)}
+.pw .pledge2{margin-top:16px;font-size:14.5px;color:var(--mute)}.pw .pledge2 b{color:var(--green);font-weight:600}
+.pw .vrow .vc{height:clamp(230px,24vw,320px)}
+@media(max-width:700px){.pw .vrow .vc.w{height:auto;width:86vw}.pw .vrow .vc.v{height:auto;width:58vw}.pw .strip{grid-template-columns:1fr 1fr 1fr}.pw .si-cert{grid-column:1/-1;border-bottom:1px solid var(--line);justify-content:center}.pw .si{padding:14px 12px;text-align:center}.pw .si:nth-child(2){border-left:0}.pw .head h2.two br{display:none}}
 .pw .rec::after{content:"LIVE"}
 .pw{font-family:var(--font-body);color:var(--ink);background:var(--bg);overflow-x:clip;line-height:1.6;font-size:16px}
 .pw *,.pw *::before,.pw *::after{box-sizing:border-box;min-width:0}
@@ -495,29 +506,30 @@ const schema = [
     <g class="r2"><circle cx="400" cy="400" r="310" stroke="rgba(15,185,138,.18)"/><path d="M90 400a310 310 0 0 1 90-219" stroke="#0fb98a" stroke-width="2" stroke-linecap="round"/><circle cx="90" cy="400" r="5" fill="#0fb98a"/></g>
     <g class="r3"><circle cx="400" cy="400" r="240" stroke="rgba(15,26,12,.06)" stroke-dasharray="40 14"/></g>
   </svg>
-  <p class="badge fade" style="transition-delay:.1s"><b>K11</b>Certified coaches · 5 years of real client results</p>
+  <p class="badge fade" style="transition-delay:.1s"><b>K11</b>Certified coaches · 5+ years of results</p>
   <h1 id="h1"><span class="rec fade" style="transition-delay:.3s" aria-hidden="true"></span><span data-split>Online fitness coaching,</span> <span class="l2" data-split>built around your life.</span></h1>
-  <p class="lead fade" style="transition-delay:1.05s">Personal 1:1, dual 2:1 and small-group training, coached live over Zoom. Your coach plans every session, corrects your form in real time and fits training, nutrition and recovery around the life you already have.</p>
-  <div class="modes fade" style="transition-delay:1.15s" aria-label="Training formats"><span class="mode"><b>1:1</b>Personal</span><span class="mode"><b>2:1</b>Dual</span><span class="mode"><b>≤6</b>Group</span><span class="mode zoom"><b>Zoom</b>Live sessions</span></div>
+  <p class="lead fade" style="transition-delay:1.05s">Personal 1:1, dual and small-group training, coached live on Zoom and built around your goals, your schedule and your life.</p>
   <div class="ctas fade" style="transition-delay:1.3s">
     <a class="pbtn pbtn-p magnetic" data-cta="primary" data-cta-location="hero" href="https://wa.me/919831153184?text=Hi%20Proteinworkk%2C%20I%27m%20ready%20to%20start%20my%20fitness%20journey" target="_blank" rel="noopener noreferrer"><span class="dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span>Start your fitness journey</a>
     <a class="pbtn pbtn-g magnetic" href="#programs">Explore programs <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
   </div>
-  <div class="dock fade" style="transition-delay:1.5s">
-    <div class="dk"><p class="dkh">Who coaches you</p><div class="cert"><div class="seal" aria-hidden="true"><svg viewBox="0 0 62 62" fill="none"><circle cx="31" cy="31" r="29" stroke="#2f7a12" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="31" cy="31" r="22" stroke="rgba(15,185,138,.5)"/></svg><span>K11</span></div><div><strong>K11 &amp; internationally certified coaches</strong><p>Each with 5+ years of hands-on coaching experience.</p></div></div></div>
-    <div class="dk"><p class="dkh">Our track record</p><div class="stats"><div class="stat"><strong data-count="5" data-suf="+">0</strong><small>years coaching</small></div><div class="stat"><strong data-count="50" data-suf="+">0</strong><small>clients trained</small></div><div class="stat"><strong data-count="30" data-suf="+">0</strong><small>clients with documented results</small></div></div></div>
-    <div class="pledge"><q>Commit to yourself, and <b>your coach will never step back.</b> We stick to your routine until the goal is yours.</q><small>Coaching supports, never replaces, your doctor's care.</small></div>
+  <div class="strip fade" style="transition-delay:1.45s">
+    <div class="si si-cert"><span class="seal" aria-hidden="true"><svg viewBox="0 0 62 62" fill="none"><circle cx="31" cy="31" r="29" stroke="#2f7a12" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="31" cy="31" r="22" stroke="rgba(15,185,138,.5)"/></svg><b>K11</b></span><span><strong>Certified coaches</strong><small>K11 &amp; international</small></span></div>
+    <div class="si"><strong data-count="5" data-suf="+">0</strong><small>years coaching</small></div>
+    <div class="si"><strong data-count="50" data-suf="+">0</strong><small>clients trained</small></div>
+    <div class="si"><strong data-count="30" data-suf="+">0</strong><small>documented results</small></div>
   </div>
+  <p class="pledge2 fade" style="transition-delay:1.6s">Commit to yourself, and <b>your coach will never step back.</b></p>
 </section>
 
-<section class="qa-wrap" aria-label="Quick answer"><div class="wrap"><div class="qa-box rv"><p class="qa-label">What is Proteinworkk?</p><p class="quick__text">Proteinworkk is an online fitness coaching and nutrition brand based in Bengaluru, India. K11 and internationally certified coaches run live 1:1, dual 2:1 and small-group training (up to 6 people) over Zoom, plus food-first nutrition support, for clients in India, the UK, Australia, Canada, the UAE and beyond. 1:1 plans start at ₹9,999 a month.</p><p class="qa-upd">Last updated: December 2026</p></div></div></section>
+
 <!-- ============ HEALTH EXPLORER ============ -->
 
 <section class="hx" id="health" aria-labelledby="hx-h">
   <div class="wrap">
     <div class="head rv">
-      <h2 id="hx-h">Fitness coaching that improves <span class="g">how you live</span>, not just how you look</h2>
-      <p class="lead">Many common health problems are driven by lifestyle, and many respond to it. Pick what matters to you and see how our coaches work on it.</p>
+      <h2 id="hx-h" class="two">Fitness coaching that improves <span class="g">how you live,</span><br>not just how you look</h2>
+      <p class="lead">Many everyday health problems are driven by lifestyle, and many respond to it. Tap a goal to see how we coach it.</p>
     </div>
     <div class="seg rv" role="tablist" aria-label="Condition groups" id="seg"><span class="k"></span><button role="tab" aria-selected="true" data-g="a">Often reversible with lifestyle</button><button role="tab" aria-selected="false" data-g="b">Managed alongside your doctor</button></div>
     <div class="ex rv">
@@ -555,50 +567,14 @@ const schema = [
   </div>
 </section>
 
-<!-- ============ CONSISTENCY SLIDER ============ -->
+<!-- ============ LIVE SESSIONS ============ -->
 
-<section class="cs" id="consistency" aria-labelledby="cs-h">
-  <div class="wrap">
-    <div class="head rv"><h2 id="cs-h">What changes inside your body when you <span class="g">stay consistent?</span></h2><p class="lead">Drag through 12 weeks of training, good food, sleep and stress habits. Tap any row to read what's happening.</p></div>
-    <div class="csx rv">
-      <div class="ctrl">
-        <div><small>Consistent weeks</small><div class="wk" aria-live="polite"><span id="wkN">0</span><small style="font-family:Onest;font-size:16px;color:rgba(255,255,255,.6);letter-spacing:0"> / 12</small></div></div>
-        <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="bgc" cx="50" cy="50" r="42"/><circle class="fg" id="ringFg" cx="50" cy="50" r="42"/></svg>
-        <div class="rng"><label for="wkR" style="font-size:13.5px;color:rgba(255,255,255,.75)">Weeks of training, nutrition and sleep habits</label><input id="wkR" type="range" min="0" max="12" step="0.1" value="0"><div class="ticks"><span>Start</span><span>Week 4</span><span>Week 8</span><span>Week 12</span></div></div>
-        <button class="play" id="play" type="button"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>Play 12 weeks</button>
-      </div>
-      <div class="meters" id="meters">
-        <div class="lgd"><span><i></i>Strongest evidence</span><span><i class="m"></i>Real but more modest</span></div>
-        <button class="mt" aria-expanded="false" data-f="1" data-t="3"><span><strong>Insulin sensitivity</strong><small>Blood sugar control</small></span><span class="tr"><i></i></span><em>↑ improves</em></button>
-        <p class="mt-d" hidden>The biggest, most reliable change. Working muscles pull sugar from the blood, and more muscle means more places to store it. That's why strength training and good nutrition sit at the centre of long-term blood sugar care, alongside any treatment your doctor prescribes.</p>
-        <button class="mt" aria-expanded="false" data-f="1" data-t="4"><span><strong>Cortisol rhythm</strong><small>Stress hormone</small></span><span class="tr"><i></i></span><em>↻ rebalances</em></button>
-        <p class="mt-d" hidden>Regular exercise, enough sleep and steady eating bring chronically high cortisol back toward a healthy daily rhythm: high in the morning, low at night. Over-training, under-sleeping or dieting too hard push it the other way.</p>
-        <button class="mt" aria-expanded="false" data-f="1" data-t="3.5"><span><strong>Leptin &amp; ghrelin</strong><small>Fullness and hunger</small></span><span class="tr"><i></i></span><em>⇅ steadies</em></button>
-        <p class="mt-d" hidden>Losing fat and eating enough protein and fibre help these signals work properly again, so hunger becomes easier to manage.</p>
-        <button class="mt" aria-expanded="false" data-f=".95" data-t="6"><span><strong>Adiponectin</strong><small>Anti-inflammatory signal</small></span><span class="tr"><i></i></span><em>↑ improves</em></button>
-        <p class="mt-d" hidden>A helpful hormone made by fat tissue. It rises as body fat falls, improving insulin sensitivity and lowering inflammation.</p>
-        <button class="mt" aria-expanded="false" data-f=".95" data-t=".8"><span><strong>Endorphins, dopamine &amp; serotonin</strong><small>Mood and stress release</small></span><span class="tr"><i></i></span><em>↑ lifts</em></button>
-        <p class="mt-d" hidden>These rise with exercise from the very first weeks. It's the feel-good, stress-relief effect clients notice after a session.</p>
-        <button class="mt" aria-expanded="false" data-f=".85" data-t="2"><span><strong>Melatonin &amp; sleep</strong><small>Sleep timing</small></span><span class="tr"><i></i></span><em>↻ aligns</em></button>
-        <p class="mt-d" hidden>Works better with a regular sleep schedule and morning daylight, which in turn helps cortisol and appetite.</p>
-        <button class="mt" aria-expanded="false" data-f=".6" data-t="6" data-m><span><strong>Testosterone</strong><small>Strength and drive</small></span><span class="tr mod"><i></i></span><em>↑ modest</em></button>
-        <p class="mt-d" hidden>In men who are overweight, losing fat often raises testosterone. Lifting causes short spikes after sessions, but the long-term rise from training alone is small: sleep and body fat matter more.</p>
-        <button class="mt" aria-expanded="false" data-f=".6" data-t="2" data-m><span><strong>Growth hormone &amp; IGF-1</strong><small>Repair and recovery</small></span><span class="tr mod"><i></i></span><em>↟ pulses</em></button>
-        <p class="mt-d" hidden>Heavy lifting and deep sleep cause short-term rises that support recovery and muscle repair.</p>
-        <button class="mt" aria-expanded="false" data-f=".6" data-t="8" data-m><span><strong>Oestrogen, progesterone &amp; PCOS</strong><small>Cycle health</small></span><span class="tr mod"><i></i></span><em>⇅ balances</em></button>
-        <p class="mt-d" hidden>In women with PCOS, better insulin sensitivity and losing about 5–10% of body weight can lower androgen levels and help regular cycles return in many cases.</p>
-        <button class="mt" aria-expanded="false" data-f=".5" data-t="5" data-m><span><strong>Thyroid energy (T3)</strong><small>Metabolism</small></span><span class="tr mod"><i></i></span><em>— protected</em></button>
-        <p class="mt-d" hidden>Exercise and diet don't fix hypothyroidism, which needs medication, but they help with the weight gain and low energy that come with it. Very low-calorie dieting can lower active T3, so we never crash diet.</p>
-        <button class="mt" aria-expanded="false" data-f=".8" data-t="2.5"><span><strong>Myokines (irisin)</strong><small>Muscle messengers</small></span><span class="tr"><i></i></span><em>↑ released</em></button>
-        <p class="mt-d" hidden>Working muscles release signalling molecules called myokines, irisin among them, linked to better metabolism and lower inflammation.</p>
-      </div>
-    </div>
-    <div class="bk rv">
-      <div><h3>When a lifestyle backfires</h3><p>Too much training without recovery, eating far too little or sleeping badly pushes hormones the wrong way. Your coach balances load, food and rest so it doesn't happen.</p></div>
-      <ul><li><b>↑</b>Cortisol rises</li><li><b>↓</b>Testosterone drops</li><li><b>↓</b>Active thyroid (T3) falls</li><li><b>≁</b>Periods become irregular or stop</li></ul>
-    </div>
-    <p class="pnote">Bars are an illustration of typical direction and pace, not patient data. Individual results vary. Proteinworkk provides fitness and nutrition coaching that supports, and never replaces, medical care for any diagnosed condition.</p>
-  </div>
+<section class="ls" id="live" style="background:var(--bg2);border-block:1px solid var(--line)" aria-labelledby="ls-h">
+  <div class="wrap"><div class="head rv"><h2 id="ls-h">See what a <span class="g">live session</span> really looks like</h2><p class="lead">Real Zoom and video-call sessions with our clients. Tap any video to watch.</p></div></div>
+  <div class="vrow" id="vrow"><button class="vc w" data-src="/media/group-session.mp4" data-t="Group session on Zoom" aria-label="Play: Group session on Zoom"><video muted playsinline loop preload="none" poster="/media/group-session.jpg" data-src="/media/group-session.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Group session on Zoom</strong><small>Two clients, one coach, every rep watched.</small></span><span class="vdur">0:15</span></button><button class="vc w" data-src="/media/group-three.mp4" data-t="Group session with three clients" aria-label="Play: Group session with three clients"><video muted playsinline loop preload="none" poster="/media/group-three.jpg" data-src="/media/group-three.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Group session with three clients</strong><small>Three clients, one coach, every rep watched.</small></span><span class="vdur">0:22</span></button><button class="vc v" data-src="/media/training-reel.mp4" data-t="Clients training with us" aria-label="Play: Clients training with us"><video muted playsinline loop preload="none" poster="/media/training-reel.jpg" data-src="/media/training-reel.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Clients training with us</strong><small>Home, gym or office: coached live wherever you train.</small></span><span class="vdur">0:21</span></button><button class="vc w" data-src="/media/dumbbell-press.mp4" data-t="Incline dumbbell press" aria-label="Play: Incline dumbbell press"><video muted playsinline loop preload="none" poster="/media/dumbbell-press.jpg" data-src="/media/dumbbell-press.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Incline dumbbell press</strong><small>Tempo, range and elbow path coached rep by rep.</small></span><span class="vdur">0:16</span></button><button class="vc w" data-src="/media/gym-warmup.mp4" data-t="Gym session on video call" aria-label="Play: Gym session on video call"><video muted playsinline loop preload="none" poster="/media/gym-warmup.jpg" data-src="/media/gym-warmup.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Gym session on video call</strong><small>Warm-up and mobility, coached live in the gym.</small></span><span class="vdur">0:05</span></button><button class="vc w" data-src="/media/home-workout.mp4" data-t="Home workout, coached live" aria-label="Play: Home workout, coached live"><video muted playsinline loop preload="none" poster="/media/home-workout.jpg" data-src="/media/home-workout.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Home workout, coached live</strong><small>Dumbbells in the living room. No gym needed.</small></span><span class="vdur">0:24</span></button></div>
+  <div class="vnav"><button id="vprev" aria-label="Previous video"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button><span class="vdots" id="vdots"></span><button id="vnext" aria-label="Next video"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
+  <dialog class="lb" id="lb" aria-label="Session video"><div class="lb-in"><button class="lb-x" id="lbx" aria-label="Close video"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3l10 10M13 3L3 13"/></svg></button><video id="lbv" controls playsinline></video></div>
+    <div class="lb-cap"><strong id="lbt"></strong><a class="pbtn pbtn-p" href="https://wa.me/919831153184?text=Hi%20Proteinworkk%2C%20I%20watched%20your%20live%20session%20videos%20and%20I%27d%20like%20to%20start" target="_blank" rel="noopener noreferrer">Train like this · Chat on WhatsApp</a></div></dialog>
 </section>
 
 <!-- ============ PROGRAMS ============ -->
@@ -649,9 +625,55 @@ const schema = [
   </div>
 </section>
 
+<!-- ============ CONSISTENCY SLIDER ============ -->
+
+<section class="cs" id="consistency" aria-labelledby="cs-h">
+  <div class="wrap">
+    <div class="head rv"><h2 id="cs-h">What changes inside your body when you <span class="g">stay consistent?</span></h2><p class="lead">Drag through 12 weeks of training, good food, sleep and stress habits. Tap any row to read what's happening.</p></div>
+    <div class="csx rv">
+      <div class="ctrl">
+        <div><small>Consistent weeks</small><div class="wk" aria-live="polite"><span id="wkN">0</span><small style="font-family:Onest;font-size:16px;color:rgba(255,255,255,.6);letter-spacing:0"> / 12</small></div></div>
+        <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="bgc" cx="50" cy="50" r="42"/><circle class="fg" id="ringFg" cx="50" cy="50" r="42"/></svg>
+        <div class="rng"><label for="wkR" style="font-size:13.5px;color:rgba(255,255,255,.75)">Weeks of training, nutrition and sleep habits</label><input id="wkR" type="range" min="0" max="12" step="0.1" value="0"><div class="ticks"><span>Start</span><span>Week 4</span><span>Week 8</span><span>Week 12</span></div></div>
+        <button class="play" id="play" type="button"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>Play 12 weeks</button>
+      </div>
+      <div class="meters" id="meters">
+        <div class="lgd"><span><i></i>Strongest evidence</span><span><i class="m"></i>Real but more modest</span></div>
+        <button class="mt" aria-expanded="false" data-f="1" data-t="3"><span><strong>Insulin sensitivity</strong><small>Blood sugar control</small></span><span class="tr"><i></i></span><em>↑ improves</em></button>
+        <p class="mt-d" hidden>The biggest, most reliable change. Working muscles pull sugar from the blood, and more muscle means more places to store it. That's why strength training and good nutrition sit at the centre of long-term blood sugar care, alongside any treatment your doctor prescribes.</p>
+        <button class="mt" aria-expanded="false" data-f="1" data-t="4"><span><strong>Cortisol rhythm</strong><small>Stress hormone</small></span><span class="tr"><i></i></span><em>↻ rebalances</em></button>
+        <p class="mt-d" hidden>Regular exercise, enough sleep and steady eating bring chronically high cortisol back toward a healthy daily rhythm: high in the morning, low at night. Over-training, under-sleeping or dieting too hard push it the other way.</p>
+        <button class="mt" aria-expanded="false" data-f="1" data-t="3.5"><span><strong>Leptin &amp; ghrelin</strong><small>Fullness and hunger</small></span><span class="tr"><i></i></span><em>⇅ steadies</em></button>
+        <p class="mt-d" hidden>Losing fat and eating enough protein and fibre help these signals work properly again, so hunger becomes easier to manage.</p>
+        <button class="mt" aria-expanded="false" data-f=".95" data-t="6"><span><strong>Adiponectin</strong><small>Anti-inflammatory signal</small></span><span class="tr"><i></i></span><em>↑ improves</em></button>
+        <p class="mt-d" hidden>A helpful hormone made by fat tissue. It rises as body fat falls, improving insulin sensitivity and lowering inflammation.</p>
+        <button class="mt" aria-expanded="false" data-f=".95" data-t=".8"><span><strong>Endorphins, dopamine &amp; serotonin</strong><small>Mood and stress release</small></span><span class="tr"><i></i></span><em>↑ lifts</em></button>
+        <p class="mt-d" hidden>These rise with exercise from the very first weeks. It's the feel-good, stress-relief effect clients notice after a session.</p>
+        <button class="mt" aria-expanded="false" data-f=".85" data-t="2"><span><strong>Melatonin &amp; sleep</strong><small>Sleep timing</small></span><span class="tr"><i></i></span><em>↻ aligns</em></button>
+        <p class="mt-d" hidden>Works better with a regular sleep schedule and morning daylight, which in turn helps cortisol and appetite.</p>
+        <button class="mt" aria-expanded="false" data-f=".6" data-t="6" data-m><span><strong>Testosterone</strong><small>Strength and drive</small></span><span class="tr mod"><i></i></span><em>↑ modest</em></button>
+        <p class="mt-d" hidden>In men who are overweight, losing fat often raises testosterone. Lifting causes short spikes after sessions, but the long-term rise from training alone is small: sleep and body fat matter more.</p>
+        <button class="mt" aria-expanded="false" data-f=".6" data-t="2" data-m><span><strong>Growth hormone &amp; IGF-1</strong><small>Repair and recovery</small></span><span class="tr mod"><i></i></span><em>↟ pulses</em></button>
+        <p class="mt-d" hidden>Heavy lifting and deep sleep cause short-term rises that support recovery and muscle repair.</p>
+        <button class="mt" aria-expanded="false" data-f=".6" data-t="8" data-m><span><strong>Oestrogen, progesterone &amp; PCOS</strong><small>Cycle health</small></span><span class="tr mod"><i></i></span><em>⇅ balances</em></button>
+        <p class="mt-d" hidden>In women with PCOS, better insulin sensitivity and losing about 5–10% of body weight can lower androgen levels and help regular cycles return in many cases.</p>
+        <button class="mt" aria-expanded="false" data-f=".5" data-t="5" data-m><span><strong>Thyroid energy (T3)</strong><small>Metabolism</small></span><span class="tr mod"><i></i></span><em>— protected</em></button>
+        <p class="mt-d" hidden>Exercise and diet don't fix hypothyroidism, which needs medication, but they help with the weight gain and low energy that come with it. Very low-calorie dieting can lower active T3, so we never crash diet.</p>
+        <button class="mt" aria-expanded="false" data-f=".8" data-t="2.5"><span><strong>Myokines (irisin)</strong><small>Muscle messengers</small></span><span class="tr"><i></i></span><em>↑ released</em></button>
+        <p class="mt-d" hidden>Working muscles release signalling molecules called myokines, irisin among them, linked to better metabolism and lower inflammation.</p>
+      </div>
+    </div>
+    <div class="bk rv">
+      <div><h3>When a lifestyle backfires</h3><p>Too much training without recovery, eating far too little or sleeping badly pushes hormones the wrong way. Your coach balances load, food and rest so it doesn't happen.</p></div>
+      <ul><li><b>↑</b>Cortisol rises</li><li><b>↓</b>Testosterone drops</li><li><b>↓</b>Active thyroid (T3) falls</li><li><b>≁</b>Periods become irregular or stop</li></ul>
+    </div>
+    <p class="pnote">Bars are an illustration of typical direction and pace, not patient data. Individual results vary. Proteinworkk provides fitness and nutrition coaching that supports, and never replaces, medical care for any diagnosed condition.</p>
+  </div>
+</section>
+
 <!-- ============ COMPARE ============ -->
 
-<section class="band" aria-labelledby="cmp-h" style="padding-top:0">
+<section class="band" aria-labelledby="cmp-h">
   <div class="wrap">
     <h2 id="cmp-h" class="rv">One-to-one, dual or <span class="g">group training?</span></h2>
     <p class="lead rv" style="margin-top:14px"><strong style="color:var(--ink)">Short answer:</strong> pick 1:1 if you want every minute focused on you or have specific health needs. Pick dual if you'd rather train with someone you know and chase the same goal together. Pick a group if you love the energy of training with others.</p>
@@ -671,34 +693,25 @@ const schema = [
 
 <!-- ============ HOW IT WORKS ============ -->
 
-<section class="band" id="how" aria-labelledby="how-h" style="background:var(--bg2);border-block:1px solid var(--line)">
+<section class="band" style="background:var(--bg2);border-block:1px solid var(--line)" id="how" aria-labelledby="how-h">
   <div class="wrap">
     <div class="head rv"><h2 id="how-h">How does <span class="g">Proteinworkk work?</span></h2><p class="lead">From first message to first session usually takes a few days.</p></div>
     <div class="psteps" id="steps"><div class="track"><i id="trackBar"></i></div><div class="st"><div class="dot">1</div><h3>Message us</h3><p>Say hi on WhatsApp, or tell us you're not sure where to start.</p></div><div class="st"><div class="dot">2</div><h3>Share your goals</h3><p>A short consultation on goals, health history, equipment and schedule.</p></div><div class="st"><div class="dot">3</div><h3>Begin training</h3><p>Live Zoom sessions at times that suit your time zone.</p></div><div class="st"><div class="dot">4</div><h3>Track, review, adjust</h3><p>Weekly check-ins keep the plan moving as you progress.</p></div></div>
   </div>
 </section>
 
-<!-- ============ GIRL POWER ============ -->
+<!-- ============ PRICING ============ -->
 
-<section class="band" aria-labelledby="gp-h">
-  <div class="wrap"><div class="gp rv">
-    <div>
-      <h2 id="gp-h">Strong is a skill. <span style="color:#d6337a">Learn it with women who get it.</span></h2>
-      <p class="lead" style="margin-top:16px">Girl Power is a women-only online group of up to 6 on the same Zoom call, built for beginners and returners as much as regular lifters. Your coach watches your form, tracks your progress and guides every session.</p>
-      <ul><li>Strength training without the intimidation of a crowded gym floor</li><li>Coaches who plan around energy, cycles and busy weeks</li><li>A small, consistent group you train with every week</li><li>Form coaching from day one, so confidence comes from technique</li></ul>
-      <a class="pbtn pbtn-p magnetic" href="/girl-power-womens-online-fitness/">Explore Girl Power <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-      <small>PCOS/PCOD, thyroid or other hormonal conditions? Coaches adapt training around them, alongside your doctor's guidance.</small>
-    </div>
-    <div class="gp-vis" aria-hidden="true"><svg viewBox="0 0 400 400" fill="none"><defs><linearGradient id="gpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0448a"/><stop offset="1" stop-color="#0fb98a"/></linearGradient></defs>
-      <g class="pulse"><circle cx="200" cy="200" r="150" stroke="url(#gpg)" stroke-width="2"/><circle cx="200" cy="200" r="110" stroke="rgba(15,26,12,.1)" stroke-dasharray="3 8"/></g>
-      <path d="M60 210h70l20-50 30 100 28-140 26 120 18-30h88" stroke="url(#gpg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="620" stroke-dashoffset="620"><animate attributeName="stroke-dashoffset" values="620;0;0;-620" keyTimes="0;.45;.6;1" dur="3.6s" repeatCount="indefinite"/></path>
-      <text x="200" y="330" text-anchor="middle" fill="#0f1a0c" font-family="Unbounded" font-size="22">max 6 women</text></svg></div>
-  </div></div>
+<section class="band" id="pricing" aria-labelledby="pr-h">
+  <div class="wrap">
+    <div class="head rv"><div><h2 id="pr-h">How much does <span class="g">online coaching cost?</span></h2><p class="lead" style="margin-top:12px">Virtual 1:1 training starts at ₹9,999 a month for 12 sessions, and long-term packages bring 16 sessions a month down to ₹8,250 a month. Prices shown in rupees, pounds, dollars and dirhams.</p></div><div class="cur" id="cur2" role="group" aria-label="Show prices in" style="margin-top:4px"><span class="k"></span><button data-c="INR" aria-pressed="true">₹ INR</button><button data-c="GBP" aria-pressed="false">£ GBP</button><button data-c="USD" aria-pressed="false">$ USD</button><button data-c="AED" aria-pressed="false">AED</button></div></div>
+    <div class="tbl pt rv"><table class="pstack"><thead><tr><th>Program</th><th>Sessions</th><th>People</th><th style="text-align:right">Price</th></tr></thead><tbody id="ptBody"><tr><th scope="row">Virtual 1:1 personal training</th><td>16 / month</td><td>1</td><td class="num"><span class="px" data-k="p16">₹11,999 / mo</span></td></tr><tr><th scope="row">Virtual 1:1 personal training</th><td>12 / month</td><td>1</td><td class="num"><span class="px" data-k="p12">₹9,999 / mo</span></td></tr><tr><th scope="row">1:1 quarterly package</th><td>16 / month · 3 months</td><td>1</td><td class="num"><span class="px" data-k="q">₹24,999</span></td></tr><tr><th scope="row">1:1 half-yearly package</th><td>16 / month · 6 months</td><td>1</td><td class="num"><span class="px" data-k="hy">₹54,999</span></td></tr><tr><th scope="row">1:1 yearly package</th><td>16 / month · 12 months</td><td>1</td><td class="num"><span class="px" data-k="y">₹99,000</span></td></tr><tr><th scope="row">Virtual dual training (2:1)</th><td>Live, shared</td><td>2</td><td class="num">On request</td></tr><tr><th scope="row">Girl Power women's group</th><td>Live group</td><td>Up to 6</td><td class="num">On request</td></tr><tr><th scope="row">Men's online group</th><td>Live group</td><td>Up to 6</td><td class="num">On request</td></tr><tr><th scope="row">Nutrition support</th><td>Monthly guidance</td><td>1</td><td class="num"><span class="px" data-k="nu">₹2,999 / mo</span></td></tr></tbody></table></div>
+  </div>
 </section>
 
 <!-- ============ WHY ============ -->
 
-<section class="band" aria-labelledby="why-h" style="padding-top:0">
+<section class="band" style="background:var(--bg2);border-block:1px solid var(--line)" aria-labelledby="why-h">
   <div class="wrap">
     <h2 id="why-h" class="rv">Why choose <span class="g">Proteinworkk?</span></h2>
     <div class="why">
@@ -712,41 +725,11 @@ const schema = [
   </div>
 </section>
 
-<!-- ============ LIVE SESSIONS ============ -->
-
-<section class="ls" id="live" aria-labelledby="ls-h">
-  <div class="wrap"><div class="head rv"><h2 id="ls-h">See what a <span class="g">live session</span> really looks like</h2><p class="lead">Real recordings from our Zoom and video-call sessions. Your coach is on the other side of the screen, watching your form, counting your reps and pushing you through the last set. Tap any video to watch.</p></div></div>
-  <div class="vrow" id="vrow"><button class="vc w" data-src="/media/group-session.mp4" data-t="Group session on Zoom" aria-label="Play: Group session on Zoom"><video muted playsinline loop preload="none" poster="/media/group-session.jpg" data-src="/media/group-session.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Group session on Zoom</strong><small>Two clients, one coach, every rep watched.</small></span><span class="vdur">0:15</span></button><button class="vc w" data-src="/media/group-three.mp4" data-t="Group session with three clients" aria-label="Play: Group session with three clients"><video muted playsinline loop preload="none" poster="/media/group-three.jpg" data-src="/media/group-three.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Group session with three clients</strong><small>Three clients, one coach, every rep watched.</small></span><span class="vdur">0:22</span></button><button class="vc v" data-src="/media/training-reel.mp4" data-t="Clients training with us" aria-label="Play: Clients training with us"><video muted playsinline loop preload="none" poster="/media/training-reel.jpg" data-src="/media/training-reel.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Clients training with us</strong><small>Home, gym or office: coached live wherever you train.</small></span><span class="vdur">0:21</span></button><button class="vc w" data-src="/media/dumbbell-press.mp4" data-t="Incline dumbbell press" aria-label="Play: Incline dumbbell press"><video muted playsinline loop preload="none" poster="/media/dumbbell-press.jpg" data-src="/media/dumbbell-press.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Incline dumbbell press</strong><small>Tempo, range and elbow path coached rep by rep.</small></span><span class="vdur">0:16</span></button><button class="vc w" data-src="/media/gym-warmup.mp4" data-t="Gym session on video call" aria-label="Play: Gym session on video call"><video muted playsinline loop preload="none" poster="/media/gym-warmup.jpg" data-src="/media/gym-warmup.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Gym session on video call</strong><small>Warm-up and mobility, coached live in the gym.</small></span><span class="vdur">0:05</span></button><button class="vc w" data-src="/media/home-workout.mp4" data-t="Home workout, coached live" aria-label="Play: Home workout, coached live"><video muted playsinline loop preload="none" poster="/media/home-workout.jpg" data-src="/media/home-workout.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Home workout, coached live</strong><small>Dumbbells in the living room. No gym needed.</small></span><span class="vdur">0:24</span></button></div>
-  <div class="vnav"><button id="vprev" aria-label="Previous video"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button><span class="vdots" id="vdots"></span><button id="vnext" aria-label="Next video"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
-  <dialog class="lb" id="lb" aria-label="Session video"><div class="lb-in"><button class="lb-x" id="lbx" aria-label="Close video"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3l10 10M13 3L3 13"/></svg></button><video id="lbv" controls playsinline></video></div>
-    <div class="lb-cap"><strong id="lbt"></strong><a class="pbtn pbtn-p" href="https://wa.me/919831153184?text=Hi%20Proteinworkk%2C%20I%20watched%20your%20live%20session%20videos%20and%20I%27d%20like%20to%20start" target="_blank" rel="noopener noreferrer">Train like this · Chat on WhatsApp</a></div></dialog>
-</section>
-
-<!-- ============ PRICING ============ -->
-
-<section class="band" id="pricing" aria-labelledby="pr-h" style="background:var(--bg2);border-block:1px solid var(--line)">
-  <div class="wrap">
-    <div class="head rv"><div><h2 id="pr-h">How much does <span class="g">online coaching cost?</span></h2><p class="lead" style="margin-top:12px">Virtual 1:1 training starts at ₹9,999 a month for 12 sessions, and long-term packages bring 16 sessions a month down to ₹8,250 a month. Prices shown in rupees, pounds, dollars and dirhams.</p></div><div class="cur" id="cur2" role="group" aria-label="Show prices in" style="margin-top:4px"><span class="k"></span><button data-c="INR" aria-pressed="true">₹ INR</button><button data-c="GBP" aria-pressed="false">£ GBP</button><button data-c="USD" aria-pressed="false">$ USD</button><button data-c="AED" aria-pressed="false">AED</button></div></div>
-    <div class="tbl pt rv"><table class="pstack"><thead><tr><th>Program</th><th>Sessions</th><th>People</th><th style="text-align:right">Price</th></tr></thead><tbody id="ptBody"><tr><th scope="row">Virtual 1:1 personal training</th><td>16 / month</td><td>1</td><td class="num"><span class="px" data-k="p16">₹11,999 / mo</span></td></tr><tr><th scope="row">Virtual 1:1 personal training</th><td>12 / month</td><td>1</td><td class="num"><span class="px" data-k="p12">₹9,999 / mo</span></td></tr><tr><th scope="row">1:1 quarterly package</th><td>16 / month · 3 months</td><td>1</td><td class="num"><span class="px" data-k="q">₹24,999</span></td></tr><tr><th scope="row">1:1 half-yearly package</th><td>16 / month · 6 months</td><td>1</td><td class="num"><span class="px" data-k="hy">₹54,999</span></td></tr><tr><th scope="row">1:1 yearly package</th><td>16 / month · 12 months</td><td>1</td><td class="num"><span class="px" data-k="y">₹99,000</span></td></tr><tr><th scope="row">Virtual dual training (2:1)</th><td>Live, shared</td><td>2</td><td class="num">On request</td></tr><tr><th scope="row">Girl Power women's group</th><td>Live group</td><td>Up to 6</td><td class="num">On request</td></tr><tr><th scope="row">Men's online group</th><td>Live group</td><td>Up to 6</td><td class="num">On request</td></tr><tr><th scope="row">Nutrition support</th><td>Monthly guidance</td><td>1</td><td class="num"><span class="px" data-k="nu">₹2,999 / mo</span></td></tr></tbody></table></div>
-  </div>
-</section>
-
-<!-- ============ CHECKLIST + GUIDES ============ -->
-
-<section class="band" aria-labelledby="ck-h">
-  <div class="wrap">
-    <h2 id="ck-h" class="rv">How do you choose an <span class="g">online personal trainer?</span></h2>
-    <p class="lead rv" style="margin-top:14px">Use this seven-point checklist on any coach, including us.</p>
-    <div class="chk" id="chk"><div class="ck rv"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3.5 8.5l3 3L12.5 5"/></svg></b><div><h3>Clear pricing</h3><p>You know the monthly cost before the first call.</p></div></div><div class="ck rv"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3.5 8.5l3 3L12.5 5"/></svg></b><div><h3>Visible progression</h3><p>There's a plan for how training gets harder over time.</p></div></div><div class="ck rv"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3.5 8.5l3 3L12.5 5"/></svg></b><div><h3>Honest limits</h3><p>They say what they can't help with, such as medical treatment.</p></div></div><div class="ck rv"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3.5 8.5l3 3L12.5 5"/></svg></b><div><h3>Real group size</h3><p>Group sessions have a stated cap, not 'unlimited'.</p></div></div><div class="ck rv"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3.5 8.5l3 3L12.5 5"/></svg></b><div><h3>Verifiable credentials</h3><p>Qualifications you can check, like K11, not follower counts.</p></div></div><div class="ck rv"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3.5 8.5l3 3L12.5 5"/></svg></b><div><h3>Realistic claims</h3><p>No promised kilos in promised weeks.</p></div></div><div class="ck rv"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3.5 8.5l3 3L12.5 5"/></svg></b><div><h3>Nutrition included</h3><p>Training and food are coached together.</p></div></div></div>
-    <div class="head rv" style="margin-top:clamp(56px,7vw,96px)"><h2 id="gd-h">Evidence-based fitness and nutrition guides</h2><a class="pbtn pbtn-g" href="/blog/">View all guides</a></div>
-    <div class="gd" id="gd"><a class="gc rv" href="/blog/how-much-protein-per-day/"><div class="art"><img src="/images/blog/how-much-protein-per-day.jpg" alt="" loading="lazy" width="800" height="450"></div><div class="b"><small>Nutrition · 13 min read</small><h3>How much protein do you need per day? 2026 guide</h3><span class="rd">Read the guide →</span></div></a><a class="gc rv" href="/blog/womens-strength-training-guide/"><div class="art"><img src="/images/blog/womens-strength-training-guide.jpg" alt="" loading="lazy" width="800" height="450"></div><div class="b"><small>Women's training · 16 min read</small><h3>Women's strength training guide: myths and building resilient strength</h3><span class="rd">Read the guide →</span></div></a><a class="gc rv" href="/blog/best-weight-loss-programs/"><div class="art"><img src="/images/blog/best-weight-loss-programs.jpg" alt="" loading="lazy" width="800" height="450"></div><div class="b"><small>Weight loss · 14 min read</small><h3>Best weight loss programs: how to find a plan that works</h3><span class="rd">Read the guide →</span></div></a></div>
-  </div>
-</section>
-
 <!-- ============ FAQ ============ -->
 
-<section class="band" id="faq" aria-labelledby="faq-h" style="padding-top:0">
-  <div class="wrap pfaq">
+<section class="band" id="faq" aria-labelledby="faq-h">
+  <div class="wrap"><div class="qa-wrap" aria-label="Quick answer"><div class="qa-box rv"><p class="qa-label">What is Proteinworkk?</p><p class="quick__text">Proteinworkk is an online fitness coaching and nutrition brand based in Bengaluru, India. K11 and internationally certified coaches run live 1:1, dual 2:1 and small-group training (up to 6 people) over Zoom, plus food-first nutrition support, for clients in India, the UK, Australia, Canada, the UAE and beyond. 1:1 plans start at ₹9,999 a month.</p><p class="qa-upd">Last updated: December 2026</p></div></div></div>
+  <div class="wrap pfaq" style="margin-top:44px">
     <div class="faq-l rv"><h2 id="faq-h">Frequently asked <span class="g">questions</span></h2><p class="lead" style="margin-top:14px">Can't see your question? Message us on WhatsApp or <a class="more-link" href="/contact/?program=not-sure#enquiry">send an enquiry</a> and a coach will reply.</p></div>
     <div id="faqList"><details class="rv" open><summary>What is online personal training?<i aria-hidden="true"></i></summary><p>Live coaching over Zoom. Your certified trainer plans each workout, coaches your form in real time and adjusts your program every week.</p></details><details class="rv"><summary>How much does online personal training cost at Proteinworkk?<i aria-hidden="true"></i></summary><p>Virtual 1:1 training is ₹11,999 a month for 16 sessions or ₹9,999 a month for 12 sessions. Packages of 16 sessions a month cost ₹24,999 quarterly, ₹54,999 half-yearly and ₹99,000 yearly. Dual 2:1, Girl Power and Men's group pricing is shared on request.</p></details><details class="rv"><summary>Who are the coaches?<i aria-hidden="true"></i></summary><p>K11 and internationally certified coaches, each with 5+ years of experience. Over five years we've trained 50+ clients, with 30+ documented results.</p></details><details class="rv"><summary>Can lifestyle changes reverse fatty liver?<i aria-hidden="true"></i></summary><p>Often, yes, especially early on. Losing around 5% of body weight lowers liver fat, and 7–10% can reduce inflammation. Weight training, better eating and steady fat loss are the core of the approach.</p></details><details class="rv"><summary>Which hormones change with weight training and a good diet?<i aria-hidden="true"></i></summary><p>The most reliable change is better insulin sensitivity. Consistent training, nutrition and sleep also help normalise cortisol rhythm, hunger hormones (leptin and ghrelin) and adiponectin. Testosterone, growth hormone and, in women with PCOS, androgen levels can improve more modestly. Over-training or crash dieting can push hormones the wrong way.</p></details><details class="rv"><summary>Can you help with blood sugar, thyroid or PCOS?<i aria-hidden="true"></i></summary><p>Yes, on the lifestyle side. Coaches adapt training and nutrition around diagnosed conditions, alongside your doctor's care. We don't replace medical treatment.</p></details><details class="rv"><summary>Should I choose 1:1, dual or group training?<i aria-hidden="true"></i></summary><p>Choose 1:1 for a fully personal plan or specific health needs. Choose dual 2:1 to train with a partner or friend and chase the same goal together. Choose a group for the energy of training with others.</p></details><details class="rv"><summary>Can I switch from 1:1 to dual training?<i aria-hidden="true"></i></summary><p>Yes. Dual 2:1 training puts two people with one coach on the same Zoom call. Bring a partner, friend or family member, or switch from 1:1 to dual whenever you like.</p></details><details class="rv"><summary>How many people are in each group?<i aria-hidden="true"></i></summary><p>Girl Power and Men's Online Training are capped at 6 people per group, all on the same Zoom call, so your coach can see and correct everyone.</p></details><details class="rv"><summary>Can complete beginners join?<i aria-hidden="true"></i></summary><p>Yes. Every plan starts at your current level, and Girl Power is designed to be beginner-friendly.</p></details><details class="rv"><summary>Can I join from the UK, Australia, Canada or elsewhere?<i aria-hidden="true"></i></summary><p>Yes. All coaching is live online, scheduled in your local time zone. We're based in Bengaluru but don't offer in-person training.</p></details><details class="rv"><summary>Do I need equipment?<i aria-hidden="true"></i></summary><p>No. Plans can use bodyweight, a pair of dumbbells or a full gym.</p></details><details class="rv"><summary>How do I get started?<i aria-hidden="true"></i></summary><p>Message us on WhatsApp or send an enquiry through the contact page. We'll suggest a program and schedule your first session.</p></details></div>
   </div>
