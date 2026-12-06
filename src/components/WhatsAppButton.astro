@@ -23,41 +23,6 @@ const chatUrl = WHATSAPP.buildUrl(message);
 ---
 
 <aside class="whatsapp-widget" aria-label="WhatsApp Contact">
-  <!-- Desktop Welcome Tooltip / Bubble -->
-  <div class="whatsapp-bubble" id="whatsapp-bubble" role="status">
-    <a
-      href={chatUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="whatsapp-bubble__link"
-      data-cta="whatsapp"
-      data-cta-location="tooltip"
-    >
-      <span class="whatsapp-bubble__text">{tooltipText}</span>
-    </a>
-    <button
-      type="button"
-      id="whatsapp-bubble-close"
-      class="whatsapp-bubble__close"
-      aria-label="Dismiss message"
-      title="Dismiss"
-    >
-      <svg
-        width="14"
-        height="14"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="6" x2="18" y2="18"></line>
-      </svg>
-    </button>
-  </div>
 
   <!-- Floating Action Button -->
   <a

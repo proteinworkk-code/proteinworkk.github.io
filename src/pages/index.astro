@@ -103,6 +103,10 @@ const schema = [
 ---
 <BaseLayout route={ROUTES.home} schema={schema}>
 <style is:global>
+.pw .phero{min-height:auto;padding-top:clamp(96px,11vw,150px);padding-bottom:clamp(48px,6vw,80px)}
+.pw .paper{position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 55% at 50% 0%,#f1f8e8 0%,rgba(241,248,232,0) 70%),linear-gradient(180deg,#fbfcf9 0%,#ffffff 70%)}
+.pw .paper::before{content:"";position:absolute;inset:0;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.15 0 0 0 0 0.08 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.pw .paper::after{content:"";position:absolute;left:50%;bottom:0;width:min(1100px,92%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--line2),transparent)}
 .pw .head h2.two{max-width:none}
 .pw .strip{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;align-items:center;width:min(860px,100%);margin-top:40px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.85);backdrop-filter:blur(14px);box-shadow:var(--sh);text-align:left}
 .pw .si{padding:16px 22px;border-left:1px solid var(--line)}.pw .si:first-child{border-left:0}
@@ -499,16 +503,10 @@ const schema = [
 <!-- ============ HERO ============ -->
 
 <section class="phero" id="top" aria-labelledby="h1">
-  <canvas id="field" aria-hidden="true"></canvas>
-  <div class="scrim" aria-hidden="true"></div>
-  <svg class="hud" viewBox="0 0 800 800" fill="none" aria-hidden="true">
-    <g class="r1"><circle cx="400" cy="400" r="380" stroke="rgba(47,122,18,.16)" stroke-dasharray="2 10"/><path d="M400 20a380 380 0 0 1 329 190" stroke="#2f7a12" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/></g>
-    <g class="r2"><circle cx="400" cy="400" r="310" stroke="rgba(15,185,138,.18)"/><path d="M90 400a310 310 0 0 1 90-219" stroke="#0fb98a" stroke-width="2" stroke-linecap="round"/><circle cx="90" cy="400" r="5" fill="#0fb98a"/></g>
-    <g class="r3"><circle cx="400" cy="400" r="240" stroke="rgba(15,26,12,.06)" stroke-dasharray="40 14"/></g>
-  </svg>
+  <div class="paper" aria-hidden="true"></div>
   <p class="badge fade" style="transition-delay:.1s"><b>K11</b>Certified coaches · 5+ years of results</p>
   <h1 id="h1"><span class="rec fade" style="transition-delay:.3s" aria-hidden="true"></span><span data-split>Online fitness coaching,</span> <span class="l2" data-split>built around your life.</span></h1>
-  <p class="lead fade" style="transition-delay:1.05s">Personal 1:1, dual and small-group training, coached live on Zoom and built around your goals, your schedule and your life.</p>
+  <p class="lead fade" style="transition-delay:1.05s">Real coaches, live on Zoom, watching every rep. Personal 1:1, dual and small-group training that fits around your work, your family and the rest of your life.</p>
   <div class="ctas fade" style="transition-delay:1.3s">
     <a class="pbtn pbtn-p magnetic" data-cta="primary" data-cta-location="hero" href="https://wa.me/919831153184?text=Hi%20Proteinworkk%2C%20I%27m%20ready%20to%20start%20my%20fitness%20journey" target="_blank" rel="noopener noreferrer"><span class="dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span>Start your fitness journey</a>
     <a class="pbtn pbtn-g magnetic" href="#programs">Explore programs <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
@@ -529,7 +527,7 @@ const schema = [
   <div class="wrap">
     <div class="head rv">
       <h2 id="hx-h" class="two">Fitness coaching that improves <span class="g">how you live,</span><br>not just how you look</h2>
-      <p class="lead">Many everyday health problems are driven by lifestyle, and many respond to it. Tap a goal to see how we coach it.</p>
+      <p class="lead">Most of us didn't lose our health in a day, and we won't get it back in one. Tap a goal to see how we work on it, week by week.</p>
     </div>
     <div class="seg rv" role="tablist" aria-label="Condition groups" id="seg"><span class="k"></span><button role="tab" aria-selected="true" data-g="a">Often reversible with lifestyle</button><button role="tab" aria-selected="false" data-g="b">Managed alongside your doctor</button></div>
     <div class="ex rv">
@@ -570,7 +568,7 @@ const schema = [
 <!-- ============ LIVE SESSIONS ============ -->
 
 <section class="ls" id="live" style="background:var(--bg2);border-block:1px solid var(--line)" aria-labelledby="ls-h">
-  <div class="wrap"><div class="head rv"><h2 id="ls-h">See what a <span class="g">live session</span> really looks like</h2><p class="lead">Real Zoom and video-call sessions with our clients. Tap any video to watch.</p></div></div>
+  <div class="wrap"><div class="head rv"><h2 id="ls-h">See what a <span class="g">live session</span> really looks like</h2><p class="lead">No stock footage. These are our clients, in their living rooms and gyms, training with us live. Tap any video to watch.</p></div></div>
   <div class="vrow" id="vrow"><button class="vc w" data-src="/media/group-session.mp4" data-t="Group session on Zoom" aria-label="Play: Group session on Zoom"><video muted playsinline loop preload="none" poster="/media/group-session.jpg" data-src="/media/group-session.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Group session on Zoom</strong><small>Two clients, one coach, every rep watched.</small></span><span class="vdur">0:15</span></button><button class="vc w" data-src="/media/group-three.mp4" data-t="Group session with three clients" aria-label="Play: Group session with three clients"><video muted playsinline loop preload="none" poster="/media/group-three.jpg" data-src="/media/group-three.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Group session with three clients</strong><small>Three clients, one coach, every rep watched.</small></span><span class="vdur">0:22</span></button><button class="vc v" data-src="/media/training-reel.mp4" data-t="Clients training with us" aria-label="Play: Clients training with us"><video muted playsinline loop preload="none" poster="/media/training-reel.jpg" data-src="/media/training-reel.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Clients training with us</strong><small>Home, gym or office: coached live wherever you train.</small></span><span class="vdur">0:21</span></button><button class="vc w" data-src="/media/dumbbell-press.mp4" data-t="Incline dumbbell press" aria-label="Play: Incline dumbbell press"><video muted playsinline loop preload="none" poster="/media/dumbbell-press.jpg" data-src="/media/dumbbell-press.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Incline dumbbell press</strong><small>Tempo, range and elbow path coached rep by rep.</small></span><span class="vdur">0:16</span></button><button class="vc w" data-src="/media/gym-warmup.mp4" data-t="Gym session on video call" aria-label="Play: Gym session on video call"><video muted playsinline loop preload="none" poster="/media/gym-warmup.jpg" data-src="/media/gym-warmup.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Gym session on video call</strong><small>Warm-up and mobility, coached live in the gym.</small></span><span class="vdur">0:05</span></button><button class="vc w" data-src="/media/home-workout.mp4" data-t="Home workout, coached live" aria-label="Play: Home workout, coached live"><video muted playsinline loop preload="none" poster="/media/home-workout.jpg" data-src="/media/home-workout.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Home workout, coached live</strong><small>Dumbbells in the living room. No gym needed.</small></span><span class="vdur">0:24</span></button></div>
   <div class="vnav"><button id="vprev" aria-label="Previous video"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button><span class="vdots" id="vdots"></span><button id="vnext" aria-label="Next video"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
   <dialog class="lb" id="lb" aria-label="Session video"><div class="lb-in"><button class="lb-x" id="lbx" aria-label="Close video"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3l10 10M13 3L3 13"/></svg></button><video id="lbv" controls playsinline></video></div>
@@ -582,7 +580,7 @@ const schema = [
 <section class="band" id="programs" aria-labelledby="pg-h">
   <div class="wrap">
     <div class="head rv"><h2 id="pg-h">Which online training program <span class="g">is right for me?</span></h2>
-    <p class="lead">Proteinworkk offers five live Zoom programs: Virtual 1:1 training with 16 or 12 sessions a month, Dual 2:1 training for two people with one coach, and two small groups capped at 6, Girl Power for women and Men's Online Training. Every plan can be customised to your goal, schedule and lifestyle.</p></div>
+    <p class="lead">Everyone trains differently. Some want a coach all to themselves, some do better with a friend beside them, and some love the energy of a small group. Choose 1:1 with 16 or 12 sessions a month, dual 2:1, or a group of up to 6 in Girl Power or Men's Online Training. Every plan is shaped around your goal and your week.</p></div>
     <div class="cur rv" id="cur" role="group" aria-label="Show prices in"><span class="k"></span><button data-c="INR" aria-pressed="true">₹ INR</button><button data-c="GBP" aria-pressed="false">£ GBP</button><button data-c="USD" aria-pressed="false">$ USD</button><button data-c="AED" aria-pressed="false">AED</button></div>
 
     <div class="pgrid">
@@ -629,7 +627,7 @@ const schema = [
 
 <section class="cs" id="consistency" aria-labelledby="cs-h">
   <div class="wrap">
-    <div class="head rv"><h2 id="cs-h">What changes inside your body when you <span class="g">stay consistent?</span></h2><p class="lead">Drag through 12 weeks of training, good food, sleep and stress habits. Tap any row to read what's happening.</p></div>
+    <div class="head rv"><h2 id="cs-h">What changes inside your body when you <span class="g">stay consistent?</span></h2><p class="lead">Results don't come from one great workout. They come from the ordinary weeks you didn't skip. Drag through 12 of them and see what changes. Tap any row to read more.</p></div>
     <div class="csx rv">
       <div class="ctrl">
         <div><small>Consistent weeks</small><div class="wk" aria-live="polite"><span id="wkN">0</span><small style="font-family:Onest;font-size:16px;color:rgba(255,255,255,.6);letter-spacing:0"> / 12</small></div></div>
@@ -695,7 +693,7 @@ const schema = [
 
 <section class="band" style="background:var(--bg2);border-block:1px solid var(--line)" id="how" aria-labelledby="how-h">
   <div class="wrap">
-    <div class="head rv"><h2 id="how-h">How does <span class="g">Proteinworkk work?</span></h2><p class="lead">From first message to first session usually takes a few days.</p></div>
+    <div class="head rv"><h2 id="how-h">How does <span class="g">Proteinworkk work?</span></h2><p class="lead">Starting is the hardest part, so we keep it simple. Most people go from first message to first session within a few days.</p></div>
     <div class="psteps" id="steps"><div class="track"><i id="trackBar"></i></div><div class="st"><div class="dot">1</div><h3>Message us</h3><p>Say hi on WhatsApp, or tell us you're not sure where to start.</p></div><div class="st"><div class="dot">2</div><h3>Share your goals</h3><p>A short consultation on goals, health history, equipment and schedule.</p></div><div class="st"><div class="dot">3</div><h3>Begin training</h3><p>Live Zoom sessions at times that suit your time zone.</p></div><div class="st"><div class="dot">4</div><h3>Track, review, adjust</h3><p>Weekly check-ins keep the plan moving as you progress.</p></div></div>
   </div>
 </section>
@@ -704,7 +702,7 @@ const schema = [
 
 <section class="band" id="pricing" aria-labelledby="pr-h">
   <div class="wrap">
-    <div class="head rv"><div><h2 id="pr-h">How much does <span class="g">online coaching cost?</span></h2><p class="lead" style="margin-top:12px">Virtual 1:1 training starts at ₹9,999 a month for 12 sessions, and long-term packages bring 16 sessions a month down to ₹8,250 a month. Prices shown in rupees, pounds, dollars and dirhams.</p></div><div class="cur" id="cur2" role="group" aria-label="Show prices in" style="margin-top:4px"><span class="k"></span><button data-c="INR" aria-pressed="true">₹ INR</button><button data-c="GBP" aria-pressed="false">£ GBP</button><button data-c="USD" aria-pressed="false">$ USD</button><button data-c="AED" aria-pressed="false">AED</button></div></div>
+    <div class="head rv"><div><h2 id="pr-h">How much does <span class="g">online coaching cost?</span></h2><p class="lead" style="margin-top:12px">Clear prices, no surprises. 1:1 coaching starts at ₹9,999 a month, and committing for longer brings 16 sessions a month down to ₹8,250. Pick your currency below.</p></div><div class="cur" id="cur2" role="group" aria-label="Show prices in" style="margin-top:4px"><span class="k"></span><button data-c="INR" aria-pressed="true">₹ INR</button><button data-c="GBP" aria-pressed="false">£ GBP</button><button data-c="USD" aria-pressed="false">$ USD</button><button data-c="AED" aria-pressed="false">AED</button></div></div>
     <div class="tbl pt rv"><table class="pstack"><thead><tr><th>Program</th><th>Sessions</th><th>People</th><th style="text-align:right">Price</th></tr></thead><tbody id="ptBody"><tr><th scope="row">Virtual 1:1 personal training</th><td>16 / month</td><td>1</td><td class="num"><span class="px" data-k="p16">₹11,999 / mo</span></td></tr><tr><th scope="row">Virtual 1:1 personal training</th><td>12 / month</td><td>1</td><td class="num"><span class="px" data-k="p12">₹9,999 / mo</span></td></tr><tr><th scope="row">1:1 quarterly package</th><td>16 / month · 3 months</td><td>1</td><td class="num"><span class="px" data-k="q">₹24,999</span></td></tr><tr><th scope="row">1:1 half-yearly package</th><td>16 / month · 6 months</td><td>1</td><td class="num"><span class="px" data-k="hy">₹54,999</span></td></tr><tr><th scope="row">1:1 yearly package</th><td>16 / month · 12 months</td><td>1</td><td class="num"><span class="px" data-k="y">₹99,000</span></td></tr><tr><th scope="row">Virtual dual training (2:1)</th><td>Live, shared</td><td>2</td><td class="num">On request</td></tr><tr><th scope="row">Girl Power women's group</th><td>Live group</td><td>Up to 6</td><td class="num">On request</td></tr><tr><th scope="row">Men's online group</th><td>Live group</td><td>Up to 6</td><td class="num">On request</td></tr><tr><th scope="row">Nutrition support</th><td>Monthly guidance</td><td>1</td><td class="num"><span class="px" data-k="nu">₹2,999 / mo</span></td></tr></tbody></table></div>
   </div>
 </section>
@@ -716,7 +714,7 @@ const schema = [
     <h2 id="why-h" class="rv">Why choose <span class="g">Proteinworkk?</span></h2>
     <div class="why">
       <div class="big12 rv" id="big12"><div><span class="n" id="n12">0</span><p style="font-family:Unbounded;font-size:17px;margin-top:6px">people per group, maximum</p></div><div><div class="seats" id="seats"><i></i><i></i><i></i><i></i><i></i><i></i></div><p style="color:rgba(255,255,255,.65);font-size:14px;margin-top:12px">Small enough for your coach to see every rep and correct it live.</p></div></div>
-      <div class="whyg" id="whyg"><div class="wy rv"><h3>Certified expertise</h3><p>K11 and internationally certified coaches with 5+ years of experience.</p></div><div class="wy rv"><h3>Guidance that responds</h3><p>Your program changes when your progress, energy or schedule does.</p></div><div class="wy rv"><h3>Small groups</h3><p>Six people at most, so nobody hides at the back.</p></div><div class="wy rv"><h3>Nutrition alongside</h3><p>Training and eating guided together, not in isolation.</p></div><div class="wy rv"><h3>Accountability</h3><p>A coach who checks in, and notices when you don't.</p></div><div class="wy rv"><h3>Planned around real life</h3><p>Sessions in your time zone, built for work and family weeks.</p></div></div>
+      <div class="whyg" id="whyg"><div class="wy rv"><h3>Coaches who've done the work</h3><p>K11 and internationally certified, with 5+ years of coaching real people through real lives.</p></div><div class="wy rv"><h3>A plan that listens</h3><p>Bad week at work? Poor sleep? Your plan adjusts with you, not against you.</p></div><div class="wy rv"><h3>Small enough to notice you</h3><p>Six people at most in a group. Nobody hides at the back.</p></div><div class="wy rv"><h3>Food that fits your life</h3><p>Nutrition built around the meals you already eat, not a diet you'll quit.</p></div><div class="wy rv"><h3>Someone in your corner</h3><p>Miss a session and your coach notices, and checks in.</p></div><div class="wy rv"><h3>Made for busy people</h3><p>Sessions in your time zone, around work, family and everything else.</p></div></div>
     </div>
     <div class="nut rv">
       <div><h3 style="font-size:clamp(22px,2.6vw,34px)">What does nutrition support involve?</h3><p class="lead" style="margin-top:14px">Practical, food-first guidance that fits how you already eat: meal planning, protein and portion education, and habits you can keep. We don't sell or promote supplements, testosterone boosters or hormone products as treatments.</p><div class="ctas" style="justify-content:flex-start;margin-top:22px"><a class="pbtn pbtn-g magnetic" href="/contact/?program=nutrition#enquiry">Ask about nutrition · ₹2,999 a month</a></div></div>
@@ -740,7 +738,7 @@ const schema = [
 <section class="band" aria-labelledby="fin-h" style="padding-top:0">
   <div class="wrap"><div class="fin rv">
     <h2 id="fin-h">Start where you are. <span>We'll build from there.</span></h2>
-    <p class="lead">Tell us your goal, schedule and health history. We'll recommend a program, and you can start training this week.</p>
+    <p class="lead">Tell us where you're starting from. No judgment, no pressure. We'll suggest the right program, and you could be training this week.</p>
     <div class="ctas"><a class="pbtn pbtn-p magnetic" href="https://wa.me/919831153184?text=Hi%20Proteinworkk%2C%20I%27m%20ready%20to%20get%20started" target="_blank" rel="noopener noreferrer"><span class="dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span>Chat with a coach</a><a class="pbtn pbtn-g magnetic" href="/contact/?program=not-sure#enquiry">Send an enquiry</a></div>
   </div></div>
 </section>
@@ -856,35 +854,6 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
 }
 
 
-// ---- hero GPU field (light)
-const cv=$('#field');const gl=cv.getContext('webgl',{antialias:false,alpha:false});
-if(gl){
- const vs=`attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
- const fs=`precision highp float;uniform vec2 R;uniform float T;uniform vec2 M;uniform float B;
- float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
- float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
- float fb(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<5;i++){v+=a*n(p);p=m*p;a*=.5;}return v;}
- void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;vec2 mo=(M-.5*R)/R.y;float t=T*.06;
-  float d=length(uv-mo);uv+=(uv-mo)*.12*exp(-d*4.);
-  vec2 q=vec2(fb(uv*1.4+t),fb(uv*1.4-t+3.1));float f=fb(uv*1.2+q*1.8+vec2(t*.6,-t*.4));
-  float l=abs(fract(f*14.)-.5);float line=smoothstep(.06,0.,l)*.85+smoothstep(.2,0.,l)*.12;
-  vec3 g1=vec3(.18,.48,.07),g2=vec3(.06,.72,.54);vec3 c=mix(g2,g1,smoothstep(.35,.7,f));
-  float glow=exp(-d*2.4);float vig=smoothstep(1.3,.2,length(uv*vec2(.75,1.)));
-  vec3 col=vec3(1.);col=mix(col,vec3(.93,1.,.82),glow*.35*B);col=mix(col,c,line*(.32+glow*.3)*vig*B);
-  gl_FragColor=vec4(col,1.);}`;
- const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
- const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
- gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
- const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
- const uR=gl.getUniformLocation(pr,'R'),uT=gl.getUniformLocation(pr,'T'),uM=gl.getUniformLocation(pr,'M'),uB=gl.getUniformLocation(pr,'B');
- const dpr=Math.min(devicePixelRatio||1,1.5);let mx=0,my=0,tx=null,ty=null,vis=true,start=performance.now();
- const size=()=>{cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr;gl.viewport(0,0,cv.width,cv.height);if(!mx){mx=cv.width/2;my=cv.height*.5}};
- new ResizeObserver(size).observe(cv);size();
- addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();tx=(e.clientX-r.left)*dpr;ty=(r.height-(e.clientY-r.top))*dpr},{passive:true});
- new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(cv);
- const loop=now=>{if(vis){const t=(now-start)/1000;const ax=cv.width/2+Math.cos(t*.35)*cv.width*.22,ay=cv.height*.5+Math.sin(t*.5)*cv.height*.18;mx+=((tx??ax)-mx)*.05;my+=((ty??ay)-my)*.05;gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,reduce?20:t+20);gl.uniform2f(uM,mx,my);gl.uniform1f(uB,Math.min(1,t/1.6));gl.drawArrays(gl.TRIANGLES,0,3)}if(!reduce)requestAnimationFrame(loop)};
- requestAnimationFrame(loop);
-}
 }
 
 </script>
