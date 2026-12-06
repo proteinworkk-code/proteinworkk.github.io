@@ -29,8 +29,8 @@ export const PRICES = {
   nutrition: { amount: 2999, label: '₹2,999 / $36 per month' },
 } as const;
 
-/** Provisional amount for Girl Power and Men's. Only used once confirmed. */
-const PROVISIONAL = { amount: 2999, label: '₹2,999 per month' } as const;
+/** Girl Power and Men's monthly price, confirmed by the owner in December 2026. */
+const PROVISIONAL = { amount: 3999, label: '₹3,999 per month' } as const;
 
 export const PRICE_ON_ENQUIRY = 'Pricing on enquiry';
 
@@ -56,8 +56,8 @@ export interface Program {
   tone: 'one' | 'group' | 'women' | 'men';
 }
 
-const girlPowerConfirmed = false; // provisional until the owner approves
-const mensConfirmed = false; // provisional until the owner approves
+const girlPowerConfirmed = true; // owner confirmed ₹3,999/month (December 2026)
+const mensConfirmed = true; // owner confirmed ₹3,999/month (December 2026)
 
 export const programs: Record<ProgramId, Program> = {
   'one-to-one': {
