@@ -112,6 +112,42 @@ const upcomingArticles = [
     </div>
 
     <div class="blog-grid">
+      <!-- Card: Carbs and Weight Loss -->
+      <article class="blog-card" aria-labelledby="card-carbs-title">
+        <div class="blog-card__media">
+          <img
+            src="/images/blog/carbohydrates-weight-loss.jpg"
+            alt="Good carbs vs bad carbs for weight loss"
+            class="blog-card__img"
+            width="800"
+            height="450"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="blog-card__body">
+          <div class="blog-card__tags">
+            <span class="tag-badge tag-badge--accent">New</span>
+            <span class="tag-badge">Nutrition</span>
+          </div>
+          <h3 id="card-carbs-title" class="blog-card__title">
+            <a href={ROUTES.blogCarbsWeightLoss.path}>Are Carbohydrates Bad for Weight Loss? Good Carbs vs Bad Carbs</a>
+          </h3>
+          <p class="blog-card__excerpt">
+            Why carbs do not make you fat on their own, how many carbs you need per day, and how rice, roti, idli and poha fit into fat loss.
+          </p>
+          <div class="blog-card__meta">
+            <span>15 min read</span>
+            <span>December 2026</span>
+          </div>
+          <div style="margin-top: 1rem;">
+            <Button href={ROUTES.blogCarbsWeightLoss.path} variant="secondary" location="blog-card-carbs">
+              Read Article
+            </Button>
+          </div>
+        </div>
+      </article>
+
       <!-- Card: Proteinmaxxing -->
       <article class="blog-card" aria-labelledby="card-proteinmaxxing-title">
         <div class="blog-card__media">
