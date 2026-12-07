@@ -189,8 +189,9 @@ export const ROUTES = {
     name: 'Privacy Policy',
     title: 'Privacy Policy | Proteinworkk',
     description:
-      'How Proteinworkk uses the details you send through the enquiry form.',
+      'How Proteinworkk uses the details you send us, and how cookies, Google Analytics and the Meta Pixel are used on this website.',
     indexable: true,
+    lastModified: '2026-12-07',
   },
 } satisfies Record<string, Route>;
 
