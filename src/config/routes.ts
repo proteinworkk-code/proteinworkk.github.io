@@ -28,7 +28,7 @@ export const ROUTES = {
     path: '/',
     name: 'Home',
     nav: 'Home',
-    lastModified: '2026-12-05',
+    lastModified: '2026-12-07',
     title: 'Live Online Personal Training & Fitness Coaching | Proteinworkk',
     description:
       'Live 1:1, dual and small-group fitness coaching on Zoom with K11-certified coaches. Fat loss, muscle, fatty liver and hormone support from ₹9,999 a month.',
@@ -189,8 +189,9 @@ export const ROUTES = {
     name: 'Privacy Policy',
     title: 'Privacy Policy | Proteinworkk',
     description:
-      'How Proteinworkk uses the details you send through the enquiry form.',
+      'How Proteinworkk uses the details you send us, and how cookies, Google Analytics and the Meta Pixel are used on this website.',
     indexable: true,
+    lastModified: '2026-12-07',
   },
 } satisfies Record<string, Route>;
 

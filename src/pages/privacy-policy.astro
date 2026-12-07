@@ -7,7 +7,7 @@ import { BRAND } from '../config/site';
 ---
 <BaseLayout route={ROUTES.privacy}>
   <PageHero title="Privacy Policy" crumbs={crumbsFor(ROUTES.privacy)}>
-    How Proteinworkk uses the details you send through the enquiry form.
+    How Proteinworkk uses the details you send us, and the cookies on this website.
   </PageHero>
 
   <Section tone="light">
@@ -33,10 +33,37 @@ import { BRAND } from '../config/site';
         message goes to our email provider. We do not sell your personal details.
       </p>
 
-      <h2>Website analytics</h2>
+      <h2>WhatsApp</h2>
       <p>
-        If analytics is switched on for this website, it records general activity such as page views and button clicks. We do not
-        send your name, email address, phone number or message text to analytics.
+        If you message us on WhatsApp we receive your phone number, your profile name and what you write, and we use them to reply.
+        If you came from one of our ads, the suggested message may include a short reference naming the ad. You can delete it before sending.
+        WhatsApp handles your messages under its own privacy policy.
+      </p>
+
+      <h2 id="cookies">Cookies, analytics and advertising</h2>
+      <p>We use two outside services to understand and improve our website and ads:</p>
+      <ul>
+        <li>
+          <strong>Google Analytics</strong> records activity such as pages viewed, buttons tapped, device type and approximate location.
+          We may link it to Google Ads to see which ads lead to enquiries. It uses cookies whose names start with <code>_ga</code>.
+        </li>
+        <li>
+          <strong>Meta Pixel</strong> runs on our <a href={ROUTES.start.path}>results and prices page</a>. It tells Meta that a visitor opened the page or
+          tapped a WhatsApp button, so we can measure our Facebook and Instagram ads and show ads to people who visited. It uses cookies such
+          as <code>_fbp</code> and <code>_fbc</code>.
+        </li>
+      </ul>
+      <p>
+        We do not send your name, email address, phone number or message text to these services. Google and Meta receive technical
+        details such as your IP address and browser, and may process them outside your country under their own privacy policies.
+      </p>
+      <p>
+        If your device is set to a time zone in the UK, Europe or Canada, we ask before using these cookies. Until you accept, the Meta Pixel does not load
+        and Google Analytics sets no cookies, though it may still receive basic signals without them. Elsewhere, they are on unless you turn them off. We ask again after about six months.
+      </p>
+      <p>
+        You can change your mind at any time: <button type="button" data-cookie-settings>open cookie settings</button>. Your browser
+        also stores your cookie choice and preferred currency so the website remembers them.
       </p>
 
       <h2>Your choices</h2>
@@ -51,7 +78,7 @@ import { BRAND } from '../config/site';
         nutrition education, not medical advice, diagnosis or treatment.
       </p>
 
-      <p class="updated">Last updated: {BRAND.lastUpdated}</p>
+      <p class="updated">Last updated: December 2026</p>
     </div>
   </Section>
 </BaseLayout>
