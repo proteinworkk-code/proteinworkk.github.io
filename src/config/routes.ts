@@ -34,6 +34,16 @@ export const ROUTES = {
       'Live 1:1, dual and small-group fitness coaching on Zoom with K11-certified coaches. Fat loss, muscle, fatty liver and hormone support from ₹9,999 a month.',
     indexable: true,
   },
+  /** Static page in public/start/index.html: keep its title and description in sync. */
+  start: {
+    path: '/start/',
+    name: 'Client Results, Live Sessions & Prices',
+    title: 'Online Coaching Results, Live Sessions & Prices | Proteinworkk',
+    description:
+      'See Proteinworkk client results, watch live Zoom training sessions and compare prices for 1:1, dual and group coaching. Start with a free WhatsApp chat.',
+    indexable: true,
+    lastModified: '2026-12-07',
+  },
   about: {
     path: '/about/',
     lastModified: '2026-12-05',
