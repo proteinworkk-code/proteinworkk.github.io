@@ -25,6 +25,7 @@ export const GET: APIRoute = () => {
 
 ## About and contact
 
+- [Client Results, Live Sessions and Prices](${abs(ROUTES.start.path)}): Client results, session videos and current prices in INR, GBP, USD and AED.
 - [About ${BRAND.name}](${abs(ROUTES.about.path)}): Key facts about the brand.
 - [BMI Calculator for Adults: Calculate Your Body Mass Index](${abs(ROUTES.bmiCalculator.path)}): Free evidence-based BMI tool with Indian adult consensus ranges (18.5–22.9 kg/m²) and WHO international classifications.
 - [Contact ${BRAND.name}](${abs(ROUTES.contact.path)}): Email ${BRAND.email} or send an enquiry.

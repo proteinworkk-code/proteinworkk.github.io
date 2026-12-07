@@ -81,7 +81,7 @@ const PAGES = {
   '/blog/proteinmaxxing/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/blog/are-carbohydrates-bad-for-weight-loss/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/bmi-calculator/': { jsonLd: ['WebPage', 'BreadcrumbList', 'FAQPage'], quick: true },
-  '/start/': { jsonLd: [], noindex: true },
+  '/start/': { jsonLd: [] },
   '/404/': { jsonLd: [], noindex: true },
 };
 

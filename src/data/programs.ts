@@ -3,7 +3,7 @@
  *
  * PRICE CONFIRMATION
  * - Confirmed (December 2026): Virtual 1:1 ₹11,999 per month for 16 sessions or ₹9,999 per month for 12 sessions;
- *   1:1 packages of 16 sessions a month: ₹24,999 quarterly, ₹54,999 half-yearly, ₹99,000 yearly.
+ *   1:1 packages of 16 sessions a month: ₹24,999 quarterly, ₹49,998 half-yearly, ₹99,000 yearly.
  *   Girl Power and Men's groups are capped at 6 (SMALL_GROUP_CAP).
  * - Previously confirmed: Virtual Dual (₹11,999 / $600 for 12 sessions), online group (₹3,999 / $49 per month), and nutrition support (₹2,999 / $36 per month).
  * - Provisional (NOT shown publicly, NOT in JSON-LD): Girl Power and Men's, ₹3,999 per month.
@@ -22,7 +22,7 @@ export const PRICES = {
   oneToOne16: { amount: 11999, label: '₹11,999 per month for 16 sessions' },
   oneToOne12: { amount: 9999, label: '₹9,999 per month for 12 sessions' },
   packageQuarterly: { amount: 24999, label: '₹24,999 for 3 months' },
-  packageHalfYearly: { amount: 54999, label: '₹54,999 for 6 months' },
+  packageHalfYearly: { amount: 49998, label: '₹49,998 for 6 months' },
   packageYearly: { amount: 99000, label: '₹99,000 for 12 months' },
   dualTraining: { amount: 11999, label: '₹11,999 / $600 for 12 sessions' },
   group: { amount: 3999, label: '₹3,999 / $49 per month' },
