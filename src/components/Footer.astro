@@ -4,6 +4,8 @@ import { BRAND, MEDICAL_DISCLAIMER, SOCIAL_LINKS } from '../config/site';
 import { ROUTES } from '../config/routes';
 import { programList } from '../data/programs';
 
+/** Ad landing page: a static file in public/start/, so it is not in ROUTES. */
+const LANDING_PATH = '/start/';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -12,7 +14,7 @@ const year = new Date().getFullYear();
       <div class="footer__brand">
         <Brand variant="footer" tagline />
         <p>
-          Proteinworkk is an online fitness coaching and nutrition support brand based in Bengaluru, India.
+          <a href={LANDING_PATH}>Proteinworkk</a> is an online fitness coaching and nutrition support brand based in Bengaluru, India.
           Fitness, made accessible.
         </p>
       </div>
@@ -27,6 +29,7 @@ const year = new Date().getFullYear();
         <h2 class="footer__title">Company</h2>
         <ul>
           <li><a href={ROUTES.home.path}>Home</a></li>
+          <li><a href={LANDING_PATH}>Client Results, Live Sessions & Prices</a></li>
           <li><a href={ROUTES.about.path}>About Proteinworkk</a></li>
           <li><a href={ROUTES.bmiCalculator.path}>BMI Calculator</a></li>
           <li><a href={ROUTES.blog.path}>Fitness Blog & Guides</a></li>
