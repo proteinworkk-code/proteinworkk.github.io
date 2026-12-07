@@ -112,6 +112,42 @@ const upcomingArticles = [
     </div>
 
     <div class="blog-grid">
+      <!-- Card: Fitness Guide for Beginners -->
+      <article class="blog-card" aria-labelledby="card-beginner-title">
+        <div class="blog-card__media">
+          <img
+            src="/images/blog/fitness-guide-for-beginners.jpg"
+            alt="Fitness Guide for Beginners: workouts, nutrition and recovery"
+            class="blog-card__img"
+            width="800"
+            height="450"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="blog-card__body">
+          <div class="blog-card__tags">
+            <span class="tag-badge tag-badge--accent">New</span>
+            <span class="tag-badge">Workouts</span>
+          </div>
+          <h3 id="card-beginner-title" class="blog-card__title">
+            <a href={ROUTES.blogBeginnerGuide.path}>Fitness Guide for Beginners: Workouts, Nutrition and Recovery</a>
+          </h3>
+          <p class="blog-card__excerpt">
+            A simple 8-week plan for complete beginners: three full-body workouts a week, everyday meals with enough protein, and the recovery habits that keep you going.
+          </p>
+          <div class="blog-card__meta">
+            <span>10 min read</span>
+            <span>December 2026</span>
+          </div>
+          <div style="margin-top: 1rem;">
+            <Button href={ROUTES.blogBeginnerGuide.path} variant="secondary" location="blog-card-beginner">
+              Read Guide
+            </Button>
+          </div>
+        </div>
+      </article>
+
       <!-- Card: Carbs and Weight Loss -->
       <article class="blog-card" aria-labelledby="card-carbs-title">
         <div class="blog-card__media">
