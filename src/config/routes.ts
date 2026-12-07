@@ -101,7 +101,16 @@ export const ROUTES = {
     description:
       'Evidence-based guides on online personal training, muscle building, fat loss, and sustainable nutrition habits from certified fitness coaches.',
     indexable: true,
-    lastModified: '2026-12-05',
+    lastModified: '2026-12-07',
+  },
+  blogBeginnerGuide: {
+    path: '/blog/fitness-guide-for-beginners/',
+    name: 'Fitness Guide for Beginners',
+    title: 'Fitness Guide for Beginners: Workouts, Food & Recovery',
+    description:
+      'New to fitness? Follow a simple 8-week beginner plan with home workouts, protein targets, sample meals and recovery tips from Proteinworkk coaches.',
+    indexable: true,
+    lastModified: '2026-12-07',
   },
   blogProteinPerDay: {
     path: '/blog/how-much-protein-per-day/',

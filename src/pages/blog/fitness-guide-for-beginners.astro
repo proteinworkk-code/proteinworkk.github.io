@@ -1,0 +1,466 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import DataTable from '../../components/DataTable.astro';
+import MedicalNote from '../../components/MedicalNote.astro';
+import FAQ from '../../components/FAQ.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Button from '../../components/Button.astro';
+import { ROUTES, blogPostCrumbs } from '../../config/routes';
+import { WHATSAPP } from '../../config/site';
+import { blogPosting, breadcrumbs, faqPage, type FaqItem } from '../../lib/schema';
+import { PRICES, SMALL_GROUP_CAP, enquiryHref } from '../../data/programs';
+
+const route = ROUTES.blogBeginnerGuide;
+const headline = 'Fitness Guide for Beginners: Workouts, Nutrition and Recovery';
+const image = '/images/blog/fitness-guide-for-beginners.jpg';
+
+const SOURCES = {
+  acsm: 'https://acsm.org/resistance-training-guidelines-update/',
+  who: 'https://www.who.int/News-Room/Fact-Sheets/Detail/Physical-Activity',
+  cdc: 'https://www.cdc.gov/sleep/about/',
+  nhs: 'https://nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/pain-and-injuries-after-exercise',
+};
+
+const waStart = WHATSAPP.buildUrl(
+  'Hi Proteinworkk, I read your beginner fitness guide and want help getting started.',
+);
+
+const faqs: FaqItem[] = [
+  {
+    q: 'How many days a week should a beginner work out?',
+    a: 'Three full-body strength sessions a week suits most beginners, with walking on the days between. Two sessions still work if that is what you can keep up.',
+  },
+  {
+    q: 'Can I get fit at home without equipment?',
+    a: 'Yes. Squats, push-ups, lunges, bridges and planks train most of your body. A resistance band or a pair of dumbbells makes back exercises and steady progress easier.',
+  },
+  {
+    q: 'Should beginners do cardio or weights first?',
+    a: 'Do strength work first if both are in the same session and getting stronger is your priority. Otherwise, choose the order you will stick to.',
+  },
+  {
+    q: 'How long should a beginner workout be?',
+    a: '30–45 minutes, including the warm-up, is enough. On a busy day, do one set of each exercise in about 15 minutes.',
+  },
+  {
+    q: 'What should I eat before and after a workout?',
+    a: 'If you are hungry, have a small snack with carbohydrates 30–60 minutes before, such as a banana or toast. Afterwards, eat a normal meal with protein. Your total for the day matters more than exact timing.',
+  },
+  {
+    q: 'Can I lose fat and build muscle at the same time?',
+    a: 'Often, yes, especially as a beginner. Strength train, eat enough protein and keep any calorie cut small.',
+  },
+  {
+    q: 'Should I work out when I am sore?',
+    a: 'Gentle movement is fine with mild soreness. Wait for the ache to ease before you train the same muscles hard, and stop if you feel sharp or joint pain.',
+  },
+  {
+    q: 'Am I too old or too unfit to start?',
+    a: 'No. Every exercise here has an easier version, and you can begin with a chair and a wall. If you have a health condition or have been inactive for years, check with your doctor first.',
+  },
+];
+
+const schema = [
+  blogPosting({
+    headline,
+    description: route.description,
+    path: route.path,
+    datePublished: '2026-12-07',
+    dateModified: '2026-12-07',
+    image,
+    authorName: 'Proteinworkk Coaching Team',
+    keywords: [
+      'fitness guide for beginners',
+      'beginner workout plan',
+      'full-body workout at home',
+      'beginner nutrition',
+      'workout recovery',
+      'how to start working out',
+    ],
+  }),
+  breadcrumbs(blogPostCrumbs(route)),
+  faqPage(faqs),
+];
+---
+
+<BaseLayout route={route} schema={schema}>
+  <header class="article-header" aria-labelledby="article-h1">
+    <div class="container article-header__inner">
+      <Breadcrumbs items={blogPostCrumbs(route)} />
+      <p class="hero__tag">Beginner Training Guide</p>
+      <h1 id="article-h1" class="article-header__title">{headline}</h1>
+      <p class="article-header__sub">
+        A simple 8-week plan: three full-body workouts a week, everyday meals with enough protein, and the recovery habits that keep you going.
+      </p>
+      <div class="article-header__meta">
+        <div class="article-author-tag">
+          <div class="article-author-avatar" aria-hidden="true">PW</div>
+          <span>Proteinworkk Coaching Team (K11 Certified)</span>
+        </div>
+        <span>Published: December 2026</span>
+        <span>Reading Time: 10 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <QuickAnswer label="Quick answer: how should a beginner start getting fit?" updatedOn="December 2026">
+    Do three full-body strength workouts a week, walk on most other days, eat protein at every meal and sleep at least seven hours a night. Start easier than you think you need to, then add a little each week. You can begin at home with a chair, a backpack and a little floor space.
+  </QuickAnswer>
+
+  <div class="container">
+    <figure class="article-hero-media">
+      <img
+        src={image}
+        alt="Fitness Guide for Beginners cover: a man with a dumbbell and a woman with a water bottle in a gym, beside workout, nutrition and recovery icons"
+        width="1600"
+        height="900"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+
+    <div class="article-layout">
+      <article class="article-main" aria-label="Article content">
+        <div class="article-body">
+          <h2 id="introduction">One Plan to Start With</h2>
+          <p>
+            The hardest part of getting fit is rarely the exercise. It is deciding what to do on Monday when every app, reel and friend tells you something different.
+          </p>
+          <p>
+            This guide gives you one plan: three short workouts a week, meals built from food you already eat, and enough rest to come back for the next session.
+          </p>
+          <DataTable
+            caption="Beginner fitness targets: where to start and where to build to"
+            headers={['Area', 'Your starting target', 'Where to build to']}
+            rows={[
+              ['Strength', '2–3 full-body sessions a week, 30 minutes each', '3 sessions, 40–45 minutes each'],
+              ['Cardio', 'A 10–15 minute brisk walk on most days', '150 minutes a week'],
+              ['Protein', 'One protein food at every meal', '1.2–1.6 g per kg of body weight a day'],
+              ['Sleep', 'A fixed wake-up time', '7 or more hours a night'],
+              ['Rest', 'At least 1 full rest day a week', 'Still at least 1'],
+            ]}
+          />
+
+          <h2 id="before-you-start">Before You Start: Three Things to Do This Week</h2>
+          <h3>1. Check that it is safe to begin</h3>
+          <p>Most healthy adults can start with walking and light strength work. Speak to your doctor first if you:</p>
+          <ul>
+            <li>have a heart condition, high blood pressure or another long-term condition</li>
+            <li>get chest pain, dizziness or unusual breathlessness when you are active</li>
+            <li>are pregnant or have recently given birth</li>
+            <li>have a recent injury or surgery</li>
+            <li>take medication that affects your heart rate, blood pressure or blood sugar</li>
+          </ul>
+          <h3>2. Pick a goal you can act on</h3>
+          <p>
+            “Get fit” gives you nothing to do on a Tuesday. “Train on Monday, Wednesday and Friday at 7 am for eight weeks” does. Weight and shape change slowly, so make your first goal about showing up.
+          </p>
+          <h3>3. Record your starting point</h3>
+          <p>Write these down today and repeat them in week 4 and week 8:</p>
+          <ul>
+            <li>how many chair squats you can do with good form</li>
+            <li>how many wall or incline push-ups you can do</li>
+            <li>how long you can hold a plank</li>
+            <li>how far you can walk briskly in 10 minutes</li>
+            <li>your waist measurement, if fat loss is a goal</li>
+          </ul>
+
+          <h2 id="workouts">Workouts: A Simple Beginner Plan</h2>
+          <p>
+            Full-body sessions suit beginners because you practise each movement often, and one missed workout does not leave a muscle group untrained for a week.
+          </p>
+          <p>
+            The evidence supports keeping it simple. The American College of Sports Medicine’s <a href={SOURCES.acsm} target="_blank" rel="noopener noreferrer">2026 resistance training update</a> reviewed data from more than 30,000 people. It recommends training all major muscle groups at least twice a week, and found that bands, bodyweight and home routines all work.
+          </p>
+          <h3>Your weekly workout schedule</h3>
+          <DataTable
+            caption="Weekly workout schedule for beginners"
+            headers={['Day', 'What to do', 'Time']}
+            rows={[
+              ['Monday', 'Workout A', '30–45 min'],
+              ['Tuesday', 'Brisk walk', '20–30 min'],
+              ['Wednesday', 'Workout B', '30–45 min'],
+              ['Thursday', 'Brisk walk', '20–30 min'],
+              ['Friday', 'Workout A', '30–45 min'],
+              ['Saturday', 'Longer walk, cycle, swim or sport', '30–60 min'],
+              ['Sunday', 'Rest', '–'],
+            ]}
+          />
+          <p>The next week, start with Workout B and keep alternating. If three days is too many, do A and B once each.</p>
+          <h3>Warm up for five minutes</h3>
+          <p>
+            March on the spot for two minutes. Then do 10 arm circles each way, 10 hip hinges, 10 slow bodyweight squats and 5 lunges on each side.
+          </p>
+          <h3>Workout A</h3>
+          <DataTable
+            caption="Workout A: exercises, sets and reps with easier and harder options"
+            headers={['Exercise', 'Sets × reps', 'Easier option', 'Harder option']}
+            rows={[
+              ['Squat', '2–3 × 8–12', 'Sit down to a chair and stand', 'Hold a dumbbell or backpack'],
+              ['Push-up', '2–3 × 6–12', 'Hands on a wall or table', 'Hands on the floor'],
+              ['One-arm row', '2–3 × 8–12 each side', 'Light backpack', 'Heavier dumbbell'],
+              ['Glute bridge', '2–3 × 10–15', 'Shorter range', 'One leg at a time'],
+              ['Plank', '2–3 × 15–30 sec', 'Knees down', 'Hold for longer'],
+            ]}
+          />
+          <h3>Workout B</h3>
+          <DataTable
+            caption="Workout B: exercises, sets and reps with easier and harder options"
+            headers={['Exercise', 'Sets × reps', 'Easier option', 'Harder option']}
+            rows={[
+              ['Romanian deadlift', '2–3 × 8–12', 'Hip hinge with no weight', 'Heavier dumbbells'],
+              ['Overhead press', '2–3 × 8–12', 'Seated, with water bottles', 'Standing, with dumbbells'],
+              ['Reverse lunge', '2–3 × 6–10 each side', 'Hold a wall for balance', 'Hold dumbbells'],
+              ['Band pull-down or row', '2–3 × 10–12', 'Lighter band', 'Thicker band'],
+              ['Dead bug', '2–3 × 6–10 each side', 'Move only your legs', 'Slow each rep down'],
+            ]}
+          />
+          <p>
+            Rest for 60–90 seconds between sets, or longer if you are still out of breath. No band? Repeat the one-arm row from Workout A with a backpack.
+          </p>
+          <h3>How hard should it feel?</h3>
+          <p>
+            Finish each set feeling that you could have done two or three more good reps. You do not need to train until you fail. The same ACSM review found that training to failure did not consistently improve results for healthy adults.
+          </p>
+          <h3>How to progress</h3>
+          <ol>
+            <li>Stay at the same weight until you can do the top number of reps in every set with good form.</li>
+            <li>Add a small amount of weight, or move to the harder option.</li>
+            <li>Drop back to the lower number of reps and build up again.</li>
+          </ol>
+          <p>This is called progressive overload, and it is what keeps a simple plan working.</p>
+          <h3>How much cardio do beginners need?</h3>
+          <p>
+            Build towards <a href={SOURCES.who} target="_blank" rel="noopener noreferrer">150 minutes of moderate activity a week</a>, the World Health Organization’s minimum for adults. Moderate means you can talk but not sing.
+          </p>
+          <p>
+            If you do very little now, 10 minutes a day is a real start. Add five minutes to your walks each week until you get there.
+          </p>
+
+          <aside class="lead-box" aria-label="Get coaching help">
+            <p class="lead-box__title">Not sure your form is right?</p>
+            <p>Our coaches train you live on Zoom, so someone watches your reps and corrects them as you move. Tell us your goal, the days you can train and any equipment you have.</p>
+            <div class="lead-box__actions">
+              <a class="btn btn--primary" href={waStart} target="_blank" rel="noopener noreferrer" data-cta="primary" data-cta-location="beginner-blog-inline-1-whatsapp">Message a Coach on WhatsApp</a>
+              <Button href={ROUTES.oneToOne.path} variant="secondary" location="beginner-blog-inline-1-programs">See Personal Training</Button>
+            </div>
+          </aside>
+
+          <h2 id="nutrition">Nutrition: Eat to Support Your Training</h2>
+          <p>
+            You do not need a new cuisine, a detox or a list of banned foods. Start by changing the proportions on the plate you already eat from.
+          </p>
+          <h3>Build your plate</h3>
+          <ul>
+            <li><strong>Half:</strong> vegetables or salad</li>
+            <li><strong>A quarter:</strong> protein, such as dal with paneer, tofu, eggs, fish, chicken or Greek yoghurt</li>
+            <li><strong>A quarter:</strong> carbohydrates, such as rice, roti, oats, potatoes or wholegrain bread</li>
+            <li><strong>A little fat:</strong> oil, ghee, nuts or seeds</li>
+          </ul>
+          <p>
+            Carbohydrates fuel your workouts, so there is no need to cut them out. Our guide on <a href={ROUTES.blogCarbsWeightLoss.path}>whether carbs are bad for weight loss</a> explains how rice and roti can fit.
+          </p>
+          <h3>How much protein does a beginner need?</h3>
+          <p>Aim for 1.2–1.6 g of protein per kg of body weight a day as an active adult.</p>
+          <DataTable
+            caption="Daily protein target for active beginners by body weight"
+            headers={['Body weight', 'Daily protein target']}
+            rows={[
+              ['50 kg', '60–80 g'],
+              ['60 kg', '72–96 g'],
+              ['70 kg', '84–112 g'],
+              ['80 kg', '96–128 g'],
+              ['90 kg', '108–144 g'],
+            ]}
+          />
+          <p>
+            If building muscle or losing fat is your main goal, you may benefit from more. Our <a href={ROUTES.blogProteinPerDay.path}>daily protein guide and calculator</a> gives targets by goal. If you have kidney or liver disease, ask your doctor before raising your protein.
+          </p>
+          <h3>What a day of eating can look like</h3>
+          <DataTable
+            caption="Sample vegetarian and non-vegetarian day of eating with approximate protein"
+            headers={['Meal', 'Vegetarian', 'Non-vegetarian']}
+            rows={[
+              ['Breakfast', '2 moong chillas with 75 g paneer (25 g)', '3 eggs and 2 slices of toast (25 g)'],
+              ['Lunch', '2 rotis, 1 cup thick dal, salad, 150 g Greek yoghurt (33 g)', '100 g cooked chicken, rice, half a cup of dal, salad (40 g)'],
+              ['Snack', 'Glass of milk and 30 g roasted chana (14 g)', '150 g Greek yoghurt and fruit (15 g)'],
+              ['Dinner', '150 g firm tofu, vegetables, 1 cup rice (27 g)', '120 g cooked fish, potatoes, vegetables (31 g)'],
+              ['Protein total', 'About 99 g', 'About 111 g'],
+            ]}
+          />
+          <p>The figures in brackets are protein. They are approximate and vary by brand and recipe. Adjust portions to your size, appetite and goal.</p>
+          <h3>Eating for your goal</h3>
+          <ul>
+            <li><strong>To lose fat:</strong> eat slightly less than you burn. Trim sugary drinks, fried snacks and second helpings before you touch protein or vegetables.</li>
+            <li><strong>To build muscle:</strong> eat slightly more than you burn, and keep adding weight or reps in training.</li>
+            <li><strong>To feel fitter:</strong> keep your portions steady and focus on the plate above.</li>
+          </ul>
+          <h3>Do you need supplements?</h3>
+          <p>
+            Not to get started. Protein powder is a convenient food when meals fall short, and nothing more. Put your money into groceries first.
+          </p>
+
+          <h2 id="recovery">Recovery: Where the Progress Happens</h2>
+          <p>Training gives your body a reason to change. Food, sleep and rest are what let it happen.</p>
+          <h3>Sleep at least seven hours</h3>
+          <p>
+            The <a href={SOURCES.cdc} target="_blank" rel="noopener noreferrer">US Centers for Disease Control and Prevention</a> recommends seven or more hours a night for adults aged 18–60. These habits help:
+          </p>
+          <ul>
+            <li>Go to bed and wake up at the same time every day.</li>
+            <li>Switch off screens at least 30 minutes before bed.</li>
+            <li>Avoid caffeine in the afternoon and evening.</li>
+            <li>Keep your bedroom cool and quiet.</li>
+          </ul>
+          <p>
+            After a bad night, do a lighter session or take a walk. You do not have to choose between a full workout and nothing.
+          </p>
+          <h3>Use rest days well</h3>
+          <p>
+            Leave a day between strength sessions while you are new. A rest day can include an easy walk, stretching or housework. It should leave you feeling fresher.
+          </p>
+          <h3>Soreness or injury?</h3>
+          <p>
+            Aching muscles after a new workout are normal. This is delayed onset muscle soreness, or DOMS, and <a href={SOURCES.nhs} target="_blank" rel="noopener noreferrer">NHS inform</a> says it usually settles in two to five days.
+          </p>
+          <DataTable
+            caption="Normal muscle soreness compared with a possible injury"
+            headers={['What to check', 'Normal soreness', 'Possible injury']}
+            rows={[
+              ['When it starts', 'Usually a day or so later', 'Often straight away'],
+              ['How it feels', 'Dull, stiff, across the muscle', 'Sharp, or in one spot or joint'],
+              ['What else you notice', 'Eases as you move gently', 'Swelling, bruising or weakness'],
+              ['What to do', 'Walk, and wait for it to ease before training that area hard', 'Stop, and get it checked if it is severe or not improving'],
+            ]}
+          />
+          <p>
+            See a doctor if pain lasts more than five days or gets worse. Get emergency help for chest pain, fainting or severe breathlessness. Severe muscle pain with weakness or dark urine after exercise also needs urgent care.
+          </p>
+          <p>Soreness is not a score. A good workout can leave you with none at all.</p>
+
+          <h2 id="first-8-weeks">Your First 8 Weeks</h2>
+          <DataTable
+            caption="8-week beginner fitness plan for workouts, nutrition and recovery"
+            headers={['Weeks', 'Workouts', 'Nutrition', 'Recovery']}
+            rows={[
+              ['1–2', '2–3 sessions, 2 sets each, easy options', 'Add protein to breakfast', 'Fix your wake-up time'],
+              ['3–4', '3 sessions, 2 sets each, add reps', 'Protein at every meal', 'Screens off 30 minutes before bed'],
+              ['5–6', '3 sessions, 3 sets each', 'Half a plate of vegetables at two meals', 'Reach 7 hours on most nights'],
+              ['7–8', '3 sessions, harder options or more weight', 'Hit your protein target on most days', 'Keep going, then repeat your week 1 tests'],
+            ]}
+          />
+          <p>If a week goes badly, repeat it. Nothing resets because you were travelling or had a deadline.</p>
+          <h3>How soon will you see results?</h3>
+          <p>
+            Many beginners feel more energetic and get stronger within the first few weeks, partly because the movements become familiar. Visible changes usually take longer, often two to three months of steady training and eating. Your pace depends on your starting point, sleep, food and consistency.
+          </p>
+
+          <h2 id="mistakes">Five Beginner Mistakes to Avoid</h2>
+          <ol>
+            <li><strong>Doing too much in week one.</strong> Being too sore to train on Wednesday costs you more than an easy Monday.</li>
+            <li><strong>Changing the plan every week.</strong> You cannot measure progress on exercises you never repeat.</li>
+            <li><strong>Doing only cardio.</strong> Walking is excellent, but it will not build strength the way resistance training does.</li>
+            <li><strong>Cutting food too hard.</strong> Very low intakes make training feel awful and are difficult to sustain.</li>
+            <li><strong>Trusting only the scale.</strong> Weight moves daily with water, salt and meals. Look at your reps, waist, energy and sleep too.</li>
+          </ol>
+
+          <h2 id="coaching">Want a Coach to Build This Around You?</h2>
+          <p>
+            You can follow this plan on your own. A coach helps when you are unsure about your form, keep stopping after two weeks, or need training that fits around a health concern or a packed calendar.
+          </p>
+          <ul>
+            <li><strong><a href={ROUTES.oneToOne.path}>Virtual 1:1 training</a>:</strong> 12 or 16 live sessions a month, planned around your goal and schedule</li>
+            <li><strong><a href={`${ROUTES.oneToOne.path}#dual-training`}>Dual 2:1 training</a>:</strong> train with a partner or friend and share one coach</li>
+            <li><strong><a href={ROUTES.girlPower.path}>Girl Power</a>:</strong> a women’s group of up to {SMALL_GROUP_CAP}</li>
+            <li><strong><a href={ROUTES.mens.path}>Men’s online group</a>:</strong> a men’s group of up to {SMALL_GROUP_CAP}</li>
+          </ul>
+          <p>
+            <strong><a href={waStart} target="_blank" rel="noopener noreferrer">Message a coach on WhatsApp</a></strong> with your goal, the days you can train and any equipment you have. The first chat is free.
+          </p>
+
+          <h2 id="start">Start With One Workout</h2>
+          <p>
+            Choose a day this week, do Workout A with the easy options and write down what you managed. Then do Workout B two days later. That is a training plan, and you have already started it.
+          </p>
+
+          <h2 id="sources">Sources</h2>
+          <ul>
+            <li><a href={SOURCES.acsm} target="_blank" rel="noopener noreferrer">American College of Sports Medicine: 2026 resistance training guidelines update</a></li>
+            <li><a href={SOURCES.who} target="_blank" rel="noopener noreferrer">World Health Organization: Physical activity fact sheet</a></li>
+            <li><a href={SOURCES.cdc} target="_blank" rel="noopener noreferrer">Centers for Disease Control and Prevention: About sleep</a></li>
+            <li><a href={SOURCES.nhs} target="_blank" rel="noopener noreferrer">NHS inform: Pain and injuries after exercise</a></li>
+          </ul>
+
+          <MedicalNote>
+            This article is general fitness and nutrition education for healthy adults. It is not medical advice and does not replace care from your doctor or dietitian.
+          </MedicalNote>
+
+          <div class="author-card">
+            <div class="author-card__avatar">PW</div>
+            <div>
+              <p class="author-card__name">Proteinworkk Coaching Team</p>
+              <p class="author-card__role">Personal Trainers &amp; Nutrition Coaches</p>
+              <p class="author-card__bio">
+                Based in Bengaluru, India, and coaching clients online around the world. We focus on evidence-based strength training and practical nutrition for real life.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <aside class="article-sidebar" aria-label="Article navigation and programs">
+        <div class="sidebar-box sidebar-toc">
+          <p class="sidebar-box__title">In This Article</p>
+          <ul>
+            <li><a href="#before-you-start">Before You Start</a></li>
+            <li><a href="#workouts">Beginner Workout Plan</a></li>
+            <li><a href="#nutrition">Nutrition</a></li>
+            <li><a href="#recovery">Recovery</a></li>
+            <li><a href="#first-8-weeks">Your First 8 Weeks</a></li>
+            <li><a href="#mistakes">Mistakes to Avoid</a></li>
+            <li><a href="#coaching">Coaching Options</a></li>
+            <li><a href="#faq">Frequently Asked Questions</a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-box" style="background: var(--olive-100); border-color: var(--olive-700);">
+          <p class="sidebar-box__title" style="color: var(--olive-700);">Start With a Coach</p>
+          <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+            Train live online, from anywhere in the world.
+          </p>
+          <ul style="list-style: none; padding: 0; margin: 0 0 1rem; font-size: 0.88rem;">
+            <li style="margin-bottom: 0.4rem;"><strong>1-on-1 Personal:</strong> {PRICES.oneToOneMonth.label}</li>
+            <li style="margin-bottom: 0.4rem;"><strong>Group Classes:</strong> {PRICES.group.label}</li>
+            <li><strong>Nutrition Support:</strong> {PRICES.nutrition.label}</li>
+          </ul>
+          <Button href={enquiryHref('not-sure')} variant="primary" location="sidebar-beginner">
+            Send an Enquiry
+          </Button>
+        </div>
+
+        <div class="sidebar-box">
+          <p class="sidebar-box__title">Related Guides</p>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem;">
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.blogProteinPerDay.path}>How Much Protein Per Day?</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.blogWomensStrength.path}>Women’s Strength Training Guide</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.blogWorthIt.path}>Is Online Personal Training Worth It?</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.bmiCalculator.path}>BMI Calculator</a></li>
+            <li><a href={ROUTES.blog.path}>More Fitness Articles</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <FAQ items={faqs} tone="light" />
+
+  <CtaBand
+    headline="Ready to start, with a coach beside you?"
+    primary={{ label: 'Send an Enquiry', href: enquiryHref('not-sure') }}
+    secondary={{ label: 'See Online Personal Training', href: ROUTES.oneToOne.path }}
+  >
+    Get a beginner plan built around your goal, your schedule and the equipment you have, with live coaching on every session.
+  </CtaBand>
+</BaseLayout>

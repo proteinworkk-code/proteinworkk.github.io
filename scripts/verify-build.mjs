@@ -77,6 +77,7 @@ const PAGES = {
   '/blog/best-weight-loss-programs/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/blog/womens-strength-training-guide/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/blog/how-much-protein-per-day/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
+  '/blog/fitness-guide-for-beginners/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/blog/proteinmaxxing/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/blog/are-carbohydrates-bad-for-weight-loss/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/bmi-calculator/': { jsonLd: ['WebPage', 'BreadcrumbList', 'FAQPage'], quick: true },
