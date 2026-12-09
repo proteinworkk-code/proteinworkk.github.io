@@ -28,7 +28,7 @@ export const ROUTES = {
     path: '/',
     name: 'Home',
     nav: 'Home',
-    lastModified: '2026-12-07',
+    lastModified: '2026-12-09',
     title: 'Live Online Personal Training & Fitness Coaching | Proteinworkk',
     description:
       'Live 1:1, dual and small-group fitness coaching on Zoom with K11-certified coaches. Fat loss, muscle, fatty liver and hormone support from ₹9,999 a month.',
@@ -111,7 +111,16 @@ export const ROUTES = {
     description:
       'Evidence-based guides on online personal training, muscle building, fat loss, and sustainable nutrition habits from certified fitness coaches.',
     indexable: true,
-    lastModified: '2026-12-07',
+    lastModified: '2026-12-09',
+  },
+  blogLiveClasses: {
+    path: '/blog/live-online-workout-classes/',
+    name: 'Live Online Workout Classes',
+    title: 'Live Online Workout Classes: Expert-Led Sessions From Home',
+    description:
+      'Join live online workout classes led by certified coaches. Strength, HIIT, mobility and full-body sessions from home, with real-time form correction.',
+    indexable: true,
+    lastModified: '2026-12-09',
   },
   blogBeginnerGuide: {
     path: '/blog/fitness-guide-for-beginners/',

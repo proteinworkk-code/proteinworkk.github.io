@@ -525,6 +525,22 @@ const schema = [
 @media (prefers-reduced-motion:reduce){.pw .hbg{display:none}.pw .phero{background:#0f180c url(/media/hero-bg.jpg) center/cover}}
 /* program grid with nutrition */
 .pw .pc2.nut2 .tag{color:#b65a00;background:#fff3e6}
+/* blog spotlight */
+.pw .bl{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;margin-top:44px}
+.pw .bl-f,.pw .bl-c{display:flex;flex-direction:column;border-radius:24px;border:1px solid var(--line);background:#fff;overflow:hidden;box-shadow:var(--sh);transition:transform .45s var(--ease),box-shadow .4s}
+.pw .bl-f:hover,.pw .bl-c:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.pw .bl-f img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.pw .bl-side{display:grid;gap:20px}
+.pw .bl-c{flex-direction:row;align-items:stretch}
+.pw .bl-c img{width:38%;object-fit:cover;display:block;flex-shrink:0}
+.pw .bl-b{padding:22px 24px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.pw .bl-tag{display:inline-flex;align-self:flex-start;padding:4px 12px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--green)}
+.pw .bl-f h3{font-size:clamp(20px,2vw,26px);line-height:1.25}
+.pw .bl-c h3{font-size:17px;line-height:1.3}
+.pw .bl-b p{color:var(--mute);font-size:15px}
+.pw .bl-m{font-size:13px;color:var(--mute);margin-top:auto}
+.pw .bl-go{color:var(--green);font-weight:600;font-size:14.5px}
+@media(max-width:860px){.pw .bl{grid-template-columns:1fr}.pw .bl-c img{width:34%}}
 </style>
 <div class="pw">
 
@@ -757,6 +773,31 @@ const schema = [
       <div><h3 style="font-size:clamp(22px,2.6vw,34px)">What does nutrition support involve?</h3><p class="lead" style="margin-top:14px">Practical, food-first guidance that fits how you already eat: meal planning, protein and portion education, and habits you can keep. We don't sell or promote supplements, testosterone boosters or hormone products as treatments.</p><div class="ctas" style="justify-content:flex-start;margin-top:22px"><a class="pbtn pbtn-g magnetic" href="/contact/?program=nutrition#enquiry">Ask about nutrition · ₹2,999 a month</a></div></div>
       <div aria-label="What a coaching week covers"><div class="bar">Meal planning<div><i style="--w:92%"></i></div></div><div class="bar">Protein targets<div><i style="--w:84%"></i></div></div><div class="bar">Portion habits<div><i style="--w:76%"></i></div></div><div class="bar">Weekly review<div><i style="--w:88%"></i></div></div><p style="font-size:12.5px;color:var(--mute)">Illustrative emphasis, not measured data.</p></div>
     </div>
+  </div>
+</section>
+
+<!-- ============ BLOG SPOTLIGHT ============ -->
+
+<section class="band" aria-labelledby="bl-h">
+  <div class="wrap">
+    <div class="head rv"><h2 id="bl-h">Latest from the <span class="g">Proteinworkk blog</span></h2><p class="lead">Practical, coach-written guides on live training, fat loss, muscle and nutrition.</p></div>
+    <div class="bl">
+      <a class="bl-f rv" href={ROUTES.blogLiveClasses.path}>
+        <img src="/images/blog/live-online-workout-classes.jpg" alt="Woman squatting at home while a coach leads a live online workout class on her laptop" width="1600" height="900" loading="lazy" decoding="async" />
+        <div class="bl-b"><span class="bl-tag">New guide · Live training</span><h3>Live Online Workout Classes: Join Expert-Led Fitness Sessions From Home</h3><p>How a live class runs minute by minute, who it suits, the risks to avoid and how to choose between group, dual and 1:1 coaching.</p><span class="bl-m">18 min read · December 2026</span><span class="bl-go">Read the guide →</span></div>
+      </a>
+      <div class="bl-side">
+        <a class="bl-c rv" href={ROUTES.blogBeginnerGuide.path}>
+          <img src="/images/blog/fitness-guide-for-beginners.jpg" alt="" width="800" height="450" loading="lazy" decoding="async" />
+          <div class="bl-b"><span class="bl-tag">Beginners</span><h3>Fitness Guide for Beginners: Workouts, Nutrition and Recovery</h3><span class="bl-go">Read →</span></div>
+        </a>
+        <a class="bl-c rv" href={ROUTES.blogWorthIt.path}>
+          <img src="/images/blog/online-personal-training-worth-it.png" alt="" width="800" height="500" loading="lazy" decoding="async" />
+          <div class="bl-b"><span class="bl-tag">Online coaching</span><h3>Is Online Personal Training Worth It? Cost, Benefits and Results</h3><span class="bl-go">Read →</span></div>
+        </a>
+      </div>
+    </div>
+    <div class="ctas" style="justify-content:center;margin-top:32px"><a class="pbtn pbtn-g magnetic" href={ROUTES.blog.path}>See all articles</a></div>
   </div>
 </section>
 
