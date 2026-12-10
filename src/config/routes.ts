@@ -121,7 +121,16 @@ export const ROUTES = {
     description:
       'Evidence-based guides on online personal training, muscle building, fat loss, and sustainable nutrition habits from certified fitness coaches.',
     indexable: true,
-    lastModified: '2026-12-09',
+    lastModified: '2026-12-10',
+  },
+  blogBusyProfessionals: {
+    path: '/blog/online-workout-sessions-for-busy-professionals/',
+    name: 'Online Workout Sessions for Busy Professionals',
+    title: 'Online Workout Sessions for Busy Professionals: Exercise Together on Your Schedule',
+    description:
+      'Live online workout sessions for busy professionals. Train together as a pair, on your schedule, with a certified coach. Book a free consultation today.',
+    indexable: true,
+    lastModified: '2026-12-10',
   },
   blogLiveClasses: {
     path: '/blog/live-online-workout-classes/',
