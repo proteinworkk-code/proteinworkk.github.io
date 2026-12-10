@@ -31,7 +31,7 @@ export const ROUTES = {
     lastModified: '2026-12-09',
     title: 'Live Online Personal Training & Fitness Coaching | Proteinworkk',
     description:
-      'Live 1:1, dual and small-group fitness coaching on Zoom with K11-certified coaches. Fat loss, muscle, fatty liver and hormone support from ₹9,999 a month.',
+      'Live 1:1, dual and small-group fitness coaching on Zoom with K11-certified coaches. Fat loss, muscle, fatty liver and hormone support from ₹14,999 a month.',
     indexable: true,
   },
   /** Static page in public/start/index.html: keep its title and description in sync. */
@@ -60,7 +60,17 @@ export const ROUTES = {
     name: 'Online Personal Training',
     nav: 'One-to-One Training',
     title: 'Live Online Personal Training, Worldwide | Proteinworkk',
-    description: `Virtual 1:1 online personal training on Zoom: 12 or 16 live sessions a month, custom plan and accountability from ₹9,999 a month. Dual 2:1 available.`,
+    description: `Virtual 1:1 online personal training on Zoom: 12 or 16 live sessions a month, custom plan and accountability from ₹14,999 a month. Dual 2:1 for two.`,
+    indexable: true,
+  },
+  dual: {
+    path: '/dual-personal-training/',
+    lastModified: '2026-12-10',
+    name: 'Dual Personal Training for Two',
+    nav: 'Dual Training',
+    title: 'Dual Personal Training for Two, Live Online | Proteinworkk',
+    description:
+      'Couples, friends or family: train together with one certified coach on Zoom. ₹20,000 for two people, 12 live sessions ($215 · €199 · £165).',
     indexable: true,
   },
   group: {
@@ -222,7 +232,7 @@ export interface NavItem {
 
 export const TRAINING_SERVICES: SubNavItem[] = [
   { label: 'Virtual 1:1 Personal Training', path: ROUTES.oneToOne.path, desc: '12 or 16 live sessions a month, custom plan & 1:1 coaching' },
-  { label: 'Virtual Dual Training (2:1)', path: `${ROUTES.oneToOne.path}#dual-training`, desc: '1 trainer coaching 2 clients together live' },
+  { label: 'Dual Training for Two (2:1)', path: ROUTES.dual.path, desc: '₹20,000 for 2 people · 12 live sessions together' },
   { label: 'Online Group Training', path: ROUTES.group.path, desc: `Small groups capped at ${GROUP_CAP} members` },
   { label: 'Girl Power (Women’s Training)', path: ROUTES.girlPower.path, desc: 'Women-only online group training & strength' },
   { label: 'Men’s Online Training', path: ROUTES.mens.path, desc: 'Hypertrophy, strength & conditioning for men' },
