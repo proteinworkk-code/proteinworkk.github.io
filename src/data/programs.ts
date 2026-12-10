@@ -78,13 +78,13 @@ const mensConfirmed = true; // owner confirmed ₹3,999/month (December 2026)
 export const programs: Record<ProgramId, Program> = {
   'one-to-one': {
     id: 'one-to-one',
-    name: 'Virtual 1:1 & Dual Personal Training',
+    name: 'Virtual 1:1 Personal Training',
     short: 'Virtual 1:1 Personal Training',
     href: '/online-personal-training/',
     audience: 'Individual planning and a trainer’s full attention',
-    format: 'Virtual 1:1 or Dual (2:1), delivered online',
+    format: 'Virtual 1:1, delivered online',
     summary:
-      'Private online coaching built around your goals, schedule and experience. Choose dedicated Virtual 1:1 coaching or Virtual Dual Personal Training (2:1) coached live by a certified trainer.',
+      'Private online coaching built around your goals, schedule and experience, coached live by a certified trainer.',
     benefits: [
       '12 or 16 live sessions a month',
       'Personalised exercise plan',
@@ -93,7 +93,7 @@ export const programs: Record<ProgramId, Program> = {
       'Trainer accountability',
     ],
     priceConfirmed: true,
-    priceLabel: `${PRICES.oneToOne16.label} or ${PRICES.oneToOne12.label} (Virtual 1:1), or ${PRICES.dualTraining.label} (Dual 2:1)`,
+    priceLabel: `${PRICES.oneToOne16.label} or ${PRICES.oneToOne12.label}`,
     offers: [
       { name: 'Virtual 1:1 Personal Training, 16 sessions a month', amount: PRICES.oneToOne16.amount },
       { name: 'Virtual 1:1 Personal Training, 12 sessions a month', amount: PRICES.oneToOne12.amount },

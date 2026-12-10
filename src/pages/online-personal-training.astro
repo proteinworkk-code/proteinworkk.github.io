@@ -21,8 +21,8 @@ const faqs: FaqItem[] = [
     a: `Virtual 1:1 personal training costs ${PRICES.oneToOneMonth.label}. It includes 12 or 16 live sessions a month, a personalised exercise plan, weekly progress review, nutrition guidance, and trainer accountability.`,
   },
   {
-    q: 'What is Virtual Dual Personal Training (2:1)?',
-    a: `Virtual Dual Personal Training (2:1) costs ${PRICES.dualTraining.label}. One trainer coaches exactly two clients together in the same live session, providing structured programming and real-time guidance.`,
+    q: 'Can two people train together?',
+    a: 'Yes. Dual Personal Training (2:1) has its own page: two people, one coach, 12 live sessions for ₹20,000 for the pair.',
   },
   {
     q: 'Is online personal training as good as training in a gym?',
@@ -62,7 +62,7 @@ const schema = [
     program: p,
     serviceType: 'Online personal training',
     description:
-      'Virtual 1:1 and dual personal training delivered online by Proteinworkk, with 12 or 16 live sessions a month, custom exercise plan, nutrition guidance, and trainer accountability.',
+      'Virtual 1:1 personal training delivered online by Proteinworkk, with 12 or 16 live sessions a month, custom exercise plan, nutrition guidance, and trainer accountability.',
   }),
   breadcrumbs(crumbsFor(ROUTES.oneToOne)),
   faqPage(faqs),
@@ -74,14 +74,14 @@ const schema = [
     crumbs={crumbsFor(ROUTES.oneToOne)}
     primary={{ label: 'Choose Personal Training', href: enquiryHref('one-to-one') }}
     secondary={{ label: 'Talk to Our Team First', href: enquiryHref('not-sure') }}
-    trust={[PRICES.oneToOneMonth.label, PRICES.dualTraining.label, 'Fully online']}
+    trust={[PRICES.oneToOneMonth.label, '12 or 16 live sessions a month', 'Fully online']}
   >
     Live one-to-one coaching for clients in the UK, Australia, Canada, India and beyond: a trainer who knows your goals, plans
     your progression and keeps you consistent, wherever you train.
   </PageHero>
 
   <QuickAnswer>
-    <strong>Online personal training at Proteinworkk</strong> is private, live coaching delivered online. Virtual 1:1 personal training costs {PRICES.oneToOneMonth.label} and includes 12 or 16 live sessions a month, a personalised exercise plan, weekly progress review, nutrition guidance and trainer accountability. We also offer <strong>Virtual Dual Personal Training (2:1)</strong> at {PRICES.dualTraining.label} for 12 sessions where one trainer coaches exactly two clients together live.
+    <strong>Online personal training at Proteinworkk</strong> is private, live coaching delivered online. Virtual 1:1 personal training costs {PRICES.oneToOneMonth.label} and includes 12 or 16 live sessions a month, a personalised exercise plan, weekly progress review, nutrition guidance and trainer accountability. Training as a pair has its own <a href={ROUTES.dual.path}>Dual Personal Training</a> plan.
   </QuickAnswer>
 
   <Section id="what-is" labelledby="what-title">
@@ -207,7 +207,7 @@ const schema = [
     <div class="section__lead">
       <h2 id="cost-title">How much does online personal training cost at Proteinworkk?</h2>
       <p class="lede">
-        Virtual 1:1 personal training costs {PRICES.oneToOneMonth.label}, and Virtual Dual Personal Training (2:1) costs {PRICES.dualTraining.label}.
+        Virtual 1:1 personal training costs {PRICES.oneToOneMonth.label}. Training with someone? See <a href={ROUTES.dual.path}>Dual Personal Training for Two</a>.
       </p>
     </div>
     <DataTable
@@ -215,17 +215,9 @@ const schema = [
       headers={['Option', 'Price', 'Inclusions & Format']}
       rows={[
         ['Virtual 1:1 personal training', PRICES.oneToOneMonth.label, '12 or 16 live sessions a month, personalised exercise plan, weekly progress review, nutrition guidance, trainer accountability'],
-        ['Virtual Dual Personal Training (2:1)', PRICES.dualTraining.label, 'Price covers both people (₹10,000 each). One trainer coaches two clients together, each with their own plan'],
       ]}
     />
-    <div id="dual-training" style="margin-top:2rem; padding: 1.75rem; background: var(--forest); color:#fff; border-radius: var(--radius);">
-      <p style="margin:0; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color: var(--lime); font-weight:700;">Training with someone?</p>
-      <h3 style="margin:.4rem 0 0; color:#fff;">Dual Personal Training (2:1): {PRICES.dualTraining.label}</h3>
-      <p style="color:rgba(255,255,255,.8)">
-        Two people, one certified coach, one Zoom call, with a separate plan for each of you. That is ₹10,000 per person, or about $215, €199 or £165 for the pair. Made for couples, friends, siblings, parents and adult children.
-      </p>
-      <Button href={ROUTES.dual.path} variant="primary" location="dual-pricing">See Dual Training for Two</Button>
-    </div>
+    <span id="dual-training" hidden></span>
     <script is:inline>if (location.hash === '#dual-training') location.replace('/dual-personal-training/');</script>
     <p style="margin-top:1.25rem">
       Session length, scheduling and exactly what each option includes are confirmed when you enquire. Ask the team before you commit.
