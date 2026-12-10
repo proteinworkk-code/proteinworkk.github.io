@@ -68,6 +68,7 @@ const PAGES = {
   '/about/': { jsonLd: ['AboutPage', 'BreadcrumbList'], quick: true },
   '/contact/': { jsonLd: ['ContactPage', 'BreadcrumbList'], quick: true },
   '/online-personal-training/': { jsonLd: ['Service', 'BreadcrumbList', 'FAQPage'], quick: true, offers: 2 },
+  '/dual-personal-training/': { jsonLd: ['Service', 'BreadcrumbList', 'FAQPage'], quick: true, offers: 1 },
   '/online-group-training/': { jsonLd: ['Service', 'BreadcrumbList', 'FAQPage'], quick: true, offers: 1 },
   '/girl-power-womens-online-fitness/': { jsonLd: ['Service', 'BreadcrumbList', 'FAQPage'], quick: true, offers: girlConfirmed ? 1 : 0, provisional: !girlConfirmed },
   '/mens-online-fitness-training/': { jsonLd: ['Service', 'BreadcrumbList', 'FAQPage'], quick: true, offers: mensConfirmed ? 1 : 0, provisional: !mensConfirmed },

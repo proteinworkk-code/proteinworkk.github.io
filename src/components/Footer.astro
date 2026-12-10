@@ -20,6 +20,7 @@ const year = new Date().getFullYear();
         <h2 class="footer__title">Programs</h2>
         <ul>
           {programList.map((p) => <li><a href={p.href}>{p.name}</a></li>)}
+          <li><a href={ROUTES.dual.path}>Dual Personal Training for Two</a></li>
           <li><a href={ROUTES.bmiCalculator.path}>BMI Calculator (Free Tool)</a></li>
         </ul>
       </nav>

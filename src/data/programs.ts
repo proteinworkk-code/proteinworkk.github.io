@@ -5,7 +5,9 @@
  * - Confirmed (December 2026): Virtual 1:1 ₹11,999 per month for 16 sessions or ₹9,999 per month for 12 sessions;
  *   1:1 packages of 16 sessions a month: ₹24,999 quarterly, ₹49,998 half-yearly, ₹99,000 yearly.
  *   Girl Power and Men's groups are capped at 6 (SMALL_GROUP_CAP).
- * - Previously confirmed: Virtual Dual (₹11,999 / $600 for 12 sessions), online group (₹3,999 / $49 per month), and nutrition support (₹2,999 / $36 per month).
+ * - Confirmed (December 2026): Virtual Dual 2:1 is ₹20,000 for two people, 12 live sessions (₹10,000 each).
+ *   Foreign-currency figures in DUAL_PRICES are rounded conversions at early-December 2026 rates.
+ * - Previously confirmed: online group (₹3,999 / $49 per month), and nutrition support (₹2,999 / $36 per month).
  * - Provisional (NOT shown publicly, NOT in JSON-LD): Girl Power and Men's, ₹3,999 per month.
  *   When the owner confirms a price, set the matching `...Confirmed` constant below to true.
  *   The price then appears on the page, in FAQs, in the meta description and in the Offer
@@ -24,10 +26,24 @@ export const PRICES = {
   packageQuarterly: { amount: 24999, label: '₹24,999 for 3 months' },
   packageHalfYearly: { amount: 49998, label: '₹49,998 for 6 months' },
   packageYearly: { amount: 99000, label: '₹99,000 for 12 months' },
-  dualTraining: { amount: 11999, label: '₹11,999 / $600 for 12 sessions' },
+  dualTraining: { amount: 20000, label: '₹20,000 for two people, 12 live sessions' },
   group: { amount: 3999, label: '₹3,999 / $49 per month' },
   nutrition: { amount: 2999, label: '₹2,999 / $36 per month' },
 } as const;
+
+/**
+ * Virtual Dual (2:1): one price covers BOTH people for 12 live sessions.
+ * Rounded conversions at early-December 2026 rates (USD≈92.9, EUR≈101, GBP≈122, AED≈25.3 per ₹).
+ * total = both people, each = per person, sess = per session for the pair, pps = per person per session.
+ */
+export const DUAL_PRICES = {
+  INR: { sym: '₹', total: '20,000', each: '10,000', sess: '1,667', pps: '833' },
+  USD: { sym: '$', total: '215', each: '108', sess: '18', pps: '9' },
+  EUR: { sym: '€', total: '199', each: '100', sess: '17', pps: '8' },
+  GBP: { sym: '£', total: '165', each: '83', sess: '14', pps: '7' },
+  AED: { sym: 'AED ', total: '789', each: '395', sess: '66', pps: '33' },
+} as const;
+export const DUAL_SESSIONS = 12;
 
 /** Girl Power and Men's monthly price, confirmed by the owner in December 2026. */
 const PROVISIONAL = { amount: 3999, label: '₹3,999 per month' } as const;
