@@ -31,7 +31,7 @@ export const ROUTES = {
     lastModified: '2026-12-09',
     title: 'Live Online Personal Training & Fitness Coaching | Proteinworkk',
     description:
-      'Live 1:1, dual and small-group fitness coaching on Zoom with K11-certified coaches. Fat loss, muscle, fatty liver and hormone support from ₹9,999 a month.',
+      'Live 1:1, dual and small-group fitness coaching on Zoom with K11-certified coaches. Fat loss, muscle, fatty liver and hormone support from ₹14,999 a month.',
     indexable: true,
   },
   /** Static page in public/start/index.html: keep its title and description in sync. */
@@ -60,7 +60,7 @@ export const ROUTES = {
     name: 'Online Personal Training',
     nav: 'One-to-One Training',
     title: 'Live Online Personal Training, Worldwide | Proteinworkk',
-    description: `Virtual 1:1 online personal training on Zoom: 12 or 16 live sessions a month, custom plan and accountability from ₹9,999 a month. Dual 2:1 for two.`,
+    description: `Virtual 1:1 online personal training on Zoom: 12 or 16 live sessions a month, custom plan and accountability from ₹14,999 a month. Dual 2:1 for two.`,
     indexable: true,
   },
   dual: {

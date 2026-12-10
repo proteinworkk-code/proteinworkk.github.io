@@ -38,6 +38,10 @@ const faqs: FaqItem[] = [
     a: 'Yes. You can train in the same room or join the same Zoom call from two different places, even two different countries.',
   },
   {
+    q: 'Is dual training cheaper than 1:1?',
+    a: 'Yes, per person. 1:1 coaching with 12 sessions is ₹14,999 a month for one person. In dual training each person pays ₹10,000 for 12 sessions, a saving of ₹4,999 each, and you train with someone you know.',
+  },
+  {
     q: 'Who can I train with?',
     a: 'Anyone you want to get fit with: a partner or spouse, a friend, a sibling, a parent or adult child, a colleague or a flatmate.',
   },
@@ -236,6 +240,13 @@ html:not(.js) .dx .rv{opacity:1;transform:none}
 @media(max-width:900px){.dx .pgrid{grid-template-columns:1fr}}
 @media(max-width:560px){.dx .split{grid-template-columns:1fr 1fr}.dx .split div:last-child{grid-column:1/-1}.dx .incl{grid-template-columns:1fr}.dx .cur button{min-width:0;padding:0 11px;font-size:13px}.dx .pcard .pbtn{width:100%}}
 
+.dx .vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.dx .vs>div{padding:14px 16px;border-radius:18px;border:1px dashed var(--line2);display:flex;flex-direction:column}
+.dx .vs small{font-size:12.5px;color:var(--mute)}.dx .vs em{font-style:normal;font-size:12px;color:var(--mute)}
+.dx .vs s{font-family:var(--font-head);font-size:24px;color:#9aa496;text-decoration-thickness:2px}
+.dx .vs b{font-family:var(--font-head);font-weight:500;font-size:24px;color:var(--green)}
+.dx .vs .win{border:1px solid var(--green);background:rgba(200,255,77,.16)}
+.dx .vs p{grid-column:1/-1;font-size:14.5px}.dx .vs p strong{color:var(--green)}
 /* ---------- WHO ---------- */
 .dx .who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .dx .wc{position:relative;overflow:hidden;padding:26px;border-radius:26px;background:#fff;border:1px solid var(--line);transition:transform .5s var(--ease),box-shadow .5s,border-color .3s}
@@ -342,7 +353,7 @@ html:not(.js) .dx .rv{opacity:1;transform:none}
           <div class="pb-main"><small>For two people</small><strong>₹20,000</strong></div>
           <div class="pb-side">
             <div><i>12</i><span><b>12 live sessions</b>, trained together</span></div>
-            <div><i>÷2</i><span>Just <b>₹10,000 per person</b></span></div>
+            <div><i>÷2</i><span>Just <b>₹10,000 per person</b>, vs ₹14,999 for 1:1</span></div>
             <div><i>$</i><span>≈ <b>$215 · €199 · £165</b> for the pair</span></div>
           </div>
         </div>
@@ -420,6 +431,11 @@ html:not(.js) .dx .rv{opacity:1;transform:none}
           <div class="row"><span class="op">÷12</span><p>Per coached session<small>For the two of you together</small></p><strong data-p="sess">₹1,667</strong></div>
           <div class="row hl"><span class="op">=</span><p>Per person, per session<small>A certified coach watching every rep</small></p><strong data-p="pps">₹833</strong></div>
         </div>
+        <div class="vs">
+          <div><small>1:1 coaching, 12 sessions</small><s data-p="solo">₹14,999</s><em>per person</em></div>
+          <div class="win"><small>Dual 2:1, 12 sessions</small><b data-p="each">₹10,000</b><em>per person</em></div>
+          <p>Each of you saves <strong data-p="save">₹4,999</strong> compared with booking 1:1 coaching alone, and you get a training partner on top.</p>
+        </div>
         <p class="note">Prices outside India are approximate conversions from ₹20,000 at December 2026 exchange rates, rounded. You pay the amount agreed with our team before you start.</p>
       </div>
     </div>
@@ -450,7 +466,7 @@ html:not(.js) .dx .rv{opacity:1;transform:none}
   <div class="wrap">
     <div class="head rv">
       <h2 id="why-h">Why dual training is <span class="g">worth ₹20,000</span></h2>
-      <p class="lead">You are not paying for a shared class. You are paying for a certified coach to run two personal programs, live, in the same hour, and for the one thing apps can’t give you: someone beside you who expects you to turn up.</p>
+      <p class="lead">Each of you pays ₹10,000, a third less than 1:1 coaching at ₹14,999. And you are not paying for a shared class. You are paying for a certified coach to run two personal programs, live, in the same hour, and for the one thing apps can’t give you: someone beside you who expects you to turn up.</p>
     </div>
     <div class="vgrid">
       <div class="proof rv" id="proof">
