@@ -62,15 +62,15 @@ const upcomingArticles = [
   <Section id="featured-guide" tone="white" labelledby="featured-title">
     <div class="section__lead">
       <h2 id="featured-title">Featured Training Guide</h2>
-      <p class="lede">Our in-depth guide to training together online: fitting live coached sessions for two around a demanding workday.</p>
+      <p class="lede">Our new guide for two beginners: how live dual coaching works, a 12-week roadmap, and how to lose weight and stay consistent together.</p>
     </div>
 
     <div class="blog-grid blog-grid--featured">
       <article class="blog-card blog-card--featured" aria-labelledby="featured-post-title">
         <div class="blog-card__media">
           <img
-            src="/images/blog/online-workout-sessions-busy-professionals.jpg"
-            alt="Illustration of busy professionals working out at home during a live online workout session"
+            src="/images/blog/virtual-personal-training-for-two-beginners.jpg"
+            alt="Two beginners doing squats at home while following a live online personal trainer on a laptop"
             class="blog-card__img"
             width="1344"
             height="756"
@@ -84,18 +84,18 @@ const upcomingArticles = [
             <span class="tag-badge">Dual Training</span>
           </div>
           <h3 id="featured-post-title" class="blog-card__title">
-            <a href={ROUTES.blogBusyProfessionals.path}>Online Workout Sessions for Busy Professionals: Exercise Together on Your Schedule</a>
+            <a href={ROUTES.blogTwoBeginners.path}>Virtual Personal Training for Two Beginners: Learn With Expert Guidance</a>
           </h3>
           <p class="blog-card__excerpt">
-            How live sessions for two fit around office hours and remote work, why training with a partner keeps you consistent, and how one coach trains two people at different levels.
+            What happens in a live session for two, how one coach trains two different fitness levels, a 12-week beginner roadmap and simple shared nutrition for weight loss.
           </p>
           <div class="blog-card__meta">
             <span>By Proteinworkk Coaches</span>
-            <span>17 min read</span>
+            <span>18 min read</span>
             <span>December 2026</span>
           </div>
           <div style="margin-top: 1.25rem;">
-            <Button href={ROUTES.blogBusyProfessionals.path} variant="primary" location="blog-featured-card">
+            <Button href={ROUTES.blogTwoBeginners.path} variant="primary" location="blog-featured-card">
               Read Full Guide
             </Button>
           </div>
@@ -112,6 +112,42 @@ const upcomingArticles = [
     </div>
 
     <div class="blog-grid">
+      <!-- Card: Online Workout Sessions for Busy Professionals -->
+      <article class="blog-card" aria-labelledby="card-busy-pros-title">
+        <div class="blog-card__media">
+          <img
+            src="/images/blog/online-workout-sessions-busy-professionals-card.jpg"
+            alt="Illustration of busy professionals working out at home during a live online workout session"
+            class="blog-card__img"
+            width="800"
+            height="450"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="blog-card__body">
+          <div class="blog-card__tags">
+            <span class="tag-badge tag-badge--accent">New</span>
+            <span class="tag-badge">Dual Training</span>
+          </div>
+          <h3 id="card-busy-pros-title" class="blog-card__title">
+            <a href={ROUTES.blogBusyProfessionals.path}>Online Workout Sessions for Busy Professionals: Exercise Together on Your Schedule</a>
+          </h3>
+          <p class="blog-card__excerpt">
+            How live sessions for two fit around office hours and remote work, why training with a partner keeps you consistent, and how one coach trains two people at different levels.
+          </p>
+          <div class="blog-card__meta">
+            <span>17 min read</span>
+            <span>December 2026</span>
+          </div>
+          <div style="margin-top: 1rem;">
+            <Button href={ROUTES.blogBusyProfessionals.path} variant="secondary" location="blog-card-busy-pros">
+              Read Guide
+            </Button>
+          </div>
+        </div>
+      </article>
+
       <!-- Card: Live Online Workout Classes -->
       <article class="blog-card" aria-labelledby="card-live-classes-title">
         <div class="blog-card__media">

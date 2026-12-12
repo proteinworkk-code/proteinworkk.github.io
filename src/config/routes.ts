@@ -121,7 +121,16 @@ export const ROUTES = {
     description:
       'Evidence-based guides on online personal training, muscle building, fat loss, and sustainable nutrition habits from certified fitness coaches.',
     indexable: true,
-    lastModified: '2026-12-10',
+    lastModified: '2026-12-12',
+  },
+  blogTwoBeginners: {
+    path: '/blog/virtual-personal-training-for-two-beginners/',
+    name: 'Virtual Personal Training for Two Beginners',
+    title: 'Virtual Personal Training for Two Beginners: Learn With Expert Guidance',
+    description:
+      'Train together from home with a certified coach. Live virtual sessions for two beginners, built around busy schedules, weight loss goals and fitness levels.',
+    indexable: true,
+    lastModified: '2026-12-12',
   },
   blogBusyProfessionals: {
     path: '/blog/online-workout-sessions-for-busy-professionals/',
