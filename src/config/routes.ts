@@ -29,9 +29,9 @@ export const ROUTES = {
     name: 'Home',
     nav: 'Home',
     lastModified: '2026-12-12',
-    title: 'Online Personal Training With Live Coaches | Proteinworkk',
+    title: 'Online Personal Trainer for Live 1:1 Coaching | Proteinworkk',
     description:
-      'Online personal training live on Zoom with K11-certified coaches. 1:1, dual and group coaching for weight loss, strength and health, worldwide. Book free.',
+      'Work with a certified online personal trainer live on Zoom. Virtual personal training 1:1, dual or in small groups for weight loss and strength, worldwide.',
     indexable: true,
   },
   /** Static page in public/start/index.html: keep its title and description in sync. */
