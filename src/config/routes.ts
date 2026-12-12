@@ -28,10 +28,10 @@ export const ROUTES = {
     path: '/',
     name: 'Home',
     nav: 'Home',
-    lastModified: '2026-12-09',
-    title: 'Live Online Personal Training & Fitness Coaching | Proteinworkk',
+    lastModified: '2026-12-12',
+    title: 'Online Personal Training With Live Coaches | Proteinworkk',
     description:
-      'Live 1:1, dual and small-group fitness coaching on Zoom with K11-certified coaches. Fat loss, muscle, fatty liver and hormone support from ₹14,999 a month.',
+      'Online personal training live on Zoom with K11-certified coaches. 1:1, dual and group coaching for weight loss, strength and health, worldwide. Book free.',
     indexable: true,
   },
   /** Static page in public/start/index.html: keep its title and description in sync. */
