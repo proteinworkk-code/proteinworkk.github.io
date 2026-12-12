@@ -31,7 +31,7 @@ export const ROUTES = {
     lastModified: '2026-12-12',
     title: 'Online Personal Trainer for Live 1:1 Coaching | Proteinworkk',
     description:
-      'Work with a certified online personal trainer live on Zoom. Virtual personal training 1:1, dual or in small groups for weight loss and strength, worldwide.',
+      'Work with a certified online personal trainer, live on Zoom. Online personal training 1:1, dual or in small groups for weight loss and strength. Book free.',
     indexable: true,
   },
   /** Static page in public/start/index.html: keep its title and description in sync. */
