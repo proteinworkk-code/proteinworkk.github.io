@@ -6,6 +6,8 @@
  * Prices come from the owner (December 2026); keep them in sync with src/data/programs.ts.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import LiveSessions from '../components/home/LiveSessions.astro';
+import GoogleReviews from '../components/home/GoogleReviews.astro';
 import { ROUTES } from '../config/routes';
 import { abs } from '../config/site';
 import { organization, website, faqPage, type FaqItem } from '../lib/schema';
@@ -412,41 +414,6 @@ const schema = [
 @media(max-width:560px){.pw .whyg{grid-template-columns:1fr}}
 
 
-.pw .ls{padding:clamp(56px,7vw,100px) 0;overflow:hidden}
-.pw .vrow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px max(5vw,18px) 18px;scroll-padding-inline:max(5vw,18px);scrollbar-width:none;max-width:1400px;margin:0 auto}
-.pw .vrow::-webkit-scrollbar{display:none}
-.pw .vc{position:relative;flex:none;height:clamp(300px,34vw,440px);border-radius:26px;overflow:hidden;scroll-snap-align:start;background:var(--forest);box-shadow:var(--sh2);transition:transform .5s var(--ease);text-align:left}
-.pw .vc.w{aspect-ratio:16/9}.pw .vc.w .vmeta,.pw .vc.w::after{display:none}.pw .vc.w .vdur{top:auto;bottom:14px}.pw .vc.v{aspect-ratio:9/16}
-.pw .vc:hover{transform:translateY(-6px)}
-.pw .vc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.pw .vc:hover video{transform:scale(1.03)}
-.pw .vc::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,16,8,.85),rgba(10,16,8,0) 45%);pointer-events:none}
-.pw .vplay{position:absolute;z-index:2;left:50%;top:50%;translate:-50% -50%;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:var(--forest);box-shadow:0 10px 30px -8px rgba(0,0,0,.5);transition:transform .35s var(--ease),background .3s}
-.pw .vplay::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(255,255,255,.55);animation:ring 2s var(--ease) infinite}
-@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
-.pw .vplay svg{position:absolute;left:50%;top:50%;width:26px;height:26px;transform:translate(-42%,-50%)}
-.pw .vc:hover .vplay{transform:scale(1.08);background:var(--lime)}
-.pw .vmeta{position:absolute;z-index:2;left:20px;right:20px;bottom:18px;color:#fff}
-.pw .vmeta strong{display:block;font-family:var(--font-head);font-weight:500;font-size:clamp(15px,1.4vw,19px);line-height:1.25}
-.pw .vmeta small{display:block;color:rgba(255,255,255,.75);font-size:13.5px;margin-top:4px;max-width:44ch}
-.pw .vdur{position:absolute;z-index:2;right:14px;top:14px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(10,16,8,.6);color:#fff;backdrop-filter:blur(8px)}
-.pw .vnav{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:10px}
-.pw .vnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;background:#fff;transition:background .25s,border-color .25s}
-.pw .vnav button:hover{background:var(--forest);color:var(--lime);border-color:var(--forest)}
-.pw .vnav svg{width:18px;height:18px}
-.pw .vdots{display:flex;gap:6px}.pw .vdots i{width:8px;height:8px;border-radius:8px;background:var(--line2);transition:width .4s var(--ease),background .3s}.pw .vdots i.on{width:26px;background:var(--forest)}
-.pw .lb{position:fixed;inset:0;margin:auto;height:fit-content;border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%;overflow:visible}
-@media(max-width:700px){.pw .vc.w{height:auto;width:86vw}.pw .vc.v{height:auto;width:58vw}.pw .vplay{width:56px;height:56px}}
-.pw .lb::backdrop{background:rgba(8,12,6,.82);backdrop-filter:blur(6px)}
-.pw .lb-in{position:relative;border-radius:22px;overflow:hidden;background:#000}
-.pw .lb video{display:block;width:100%;max-height:82vh;background:#000}
-.pw .lb.vert{max-width:min(440px,92vw)}
-.pw .lb-x{position:absolute;z-index:3;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--forest);display:grid;place-items:center}
-.pw .lb-x svg{width:18px;height:18px}
-.pw .lb-cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 4px 0;color:#fff}
-.pw .lb-cap strong{font-family:var(--font-head);font-weight:500}
-.pw .lb-cap .pbtn{height:44px;font-size:14px;background:var(--lime);color:var(--forest)}
-.pw .lsn{text-align:center;font-size:12.5px;color:var(--mute);margin-top:14px}
 
 
 .pw .tog{display:inline-flex;padding:5px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);position:relative}
@@ -622,83 +589,10 @@ const schema = [
 </section>
 
 <!-- ============ LIVE SESSIONS ============ -->
-
-<section class="ls" id="live" style="background:var(--bg2);border-block:1px solid var(--line)" aria-labelledby="ls-h">
-  <div class="wrap"><div class="head rv"><h2 id="ls-h">See what a <span class="g">live session</span> really looks like</h2><p class="lead">No stock footage. These are our clients, in their living rooms and gyms, training with us live. Tap any video to watch.</p></div></div>
-  <div class="vrow" id="vrow"><button class="vc w" data-src="/media/group-session.mp4" data-t="Group session on Zoom" aria-label="Play: Group session on Zoom"><video muted playsinline loop preload="none" poster="/media/group-session.jpg" data-src="/media/group-session.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Group session on Zoom</strong><small>Two clients, one coach, every rep watched.</small></span><span class="vdur">0:15</span></button><button class="vc w" data-src="/media/group-three.mp4" data-t="Group session with three clients" aria-label="Play: Group session with three clients"><video muted playsinline loop preload="none" poster="/media/group-three.jpg" data-src="/media/group-three.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Group session with three clients</strong><small>Three clients, one coach, every rep watched.</small></span><span class="vdur">0:22</span></button><button class="vc v" data-src="/media/training-reel.mp4" data-t="Clients training with us" aria-label="Play: Clients training with us"><video muted playsinline loop preload="none" poster="/media/training-reel.jpg" data-src="/media/training-reel.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Clients training with us</strong><small>Home, gym or office: coached live wherever you train.</small></span><span class="vdur">0:21</span></button><button class="vc w" data-src="/media/dumbbell-press.mp4" data-t="Incline dumbbell press" aria-label="Play: Incline dumbbell press"><video muted playsinline loop preload="none" poster="/media/dumbbell-press.jpg" data-src="/media/dumbbell-press.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Incline dumbbell press</strong><small>Tempo, range and elbow path coached rep by rep.</small></span><span class="vdur">0:16</span></button><button class="vc w" data-src="/media/gym-warmup.mp4" data-t="Gym session on video call" aria-label="Play: Gym session on video call"><video muted playsinline loop preload="none" poster="/media/gym-warmup.jpg" data-src="/media/gym-warmup.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Gym session on video call</strong><small>Warm-up and mobility, coached live in the gym.</small></span><span class="vdur">0:05</span></button><button class="vc w" data-src="/media/home-workout.mp4" data-t="Home workout, coached live" aria-label="Play: Home workout, coached live"><video muted playsinline loop preload="none" poster="/media/home-workout.jpg" data-src="/media/home-workout.mp4"></video><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vmeta"><strong>Home workout, coached live</strong><small>Dumbbells in the living room. No gym needed.</small></span><span class="vdur">0:24</span></button></div>
-  <div class="vnav"><button id="vprev" aria-label="Previous video"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button><span class="vdots" id="vdots"></span><button id="vnext" aria-label="Next video"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
-  <dialog class="lb" id="lb" aria-label="Session video"><div class="lb-in"><button class="lb-x" id="lbx" aria-label="Close video"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3l10 10M13 3L3 13"/></svg></button><video id="lbv" controls playsinline></video></div>
-    <div class="lb-cap"><strong id="lbt"></strong><a class="pbtn pbtn-p" href="https://wa.me/919831153184?text=Hi%20Proteinworkk%2C%20I%20watched%20your%20live%20session%20videos%20and%20I%27d%20like%20to%20start" target="_blank" rel="noopener noreferrer">Train like this · Chat on WhatsApp</a></div></dialog>
-</section>
+<LiveSessions />
 
 <!-- ============ GOOGLE REVIEWS ============ -->
-
-<style is:global>
-.pw .gr{padding:clamp(56px,7vw,100px) 0;background:var(--bg)}
-.pw .gr-sum{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;margin:26px auto 0;width:max-content;max-width:100%;padding:10px 20px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);font-size:14.5px;color:var(--mute)}
-.pw .gr-sum strong{font-family:var(--font-head);font-size:22px;color:var(--ink);font-weight:600}
-.pw .gr-st{display:inline-flex;gap:2px}.pw .gr-st svg{width:18px;height:18px;fill:#f5b400}
-.pw .gr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:42px}
-.pw .gr-c{margin:0;position:relative;display:flex;flex-direction:column;gap:16px;padding:28px;border-radius:24px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden}
-.pw .gr-c.q::before{content:"\201C";position:absolute;right:22px;top:-6px;font-size:120px;line-height:1;font-family:Georgia,serif;color:var(--green);opacity:.12}
-.pw .gr-c blockquote{margin:0;font-family:var(--font-head);font-size:clamp(19px,1.7vw,23px);line-height:1.35;color:var(--ink);font-weight:500}
-.pw .gr-c .cut{font-size:12.5px;color:var(--mute);margin-top:-6px}
-.pw .gr-who{display:flex;align-items:center;gap:12px;margin-top:auto}
-.pw .gr-av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--forest);background:linear-gradient(135deg,var(--lime),#9fe6c9)}
-.pw .gr-who b{display:block;font-size:15.5px;color:var(--ink)}.pw .gr-who small{font-size:13px;color:var(--mute)}
-.pw .gr-lg{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#fff3e8;color:#b5530b;font-size:11.5px;font-weight:600;vertical-align:2px}
-.pw .gr-rep{padding:14px 16px;border-radius:16px;background:var(--bg2);font-size:14px;color:var(--mute)}.pw .gr-rep b{color:var(--ink);font-size:13px;display:block;margin-bottom:2px}
-.pw .gr-c.r{gap:12px;padding:22px 28px}
-.pw .gr-c.r .rt{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.pw .gr-c.r p{margin:0;font-size:14px;color:var(--mute)}
-.pw .gr-c .gr-proof{margin:0;padding:12px 0 0;border:0;border-top:1px dashed var(--line2);border-radius:0;background:none;box-shadow:none}
-.pw .gr-c .gr-proof summary{padding:0;border:0;background:none;justify-content:flex-start;font-family:inherit;cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--green)}
-.pw .gr-proof summary::-webkit-details-marker{display:none}
-.pw .gr-c .gr-proof summary::before{content:"+";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--bg2);font-size:15px;line-height:1}.pw .gr-c .gr-proof[open] summary::before{content:"\2212"}.pw .gr-c .gr-proof summary::after{display:none}
-.pw .gr-proof a{display:block}.pw .gr-proof small{display:block;margin-top:8px;font-size:12.5px;color:var(--mute)}
-.pw .gr-proof[open] summary{margin-bottom:12px}
-.pw .gr-proof summary:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
-.pw .gr-proof img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line2);box-shadow:var(--sh)}
-.pw .gr-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}
-@media(max-width:760px){.pw .gr-grid{grid-template-columns:minmax(0,1fr)}.pw .gr-c,.pw .gr-c.r{padding:22px}.pw .gr-sum{border-radius:20px;text-align:center}}
-</style>
-<section class="gr" id="reviews" aria-labelledby="gr-h">
-  <div class="wrap">
-    <div class="head rv"><h2 id="gr-h">What our clients say <span class="g">on Google</span></h2><p class="lead">Real reviews from real Proteinworkk clients, shown exactly as they were posted on our Google Business Profile.</p></div>
-    <div class="gr-sum rv"><span class="gr-st" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg></span><strong>5.0</strong><span>5-star reviews from Proteinworkk clients on Google</span></div>
-    <div class="gr-grid">
-      <figure class="gr-c q rv">
-        <span class="gr-st" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg></span>
-        <blockquote>This website really helped me in my weight loss journey. The diet and workout plans were simple, practical, and easy to…</blockquote>
-        <p class="cut">Shortened, as it appears in the Google preview</p>
-        <figcaption class="gr-who"><span class="gr-av" aria-hidden="true">PW</span><span><b>Prachi William</b><small>Google review · April 2026</small></span></figcaption>
-        <details class="gr-proof"><summary>See the original review on Google</summary><a href="/images/reviews/google-review-prachi-w.webp" target="_blank" rel="noopener"><img src="/images/reviews/google-review-prachi-w.webp" width="1330" height="263" loading="lazy" decoding="async" alt="Screenshot of Prachi William's 5-star Google review of Proteinworkk"></a><small>Tap the screenshot to view it full size</small></details>
-      </figure>
-      <figure class="gr-c q rv">
-        <span class="gr-st" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg></span>
-        <blockquote>Great one to one session</blockquote>
-        <div class="gr-rep"><b>Reply from Proteinworkk</b>Thank you, Prachi! We're glad you enjoyed one-to-one session. Your trust and feedback mean a lot to us. Looking forward to supporting you on your fitness journey!</div>
-        <figcaption class="gr-who"><span class="gr-av" aria-hidden="true">PP</span><span><b>Prachi Parashar</b><small>Google review · October 2026</small></span></figcaption>
-        <details class="gr-proof"><summary>See the original review on Google</summary><a href="/images/reviews/google-review-prachi-p.webp" target="_blank" rel="noopener"><img src="/images/reviews/google-review-prachi-p.webp" width="1325" height="493" loading="lazy" decoding="async" alt="Screenshot of Prachi Parashar's 5-star Google review of Proteinworkk"></a><small>Tap the screenshot to view it full size</small></details>
-      </figure>
-      <div class="gr-c r rv">
-        <div class="rt"><span class="gr-st" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg></span><p>5-star rating, no written comment</p></div>
-        <div class="gr-who"><span class="gr-av" aria-hidden="true">SK</span><span><b>Shubham Kumar<span class="gr-lg">Local Guide</span></b><small>Google review · November 2026</small></span></div>
-        <div class="gr-rep"><b>From the Proteinworkk team</b>Thank you, Shubham, for the 5-star rating! It means a lot to our coaching team, and we are always here to support your fitness journey.</div>
-        <details class="gr-proof"><summary>See the original review on Google</summary><a href="/images/reviews/google-review-shubham.webp" target="_blank" rel="noopener"><img src="/images/reviews/google-review-shubham.webp" width="1320" height="175" loading="lazy" decoding="async" alt="Screenshot of Shubham Kumar's 5-star Google review of Proteinworkk"></a><small>Tap the screenshot to view it full size</small></details>
-      </div>
-      <div class="gr-c r rv">
-        <div class="rt"><span class="gr-st" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg></span><p>5-star rating, no written comment</p></div>
-        <div class="gr-who"><span class="gr-av" aria-hidden="true">MG</span><span><b>Milind Gunjikar<span class="gr-lg">Local Guide</span></b><small>Google review · April 2026</small></span></div>
-        <div class="gr-rep"><b>From the Proteinworkk team</b>Thank you, Milind, for the 5-star rating! Your support keeps our coaches motivated. Wishing you strength and consistency in every session ahead.</div>
-        <details class="gr-proof"><summary>See the original review on Google</summary><a href="/images/reviews/google-review-milind.webp" target="_blank" rel="noopener"><img src="/images/reviews/google-review-milind.webp" width="1330" height="160" loading="lazy" decoding="async" alt="Screenshot of Milind Gunjikar's 5-star Google review of Proteinworkk"></a><small>Tap the screenshot to view it full size</small></details>
-      </div>
-    </div>
-    <div class="gr-cta rv">
-      <a class="pbtn pbtn-g" href="https://www.google.com/search?q=Proteinworkk+reviews" target="_blank" rel="noopener noreferrer">Read all reviews on Google</a>
-      <a class="pbtn pbtn-p" href="https://wa.me/919831153184?text=Hi%20Proteinworkk%2C%20I%20read%20your%20Google%20reviews%20and%20I%27d%20like%20to%20start" target="_blank" rel="noopener noreferrer"><span class="dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span>Start your journey</a>
-    </div>
-  </div>
-</section>
+<GoogleReviews />
 
 <!-- ============ PROGRAMS ============ -->
 
@@ -977,20 +871,6 @@ const guess=saved||(/London|Europe\/(Belfast|Jersey|Guernsey|Isle_of_Man)/.test(
 setCur(P.p16[guess]?guess:'INR');
 
 
-// ---- live sessions carousel
-{const row=$('#vrow'),vcs=$$('.vc'),dots=$('#vdots');dots.innerHTML=vcs.map(()=>'<i></i>').join('');const di=[...dots.children];
-const cur=()=>{let b=0,bd=1e9;vcs.forEach((v,i)=>{const d=Math.abs(v.offsetLeft-row.scrollLeft-row.offsetLeft-parseFloat(getComputedStyle(row).scrollPaddingLeft||0));if(d<bd){bd=d;b=i}});return b};
-const upd=()=>{const c=cur();di.forEach((d,i)=>d.classList.toggle('on',i===c))};
-row.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});upd();
-const go=s=>{const i=Math.max(0,Math.min(vcs.length-1,cur()+s));row.scrollTo({left:vcs[i].offsetLeft-row.offsetLeft-parseFloat(getComputedStyle(row).scrollPaddingLeft||0),behavior:'smooth'})};
-$('#vprev').addEventListener('click',()=>go(-1));$('#vnext').addEventListener('click',()=>go(1));
-row.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
-const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');if(e.isIntersecting&&e.intersectionRatio>.6&&!reduce){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:[0,.6]});
-vcs.forEach(c=>vio.observe(c));
-const lb=$('#lb'),lbv=$('#lbv');
-vcs.forEach(c=>c.addEventListener('click',()=>{lbv.src=c.dataset.src;$('#lbt').textContent=c.dataset.t;lb.classList.toggle('vert',c.classList.contains('v'));lbv.muted=false;try{lb.showModal()}catch(_){lb.setAttribute('open','')}lbv.play().catch(()=>{lbv.muted=true;lbv.play().catch(()=>{})})}));
-const close=()=>{lbv.pause();lbv.removeAttribute('src');lbv.load();lb.close?lb.close():lb.removeAttribute('open')};
-$('#lbx').addEventListener('click',close);lb.addEventListener('click',e=>{if(e.target===lb)close()});lb.addEventListener('cancel',()=>{lbv.pause()});}
 
 // ---- reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});

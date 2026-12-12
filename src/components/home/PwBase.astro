@@ -1,0 +1,38 @@
+---
+/** Base .pw tokens and helpers (shared with the homepage) for pages that embed homepage sections. Includes the scroll-reveal script. */
+---
+<style is:global>
+.pw .head h2.two{max-width:none}
+.pw{font-family:var(--font-body);color:var(--ink);background:var(--bg);overflow-x:clip;line-height:1.6;font-size:16px}
+.pw *,.pw *::before,.pw *::after{box-sizing:border-box;min-width:0}
+.pw p,.pw ul,.pw h1,.pw h2,.pw h3,.pw h4{margin:0}
+.pw a{color:inherit;text-decoration:none}.pw a:hover{color:inherit}
+.pw button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.pw{--bg:#fff;--bg2:#f5f8f2;--ink:#0f1a0c;--mute:#5d6a58;--line:rgba(15,26,12,.09);--line2:rgba(15,26,12,.14);--green:#2f7a12;--lime:#c8ff4d;--mint:#0fb98a;--forest:#142010;--panel:#fff;--sh:0 1px 2px rgba(15,26,12,.04),0 12px 32px -12px rgba(15,26,12,.12);--sh2:0 2px 4px rgba(15,26,12,.04),0 30px 60px -20px rgba(15,26,12,.22);--ease:cubic-bezier(.2,0,0,1)}
+.pw h1,.pw h2,.pw h3{font-family:var(--font-head);font-weight:500;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+.pw h2{font-size:clamp(28px,3.9vw,50px)}.pw h3{font-size:clamp(17px,1.4vw,20px);line-height:1.25}
+.pw .g{background:linear-gradient(100deg,#2f7a12,#0fb98a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pw .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.pw>section:not(.phero):not([style*="padding-top:0"]){padding-top:25px!important}
+.pw .lead{color:var(--mute);font-size:clamp(16px,1.2vw,18px);max-width:62ch}
+.pw .pbtn{display:inline-flex;align-items:center;gap:.6em;height:52px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap;transition:transform .35s var(--ease),background .2s,box-shadow .3s,border-color .2s}
+.pw .pbtn-p{background:var(--forest);color:#fff;box-shadow:0 10px 24px -10px rgba(20,32,16,.6)}
+.pw .pbtn-p:hover{background:#1d2e17;box-shadow:0 16px 34px -10px rgba(47,122,18,.55)}
+.pw .pbtn-p .dot{width:22px;height:22px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:var(--forest)}
+.pw .pbtn-p .dot svg{width:12px;height:12px}
+.pw .pbtn-g{border:1px solid var(--line2);background:#fff}.pw .pbtn-g:hover{border-color:var(--green)}
+.pw .pbtn svg{width:16px;height:16px;transition:transform .3s var(--ease)}.pw .pbtn:hover svg{transform:translateX(3px)}
+.pw .pbtn:focus-visible,.pw a:focus-visible,.pw button:focus-visible,.pw input:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.pw .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.pw .rv.in{opacity:1;transform:none}
+.pw .head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.pw .head .lead,.pw .head>div .lead{max-width:60ch;margin-inline:auto}
+.pw .head h2{max-width:22ch;margin-inline:auto}
+.pw .wrap>h2.rv,.pw .wrap>h2.rv+.lead,.pw .wrap>.lead.rv{text-align:center;margin-inline:auto}
+.pw .wrap>h2.rv{max-width:22ch}
+@media (prefers-reduced-motion:reduce){.pw *, .pw,.pw *::before, .pw::before,.pw *::after, .pw::after{animation:none!important;transition:none!important}.pw .rv{opacity:1;transform:none}}
+</style>
+<script is:inline>
+{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+const go=()=>document.querySelectorAll('.pw .rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.06+'s';io.observe(el)});
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go();}
+</script>

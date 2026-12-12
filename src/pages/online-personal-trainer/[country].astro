@@ -5,6 +5,9 @@ import QuickAnswer from '../../components/QuickAnswer.astro';
 import FAQ from '../../components/FAQ.astro';
 import MedicalNote from '../../components/MedicalNote.astro';
 import GeoStyles from '../../components/GeoStyles.astro';
+import PwBase from '../../components/home/PwBase.astro';
+import LiveSessions from '../../components/home/LiveSessions.astro';
+import GoogleReviews from '../../components/home/GoogleReviews.astro';
 import { ROUTES, COUNTRY_ROUTES } from '../../config/routes';
 import { WHATSAPP, BRAND, abs } from '../../config/site';
 import { COUNTRIES, type Country } from '../../data/countries';
@@ -95,31 +98,103 @@ const serviceLd = {
   availableChannel: { '@type': 'ServiceChannel', name: 'Live video sessions on Zoom' },
 };
 
+
+const off = c.offsetMin / 60;
+const fmtH = (h: number) => { const x = ((h % 24) + 24) % 24; const hh = Math.floor(x); const mm = Math.round((x - hh) * 60); const ap = hh < 12 ? 'am' : 'pm'; const h12 = hh % 12 === 0 ? 12 : hh % 12; return mm ? `${h12}:${String(mm).padStart(2, '0')}${ap}` : `${h12}${ap}`; };
+const bridge = Array.from({ length: 24 }, (_, h) => {
+  const ist = (((h - off) % 24) + 24) % 24;
+  const awake = h >= 5 && h < 23;
+  const easy = awake && ist >= 7 && ist < 21;
+  return { h, ist, cls: easy ? 'easy' : awake ? 'ok' : '' };
+});
+const easyCount = bridge.filter((b) => b.cls === 'easy').length;
+const gapLabel = c.offsetMin === 0 ? 'Same time' : `${c.offsetMin > 0 ? '+' : '−'}${Math.floor(Math.abs(c.offsetMin) / 60)}h${Math.abs(c.offsetMin) % 60 ? ` ${Math.abs(c.offsetMin) % 60}m` : ''}`;
+
+const orbit = [
+  { t: 'Live certified coach', d: 'On Zoom with you, every session', i: '<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9a7 7 0 0 1 14 0"/>' },
+  { t: 'Real-time form checks', d: 'Every rep watched and corrected', i: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>' },
+  { t: 'Plan built for you', d: 'Goals, equipment, injuries, schedule', i: '<path d="M9 5h10M9 12h10M9 19h10M4 5h.01M4 12h.01M4 19h.01"/>' },
+  { t: 'Nutrition coaching', d: 'Food-first, around your meals', i: '<path d="M5 19C5 10 11 5 20 4c-1 9-6 15-15 15Zm0 0 7-7"/>' },
+  { t: 'Weekly review', d: 'Progress tracked, plan adjusted', i: '<path d="M4 19V9m6 10V5m6 14v-7m4 7H2"/>' },
+  { t: 'Fixed slot, your time', d: `Locked in ${c.short} time every week`, i: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' },
+];
+const compare: [string, string, string, string][] = [
+  ['A real coach watching you live', '✓', '—', 'Only with a paid PT'],
+  ['Form corrected in real time', '✓', '—', 'Only with a paid PT'],
+  ['Plan adjusted to you every week', '✓', 'Partly', '—'],
+  ['Nutrition coaching available', '✓', 'Some apps', 'Usually extra'],
+  ['No commute', '✓', '✓', '—'],
+  ['Works when you travel', '✓', '✓', '—'],
+  ['A fixed slot someone holds you to', '✓', '—', '—'],
+];
+const cls = (v: string) => (v === '✓' ? 'y' : v === '—' ? 'n' : 'p');
+const journey = [
+  { wk: '1–4', t: 'Foundation', d: 'Learn the key movements, build mobility and set a nutrition baseline that fits your routine.', w: '33%' },
+  { wk: '5–8', t: 'Build', d: 'Add load and volume, short conditioning blocks and better eating habits. Stamina noticeably improves.', w: '66%' },
+  { wk: '9–12', t: 'Progress', d: 'Heavier lifts, personal targets and habits that feel automatic. Your plan keeps evolving after week 12.', w: '100%' },
+];
+
 const schema = [serviceLd, breadcrumbs(crumbs), faqPage(faqs)];
 ---
 <BaseLayout route={route} schema={schema}>
   <GeoStyles />
   <div class="geo">
-    <section class="ghero" aria-labelledby="geo-h1">
+    <section class="gx" aria-labelledby="geo-h1">
+      <video autoplay muted loop playsinline preload="none" poster="/media/hero-bg.jpg" aria-hidden="true"><source src="/media/hero-bg.mp4" type="video/mp4" /></video>
       <div class="wrap">
         <Breadcrumbs items={crumbs} />
-        <p class="badge"><b>LIVE</b>On Zoom · {c.timeDiff}</p>
-        <h1 id="geo-h1"><span>Online personal trainer</span> <span class="l2 g">{c.h1City}</span></h1>
-        <p class="lead">{c.heroSub}</p>
-        <div class="ctas">
-          <a class="pbtn pbtn-p" href={wa} target="_blank" rel="noopener noreferrer" data-cta="primary" data-cta-location={`geo-${c.slug}-hero`}><span class="dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span>Book a free consultation</a>
-          <a class="pbtn pbtn-g" href="#prices">See {P.code} prices <svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-        </div>
-        <div class="strip">
-          <div><strong>K11</strong><small>Certified coaches</small></div>
-          <div><strong>5+</strong><small>Years coaching</small></div>
-          <div><strong>50+</strong><small>Clients trained</small></div>
-          <div><strong>Live</strong><small>A real coach, every rep</small></div>
+        <div class="gx-grid">
+          <div class="gx-copy">
+            <p class="badge"><b>LIVE</b>On Zoom · {c.timeDiff}</p>
+            <h1 id="geo-h1"><span>Online personal trainer</span> <span class="l2">{c.h1City}</span></h1>
+            <p class="lead">{c.heroSub}</p>
+            <div class="ctas">
+              <a class="pbtn pbtn-p" href={wa} target="_blank" rel="noopener noreferrer" data-cta="primary" data-cta-location={`geo-${c.slug}-hero`}><span class="dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span>Book a free consultation</a>
+              <a class="pbtn pbtn-g" href="#prices">See {P.code} prices <svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            </div>
+            <div class="trust">
+              <span><span class="stars" aria-hidden="true">★★★★★</span><b>5-star</b> Google reviews</span>
+              <span><b>K11</b> certified coaches</span>
+              <span><b>50+</b> clients trained</span>
+            </div>
+          </div>
+          <div class="zm" aria-label={`A live Proteinworkk session, with the time in ${c.hubCity} and in Bangalore`}>
+            <div class="zm-bar"><i></i><i></i><i></i><span>Proteinworkk live session</span><span class="rec">LIVE</span></div>
+            <div class="zm-shot">
+              <img src="/media/group-session.jpg" width="1280" height="720" alt="Proteinworkk coach training two clients live on a Zoom call" loading="eager" decoding="async" />
+            </div>
+            <span class="chip c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17 20 6"/></svg>Form check: knees tracking</span>
+            <span class="chip c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Coach watching every rep</span>
+            <div class="clk">
+              <div><small>{c.hubCity === 'Bangalore' ? 'Your time' : `${c.hubCity} now`}</small><strong data-clock={c.tzId}>&nbsp;</strong></div>
+              <span class="sync">{gapLabel}</span>
+              <div><small>Your coach, Bangalore</small><strong data-clock="Asia/Kolkata">&nbsp;</strong></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <QuickAnswer label={`Quick answer: can I get an online personal trainer in ${c.hubCity}?`} updatedOn="December 2026">{c.quick}</QuickAnswer>
+
+    <section class="sec" id="inside" aria-labelledby="in-h" style="padding-top:clamp(28px,4vw,48px)">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="in-h">Everything in one <span class="g">live coaching plan</span></h2>
+          <p class="lead">Personal trainer and nutrition coach in one place, built around you and your week in {c.inName}.</p>
+        </div>
+        <div class="orb">
+          <span class="ring" style="--i:6%;--d:80s"></span><span class="ring" style="--i:18%;--d:55s;animation-direction:reverse"></span>
+          <svg class="lines" viewBox="0 0 100 100" aria-hidden="true">{orbit.map((_, i) => { const a = (i * 60 - 90) * Math.PI / 180; return <line x1="50" y1="50" x2={50 + 39 * Math.cos(a)} y2={50 + 39 * Math.sin(a)} stroke="rgba(47,122,18,.25)" stroke-width=".3" stroke-dasharray="1 1" />; })}</svg>
+          <div class="core"><div><b>You</b><small>{c.hubCity}</small></div></div>
+          {orbit.map((o, i) => (
+            <div class="nd" style={`--a:${i * 60 - 90}deg`}><span set:html={`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${o.i}</svg>`} /><b>{o.t}</b><small>{o.d}</small></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <div class="pw"><PwBase /><LiveSessions /></div>
 
     <section class="sec" id="prices" aria-labelledby="pr-h">
       <div class="wrap">
@@ -149,7 +224,13 @@ const schema = [serviceLd, breadcrumbs(crumbs), faqPage(faqs)];
           <h2 id="tz-h">Session times for <span class="g">{c.short} clients</span></h2>
           <p class="lead">{c.tzIntro}</p>
         </div>
-        <div class="tzwrap">
+        <div class="br" role="img" aria-label={`A 24-hour chart of ${c.hubCity} time against India time. ${easyCount} hours of the ${c.short} day fall between 7 am and 9 pm in India.`}>
+          <div class="br-row"><b>{c.hubCity}</b>{bridge.map((b) => <span class={`br-c ${b.cls}`}></span>)}</div>
+          <div class="br-row"><span></span>{bridge.map((b) => <span class="br-l">{b.h % 3 === 0 ? fmtH(b.h) : ''}</span>)}</div>
+          <div class="br-row"><b>Bangalore</b>{bridge.map((b) => <span class="br-l">{b.h % 3 === 0 ? fmtH(b.ist) : ''}</span>)}</div>
+          <div class="br-leg"><span><i style="background:linear-gradient(180deg,#5fbf3a,#2f7a12)"></i>Easiest: daytime in India (7 am–9 pm)</span><span><i style="background:#d7efc4"></i>Possible: your waking hours</span><span><i style="background:#eef1ec"></i>Night</span></div>
+        </div>
+        <div class="tzwrap" style="margin-top:22px">
           <table class="tz">
             <caption class="visually-hidden">How {c.short} session times convert to India Standard Time</caption>
             <thead><tr><th scope="col">Where you are</th><th scope="col">Your 7:00 am is</th><th scope="col">Your 7:00 pm is</th></tr></thead>
@@ -161,6 +242,42 @@ const schema = [serviceLd, breadcrumbs(crumbs), faqPage(faqs)];
           </table>
           <p class="fit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17 20 6"/></svg><span><strong>Best fit:</strong> {c.bestFit}</span></p>
           <p class="fine">{c.tzNote} We confirm a fixed weekly slot on your first call.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="pw"><GoogleReviews /></div>
+
+    <section class="sec alt" id="compare" aria-labelledby="cp-h">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="cp-h">Live coach vs app vs <span class="g">gym membership</span></h2>
+          <p class="lead">What you actually get with a live online personal trainer, compared with the usual alternatives.</p>
+        </div>
+        <div class="cmp">
+          <table>
+            <caption class="visually-hidden">Comparison of a live online coach, a workout app and a gym membership</caption>
+            <thead><tr><th scope="col">What you get</th><th scope="col" class="us">Proteinworkk live coach</th><th scope="col">Workout app</th><th scope="col">Gym membership</th></tr></thead>
+            <tbody>
+              {compare.map(([f, a, b, g]) => (
+                <tr><th scope="row">{f}</th><td class={`us ${cls(a)}`}>{a}</td><td class={cls(b)}>{b}</td><td class={cls(g)}>{g}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="journey" aria-labelledby="jr-h" style="padding-top:clamp(44px,5vw,72px)">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="jr-h">Your first <span class="g">12 weeks</span></h2>
+          <p class="lead">A typical path for a beginner. Your coach sets the pace for your starting point and goals.</p>
+        </div>
+        <div class="jr">
+          {journey.map((j) => (
+            <div class="jp"><span class="wk">{j.t[0]}</span><small>Weeks {j.wk}</small><h3>{j.t}</h3><p>{j.d}</p><div class="bar"><i style={`--w:${j.w}`}></i></div></div>
+          ))}
         </div>
       </div>
     </section>
@@ -255,4 +372,7 @@ const schema = [serviceLd, breadcrumbs(crumbs), faqPage(faqs)];
       </div>
     </section>
   </div>
+  <script is:inline>
+  {const els=document.querySelectorAll('[data-clock]');const tick=()=>els.forEach(el=>{try{el.textContent=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:el.dataset.clock}).format(new Date())}catch(e){}});tick();setInterval(tick,30000);}
+  </script>
 </BaseLayout>

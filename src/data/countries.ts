@@ -40,6 +40,10 @@ export interface Country {
   /** "UK-based", "Australian" */
   adj: string;
   code: string;
+  /** IANA time zone of the hub city, for live clocks */
+  tzId: string;
+  /** Hub city's offset from IST in minutes in December (local minus IST) */
+  offsetMin: number;
   /** H1 line 2, e.g. "in London & across the UK" */
   h1City: string;
   /** Main city named in the H1 */
@@ -69,6 +73,8 @@ export const COUNTRIES: Country[] = [
     short: 'UK',
     adj: 'UK',
     code: 'GB',
+    tzId: 'Europe/London',
+    offsetMin: -330,
     h1City: 'in London & across the UK',
     hubCity: 'London',
     title: 'Online Personal Trainer in London & the UK',
@@ -109,6 +115,8 @@ export const COUNTRIES: Country[] = [
     short: 'Australia',
     adj: 'Australian',
     code: 'AU',
+    tzId: 'Australia/Sydney',
+    offsetMin: 330,
     h1City: 'in Sydney & across Australia',
     hubCity: 'Sydney',
     title: 'Online Personal Trainer in Sydney & Australia',
@@ -152,6 +160,8 @@ export const COUNTRIES: Country[] = [
     short: 'Canada',
     adj: 'Canadian',
     code: 'CA',
+    tzId: 'America/Toronto',
+    offsetMin: -630,
     h1City: 'in Toronto & across Canada',
     hubCity: 'Toronto',
     title: 'Online Personal Trainer in Toronto & Canada',
@@ -195,6 +205,8 @@ export const COUNTRIES: Country[] = [
     short: 'USA',
     adj: 'US',
     code: 'US',
+    tzId: 'America/New_York',
+    offsetMin: -630,
     h1City: 'in New York & across the USA',
     hubCity: 'New York',
     title: 'Online Personal Trainer in New York & the USA',
@@ -238,6 +250,8 @@ export const COUNTRIES: Country[] = [
     short: 'UAE',
     adj: 'UAE',
     code: 'AE',
+    tzId: 'Asia/Dubai',
+    offsetMin: -90,
     h1City: 'in Dubai & across the UAE',
     hubCity: 'Dubai',
     title: 'Online Personal Trainer in Dubai & the UAE',
@@ -278,6 +292,8 @@ export const COUNTRIES: Country[] = [
     short: 'Singapore',
     adj: 'Singapore',
     code: 'SG',
+    tzId: 'Asia/Singapore',
+    offsetMin: 150,
     h1City: 'in Singapore',
     hubCity: 'Singapore',
     title: 'Online Personal Trainer in Singapore',
@@ -318,6 +334,8 @@ export const COUNTRIES: Country[] = [
     short: 'India',
     adj: 'Indian',
     code: 'IN',
+    tzId: 'Asia/Kolkata',
+    offsetMin: 0,
     h1City: 'in Bangalore & across India',
     hubCity: 'Bangalore',
     title: 'Online Personal Trainer in Bangalore & India',

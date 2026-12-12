@@ -4,6 +4,9 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import QuickAnswer from '../../components/QuickAnswer.astro';
 import FAQ from '../../components/FAQ.astro';
 import GeoStyles from '../../components/GeoStyles.astro';
+import PwBase from '../../components/home/PwBase.astro';
+import LiveSessions from '../../components/home/LiveSessions.astro';
+import GoogleReviews from '../../components/home/GoogleReviews.astro';
 import { ROUTES, COUNTRY_ROUTES } from '../../config/routes';
 import { WHATSAPP, BRAND, abs } from '../../config/site';
 import { COUNTRIES } from '../../data/countries';
@@ -55,21 +58,33 @@ const schema = [
 <BaseLayout route={route} schema={schema}>
   <GeoStyles />
   <div class="geo">
-    <section class="ghero" aria-labelledby="geo-h1">
+    <section class="gx" aria-labelledby="geo-h1">
+      <video autoplay muted loop playsinline preload="none" poster="/media/hero-bg.jpg" aria-hidden="true"><source src="/media/hero-bg.mp4" type="video/mp4" /></video>
       <div class="wrap">
         <Breadcrumbs items={crumbs} />
-        <p class="badge"><b>LIVE</b>On Zoom in 7 countries</p>
-        <h1 id="geo-h1"><span>Online personal trainer,</span> <span class="l2 g">wherever you live</span></h1>
-        <p class="lead">From London to Dubai, Singapore to Toronto, {BRAND.name} coaches clients live over Zoom. One certified coach, a fixed weekly slot in your time zone, and training and nutrition built around your life.</p>
-        <div class="ctas">
-          <a class="pbtn pbtn-p" href={wa} target="_blank" rel="noopener noreferrer" data-cta="primary" data-cta-location="geo-hub-hero"><span class="dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span>Book a free consultation</a>
-          <a class="pbtn pbtn-g" href="#countries">Find your country <svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-        </div>
-        <div class="strip">
-          <div><strong>7</strong><small>Countries coached live</small></div>
-          <div><strong>K11</strong><small>Certified coaches</small></div>
-          <div><strong>50+</strong><small>Clients trained</small></div>
-          <div><strong>1:1</strong><small>Private, live sessions</small></div>
+        <div class="gx-grid">
+          <div class="gx-copy">
+            <p class="badge"><b>LIVE</b>On Zoom in 7 countries</p>
+            <h1 id="geo-h1"><span>Online personal trainer,</span> <span class="l2">wherever you live</span></h1>
+            <p class="lead">From London to Dubai, Singapore to Toronto, {BRAND.name} coaches clients live over Zoom. One certified coach, a fixed weekly slot in your time zone, and training and nutrition built around your life.</p>
+            <div class="ctas">
+              <a class="pbtn pbtn-p" href={wa} target="_blank" rel="noopener noreferrer" data-cta="primary" data-cta-location="geo-hub-hero"><span class="dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span>Book a free consultation</a>
+              <a class="pbtn pbtn-g" href="#countries">Find your country <svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            </div>
+            <div class="trust">
+              <span><span class="stars" aria-hidden="true">★★★★★</span><b>5-star</b> Google reviews</span>
+              <span><b>K11</b> certified coaches</span>
+              <span><b>50+</b> clients trained</span>
+            </div>
+          </div>
+          <div class="zm wc" aria-label="Live local time in each city we coach">
+            <div class="zm-bar"><i></i><i></i><i></i><span>Live now, around the world</span><span class="rec">LIVE</span></div>
+            <ul class="wcl">
+              {COUNTRIES.map((c) => (
+                <li><a href={COUNTRY_ROUTES[c.slug].path}><span class="code">{c.code}</span><span class="cty"><b>{c.hubCity}</b><small>{c.timeDiff}</small></span><strong data-clock={c.tzId}>&nbsp;</strong></a></li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -77,6 +92,8 @@ const schema = [
     <QuickAnswer label="Quick answer: can I get a live online personal trainer in my country?" updatedOn="December 2026">
       Yes. Proteinworkk is a live online personal training and nutrition coaching service based in Bangalore. Certified coaches train clients over Zoom in the UK, Australia, Canada, the USA, the UAE, Singapore and India, at a fixed weekly time in your local time zone. Virtual 1:1 training starts at ₹14,999 a month for 12 sessions, about £125 or $159.
     </QuickAnswer>
+
+    <div class="pw"><PwBase /><LiveSessions /></div>
 
     <section class="sec" id="countries" aria-labelledby="ct-h">
       <div class="wrap">
@@ -103,6 +120,8 @@ const schema = [
         </div>
       </div>
     </section>
+
+    <div class="pw"><GoogleReviews /></div>
 
     <section class="sec alt" aria-labelledby="hw-h">
       <div class="wrap">
@@ -137,4 +156,7 @@ const schema = [
       </div>
     </section>
   </div>
+  <script is:inline>
+  {const els=document.querySelectorAll('[data-clock]');const tick=()=>els.forEach(el=>{try{el.textContent=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:el.dataset.clock}).format(new Date())}catch(e){}});tick();setInterval(tick,30000);}
+  </script>
 </BaseLayout>
