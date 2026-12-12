@@ -644,6 +644,14 @@ const schema = [
 .pw .gr-rep{padding:14px 16px;border-radius:16px;background:var(--bg2);font-size:14px;color:var(--mute)}.pw .gr-rep b{color:var(--ink);font-size:13px;display:block;margin-bottom:2px}
 .pw .gr-c.r{gap:12px;padding:22px 28px}
 .pw .gr-c.r .rt{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.pw .gr-c.r p{margin:0;font-size:14px;color:var(--mute)}
+.pw .gr-c .gr-proof{margin:0;padding:12px 0 0;border:0;border-top:1px dashed var(--line2);border-radius:0;background:none;box-shadow:none}
+.pw .gr-c .gr-proof summary{padding:0;border:0;background:none;justify-content:flex-start;font-family:inherit;cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--green)}
+.pw .gr-proof summary::-webkit-details-marker{display:none}
+.pw .gr-c .gr-proof summary::before{content:"+";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--bg2);font-size:15px;line-height:1}.pw .gr-c .gr-proof[open] summary::before{content:"\2212"}.pw .gr-c .gr-proof summary::after{display:none}
+.pw .gr-proof a{display:block}.pw .gr-proof small{display:block;margin-top:8px;font-size:12.5px;color:var(--mute)}
+.pw .gr-proof[open] summary{margin-bottom:12px}
+.pw .gr-proof summary:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
+.pw .gr-proof img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line2);box-shadow:var(--sh)}
 .pw .gr-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}
 @media(max-width:760px){.pw .gr-grid{grid-template-columns:minmax(0,1fr)}.pw .gr-c,.pw .gr-c.r{padding:22px}.pw .gr-sum{border-radius:20px;text-align:center}}
 </style>
@@ -657,20 +665,26 @@ const schema = [
         <blockquote>This website really helped me in my weight loss journey. The diet and workout plans were simple, practical, and easy to…</blockquote>
         <p class="cut">Shortened, as it appears in the Google preview</p>
         <figcaption class="gr-who"><span class="gr-av" aria-hidden="true">PW</span><span><b>Prachi William</b><small>Google review · April 2026</small></span></figcaption>
+        <details class="gr-proof"><summary>See the original review on Google</summary><a href="/images/reviews/google-review-prachi-w.webp" target="_blank" rel="noopener"><img src="/images/reviews/google-review-prachi-w.webp" width="1330" height="263" loading="lazy" decoding="async" alt="Screenshot of Prachi William's 5-star Google review of Proteinworkk"></a><small>Tap the screenshot to view it full size</small></details>
       </figure>
       <figure class="gr-c q rv">
         <span class="gr-st" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg></span>
         <blockquote>Great one to one session</blockquote>
-        <div class="gr-rep"><b>Reply from Proteinworkk</b>Thank you, Prachi! We're glad you enjoyed one-to-one session. Your trust and feedback mean a lot to us.</div>
+        <div class="gr-rep"><b>Reply from Proteinworkk</b>Thank you, Prachi! We're glad you enjoyed one-to-one session. Your trust and feedback mean a lot to us. Looking forward to supporting you on your fitness journey!</div>
         <figcaption class="gr-who"><span class="gr-av" aria-hidden="true">PP</span><span><b>Prachi Parashar</b><small>Google review · October 2026</small></span></figcaption>
+        <details class="gr-proof"><summary>See the original review on Google</summary><a href="/images/reviews/google-review-prachi-p.webp" target="_blank" rel="noopener"><img src="/images/reviews/google-review-prachi-p.webp" width="1325" height="493" loading="lazy" decoding="async" alt="Screenshot of Prachi Parashar's 5-star Google review of Proteinworkk"></a><small>Tap the screenshot to view it full size</small></details>
       </figure>
       <div class="gr-c r rv">
         <div class="rt"><span class="gr-st" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg></span><p>5-star rating, no written comment</p></div>
         <div class="gr-who"><span class="gr-av" aria-hidden="true">SK</span><span><b>Shubham Kumar<span class="gr-lg">Local Guide</span></b><small>Google review · November 2026</small></span></div>
+        <div class="gr-rep"><b>From the Proteinworkk team</b>Thank you, Shubham, for the 5-star rating! It means a lot to our coaching team, and we are always here to support your fitness journey.</div>
+        <details class="gr-proof"><summary>See the original review on Google</summary><a href="/images/reviews/google-review-shubham.webp" target="_blank" rel="noopener"><img src="/images/reviews/google-review-shubham.webp" width="1320" height="175" loading="lazy" decoding="async" alt="Screenshot of Shubham Kumar's 5-star Google review of Proteinworkk"></a><small>Tap the screenshot to view it full size</small></details>
       </div>
       <div class="gr-c r rv">
         <div class="rt"><span class="gr-st" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg></span><p>5-star rating, no written comment</p></div>
         <div class="gr-who"><span class="gr-av" aria-hidden="true">MG</span><span><b>Milind Gunjikar<span class="gr-lg">Local Guide</span></b><small>Google review · April 2026</small></span></div>
+        <div class="gr-rep"><b>From the Proteinworkk team</b>Thank you, Milind, for the 5-star rating! Your support keeps our coaches motivated. Wishing you strength and consistency in every session ahead.</div>
+        <details class="gr-proof"><summary>See the original review on Google</summary><a href="/images/reviews/google-review-milind.webp" target="_blank" rel="noopener"><img src="/images/reviews/google-review-milind.webp" width="1330" height="160" loading="lazy" decoding="async" alt="Screenshot of Milind Gunjikar's 5-star Google review of Proteinworkk"></a><small>Tap the screenshot to view it full size</small></details>
       </div>
     </div>
     <div class="gr-cta rv">
