@@ -1,7 +1,8 @@
 ---
 import Brand from './Brand.astro';
 import { BRAND, MEDICAL_DISCLAIMER, SOCIAL_LINKS } from '../config/site';
-import { ROUTES } from '../config/routes';
+import { ROUTES, COUNTRY_ROUTES } from '../config/routes';
+import { COUNTRIES } from '../data/countries';
 import { programList } from '../data/programs';
 
 const year = new Date().getFullYear();
@@ -30,11 +31,19 @@ const year = new Date().getFullYear();
           <li><a href={ROUTES.home.path}>Home</a></li>
           <li><a href={ROUTES.start.path}>Client Results, Live Sessions & Prices</a></li>
           <li><a href={ROUTES.about.path}>About Proteinworkk</a></li>
+          <li><a href={ROUTES.globalPresence.path}>Global Presence</a></li>
+          <li><a href="/#reviews">Client Reviews</a></li>
           <li><a href={ROUTES.bmiCalculator.path}>BMI Calculator</a></li>
           <li><a href={ROUTES.blog.path}>Fitness Blog & Guides</a></li>
           <li><a href={ROUTES.contact.path}>Contact Us</a></li>
           <li><a href={ROUTES.privacy.path}>Privacy Policy</a></li>
           <li><button type="button" data-cookie-settings>Cookie settings</button></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-label="Online personal trainer by location">
+        <h2 class="footer__title">Online personal trainer in</h2>
+        <ul>
+          {COUNTRIES.map((c) => <li><a href={COUNTRY_ROUTES[c.slug].path}>{c.hubCity === c.short ? c.short : `${c.hubCity} & ${c.short}`}</a></li>)}
         </ul>
       </nav>
       <div class="footer__col">

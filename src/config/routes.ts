@@ -5,6 +5,7 @@
  */
 import { BRAND, abs } from './site';
 import { programs, PRICES, GROUP_CAP, SMALL_GROUP_CAP, enquiryHref } from '../data/programs';
+import { COUNTRIES, type CountrySlug } from '../data/countries';
 
 export interface Route {
   path: string;
@@ -230,11 +231,35 @@ export const ROUTES = {
     indexable: true,
     lastModified: '2026-12-07',
   },
+  globalPresence: {
+    path: '/online-personal-trainer/',
+    name: 'Global Presence',
+    title: 'Online Personal Trainer Worldwide | Proteinworkk',
+    description:
+      'Live online personal training on Zoom for clients in the UK, Australia, Canada, the USA, the UAE and India. See local prices and time zones for your country.',
+    indexable: true,
+    lastModified: '2026-12-12',
+  },
 } satisfies Record<string, Route>;
+
+/** One route per country page, built from src/data/countries.ts */
+export const COUNTRY_ROUTES = Object.fromEntries(
+  COUNTRIES.map((c) => [
+    c.slug,
+    {
+      path: `/online-personal-trainer/${c.slug}/`,
+      name: `Online Personal Trainer in ${c.inName}`,
+      title: `${c.title} | Proteinworkk`,
+      description: c.description,
+      indexable: true,
+      lastModified: '2026-12-12',
+    } satisfies Route,
+  ]),
+) as Record<CountrySlug, Route>;
 
 export type RouteKey = keyof typeof ROUTES;
 
-export const routeList: Route[] = Object.values(ROUTES);
+export const routeList: Route[] = [...Object.values(ROUTES), ...Object.values(COUNTRY_ROUTES)];
 
 export interface SubNavItem {
   label: string;
@@ -258,17 +283,27 @@ export const TRAINING_SERVICES: SubNavItem[] = [
   { label: 'BMI Calculator (Free Tool)', path: ROUTES.bmiCalculator.path, desc: 'Calculate BMI with Indian & WHO reference ranges' },
 ];
 
-/** Main navigation, in display order with Training dropdown. */
+/** Company dropdown: about, global presence (country pages), client reviews, contact. */
+export const COMPANY_LINKS: SubNavItem[] = [
+  { label: 'About Us', path: ROUTES.about.path, desc: 'Our coaches, our story and how we work' },
+  { label: 'Global Presence', path: ROUTES.globalPresence.path, desc: 'UK, Australia, Canada, USA, UAE, Singapore and India' },
+  { label: 'Client Reviews', path: '/#reviews', desc: '5-star reviews from our clients on Google' },
+  { label: 'Contact Us', path: ROUTES.contact.path, desc: 'WhatsApp, email or send an enquiry' },
+];
+
+/** Main navigation, in display order with Training and Company dropdowns. */
 export const NAV_ITEMS: NavItem[] = [
   { label: ROUTES.home.nav as string, path: ROUTES.home.path },
-  { label: ROUTES.about.nav as string, path: ROUTES.about.path },
   {
     label: 'Training',
     children: TRAINING_SERVICES,
   },
+  {
+    label: 'Company',
+    children: COMPANY_LINKS,
+  },
   { label: ROUTES.bmiCalculator.nav as string, path: ROUTES.bmiCalculator.path },
   { label: ROUTES.blog.nav as string, path: ROUTES.blog.path },
-  { label: ROUTES.contact.nav as string, path: ROUTES.contact.path },
 ];
 
 export interface Crumb {

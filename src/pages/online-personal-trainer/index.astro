@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import FAQ from '../../components/FAQ.astro';
+import GeoStyles from '../../components/GeoStyles.astro';
+import { ROUTES, COUNTRY_ROUTES } from '../../config/routes';
+import { WHATSAPP, BRAND, abs } from '../../config/site';
+import { COUNTRIES } from '../../data/countries';
+import { breadcrumbs, faqPage, collectionPage, type FaqItem } from '../../lib/schema';
+
+const route = ROUTES.globalPresence;
+const crumbs = [
+  { name: ROUTES.home.name, path: ROUTES.home.path },
+  { name: route.name, path: route.path },
+];
+const wa = WHATSAPP.buildUrl("Hi Proteinworkk, I'd like to book a free consultation for online personal training. I'm based in: ");
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Can I work with a Proteinworkk online personal trainer from outside India?',
+    a: 'Yes. Proteinworkk coaches clients live over Zoom in the UK, Australia, Canada, the USA, the UAE, Singapore and India. Your coach is based in Bangalore and schedules a fixed weekly slot in your local time.',
+  },
+  {
+    q: 'How much does an online personal trainer cost?',
+    a: 'Virtual 1:1 training is ₹14,999 a month for 12 live sessions, about £125, $159, A$239, C$229, AED 589 or S$205, and ₹19,999 for 16 sessions. Prices are set in Indian rupees, so local amounts change slightly with exchange rates.',
+  },
+  {
+    q: 'Do you offer online nutrition coaching too?',
+    a: 'Yes. Online nutrition coaching is ₹2,999 a month ($36), on its own or alongside training. Plans are food-first and built around the meals you already eat. Our coaches are certified nutrition coaches, not medical dietitians.',
+  },
+  {
+    q: 'What if my country is not listed?',
+    a: 'We coach anywhere with a stable internet connection. Message us on WhatsApp with your city and we will confirm a time slot that works with India Standard Time.',
+  },
+];
+
+const schema = [
+  collectionPage(route.path, 'Online personal trainer worldwide: Proteinworkk global presence', route.description),
+  breadcrumbs(crumbs),
+  faqPage(faqs),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Proteinworkk online personal training by country',
+    itemListElement: COUNTRIES.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: COUNTRY_ROUTES[c.slug].name,
+      url: abs(COUNTRY_ROUTES[c.slug].path),
+    })),
+  },
+];
+---
+<BaseLayout route={route} schema={schema}>
+  <GeoStyles />
+  <div class="geo">
+    <section class="ghero" aria-labelledby="geo-h1">
+      <div class="wrap">
+        <Breadcrumbs items={crumbs} />
+        <p class="badge"><b>LIVE</b>On Zoom in 7 countries</p>
+        <h1 id="geo-h1"><span>Online personal trainer,</span> <span class="l2 g">wherever you live</span></h1>
+        <p class="lead">From London to Dubai, Singapore to Toronto, {BRAND.name} coaches clients live over Zoom. One certified coach, a fixed weekly slot in your time zone, and training and nutrition built around your life.</p>
+        <div class="ctas">
+          <a class="pbtn pbtn-p" href={wa} target="_blank" rel="noopener noreferrer" data-cta="primary" data-cta-location="geo-hub-hero"><span class="dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span>Book a free consultation</a>
+          <a class="pbtn pbtn-g" href="#countries">Find your country <svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+        <div class="strip">
+          <div><strong>7</strong><small>Countries coached live</small></div>
+          <div><strong>K11</strong><small>Certified coaches</small></div>
+          <div><strong>50+</strong><small>Clients trained</small></div>
+          <div><strong>1:1</strong><small>Private, live sessions</small></div>
+        </div>
+      </div>
+    </section>
+
+    <QuickAnswer label="Quick answer: can I get a live online personal trainer in my country?" updatedOn="December 2026">
+      Yes. Proteinworkk is a live online personal training and nutrition coaching service based in Bangalore. Certified coaches train clients over Zoom in the UK, Australia, Canada, the USA, the UAE, Singapore and India, at a fixed weekly time in your local time zone. Virtual 1:1 training starts at ₹14,999 a month for 12 sessions, about £125 or $159.
+    </QuickAnswer>
+
+    <section class="sec" id="countries" aria-labelledby="ct-h">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="ct-h">Choose your <span class="g">location</span></h2>
+          <p class="lead">Each page shows local prices, how session times convert to India Standard Time, and the areas we coach online.</p>
+        </div>
+        <div class="ccs">
+          {COUNTRIES.map((c) => (
+            <a class="cc" href={COUNTRY_ROUTES[c.slug].path}>
+              <div class="top"><span class="code">{c.code}</span><span class="tdiff">{c.timeDiff}</span></div>
+              <h3>{c.hubCity === c.short ? c.short : `${c.hubCity} & ${c.short}`}</h3>
+              <p class="from">1:1 from <b>{c.prices.exact ? '' : '≈ '}{c.prices.sym}{c.prices.oneToOne12}</b> / month</p>
+              <p>{c.cardHook}</p>
+              <i>View {c.short} coaching <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>
+            </a>
+          ))}
+          <a class="cc" href={wa} target="_blank" rel="noopener noreferrer" style="background:var(--bg2)">
+            <div class="top"><span class="code" style="background:#fff;color:var(--forest);border:1px solid var(--line2)">+</span><span class="tdiff">Anywhere with Wi-Fi</span></div>
+            <h3>Somewhere else?</h3>
+            <p>We coach worldwide. Tell us your city on WhatsApp and we will find a slot that works.</p>
+            <i>Message us</i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec alt" aria-labelledby="hw-h">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="hw-h">One coach, <span class="g">every time zone</span></h2>
+          <p class="lead">Distance doesn’t change how it works. Every client gets the same live, coached experience.</p>
+        </div>
+        <div class="cards3">
+          <div class="rc"><h3>A fixed slot in your local time</h3><p>We agree one weekly schedule in your time zone and keep it, so training becomes a habit, not a negotiation.</p></div>
+          <div class="rc"><h3>A real coach on every rep</h3><p>No pre-recorded videos or apps that just send workouts. Your coach is live on Zoom, correcting form as you move.</p></div>
+          <div class="rc"><h3>Personal trainer and nutrition coach</h3><p>Training, food-first nutrition and recovery in one plan, adjusted every week around travel, work and family.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="faq">
+      <FAQ items={faqs} tone="light" />
+    </div>
+
+    <section class="sec" aria-labelledby="cl-h" style="padding-top:clamp(44px,5vw,72px)">
+      <div class="wrap">
+        <div class="close">
+          <div>
+            <h2 id="cl-h">Your coach is one message away</h2>
+            <p>Tell us where you live and what you want to change. We will recommend 1:1, dual, group or nutrition coaching and a time that works in your time zone.</p>
+          </div>
+          <div class="ctas">
+            <a class="pbtn pbtn-p" href={wa} target="_blank" rel="noopener noreferrer" data-cta="primary" data-cta-location="geo-hub-close"><span class="dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span>Chat on WhatsApp</a>
+            <a class="pbtn pbtn-g" href="/contact/#enquiry">Send an enquiry</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

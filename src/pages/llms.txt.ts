@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { BRAND, abs } from '../config/site';
-import { ROUTES } from '../config/routes';
+import { ROUTES, COUNTRY_ROUTES } from '../config/routes';
+import { COUNTRIES } from '../data/countries';
 import { programs, PRICES, GROUP_CAP, SMALL_GROUP_CAP } from '../data/programs';
 
 /**
@@ -22,6 +23,11 @@ export const GET: APIRoute = () => {
 - Nutrition Support: Practical nutrition education and habit coaching. ${PRICES.nutrition.label}. Working with clients all across the world from all countries.
 - [Girl Power - Women's Online Group Training](${abs(ROUTES.girlPower.path)}): Women-only online group training, maximum ${SMALL_GROUP_CAP} members.${g.priceConfirmed ? ` ${g.priceLabel}.` : ''}
 - [Men's Online Group Training](${abs(ROUTES.mens.path)}): Online group training for strength and muscle, maximum ${SMALL_GROUP_CAP} members.${m.priceConfirmed ? ` ${m.priceLabel}.` : ''}
+
+## Online personal trainer by location
+
+- [Global Presence: online personal trainer worldwide](${abs(ROUTES.globalPresence.path)}): Live Zoom coaching for clients in the UK, Australia, Canada, the USA, the UAE, Singapore and India, with local prices and time zones.
+${COUNTRIES.map((c) => `- [${COUNTRY_ROUTES[c.slug].name}](${abs(COUNTRY_ROUTES[c.slug].path)}): Live online personal training and nutrition coaching${c.hubCity === c.short ? '' : ` for ${c.hubCity} and ${c.inName}`}${c.hubCity === c.short ? ` in ${c.inName}` : ''}. Virtual 1:1 from ${c.prices.exact ? '' : 'about '}${c.prices.sym}${c.prices.oneToOne12} a month (₹14,999). ${c.timeDiff}.`).join('\n')}
 
 ## About and contact
 

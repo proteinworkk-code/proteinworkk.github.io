@@ -1,0 +1,258 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import FAQ from '../../components/FAQ.astro';
+import MedicalNote from '../../components/MedicalNote.astro';
+import GeoStyles from '../../components/GeoStyles.astro';
+import { ROUTES, COUNTRY_ROUTES } from '../../config/routes';
+import { WHATSAPP, BRAND, abs } from '../../config/site';
+import { COUNTRIES, type Country } from '../../data/countries';
+import { SMALL_GROUP_CAP } from '../../data/programs';
+import { breadcrumbs, faqPage, type FaqItem } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return COUNTRIES.map((c) => ({ params: { country: c.slug }, props: { c } }));
+}
+
+const { c } = Astro.props as { c: Country };
+const route = COUNTRY_ROUTES[c.slug];
+const P = c.prices;
+const money = (v: string) => `${P.sym}${v}`;
+const approx = (v: string) => (P.exact ? money(v) : `≈ ${money(v)}`);
+const inrNote = (inr: string) => (P.exact ? '' : `₹${inr} in Indian rupees`);
+
+const crumbs = [
+  { name: ROUTES.home.name, path: ROUTES.home.path },
+  { name: ROUTES.globalPresence.name, path: ROUTES.globalPresence.path },
+  { name: route.name, path: route.path },
+];
+
+const wa = WHATSAPP.buildUrl(
+  `Hi Proteinworkk, I'm in ${c.hubCity === c.short ? c.short : `${c.hubCity}, ${c.short}`} and I'd like to book a free consultation for online personal training.`,
+);
+
+const nutritionPrice = P.exact
+  ? `₹${P.nutrition} a month`
+  : P.code === 'USD'
+    ? `$${P.nutrition} a month`
+    : `₹2,999 a month, about ${money(P.nutrition)}`;
+
+const faqs: FaqItem[] = [
+  ...c.faqs,
+  {
+    q: `Do you offer an online nutritionist or nutrition coach in ${c.hubCity}?`,
+    a: `Yes. Alongside personal training, Proteinworkk offers online nutrition coaching for ${nutritionPrice}, with food-first plans built around the meals you already eat. Our coaches are certified nutrition coaches, not medical dietitians, so if you have a medical condition please follow your doctor's advice too.`,
+  },
+  {
+    q: 'Are Proteinworkk trainers certified?',
+    a: 'Yes. Our coaches hold K11 and international certifications and have more than five years of experience coaching clients live online, with over 50 clients trained.',
+  },
+];
+
+const prices = [
+  { name: 'Virtual 1:1 · 12 sessions', amt: P.oneToOne12, per: 'per month', inr: '14,999', text: 'Private coaching three times a week, with a plan built only for you.' },
+  { name: 'Virtual 1:1 · 16 sessions', amt: P.oneToOne16, per: 'per month', inr: '19,999', text: 'Four sessions a week for faster progress and closer accountability.', feat: true },
+  { name: 'Dual 2:1 · for two people', amt: P.dual, per: '12 sessions, both people', inr: '20,000', text: 'Train with your partner, friend or family, even in another country.' },
+  { name: 'Nutrition coaching', amt: P.nutrition, per: 'per month', inr: '2,999', text: 'Food-first meal guidance and habit coaching, on its own or with training.' },
+];
+
+const steps = [
+  ['Free consultation', 'Tell us your goals, schedule, equipment and any health considerations on WhatsApp or a short call.'],
+  ['Your plan and fixed slot', `We match you with a coach and lock in a weekly slot in ${c.short} time.`],
+  ['Live sessions on Zoom', 'Your coach watches every rep, corrects form in real time and adjusts each session to how you feel.'],
+  ['Weekly review', 'Progress, nutrition and recovery are reviewed every week and your plan evolves with you.'],
+];
+
+const programs = [
+  { b: 'Virtual 1:1', s: 'Private coaching, 12 or 16 sessions a month', href: ROUTES.oneToOne.path },
+  { b: 'Dual 2:1', s: 'Two people, one coach, one live session', href: ROUTES.dual.path },
+  { b: 'Online group', s: 'Small, coached group classes', href: ROUTES.group.path },
+  { b: 'Girl Power', s: `Women-only groups of up to ${SMALL_GROUP_CAP}`, href: ROUTES.girlPower.path },
+  { b: 'Men’s training', s: `Strength groups of up to ${SMALL_GROUP_CAP}`, href: ROUTES.mens.path },
+];
+
+const icons = [
+  '<path d="M12 3v2m0 14v2M5.6 5.6l1.4 1.4m10 10 1.4 1.4M3 12h2m14 0h2M5.6 18.4 7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="4"/>',
+  '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  '<path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm7 0a3 3 0 1 0 0-6M3 20a6 6 0 0 1 12 0m2-6.5A5 5 0 0 1 21 19"/>',
+];
+
+const others = COUNTRIES.filter((o) => o.slug !== c.slug);
+
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: `Online personal training in ${c.inName}`,
+  serviceType: 'Online personal training and nutrition coaching',
+  description: route.description,
+  url: abs(route.path),
+  provider: { '@type': 'Organization', name: BRAND.name, url: abs('/') },
+  areaServed: [
+    { '@type': 'Country', name: c.short === 'UAE' ? 'United Arab Emirates' : c.short === 'UK' ? 'United Kingdom' : c.short === 'USA' ? 'United States' : c.short },
+    ...(c.hubCity !== c.short ? [{ '@type': 'City', name: c.hubCity }] : []),
+  ],
+  availableChannel: { '@type': 'ServiceChannel', name: 'Live video sessions on Zoom' },
+};
+
+const schema = [serviceLd, breadcrumbs(crumbs), faqPage(faqs)];
+---
+<BaseLayout route={route} schema={schema}>
+  <GeoStyles />
+  <div class="geo">
+    <section class="ghero" aria-labelledby="geo-h1">
+      <div class="wrap">
+        <Breadcrumbs items={crumbs} />
+        <p class="badge"><b>LIVE</b>On Zoom · {c.timeDiff}</p>
+        <h1 id="geo-h1"><span>Online personal trainer</span> <span class="l2 g">{c.h1City}</span></h1>
+        <p class="lead">{c.heroSub}</p>
+        <div class="ctas">
+          <a class="pbtn pbtn-p" href={wa} target="_blank" rel="noopener noreferrer" data-cta="primary" data-cta-location={`geo-${c.slug}-hero`}><span class="dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span>Book a free consultation</a>
+          <a class="pbtn pbtn-g" href="#prices">See {P.code} prices <svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+        <div class="strip">
+          <div><strong>K11</strong><small>Certified coaches</small></div>
+          <div><strong>5+</strong><small>Years coaching</small></div>
+          <div><strong>50+</strong><small>Clients trained</small></div>
+          <div><strong>Live</strong><small>A real coach, every rep</small></div>
+        </div>
+      </div>
+    </section>
+
+    <QuickAnswer label={`Quick answer: can I get an online personal trainer in ${c.hubCity}?`} updatedOn="December 2026">{c.quick}</QuickAnswer>
+
+    <section class="sec" id="prices" aria-labelledby="pr-h">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="pr-h">Online personal training prices <span class="g">in {P.code}</span></h2>
+          <p class="lead">Private coaching, coaching for two, and nutrition support. {P.exact ? 'All prices in Indian rupees.' : `Shown in ${P.code} for ${c.inName}; you are charged the rupee price.`}</p>
+        </div>
+        <div class="prices">
+          {prices.map((x) => (
+            <div class={`pc${x.feat ? ' feat' : ''}`}>
+              {x.feat && <span class="tag">Most popular</span>}
+              <h3>{x.name}</h3>
+              <p class="amt">{approx(x.amt)}</p>
+              <span class="per">{x.per}{inrNote(x.inr) && ` · ${inrNote(x.inr)}`}</span>
+              <p>{x.text}</p>
+            </div>
+          ))}
+        </div>
+        {!P.exact && <p class="fine">Local amounts are approximate conversions at early-December 2026 exchange rates and change slightly with the rupee. Quarterly, half-yearly and yearly 1:1 packages are also available.</p>}
+        {P.exact && <p class="fine">Long-term 1:1 packages: ₹41,999 quarterly, ₹83,998 half-yearly and ₹1,64,999 yearly (16 sessions a month).</p>}
+      </div>
+    </section>
+
+    <section class="sec alt" id="time-zones" aria-labelledby="tz-h">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="tz-h">Session times for <span class="g">{c.short} clients</span></h2>
+          <p class="lead">{c.tzIntro}</p>
+        </div>
+        <div class="tzwrap">
+          <table class="tz">
+            <caption class="visually-hidden">How {c.short} session times convert to India Standard Time</caption>
+            <thead><tr><th scope="col">Where you are</th><th scope="col">Your 7:00 am is</th><th scope="col">Your 7:00 pm is</th></tr></thead>
+            <tbody>
+              {c.tz.map((r) => (
+                <tr><td>{r.place}<small>{r.zone}</small></td><td data-l="7:00 am">{r.morning}</td><td data-l="7:00 pm">{r.evening}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="fit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17 20 6"/></svg><span><strong>Best fit:</strong> {c.bestFit}</span></p>
+          <p class="fine">{c.tzNote} We confirm a fixed weekly slot on your first call.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="why" aria-labelledby="why-h" style="padding-top:clamp(44px,5vw,72px)">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="why-h">Why train with a live online coach <span class="g">in {c.hubCity}</span></h2>
+          <p class="lead">Private, coached sessions that fit the way you live in {c.inName}, with training and nutrition in one plan.</p>
+        </div>
+        <div class="cards3">
+          {c.reasons.map((r, i) => (
+            <div class="rc"><span class="ic" set:html={`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[i % icons.length]}</svg>`} /><h3>{r.title}</h3><p>{r.text}</p></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="sec alt" id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="how-h">How online coaching <span class="g">works</span></h2>
+          <p class="lead">From first message to your first live session, usually within a few days.</p>
+        </div>
+        <div class="steps">
+          {steps.map(([t, d]) => <div class="st"><h3>{t}</h3><p>{d}</p></div>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="programs" aria-labelledby="pg-h" style="padding-top:clamp(44px,5vw,72px)">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="pg-h">Choose your <span class="g">program</span></h2>
+          <p class="lead">Every program is coached live on Zoom and available to clients in {c.inName}.</p>
+        </div>
+        <div class="progs">
+          {programs.map((p) => <a class="pg" href={p.href}><b>{p.b}</b><span>{p.s}</span><i>Explore →</i></a>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="sec alt" id="areas" aria-labelledby="ar-h">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="ar-h">Coaching online across <span class="g">{c.inName}</span></h2>
+          <p class="lead">Wherever you live, all you need is a phone or laptop and a little floor space. Clients join us from home, from a condo or building gym, and from hotel rooms when travelling.</p>
+        </div>
+        <div class="chips" aria-label={`Cities and areas in ${c.inName}`}>
+          {[...new Set([...c.cities, ...c.areas])].map((x) => <span>{x}</span>)}
+        </div>
+      </div>
+    </section>
+
+    <div id="faq">
+      <FAQ items={faqs} tone="light" />
+    </div>
+
+    <section class="sec" aria-labelledby="oth-h" style="padding-top:clamp(44px,5vw,72px)">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="oth-h">We also coach <span class="g">live in</span></h2>
+        </div>
+        <div class="ccs small">
+          {others.map((o) => (
+            <a class="cc" href={COUNTRY_ROUTES[o.slug].path}>
+              <div class="top"><span class="code">{o.code}</span></div>
+              <h3>{o.hubCity === o.short ? o.short : `${o.hubCity} & ${o.short}`}</h3>
+              <i>View →</i>
+            </a>
+          ))}
+        </div>
+        <p class="fine"><a href={ROUTES.globalPresence.path} style="color:var(--green);font-weight:600">See all locations</a></p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="cl-h" style="padding-top:0">
+      <div class="wrap">
+        <div class="close">
+          <div>
+            <h2 id="cl-h">Start with a free consultation</h2>
+            <p>Tell us your goals and your schedule in {c.short} time. A certified coach will recommend 1:1, dual, group or nutrition coaching, with no pressure and no obligation.</p>
+          </div>
+          <div class="ctas">
+            <a class="pbtn pbtn-p" href={wa} target="_blank" rel="noopener noreferrer" data-cta="primary" data-cta-location={`geo-${c.slug}-close`}><span class="dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span>Chat on WhatsApp</a>
+            <a class="pbtn pbtn-g" href="/contact/#enquiry">Send an enquiry</a>
+          </div>
+        </div>
+        <div style="max-width:900px;margin:28px auto 0">
+          <MedicalNote>Fitness and nutrition coaching is educational guidance, not medical care. If you are pregnant, postpartum, managing a health condition or recovering from an injury, speak with your doctor before starting a new program.</MedicalNote>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

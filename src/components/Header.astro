@@ -7,6 +7,7 @@ const current = Astro.url.pathname;
 const isCurrent = (p: string) => (p === '/' ? current === '/' : current.startsWith(p));
 const isChildActive = (children?: { path: string }[]) =>
   children?.some((child) => {
+    if (child.path.includes('#')) return false;
     const basePath = child.path.split('#')[0].split('?')[0];
     return isCurrent(basePath);
   });
@@ -35,13 +36,13 @@ const isChildActive = (children?: { path: string }[]) =>
                   <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </button>
-              <ul class="nav__dropdown" aria-label="Training Services">
+              <ul class="nav__dropdown" aria-label={item.label === 'Training' ? 'Training Services' : item.label}>
                 {item.children.map((sub) => (
                   <li class="nav__dropdown-item">
                     <a
                       class="nav__sublink"
                       href={sub.path}
-                      aria-current={isCurrent(sub.path.split('#')[0].split('?')[0]) ? 'page' : undefined}
+                      aria-current={!sub.path.includes('#') && isCurrent(sub.path.split('#')[0].split('?')[0]) ? 'page' : undefined}
                     >
                       <span class="nav__sublink-title">{sub.label}</span>
                       {sub.desc && <span class="nav__sublink-desc">{sub.desc}</span>}
