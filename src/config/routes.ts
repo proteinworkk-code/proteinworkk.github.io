@@ -122,7 +122,16 @@ export const ROUTES = {
     description:
       'Evidence-based guides on online personal training, muscle building, fat loss, and sustainable nutrition habits from certified fitness coaches.',
     indexable: true,
-    lastModified: '2026-12-12',
+    lastModified: '2026-12-13',
+  },
+  blogLivePersonalTraining: {
+    path: '/blog/live-online-personal-training-classes/',
+    name: 'Live Online Personal Training Classes',
+    title: 'Live Online Personal Training Classes: Get Real-Time Workout Guidance',
+    description:
+      'Want live workout guidance from home? Explore online personal training classes with real-time coaching, structured sessions and professional exercise support.',
+    indexable: true,
+    lastModified: '2026-12-13',
   },
   blogTwoBeginners: {
     path: '/blog/virtual-personal-training-for-two-beginners/',

@@ -112,6 +112,42 @@ const upcomingArticles = [
     </div>
 
     <div class="blog-grid">
+      <!-- Card: Live Online Personal Training Classes -->
+      <article class="blog-card" aria-labelledby="card-live-pt-title">
+        <div class="blog-card__media">
+          <img
+            src="/images/blog/live-online-personal-training-classes-card.jpg"
+            alt="Woman squatting at home while a personal trainer coaches her live on a laptop video call"
+            class="blog-card__img"
+            width="800"
+            height="450"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="blog-card__body">
+          <div class="blog-card__tags">
+            <span class="tag-badge tag-badge--accent">New</span>
+            <span class="tag-badge">Personal Training</span>
+          </div>
+          <h3 id="card-live-pt-title" class="blog-card__title">
+            <a href={ROUTES.blogLivePersonalTraining.path}>Live Online Personal Training Classes: Get Real-Time Workout Guidance</a>
+          </h3>
+          <p class="blog-card__excerpt">
+            How real-time coaching fixes form, sets the right intensity and keeps you consistent, plus a 12-week weight loss timeline and how to choose a trainer.
+          </p>
+          <div class="blog-card__meta">
+            <span>19 min read</span>
+            <span>December 2026</span>
+          </div>
+          <div style="margin-top: 1rem;">
+            <Button href={ROUTES.blogLivePersonalTraining.path} variant="secondary" location="blog-card-live-pt">
+              Read Guide
+            </Button>
+          </div>
+        </div>
+      </article>
+
       <!-- Card: Online Workout Sessions for Busy Professionals -->
       <article class="blog-card" aria-labelledby="card-busy-pros-title">
         <div class="blog-card__media">
