@@ -14,7 +14,26 @@
  *   markup automatically.
  */
 
-export const GROUP_CAP = 12;
+/** Online Group Training: up to 6 people on one Zoom call (confirmed December 2026). */
+export const GROUP_CAP = 6;
+
+/** Online Group Training: 4 live sessions every week (confirmed December 2026). */
+export const GROUP_SESSIONS_WEEK = 4;
+
+/**
+ * Online Group Training monthly price in each currency. $49 a month is the base price (₹3,999 in India).
+ * Others are rounded conversions from $49 at early-December 2026 rates (EUR 0.92, GBP 0.77, AUD 1.52, CAD 1.42, AED 3.67).
+ * per = monthly price ÷ 16 sessions (4 a week).
+ */
+export const GROUP_PRICES = {
+  USD: { sym: '$', month: '49', per: '3.06' },
+  INR: { sym: '₹', month: '3,999', per: '250' },
+  GBP: { sym: '£', month: '38', per: '2.38' },
+  EUR: { sym: '€', month: '45', per: '2.81' },
+  AUD: { sym: 'A$', month: '74', per: '4.63' },
+  CAD: { sym: 'C$', month: '70', per: '4.38' },
+  AED: { sym: 'AED ', month: '180', per: '11.25' },
+} as const;
 
 /** Girl Power and Men's groups: up to 6 people on the same Zoom call. */
 export const SMALL_GROUP_CAP = 6;
@@ -27,7 +46,7 @@ export const PRICES = {
   packageHalfYearly: { amount: 83998, label: '₹83,998 for 6 months' },
   packageYearly: { amount: 164999, label: '₹1,64,999 for 12 months' },
   dualTraining: { amount: 20000, label: '₹20,000 for two people, 12 live sessions' },
-  group: { amount: 3999, label: '₹3,999 / $49 per month' },
+  group: { amount: 3999, label: '$49 (₹3,999) per month for 4 live sessions a week' },
   nutrition: { amount: 2999, label: '₹2,999 / $36 per month' },
 } as const;
 
@@ -108,12 +127,12 @@ export const programs: Record<ProgramId, Program> = {
     short: 'Group Training',
     href: '/online-group-training/',
     audience: 'Structure and community at a lower monthly cost',
-    format: `Group of up to ${GROUP_CAP} members, delivered online`,
-    summary: `Trainer-guided online workouts with a clear structure, a regular rhythm and fellow members training alongside you. Groups are capped at ${GROUP_CAP}, so the trainer’s attention stays meaningful.`,
+    format: `Group of up to ${GROUP_CAP} people, 4 live Zoom sessions a week`,
+    summary: `Live coach-led group workouts on Zoom, 4 sessions a week, in groups of no more than ${GROUP_CAP}, so your coach sees and corrects every rep.`,
     benefits: [
-      'Trainer-guided workouts with a clear structure',
-      `Groups capped at ${GROUP_CAP} members`,
-      'Community accountability at a lower monthly cost',
+      '4 live coached sessions every week',
+      `Groups capped at ${GROUP_CAP} people`,
+      '$49 (₹3,999) a month, about $3 a session',
     ],
     priceConfirmed: true,
     priceLabel: PRICES.group.label,

@@ -1,196 +1,738 @@
 ---
+/**
+ * Online Group Training — revamped page (December 2026).
+ * 4 live Zoom sessions a week, max 6 people per group, $49 (₹3,999) a month.
+ * Currency figures come from GROUP_PRICES in src/data/programs.ts. Styles are scoped under .gx.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import QuickAnswer from '../components/QuickAnswer.astro';
-import Section from '../components/Section.astro';
-import DataTable from '../components/DataTable.astro';
-import FAQ from '../components/FAQ.astro';
-import CtaBand from '../components/CtaBand.astro';
-import RelatedLinks from '../components/RelatedLinks.astro';
-import Button from '../components/Button.astro';
 import { ROUTES, crumbsFor } from '../config/routes';
-import { programs, PRICES, GROUP_CAP, enquiryHref } from '../data/programs';
-import { breadcrumbs, faqPage, service, type FaqItem } from '../lib/schema';
+import { abs } from '../config/site';
+import { GROUP_CAP, GROUP_SESSIONS_WEEK, GROUP_PRICES } from '../data/programs';
+import { breadcrumbs, faqPage, type FaqItem } from '../lib/schema';
 
-const p = programs.group;
+const route = ROUTES.group;
+const WA = (t: string) => `https://wa.me/919831153184?text=${encodeURIComponent(t)}`;
+const waJoin = WA('Hi Proteinworkk, I’d like to join Online Group Training (4 live sessions a week, $49 / ₹3,999 a month).');
+const waAsk = WA('Hi Proteinworkk, I have a question about Online Group Training.');
+const P = GROUP_PRICES;
 
 const faqs: FaqItem[] = [
   {
-    q: 'How does online group training work?',
-    a: `You join a small trainer-led group and follow a structured program together. Each Proteinworkk group has a maximum of ${GROUP_CAP} members. Ask the team for current details on session format, schedule and platform.`,
-  },
-  { q: 'How many people are in each group?', a: `A maximum of ${GROUP_CAP} members per group.` },
-  {
-    q: 'How much does online group training cost?',
-    a: `${PRICES.group.label} at Proteinworkk. Ask the team to confirm what is included.`,
+    q: 'What is online group training at Proteinworkk?',
+    a: `Live, coach-led fitness classes on Zoom for a small group of up to ${GROUP_CAP} people. You train 4 times a week with a certified coach who watches every rep on camera and corrects your form in real time. It costs $49 a month (₹3,999 in India).`,
   },
   {
-    q: 'Is online group training worth it?',
-    a: 'It can be, if you value structure, a regular routine and the motivation of training with others at a lower cost than one-to-one coaching. If you need an individual plan or hands-on rehabilitation, one-to-one coaching or a physiotherapist may suit you better.',
+    q: 'How much do the online group fitness classes cost?',
+    a: '$49 a month for 4 live sessions a week, which is about 16 sessions a month or roughly $3 a session. In India it is ₹3,999 a month (about ₹250 a session). Outside the US that is approximately £38, €45, A$74, C$70 or AED 180 a month.',
   },
   {
-    q: 'Can beginners join?',
-    a: 'Yes. Beginners are welcome. Tell us your experience level so we can suggest the most suitable starting point.',
+    q: 'How many sessions do I get each week?',
+    a: 'Four live coached sessions every week. A typical week covers lower-body strength, upper-body strength, conditioning and core, and a full-body session with mobility work.',
   },
   {
-    q: 'Is this the same as one-to-one training?',
-    a: 'No. Group training uses a shared program and a shared trainer, while one-to-one coaching is built around you individually.',
+    q: 'How many people are in each group?',
+    a: `A maximum of ${GROUP_CAP} people. That is small enough for your coach to see everyone on screen, learn your name, scale exercises to your level and correct your technique during the session.`,
   },
   {
-    q: 'Can I join from outside Bengaluru?',
-    a: 'Yes. Proteinworkk is based in Bengaluru, but training is online. If you are outside India, contact the team to check availability and time-zone fit.',
+    q: 'Can complete beginners join an online group class?',
+    a: 'Yes. Every exercise has an easier and a harder version, and your coach tells you which one to use. Tell us your experience and any injuries before you start and we will place you in a suitable group.',
+  },
+  {
+    q: 'What equipment do I need for online group workouts?',
+    a: 'A phone or laptop with a camera, a little floor space and a mat. A pair of dumbbells or resistance bands helps, but bodyweight-only options are given for every exercise.',
+  },
+  {
+    q: 'Can I join from the UK, Australia, Canada or the UAE?',
+    a: 'Yes. All sessions run live on Zoom, so you can train from anywhere. Message us with your time zone and we will match you to a group whose session times suit you.',
+  },
+  {
+    q: 'What happens if I miss a session?',
+    a: 'Life happens. Your coach will check in, and where a place is free you may be able to join another group’s session that week. Ask the team about current options when you join.',
+  },
+  {
+    q: 'Is group training as effective as 1:1 personal training?',
+    a: 'For general fitness, strength and fat loss it works very well, because consistency matters most and training with a small group keeps you turning up. If you need a plan built entirely around an injury or a health condition, Virtual 1:1 coaching is the better choice.',
+  },
+  {
+    q: 'How do I join?',
+    a: 'Send us a message on WhatsApp or use the enquiry form. Tell us your goal, experience and time zone, and we will suggest a group and confirm your 4 weekly session times.',
   },
 ];
 
-const schema = [
-  service({
-    program: p,
-    serviceType: 'Online group fitness training',
-    description: `Trainer-guided online group training in groups of up to ${GROUP_CAP} members, delivered online by Proteinworkk.`,
-  }),
-  breadcrumbs(crumbsFor(ROUTES.group)),
-  faqPage(faqs),
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Online Group Training',
+  serviceType: 'Live online group fitness classes',
+  description: `Live, coach-led group fitness classes on Zoom: 4 sessions a week in groups of up to ${GROUP_CAP} people, for strength, fat loss and general fitness.`,
+  provider: { '@type': 'Organization', name: 'Proteinworkk', url: abs('/') },
+  areaServed: 'Worldwide',
+  url: abs(route.path),
+  offers: [
+    { '@type': 'Offer', name: 'Online Group Training, monthly (4 sessions a week)', price: '49', priceCurrency: 'USD', url: abs(route.path) },
+    { '@type': 'Offer', name: 'Online Group Training, monthly (4 sessions a week), India', price: '3999', priceCurrency: 'INR', url: abs(route.path) },
+  ],
+};
+
+const schema = [serviceLd, breadcrumbs(crumbsFor(route)), faqPage(faqs)];
+
+const week = [
+  ['Strength', 'Lower body', 'Squats, hinges, lunges and glute work. The foundation for strength, fat loss and healthy knees and back.', 'Legs · glutes · core'],
+  ['Strength', 'Upper body', 'Push, pull and carry patterns for stronger shoulders, better posture and a body that copes with daily life.', 'Chest · back · arms'],
+  ['Conditioning', 'Cardio and core', 'Intervals and circuits to build stamina and burn energy, scaled so beginners and regulars both get a real workout.', 'Heart · lungs · core'],
+  ['Full body', 'Strength and mobility', 'Compound lifts tied together, finished with mobility work so you recover well and move better week after week.', 'Whole body · joints'],
 ];
+
+const who = [
+  ['seed', 'Beginners', 'Never trained properly? Start with easier versions of every move and a coach who explains why.'],
+  ['brief', 'Busy professionals', 'Four fixed slots a week turn “I’ll train when I can” into a routine that actually happens.'],
+  ['flame', 'Fat loss goals', 'Strength plus conditioning, 4 times a week, is one of the most reliable ways to lose fat and keep muscle.'],
+  ['bolt', 'People getting back in shape', 'Coming back after a break, a baby or a busy few years? Rebuild at a sensible pace with people on the same path.'],
+  ['users', 'People who need company', 'If you skip workouts alone but never let a group down, a small group is your secret weapon.'],
+  ['globe', 'Indians abroad and global members', 'Train from the UK, Australia, Canada, the UAE or anywhere, in a group that matches your time zone.'],
+];
+
+const icons: Record<string, string> = {
+  seed: '<path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 14c0-3-2.5-5.5-7-5.5 0 4 2.5 5.5 7 5.5z"/>',
+  brief: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M3 13h18"/>',
+  flame: '<path d="M12 22c4 0 7-2.7 7-6.6 0-4.4-4-6.9-5-11.4-2 2-3.6 4.4-3.2 7.2-1.3-.6-2.3-1.8-2.6-3.2C6.6 10 5 12.4 5 15.4 5 19.3 8 22 12 22z"/>',
+  bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.2a5.5 5.5 0 0 1 5 5.8"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+};
+
+const value = [
+  ['Coached live, not pre-recorded', 'A real coach on Zoom, every session. You are seen, corrected and pushed, not left alone with a video.'],
+  ['Six people, never more', 'Small enough for your coach to watch every rep and give each person cues by name.'],
+  ['Scaled to your level', 'Every move has an easier and a harder version, so beginners and regulars train in the same group.'],
+  ['A plan, not random workouts', 'Four planned sessions a week that progress over the month, so this week builds on last week.'],
+  ['Certified coaches', 'K11 and internationally certified, with 5+ years of coaching real people through busy lives.'],
+  ['A group that notices', 'Miss a session and your coach and group notice. That gentle pressure is what keeps people consistent.'],
+];
+
+const cmp = [
+  ['Live coach watching your form', 'no', 'part', 'yes', 'yes'],
+  ['People per session', 'Just you', 'Often 20+', `Max ${GROUP_CAP}`, '1'],
+  ['Structured weekly plan', 'part', 'no', 'yes', 'yes'],
+  ['Exercises scaled to you', 'no', 'part', 'yes', 'yes'],
+  ['Train from home, anywhere', 'yes', 'no', 'yes', 'yes'],
+  ['Monthly price', 'Varies', 'Varies', '$49 / ₹3,999', 'From $159 / ₹14,999'],
+];
+const mark = (v: string) =>
+  v === 'yes'
+    ? '<span class="mk y" aria-label="Yes">✓</span>'
+    : v === 'part'
+      ? '<span class="mk p" aria-label="Partly">~</span>'
+      : v === 'no'
+        ? '<span class="mk n" aria-label="No">–</span>'
+        : `<span class="tv">${v}</span>`;
+
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 ---
-<BaseLayout route={ROUTES.group} schema={schema}>
-  <PageHero
-    title="Online Group Training: Structured Workouts, Real Community"
-    crumbs={crumbsFor(ROUTES.group)}
-    primary={{ label: 'Join Online Group Training', href: enquiryHref('group') }}
-    secondary={{ label: 'See How Groups Work', href: '#how-groups-work' }}
-    trust={[PRICES.group.label, `Maximum ${GROUP_CAP} members`, 'Trainer-guided']}
-  >
-    Trainer-guided online group fitness classes with a clear plan, a steady rhythm and no more than {GROUP_CAP} members in a group.
-  </PageHero>
+<BaseLayout route={route} schema={schema}>
+<style is:global>
+.gx{--bg:#fff;--bg2:#f5f8f2;--ink:#0f1a0c;--mute:#5d6a58;--line:rgba(15,26,12,.09);--line2:rgba(15,26,12,.14);--green:#2f7a12;--lime:#c8ff4d;--mint:#0fb98a;--forest:#142010;--sh:0 1px 2px rgba(15,26,12,.04),0 12px 32px -12px rgba(15,26,12,.12);--sh2:0 2px 4px rgba(15,26,12,.04),0 30px 60px -20px rgba(15,26,12,.22);--ease:cubic-bezier(.2,.8,.2,1);font-family:var(--font-body);color:var(--ink);background:var(--bg);overflow-x:clip;line-height:1.6;font-size:16px}
+.gx *,.gx *::before,.gx *::after{box-sizing:border-box;min-width:0}
+.gx p,.gx ul,.gx ol,.gx h1,.gx h2,.gx h3,.gx h4,.gx figure{margin:0}
+.gx a{color:inherit;text-decoration:none}
+.gx button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.gx h1,.gx h2,.gx h3{font-family:var(--font-head);font-weight:500;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+.gx h2{font-size:clamp(28px,3.9vw,50px)}.gx h3{font-size:clamp(17px,1.4vw,20px);line-height:1.25}
+.gx .g{background:linear-gradient(100deg,#2f7a12,#0fb98a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gx .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.gx .band{padding:clamp(56px,7vw,104px) 0;position:relative}
+.gx .alt{background:var(--bg2);border-block:1px solid var(--line)}
+.gx .lead{color:var(--mute);font-size:clamp(16px,1.2vw,18px);max-width:62ch}
+.gx .head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;margin-bottom:clamp(30px,4vw,48px)}
+.gx .head h2{max-width:22ch}.gx .head .lead{margin-inline:auto}
+.gx .pbtn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;height:54px;padding:0 26px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap;transition:transform .35s var(--ease),background .2s,box-shadow .3s,border-color .2s}
+.gx .pbtn:hover{transform:translateY(-2px)}
+.gx .pbtn-p{background:var(--forest);color:#fff;box-shadow:0 10px 24px -10px rgba(20,32,16,.6)}
+.gx .pbtn-p:hover{background:#1d2e17;box-shadow:0 16px 34px -10px rgba(47,122,18,.55);color:#fff}
+.gx .pbtn-p .dot{width:24px;height:24px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:var(--forest)}
+.gx .pbtn-p .dot svg{width:13px;height:13px}
+.gx .pbtn-g{border:1px solid var(--line2);background:#fff}.gx .pbtn-g:hover{border-color:var(--green)}
+.gx .pbtn:focus-visible,.gx a:focus-visible,.gx button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.gx .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.gx .rv.in{opacity:1;transform:none}
+html:not(.js) .gx .rv{opacity:1;transform:none}
+@keyframes gxspin{to{transform:rotate(360deg)}}
+@keyframes gxblink{50%{opacity:.25}}
+@keyframes gxfloat{50%{transform:translateY(-8px)}}
 
-  <QuickAnswer>
-    <strong>Online group training at Proteinworkk</strong> is a trainer-guided, structured workout program for a small group of up
-    to {GROUP_CAP} members, delivered online. It costs {PRICES.group.label}. It is not one-to-one coaching: the group follows a
-    shared program with community accountability.
-  </QuickAnswer>
+/* ---------- HERO ---------- */
+.gx .dhero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(40px,6vw,84px) 0 clamp(56px,7vw,96px)}
+.gx .dhero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(60% 60% at 18% 10%,#eef8e4 0%,rgba(238,248,228,0) 70%),radial-gradient(50% 55% at 92% 30%,#e3f6ef 0%,rgba(227,246,239,0) 70%),#fff}
+.gx .dhero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(70% 70% at 60% 40%,#000,transparent 75%);mask-image:radial-gradient(70% 70% at 60% 40%,#000,transparent 75%)}
+.gx .crumbs{display:flex;gap:8px;font-size:13px;color:var(--mute);margin-bottom:26px}.gx .crumbs a:hover{color:var(--green)}
+.gx .hgrid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,4vw,60px);align-items:center}
+.gx .badge{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 8px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.85);backdrop-filter:blur(10px);font-size:13.5px;color:var(--mute);box-shadow:var(--sh)}
+.gx .badge b{display:grid;place-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--forest);color:var(--lime);font-size:11.5px;font-weight:600}
+.gx .dhero h1{font-size:clamp(38px,5.4vw,80px);line-height:1;letter-spacing:-.04em;margin-top:22px}
+.gx .dhero h1 .l2{display:block}
+.gx .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.gx .w>span{display:inline-block;transform:translateY(110%);transition:transform 1s var(--ease)}
+.gx .go .w>span,html:not(.js) .gx .w>span{transform:none}
+.gx .l2 .w>span{background:linear-gradient(100deg,#2f7a12,#0fb98a 70%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+.gx .dhero .lead{margin-top:22px;max-width:52ch}
+.gx .fade{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.gx .go .fade,html:not(.js) .gx .fade{opacity:1;transform:none}
+.gx .pricebar{margin-top:28px;display:grid;grid-template-columns:auto 1fr;align-items:stretch;border-radius:24px;border:1px solid var(--line);background:rgba(255,255,255,.9);backdrop-filter:blur(14px);box-shadow:var(--sh2);overflow:hidden;max-width:560px}
+.gx .pb-main{padding:18px 24px;background:var(--forest);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.gx .pb-main small{font-size:12px;color:rgba(255,255,255,.6);letter-spacing:.02em}
+.gx .pb-main strong{font-family:var(--font-head);font-weight:500;font-size:clamp(32px,3.6vw,44px);line-height:1;color:var(--lime);margin-top:4px;white-space:nowrap}
+.gx .pb-side{padding:14px 20px;display:grid;gap:6px;align-content:center;font-size:14px}
+.gx .pb-side div{display:flex;align-items:center;gap:10px}
+.gx .pb-side i{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--bg2);color:var(--green);font-style:normal;font-size:12px;font-weight:700}
+.gx .pb-side b{font-weight:600}
+.gx .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.gx .fx{margin-top:12px;font-size:13px;color:var(--mute)}
 
-  <Section id="how-groups-work" labelledby="how-title">
-    <div class="two-col two-col--wide-left">
-      <div>
-        <h2 id="how-title">How does online group training work?</h2>
-        <p>
-          You join a small group led by a trainer and follow a structured program alongside other members. You train at home or in
-          any suitable space, with a regular rhythm that helps turn good intentions into a routine. Each group has a maximum of
-          {GROUP_CAP} members.
-        </p>
-        <p>Ask the team for current details on session format, schedule and platform.</p>
+/* hero visual: a live Zoom call for two */
+.gx .call{position:relative;border-radius:30px;background:var(--forest);padding:14px;box-shadow:0 40px 80px -30px rgba(20,32,16,.55);animation:gxfloat 7s ease-in-out infinite}
+.gx .call-top{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 12px;color:rgba(255,255,255,.7);font-size:12.5px}
+.gx .live{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(255,59,59,.15);color:#ff7b7b;font-weight:600;letter-spacing:.04em;font-size:11px}
+.gx .live::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 8px #ff3b3b;animation:gxblink 1.4s steps(2) infinite}
+.gx .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gx .tile{position:relative;aspect-ratio:4/3.4;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#263a1f,#1a2915);display:flex;align-items:flex-end;padding:12px}
+.gx .tile.coach{grid-column:1/-1;aspect-ratio:16/6.4;background:linear-gradient(135deg,#2a4a1d,#173322)}
+.gx .tile .av{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-head);font-size:20px;color:var(--forest)}
+.gx .tile.coach .av{width:52px;height:52px;background:var(--lime)}
+.gx .tile.a .av{background:#b9efd9}.gx .tile.b .av{background:#ffd9b8}
+.gx .tile .nm{position:relative;z-index:1;font-size:12px;color:#fff;background:rgba(0,0,0,.35);padding:3px 9px;border-radius:999px}
+.gx .tile .rep{position:absolute;right:10px;top:10px;font-size:11px;font-weight:600;color:var(--forest);background:var(--lime);padding:3px 8px;border-radius:999px}
+.gx .tile .bar{position:absolute;left:12px;right:12px;bottom:40px;height:5px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden}
+.gx .tile .bar i{position:absolute;inset:0 auto 0 0;width:30%;transition:width .9s var(--ease);border-radius:5px;background:linear-gradient(90deg,#0fb98a,#c8ff4d)}
+.gx .tile .cue{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font-size:12px;color:#fff;background:rgba(15,185,138,.25);border:1px solid rgba(200,255,77,.35);padding:5px 12px;border-radius:999px;white-space:nowrap;transition:opacity .4s}
+.gx .tile.coach .nm{position:absolute;left:12px;bottom:12px}
+.gx .chip{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:16px;background:#fff;box-shadow:var(--sh2);font-size:13px;font-weight:600;white-space:nowrap}
+.gx .chip small{display:block;font-weight:500;color:var(--mute);font-size:11.5px}
+.gx .chip .ci{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--bg2);color:var(--green)}
+.gx .chip.c1{left:-28px;bottom:-22px}.gx .chip.c2{right:110px;top:-26px}
+@media(max-width:980px){.gx .hgrid{grid-template-columns:1fr}.gx .call{max-width:520px;margin:10px auto 0}.gx .chip.c1{left:-6px}.gx .chip.c2{right:-6px}}
+@media(max-width:560px){.gx .tile .cue{display:none}.gx .tile.coach{aspect-ratio:16/7}.gx .tile .av{width:44px;height:44px;font-size:15px;top:40%}.gx .tile.coach .av{width:40px;height:40px}.gx .tile .nm{font-size:10.5px;white-space:nowrap;padding:3px 7px}.gx .tile .rep{font-size:10px}.gx .tile .bar{bottom:36px}.gx .pricebar{grid-template-columns:1fr}.gx .pb-main{flex-direction:row;align-items:baseline;gap:10px;flex-wrap:wrap}.gx .ctas .pbtn{width:100%}.gx .chip{display:none}}
+
+/* ---------- QUICK ANSWER ---------- */
+.gx .qa{max-width:900px;margin:0 auto;padding:22px 26px;border-radius:22px;border:1px solid var(--line);background:#fff;box-shadow:var(--sh)}
+.gx .quick__label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.gx .quick__text{margin-top:8px;font-size:clamp(15px,1.15vw,17px)}
+.gx .updated{text-align:center;margin-top:10px;font-size:12.5px;color:var(--mute)}
+
+/* ---------- PRICE ---------- */
+.gx .cur{display:flex;width:max-content;max-width:100%;margin:0 auto;padding:5px;border-radius:999px;background:#fff;border:1px solid var(--line);position:relative;box-shadow:var(--sh)}
+.gx .cur button{position:relative;z-index:1;height:42px;min-width:62px;padding:0 15px;border-radius:999px;font-weight:600;font-size:14px;color:var(--mute);transition:color .3s;white-space:nowrap}
+.gx .cur button[aria-pressed=true]{color:#fff}
+.gx .cur .k{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;background:var(--forest);transition:transform .45s var(--ease),width .45s var(--ease)}
+.gx .pgrid{margin-top:30px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.gx .pcard{position:relative;overflow:hidden;border-radius:30px;padding:clamp(26px,3vw,40px);background:var(--forest);color:#fff;box-shadow:var(--sh2);display:flex;flex-direction:column}
+.gx .pcard::after{content:"";position:absolute;width:520px;height:520px;right:-200px;top:-240px;border-radius:50%;background:radial-gradient(circle,rgba(200,255,77,.28),transparent 65%);pointer-events:none}
+.gx .ptag{align-self:flex-start;font-size:12.5px;font-weight:600;color:var(--forest);background:var(--lime);padding:6px 12px;border-radius:999px}
+.gx .pcard h3{margin-top:18px;font-size:clamp(20px,1.8vw,24px);color:#fff}
+.gx .big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:14px}
+.gx .big strong{font-family:var(--font-head);font-weight:500;font-size:clamp(56px,7vw,92px);line-height:.95;letter-spacing:-.04em;color:var(--lime)}
+.gx .big span{color:rgba(255,255,255,.7);font-size:15px}
+.gx .flip{animation:gxflip .5s var(--ease)}@keyframes gxflip{from{opacity:0;transform:translateY(8px)}}
+.gx .split{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:relative;z-index:1}
+.gx .split div{padding:14px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.gx .split b{display:block;font-family:var(--font-head);font-weight:500;font-size:clamp(20px,2vw,26px);line-height:1.1}
+.gx .split small{display:block;margin-top:4px;font-size:12px;color:rgba(255,255,255,.6);line-height:1.35}
+.gx .incl{list-style:none;padding:0;margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;position:relative;z-index:1}
+.gx .incl li{display:flex;gap:10px;font-size:14.5px;color:rgba(255,255,255,.88)}
+.gx .incl li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:rgba(200,255,77,.16);color:var(--lime);font-size:11px;font-weight:700;margin-top:2px}
+.gx .pcard .pbtn{margin-top:26px;background:var(--lime);color:var(--forest);align-self:flex-start;position:relative;z-index:1}
+.gx .pcard .pbtn:hover{background:#d7ff7a;color:var(--forest)}
+.gx .math{border-radius:30px;padding:clamp(24px,3vw,36px);background:#fff;border:1px solid var(--line);box-shadow:var(--sh);display:flex;flex-direction:column;gap:14px}
+.gx .math h3{font-size:clamp(20px,1.8vw,24px)}
+.gx .eq{display:grid;gap:10px}
+.gx .row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:var(--bg2);border:1px solid var(--line)}
+.gx .row .op{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#fff;font-family:var(--font-head);font-size:20px;color:var(--green);box-shadow:var(--sh)}
+.gx .row p{font-size:14.5px;line-height:1.35}.gx .row p small{display:block;color:var(--mute);font-size:12.5px}
+.gx .row strong{font-family:var(--font-head);font-weight:500;font-size:clamp(20px,2vw,26px);white-space:nowrap}
+.gx .row.hl{background:var(--forest);color:#fff;border-color:var(--forest)}.gx .row.hl strong{color:var(--lime)}.gx .row.hl p small{color:rgba(255,255,255,.6)}.gx .row.hl .op{background:var(--lime);color:var(--forest)}
+.gx .note{font-size:12.5px;color:var(--mute)}
+@media(max-width:900px){.gx .pgrid{grid-template-columns:1fr}}
+@media(max-width:560px){.gx .split{grid-template-columns:1fr 1fr}.gx .split div:last-child{grid-column:1/-1}.gx .incl{grid-template-columns:1fr}.gx .cur button{min-width:0;padding:0 11px;font-size:13px}.gx .pcard .pbtn{width:100%}}
+
+.gx .vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.gx .vs>div{padding:14px 16px;border-radius:18px;border:1px dashed var(--line2);display:flex;flex-direction:column}
+.gx .vs small{font-size:12.5px;color:var(--mute)}.gx .vs em{font-style:normal;font-size:12px;color:var(--mute)}
+.gx .vs s{font-family:var(--font-head);font-size:24px;color:#9aa496;text-decoration-thickness:2px}
+.gx .vs b{font-family:var(--font-head);font-weight:500;font-size:24px;color:var(--green)}
+.gx .vs .win{border:1px solid var(--green);background:rgba(200,255,77,.16)}
+.gx .vs p{grid-column:1/-1;font-size:14.5px}.gx .vs p strong{color:var(--green)}
+/* ---------- WHO ---------- */
+.gx .who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gx .wc{position:relative;overflow:hidden;padding:26px;border-radius:26px;background:#fff;border:1px solid var(--line);transition:transform .5s var(--ease),box-shadow .5s,border-color .3s}
+.gx .wc:hover{transform:translateY(-6px);box-shadow:var(--sh2);border-color:rgba(47,122,18,.3)}
+.gx .wc::after{content:"";position:absolute;width:220px;height:220px;right:-90px;bottom:-110px;border-radius:50%;background:radial-gradient(circle,rgba(200,255,77,.35),transparent 65%);opacity:0;transition:opacity .5s}
+.gx .wc:hover::after{opacity:1}
+.gx .wc .ic{display:flex;align-items:center}
+.gx .wc .ic span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);border:2px solid #fff;box-shadow:var(--sh)}
+.gx .wc .ic span+span{margin-left:-12px;background:var(--forest)}
+.gx .wc .ic svg{width:22px;height:22px;fill:none;stroke:var(--green);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gx .wc .ic span+span svg{stroke:var(--lime)}
+.gx .wc h3{margin-top:18px}.gx .wc p{margin-top:8px;color:var(--mute);font-size:15px}
+@media(max-width:900px){.gx .who{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.gx .who{grid-template-columns:1fr}}
+
+/* ---------- VALUE ---------- */
+.gx .vgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:18px;align-items:stretch}
+.gx .proof{border-radius:30px;padding:clamp(26px,3vw,38px);background:linear-gradient(160deg,#16260f,#0f1a0c);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:24px;box-shadow:var(--sh2);position:relative;overflow:hidden}
+.gx .proof h3{color:#fff;font-size:clamp(20px,1.9vw,26px)}
+.gx .bars{display:grid;gap:18px}
+.gx .bars p{font-size:13.5px;color:rgba(255,255,255,.7);display:flex;justify-content:space-between;gap:10px}
+.gx .bars p b{color:#fff;font-family:var(--font-head);font-weight:500;font-size:18px}
+.gx .tr{margin-top:6px;height:12px;border-radius:12px;background:rgba(255,255,255,.08);overflow:hidden}
+.gx .tr i{display:block;height:100%;width:0;border-radius:12px;background:rgba(255,255,255,.35);transition:width 1.6s var(--ease)}
+.gx .tr.t i{background:linear-gradient(90deg,#0fb98a,#c8ff4d)}
+.gx .proof.in .tr i{width:var(--w)}
+.gx .proof cite{font-style:normal;font-size:12px;color:rgba(255,255,255,.5)}
+.gx .vlist{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gx .vi{padding:22px;border-radius:22px;background:#fff;border:1px solid var(--line);transition:border-color .3s,box-shadow .4s}
+.gx .vi:hover{border-color:rgba(47,122,18,.3);box-shadow:var(--sh)}
+.gx .vi b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--bg2);color:var(--green);font-family:var(--font-head);font-size:13px}
+.gx .vi h3{margin-top:12px;font-size:17px}.gx .vi p{margin-top:6px;color:var(--mute);font-size:14.5px}
+@media(max-width:980px){.gx .vgrid{grid-template-columns:1fr}}
+@media(max-width:560px){.gx .vlist{grid-template-columns:1fr}}
+
+/* ---------- COMPARE ---------- */
+.gx .tbl{border-radius:26px;border:1px solid var(--line);background:#fff;box-shadow:var(--sh);overflow:auto}
+.gx table{width:100%;border-collapse:collapse;min-width:620px}
+.gx th,.gx td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
+.gx thead th{font-size:13px;font-weight:600;color:var(--mute);background:var(--bg2)}
+.gx td{text-align:center}
+.gx th.dl,.gx td.dl{background:rgba(200,255,77,.14)}.gx thead th.dl{background:var(--forest);color:var(--lime)}
+.gx tbody tr:last-child th,.gx tbody tr:last-child td{border-bottom:0}
+.gx tbody th{font-weight:500}
+.gx .mk{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;font-weight:700;font-size:14px}
+.gx .mk.y{background:var(--forest);color:var(--lime)}.gx .mk.p{background:#fff4d6;color:#a06a00}.gx .mk.n{background:#f2f3f1;color:#9aa496}
+
+/* ---------- SESSION FLOW ---------- */
+.gx .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative;counter-reset:s}
+.gx .flow::before{content:"";position:absolute;left:6%;right:6%;top:31px;height:2px;background:linear-gradient(90deg,var(--line2),var(--green),var(--line2))}
+.gx .st{position:relative;text-align:center;padding:0 6px}
+.gx .st .n{position:relative;margin:0 auto;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line2);font-family:var(--font-head);font-size:20px;color:var(--green);box-shadow:var(--sh);transition:background .4s,color .4s}
+.gx .st:hover .n{background:var(--forest);color:var(--lime)}
+.gx .st h3{margin-top:16px;font-size:17px}.gx .st p{margin-top:6px;color:var(--mute);font-size:14.5px}
+@media(max-width:820px){.gx .flow{grid-template-columns:1fr 1fr;row-gap:30px}.gx .flow::before{display:none}}
+@media(max-width:480px){.gx .flow{grid-template-columns:1fr}}
+
+/* ---------- VIDEO ---------- */
+.gx .vid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.gx .vid figure{position:relative;border-radius:28px;overflow:hidden;box-shadow:var(--sh2);background:#000}
+.gx .vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.gx .vid figcaption{position:absolute;left:14px;bottom:14px;font-size:12.5px;font-weight:600;color:#fff;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:999px}
+.gx .ticks{list-style:none;padding:0;margin-top:20px;display:grid;gap:10px}
+.gx .ticks li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
+.gx .ticks li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:var(--forest);color:var(--lime);font-size:12px;font-weight:700;margin-top:1px}
+@media(max-width:900px){.gx .vid{grid-template-columns:1fr}}
+
+/* ---------- FAQ ---------- */
+.gx .dfaq{max-width:860px;margin:0 auto}
+.gx details{border-bottom:1px solid var(--line)}
+.gx summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0;font-family:var(--font-head);font-size:clamp(16px,1.3vw,18px);font-weight:500}
+.gx summary::-webkit-details-marker{display:none}
+.gx summary i{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);position:relative;transition:transform .35s var(--ease),background .3s}
+.gx summary i::before,.gx summary i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
+.gx summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.gx details[open] summary i{transform:rotate(45deg);background:var(--lime);border-color:var(--lime)}
+.gx details p{padding:0 50px 22px 0;color:var(--mute)}
+
+/* ---------- FINAL CTA ---------- */
+.gx .final{position:relative;overflow:hidden;border-radius:36px;padding:clamp(40px,6vw,80px) clamp(24px,5vw,72px);background:var(--forest);color:#fff;text-align:center;box-shadow:var(--sh2)}
+.gx .final::before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(closest-side,rgba(200,255,77,.28),transparent);pointer-events:none}
+.gx .final h2{position:relative;color:#fff;max-width:20ch;margin:0 auto}
+.gx .final h2 span{color:var(--lime)}
+.gx .final p{position:relative;margin:16px auto 0;max-width:56ch;color:rgba(255,255,255,.75)}
+.gx .final .ctas{justify-content:center;position:relative}
+.gx .final .pbtn-p{background:var(--lime);color:var(--forest)}.gx .final .pbtn-p .dot{background:var(--forest);color:var(--lime)}
+.gx .final .pbtn-g{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}.gx .final .pbtn-g:hover{border-color:var(--lime);color:#fff}
+.gx .disc{margin-top:22px;font-size:12.5px;color:var(--mute);text-align:center;max-width:80ch;margin-inline:auto}
+@media (prefers-reduced-motion:reduce){.gx *,.gx *::before,.gx *::after{animation:none!important;transition:none!important}.gx .rv,.gx .fade{opacity:1;transform:none}.gx .w>span{transform:none}.gx .tr i{width:var(--w)}}
+
+/* ---------- GROUP PAGE EXTRAS ---------- */
+.gx .dhero h1{font-size:clamp(36px,4.4vw,66px);line-height:1.02}
+.gx .tile.coach .nm{top:10px;bottom:auto}
+.gx .chip.c2{right:-26px;top:46%}
+.gx .tv{font-size:14px;font-weight:600;white-space:nowrap}
+.gx td.dl .tv{color:var(--green)}
+/* hero zoom grid */
+.gx .grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.gx .m{position:relative;aspect-ratio:4/3.3;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#263a1f,#1a2915);display:flex;align-items:flex-end;padding:8px;transition:box-shadow .4s,transform .4s var(--ease)}
+.gx .m .av{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-head);font-size:14px;color:var(--forest)}
+.gx .m .nm{position:relative;font-size:10.5px;color:#fff;background:rgba(0,0,0,.35);padding:2px 7px;border-radius:999px;white-space:nowrap}
+.gx .m.on{box-shadow:0 0 0 2px var(--lime),0 0 24px -4px rgba(200,255,77,.6)}
+.gx .m .ok{position:absolute;right:7px;top:7px;font-size:10px;font-weight:700;color:var(--forest);background:var(--lime);padding:2px 7px;border-radius:999px;opacity:0;transform:scale(.8);transition:opacity .3s,transform .3s var(--ease)}
+.gx .m.on .ok{opacity:1;transform:none}
+.gx .call .tile.coach{aspect-ratio:16/5.4}
+.gx .wk{display:flex;gap:6px;margin-top:12px;padding:0 4px}
+.gx .wk span{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
+.gx .wk span.d{background:linear-gradient(90deg,#0fb98a,#c8ff4d)}
+.gx .wk span.c::after{content:"";position:absolute;inset:0;width:var(--p,40%);background:linear-gradient(90deg,#0fb98a,#c8ff4d);transition:width 1s var(--ease)}
+.gx .wkl{display:flex;justify-content:space-between;padding:6px 4px 0;font-size:11px;color:rgba(255,255,255,.55)}
+@media(max-width:560px){.gx .m .av{width:30px;height:30px;font-size:11px}.gx .m .nm{font-size:9px}.gx .grid6{gap:6px}}
+
+/* weekly plan */
+.gx .wkgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
+.gx .ses{position:relative;overflow:hidden;border-radius:26px;padding:24px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;transition:transform .5s var(--ease),box-shadow .5s,border-color .3s}
+.gx .ses:hover{transform:translateY(-6px);box-shadow:var(--sh2);border-color:rgba(47,122,18,.3)}
+.gx .ses .no{display:flex;align-items:center;justify-content:space-between}
+.gx .ses .no b{font-family:var(--font-head);font-weight:500;font-size:44px;line-height:1;letter-spacing:-.04em;background:linear-gradient(100deg,#2f7a12,#0fb98a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gx .ses .no span{font-size:12px;font-weight:600;color:var(--green);background:var(--bg2);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.gx .ses h3{font-size:19px}.gx .ses p{color:var(--mute);font-size:14.5px}
+.gx .ses small{margin-top:auto;font-size:12.5px;color:var(--ink);font-weight:600;padding-top:12px;border-top:1px dashed var(--line2)}
+.gx .ses.dk{background:var(--forest);color:#fff;border-color:var(--forest)}
+.gx .ses.dk p{color:rgba(255,255,255,.7)}.gx .ses.dk small{color:var(--lime);border-top-color:rgba(255,255,255,.15)}
+.gx .ses.dk .no span{background:rgba(255,255,255,.08);color:var(--lime);border-color:rgba(255,255,255,.12)}
+.gx .ses.dk .no b{background:linear-gradient(100deg,#c8ff4d,#0fb98a);-webkit-background-clip:text;background-clip:text}
+.gx .wkfoot{margin-top:22px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.gx .pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;box-shadow:var(--sh)}
+.gx .pill b{color:var(--green)}
+@media(max-width:980px){.gx .wkgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.gx .wkgrid{grid-template-columns:1fr}}
+
+/* six seats */
+.gx .seats6{display:grid;grid-template-columns:repeat(3,56px);gap:12px;margin:6px 0}
+.gx .seats6 i{width:56px;height:56px;border-radius:18px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.2);display:grid;place-items:center;transform:scale(.7);opacity:0;transition:transform .6s var(--ease),opacity .6s,background .4s}
+.gx .proof.in .seats6 i{transform:none;opacity:1;background:rgba(200,255,77,.14);border:1px solid rgba(200,255,77,.4)}
+.gx .seats6 svg{width:24px;height:24px;fill:none;stroke:var(--lime);stroke-width:1.8;stroke-linecap:round}
+.gx .bign{font-family:var(--font-head);font-weight:500;font-size:clamp(70px,9vw,120px);line-height:.9;letter-spacing:-.05em;color:var(--lime)}
+.gx .proof p.sm{color:rgba(255,255,255,.7);font-size:15px;max-width:38ch}
+
+/* related */
+.gx .rel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gx .rel a{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:22px;background:#fff;border:1px solid var(--line);transition:border-color .3s,transform .4s var(--ease),box-shadow .4s}
+.gx .rel a:hover{border-color:rgba(47,122,18,.35);transform:translateY(-4px);box-shadow:var(--sh)}
+.gx .rel b{font-family:var(--font-head);font-weight:500;font-size:16.5px}.gx .rel span{font-size:14px;color:var(--mute)}
+.gx .rel em{font-style:normal;margin-top:auto;padding-top:8px;font-size:13.5px;font-weight:600;color:var(--green)}
+@media(max-width:900px){.gx .rel{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.gx .rel{grid-template-columns:1fr}}
+</style>
+
+<div class="gx">
+
+<!-- ============ HERO ============ -->
+<section class="dhero" id="top" aria-labelledby="gx-h1">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Online Group Training</span></nav>
+    <div class="hgrid">
+      <div id="heroCopy">
+        <span class="badge fade"><b>4× / week</b>Max {GROUP_CAP} people · live on Zoom</span>
+        <h1 id="gx-h1"><span class="l1"><span class="w"><span>Live</span></span> <span class="w"><span>online</span></span> <span class="w"><span>group</span></span> <span class="w"><span>fitness</span></span> <span class="w"><span>classes,</span></span></span> <span class="l2"><span class="w"><span>coached</span></span> <span class="w"><span>in</span></span> <span class="w"><span>groups</span></span> <span class="w"><span>of</span></span> <span class="w"><span>{GROUP_CAP}</span></span></span></h1>
+        <p class="lead fade" style="transition-delay:.55s">Train four times a week with a certified coach and no more than five other people, live on Zoom. Every session is planned, every rep is watched, and every exercise is scaled to your level. Strength, fat loss and real fitness, from home, for $49 a month.</p>
+        <div class="pricebar fade" style="transition-delay:.7s" aria-label="Group training price">
+          <div class="pb-main"><small>Per month</small><strong>$49</strong></div>
+          <div class="pb-side">
+            <div><i>4</i><span><b>4 live sessions a week</b>, about 16 a month</span></div>
+            <div><i>{GROUP_CAP}</i><span><b>Max {GROUP_CAP} people</b> per group, one coach</span></div>
+            <div><i>₹</i><span><b>₹3,999</b> in India · ≈ <b>£38 · €45 · A$74</b></span></div>
+          </div>
+        </div>
+        <div class="ctas fade" style="transition-delay:.85s">
+          <a class="pbtn pbtn-p" href={waJoin} target="_blank" rel="noopener noreferrer" data-track="group-hero-whatsapp">Join a group <span class="dot" set:html={arrow} /></a>
+          <a class="pbtn pbtn-g" href="#week">See the 4-session week</a>
+        </div>
+        <p class="fx fade" style="transition-delay:.95s">About $3 a session. Beginners welcome. No gym needed.</p>
+      </div>
+
+      <div class="call fade" style="transition-delay:.4s" aria-hidden="true">
+        <div class="call-top"><span id="sesLabel">Group session 2 of 4 · this week</span><span class="live">LIVE</span></div>
+        <div class="tiles"><div class="tile coach"><span class="av">C</span><span class="nm">Your coach</span><span class="cue" id="cue">Everyone: brace, then drive up through the heels</span></div></div>
+        <div class="grid6" id="grid6">
+          <div class="m"><span class="av" style="background:#b9efd9">You</span><span class="ok">✓ Nice</span><span class="nm">You</span></div>
+          <div class="m"><span class="av" style="background:#ffd9b8">P</span><span class="ok">✓ Nice</span><span class="nm">Priya</span></div>
+          <div class="m"><span class="av" style="background:#cfe7ff">J</span><span class="ok">✓ Nice</span><span class="nm">James</span></div>
+          <div class="m"><span class="av" style="background:#ffd3e6">A</span><span class="ok">✓ Nice</span><span class="nm">Aisha</span></div>
+          <div class="m"><span class="av" style="background:#e8dcff">R</span><span class="ok">✓ Nice</span><span class="nm">Rahul</span></div>
+          <div class="m"><span class="av" style="background:#fff1a8">E</span><span class="ok">✓ Nice</span><span class="nm">Emma</span></div>
+        </div>
+        <div class="wk"><span class="d"></span><span class="c" id="wkc"></span><span></span><span></span></div>
+        <div class="wkl"><span>S1</span><span>S2</span><span>S3</span><span>S4</span></div>
+        <div class="chip c1"><span class="ci"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></span><span>Form checked live<small>Every rep, every person</small></span></div>
+        <div class="chip c2"><span class="ci">🔥</span><span>4 sessions / week<small>The group shows up</small></span></div>
       </div>
     </div>
-  </Section>
+  </div>
+</section>
 
-  <Section id="what-you-get" tone="white" labelledby="get-title">
-    <div class="section__lead">
-      <h2 id="get-title">What do you get with online group training?</h2>
-      <p class="lede">You get trainer guidance, structured workouts, community motivation and a small group at an accessible price.</p>
+<!-- ============ QUICK ANSWER ============ -->
+<section class="band" style="padding-top:0" aria-label="Quick answer">
+  <div class="wrap">
+    <div class="qa rv">
+      <p class="quick__label">What is Proteinworkk online group training?</p>
+      <p class="quick__text"><strong>Proteinworkk Online Group Training</strong> is a live, coach-led fitness class on Zoom for a small group of up to {GROUP_CAP} people. You get {GROUP_SESSIONS_WEEK} live sessions every week (lower-body strength, upper-body strength, conditioning, and full-body with mobility), with a K11-certified coach who corrects your form in real time. It costs $49 a month, or ₹3,999 in India, which is about $3 per session.</p>
     </div>
-    <DataTable
-      caption="What you get with online group training"
-      headers={['What you get', 'Why it matters']}
-      rows={[
-        ['Trainer guidance', 'A trainer leads the program and guides how you perform it.'],
-        ['Structured workouts', 'Each session sits within a plan with progression, so effort builds on itself.'],
-        ['Community motivation', 'Training with others makes showing up easier, especially on low-motivation days.'],
-        ['Small group size', `A cap of ${GROUP_CAP} keeps the experience personal rather than crowded.`],
-        ['Accessible pricing', `At ${PRICES.group.label}, it is a lower-cost route to structured coaching.`],
-      ]}
-    />
-  </Section>
+    <p class="updated">Last updated: December 2026</p>
+  </div>
+</section>
 
-  <Section id="group-vs-one" labelledby="vs-title">
-    <div class="section__lead">
-      <h2 id="vs-title">How is group training different from one-to-one training?</h2>
-      <p class="lede">
-        Group training follows a shared program with shared attention, while one-to-one training is built around you alone.
-      </p>
+<!-- ============ WEEK ============ -->
+<section class="band alt" id="week" aria-labelledby="week-h">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 id="week-h">Your week of training: <span class="g">4 live sessions</span></h2>
+      <p class="lead">Each week follows the same balanced rhythm, so you build strength, stamina and mobility without guesswork. Your coach progresses the plan week by week and adjusts each move to your level.</p>
     </div>
-    <DataTable
-      caption="Online group training compared with online one-to-one training"
-      headers={['', 'Online group training', 'Online one-to-one training']}
-      rows={[
-        ['Plan', 'A shared, structured program followed by the group', 'A program built for your goals and level'],
-        ['Attention', `Shared among a maximum of ${GROUP_CAP} members`, 'Fully focused on you'],
-        ['Motivation', 'Community energy and group accountability', 'Direct, individual accountability'],
-        ['Price', PRICES.group.label, `${PRICES.oneToOneMonth.label} (Virtual 1:1) or ${PRICES.dualTraining.label} (Dual 2:1)`],
-        ['Best for', 'People who enjoy structure and company', 'People who want an individual plan or private coaching'],
-      ]}
-    />
-    <p style="margin-top:1.25rem">
-      Online group training is not one-to-one personal training. If you need an individually designed plan, our
-      <a href={programs['one-to-one'].href}>one-to-one program</a> may be a better fit.
-    </p>
-  </Section>
+    <div class="wkgrid">
+      {week.map(([tag, t, d, f], i) => (
+        <article class={`ses rv${i === 3 ? ' dk' : ''}`} style={`transition-delay:${i * 0.08}s`}>
+          <div class="no"><b>0{i + 1}</b><span>{tag}</span></div>
+          <h3>Session {i + 1}: {t}</h3>
+          <p>{d}</p>
+          <small>{f}</small>
+        </article>
+      ))}
+    </div>
+    <div class="wkfoot rv">
+      <span class="pill"><b>4</b> sessions a week</span>
+      <span class="pill"><b>≈16</b> sessions a month</span>
+      <span class="pill"><b>Max {GROUP_CAP}</b> people per group</span>
+      <span class="pill"><b>Fixed</b> times in your time zone</span>
+    </div>
+  </div>
+</section>
 
-  <Section id="who-for" tone="tint" labelledby="who-title">
-    <div class="two-col">
-      <div>
-        <h2 id="who-title">Who does online group training suit?</h2>
-        <p>It suits people who like structure, company and a regular training slot.</p>
-        <ul class="checklist">
-          <li>People who stay consistent when they train with others.</li>
-          <li>Beginners who want structure without private-coaching intensity.</li>
-          <li>Busy professionals who want a regular training slot.</li>
-          <li>People who want coaching at a more accessible monthly cost.</li>
-          <li>Anyone returning to training who likes group accountability.</li>
+<!-- ============ PRICE ============ -->
+<section class="band" id="price" aria-labelledby="price-h">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 id="price-h">How much is online group training? <span class="g">$49 a month.</span></h2>
+      <p class="lead">One simple monthly price for 4 live coached sessions a week. Choose your currency to see the price where you live.</p>
+    </div>
+    <div class="cur rv" id="gxCur" role="group" aria-label="Show prices in"><span class="k"></span>
+      <button type="button" data-c="USD" aria-pressed="true">$ USD</button><button type="button" data-c="INR" aria-pressed="false">₹ INR</button><button type="button" data-c="GBP" aria-pressed="false">£ GBP</button><button type="button" data-c="EUR" aria-pressed="false">€ EUR</button><button type="button" data-c="AUD" aria-pressed="false">A$ AUD</button><button type="button" data-c="CAD" aria-pressed="false">C$ CAD</button><button type="button" data-c="AED" aria-pressed="false">AED</button>
+    </div>
+
+    <div class="pgrid">
+      <article class="pcard rv">
+        <span class="ptag">Online Group Training · monthly</span>
+        <h3>Everything you need to get fit with a small group</h3>
+        <div class="big"><strong data-p="month">$49</strong><span>per month · {GROUP_SESSIONS_WEEK} live sessions a week</span></div>
+        <div class="split">
+          <div><b>{GROUP_SESSIONS_WEEK}×</b><small>live sessions every week</small></div>
+          <div><b data-p="per">$3.06</b><small>per session (16 a month)</small></div>
+          <div><b>{GROUP_CAP}</b><small>people max per group</small></div>
+        </div>
+        <ul class="incl">
+          <li>4 live Zoom sessions a week</li>
+          <li>A certified coach every session</li>
+          <li>Real-time form correction</li>
+          <li>Easier and harder options for every move</li>
+          <li>A progressive monthly plan</li>
+          <li>Group times in your time zone</li>
+          <li>Bodyweight or dumbbell options</li>
+          <li>A small group that keeps you going</li>
         </ul>
-      </div>
-      <div>
-        <h3>Who might prefer something else?</h3>
-        <p>
-          If you want a plan built individually around your goals or injuries, choose
-          <a href={programs['one-to-one'].href}>one-to-one training</a>. If you would prefer a women-only space, see
-          <a href={programs['girl-power'].href}>Girl Power</a>. If you want a group focused on strength and muscle, see the
-          <a href={programs.mens.href}>men’s program</a>.
-        </p>
-      </div>
-    </div>
-  </Section>
+        <a class="pbtn" href={waJoin} target="_blank" rel="noopener noreferrer" data-track="group-price-whatsapp">Join on WhatsApp</a>
+      </article>
 
-  <Section id="goals" tone="white" labelledby="goals-title">
-    <div class="two-col two-col--wide-left">
-      <div>
-        <h2 id="goals-title">What goals does online group training support?</h2>
-        <p>
-          Our online group workouts support fitness, strength, endurance and general conditioning, and sustainable weight
-          management when paired with sensible nutrition. Progress depends on consistency, nutrition, recovery and personal
-          circumstances. Results vary and are not guaranteed.
-        </p>
+      <div class="math rv">
+        <h3>What your monthly price works out to</h3>
+        <div class="eq">
+          <div class="row"><span class="op">4×</span><p>Sessions every week<small>Strength, conditioning and mobility</small></p><strong>4</strong></div>
+          <div class="row"><span class="op">×4</span><p>Sessions a month<small>Four weeks of live coaching</small></p><strong>≈16</strong></div>
+          <div class="row"><span class="op">=</span><p>Your monthly price<small>One payment, no hidden fees</small></p><strong data-p="month">$49</strong></div>
+          <div class="row hl"><span class="op">÷16</span><p>Per coached session<small>A live coach watching your form</small></p><strong data-p="per">$3.06</strong></div>
+        </div>
+        <div class="vs">
+          <div><small>Virtual 1:1, 16 sessions (India)</small><s>₹1,250</s><em>per session</em></div>
+          <div class="win"><small>Group training (India)</small><b>₹250</b><em>per session</em></div>
+          <p>Group sessions cost <strong>80% less per session</strong> than 1:1 coaching, with the same certified coaches.</p>
+        </div>
+        <p class="note">$49 is the base price and ₹3,999 is the India price. Other currencies are approximate conversions from $49 at December 2026 exchange rates, rounded. You pay the amount agreed with our team before you start.</p>
       </div>
     </div>
-  </Section>
+  </div>
+</section>
 
-  <Section id="cost" labelledby="cost-title">
-    <div class="two-col two-col--wide-left">
-      <div>
-        <h2 id="cost-title">How much does online group training cost?</h2>
-        <p>Online group training at Proteinworkk costs {PRICES.group.label}, with a maximum of {GROUP_CAP} members per group.</p>
-        <p>Session counts, session length, frequency and other plan details are confirmed when you enquire. Ask the team before you commit.</p>
-        <Button href={enquiryHref('group')} variant="primary" location="pricing">Join Online Group Training</Button>
+<!-- ============ WHY 6 ============ -->
+<section class="band alt" id="why" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 id="why-h">Why small-group training works <span class="g">better than big classes</span></h2>
+      <p class="lead">Big online classes are cheap because nobody is watching. We cap every group at {GROUP_CAP} so your coach can see you, correct you and notice when you are missing.</p>
+    </div>
+    <div class="vgrid">
+      <div class="proof rv" id="proof">
+        <div>
+          <div class="bign">{GROUP_CAP}</div>
+          <h3 style="margin-top:8px">people per group, maximum</h3>
+        </div>
+        <div class="seats6">
+          {Array.from({ length: GROUP_CAP }).map((_, i) => (
+            <i style={`transition-delay:${0.15 + i * 0.12}s`}><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></i>
+          ))}
+        </div>
+        <p class="sm">Small enough for your coach to see every screen, learn your name and give you cues during the set, not after it.</p>
+      </div>
+      <div class="vlist">
+        {value.map(([t, d], i) => (
+          <div class="vi rv"><b>0{i + 1}</b><h3>{t}</h3><p>{d}</p></div>
+        ))}
       </div>
     </div>
-  </Section>
+  </div>
+</section>
 
-  <FAQ items={faqs} tone="white" />
+<!-- ============ WHO ============ -->
+<section class="band" id="who" aria-labelledby="who-h">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 id="who-h">Who are online group fitness classes <span class="g">best for?</span></h2>
+      <p class="lead">If you train better with a fixed time, a coach and a few people expecting you, this is your format.</p>
+    </div>
+    <div class="who">
+      {who.map(([ic, t, d]) => (
+        <article class="wc rv">
+          <div class="ic" aria-hidden="true"><span><svg viewBox="0 0 24 24" set:html={icons[ic]} /></span></div>
+          <h3>{t}</h3>
+          <p>{d}</p>
+        </article>
+      ))}
+    </div>
+    <p class="disc" style="margin-top:26px">Need a plan built around an injury or a health condition? <a href={ROUTES.oneToOne.path} style="text-decoration:underline">Virtual 1:1 personal training</a> is a better fit. Want to train with one person you know? Try <a href={ROUTES.dual.path} style="text-decoration:underline">dual training for two</a>.</p>
+  </div>
+</section>
 
-  <CtaBand
-    headline="Train with a plan. Show up with a group."
-    primary={{ label: 'Join Online Group Training', href: enquiryHref('group') }}
-    secondary={{ label: 'Help Me Choose a Program', href: enquiryHref('not-sure') }}
-  >
-    If you do your best work with structure and company, online group training could be the right fit. Join a small group, follow
-    a clear plan and build a routine you can keep.
-  </CtaBand>
+<!-- ============ COMPARE ============ -->
+<section class="band alt" aria-labelledby="cmp-h">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 id="cmp-h">Group training vs apps, <span class="g">big classes and 1:1</span></h2>
+      <p class="lead">Where Proteinworkk Online Group Training sits: live coaching and real accountability, at a fraction of the cost of private sessions.</p>
+    </div>
+    <div class="tbl rv">
+      <table>
+        <thead><tr><th scope="col">What you get</th><th scope="col">Fitness app</th><th scope="col">Large online class</th><th scope="col" class="dl">Proteinworkk Group</th><th scope="col">Proteinworkk 1:1</th></tr></thead>
+        <tbody>
+          {cmp.map(([k, a, b, c, d]) => (
+            <tr><th scope="row">{k}</th><td set:html={mark(a)} /><td set:html={mark(b)} /><td class="dl" set:html={mark(c)} /><td set:html={mark(d)} /></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
-  <RelatedLinks
-    items={[
-      { href: programs['one-to-one'].href, text: 'Online personal training', desc: `Virtual 1:1 coaching for ${PRICES.oneToOneMonth.label}.` },
-      { href: programs['girl-power'].href, text: 'Girl Power women’s online training', desc: 'A women-only, beginner-friendly group.' },
-      { href: programs.mens.href, text: 'Men’s online group training', desc: 'Strength, muscle and conditioning in a group.' },
-      { href: ROUTES.contact.path, text: 'Contact the Proteinworkk team', desc: 'Ask a question or request a consultation.' },
-    ]}
-  />
+<!-- ============ HOW TO JOIN ============ -->
+<section class="band" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 id="how-h">How to join an <span class="g">online group class</span></h2>
+      <p class="lead">From first message to your first session usually takes just a few days.</p>
+    </div>
+    <div class="flow">
+      <div class="st rv"><div class="n">1</div><h3>Message us</h3><p>Tell us your goal, your experience, any injuries and your time zone.</p></div>
+      <div class="st rv"><div class="n">2</div><h3>Get your group</h3><p>We match you to a group of up to {GROUP_CAP} at a level and time that suits you.</p></div>
+      <div class="st rv"><div class="n">3</div><h3>Train 4× a week</h3><p>Join live on Zoom. Your coach scales every exercise and corrects your form.</p></div>
+      <div class="st rv"><div class="n">4</div><h3>Progress monthly</h3><p>The plan builds each week, so you get stronger and fitter month after month.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIDEO ============ -->
+<section class="band alt" aria-labelledby="vid-h">
+  <div class="wrap vid">
+    <figure class="rv">
+      <video src="/media/group-three.mp4" poster="/media/group-three.jpg" muted loop playsinline preload="none" controls aria-label="Three clients training live with one Proteinworkk coach on Zoom"></video>
+      <figcaption>Real session: three clients, one coach</figcaption>
+    </figure>
+    <div class="rv">
+      <h2 id="vid-h">See a group <span class="g">coached live</span></h2>
+      <p class="lead" style="margin-top:14px">This is a real Proteinworkk group session: everyone on camera and one coach calling out cues and corrections as you move.</p>
+      <ul class="ticks">
+        <li>Your coach sees every person on screen</li>
+        <li>Easier or harder versions given on the spot</li>
+        <li>Real people, real energy, no pre-recorded videos</li>
+      </ul>
+      <div class="ctas"><a class="pbtn pbtn-p" href={waJoin} target="_blank" rel="noopener noreferrer" data-track="group-video-whatsapp">Join a group <span class="dot" set:html={arrow} /></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="band" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="head rv"><h2 id="faq-h">Online group training <span class="g">questions, answered</span></h2></div>
+    <div class="dfaq">
+      {faqs.map((f, i) => (
+        <details class="rv" open={i === 0}><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="band" style="padding-top:0" aria-labelledby="final-h">
+  <div class="wrap">
+    <div class="final rv">
+      <h2 id="final-h">Four sessions a week. <span>Six people. One coach.</span></h2>
+      <p>Live online group fitness classes for $49 a month (₹3,999 in India), about £38, €45, A$74, C$70 or AED 180. Places in each group are limited to {GROUP_CAP}.</p>
+      <div class="ctas">
+        <a class="pbtn pbtn-p" href={waJoin} target="_blank" rel="noopener noreferrer" data-track="group-final-whatsapp">Join online group training <span class="dot" set:html={arrow} /></a>
+        <a class="pbtn pbtn-g" href={waAsk} target="_blank" rel="noopener noreferrer">Ask a question first</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RELATED ============ -->
+<section class="band alt" aria-labelledby="rel-h" style="padding-block:clamp(44px,5vw,72px)">
+  <div class="wrap">
+    <div class="head rv" style="margin-bottom:24px"><h2 id="rel-h" style="font-size:clamp(24px,2.6vw,34px)">Other ways to <span class="g">train with us</span></h2></div>
+    <div class="rel">
+      <a class="rv" href={ROUTES.girlPower.path}><b>Girl Power</b><span>Women-only online group training, max {GROUP_CAP}.</span><em>Explore →</em></a>
+      <a class="rv" href={ROUTES.mens.path}><b>Men’s group training</b><span>Strength, muscle and conditioning for men.</span><em>Explore →</em></a>
+      <a class="rv" href={ROUTES.oneToOne.path}><b>Virtual 1:1 training</b><span>A coach and a plan entirely for you.</span><em>Explore →</em></a>
+      <a class="rv" href={ROUTES.dual.path}><b>Dual training for two</b><span>Two people, one coach, two plans.</span><em>Explore →</em></a>
+    </div>
+    <p class="disc">Proteinworkk provides fitness coaching and nutrition education, not medical advice. Check with your doctor before starting a new exercise program, especially if you have a health condition. Individual results vary.</p>
+  </div>
+</section>
+
+</div>
+
+<script is:inline define:vars={{ PRICES: P }}>
+(() => {
+  const root = document.querySelector('.gx');
+  if (!root) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(() => setTimeout(() => {
+    const hero = root.querySelector('.dhero');
+    hero.classList.add('go');
+    hero.querySelectorAll('.w>span').forEach((s, i) => (s.style.transitionDelay = 0.08 + i * 0.07 + 's'));
+  }, 60));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  root.querySelectorAll('.rv').forEach((el) => io.observe(el));
+  // currency toggle
+  const g = root.querySelector('#gxCur');
+  const k = g.querySelector('.k');
+  const move = () => { const b = g.querySelector('[aria-pressed=true]'); k.style.width = b.offsetWidth + 'px'; k.style.transform = `translateX(${b.offsetLeft}px)`; };
+  const set = (c) => {
+    if (!PRICES[c]) c = 'USD';
+    g.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === c));
+    move();
+    root.querySelectorAll('[data-p]').forEach((el) => { el.textContent = PRICES[c].sym + PRICES[c][el.dataset.p]; el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip'); });
+    try { localStorage.setItem('pw-cur-group', c); } catch (_) {}
+  };
+  g.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) set(b.dataset.c); });
+  addEventListener('resize', move);
+  let saved = null; try { saved = localStorage.getItem('pw-cur-group'); } catch (_) {}
+  const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+  const guess = saved || (/Kolkata|Calcutta/.test(tz) ? 'INR' : /London|Belfast|Jersey|Guernsey|Isle_of_Man/.test(tz) ? 'GBP' : /^Europe\//.test(tz) ? 'EUR' : /Dubai|Muscat/.test(tz) ? 'AED' : /^Australia\//.test(tz) ? 'AUD' : /Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Montreal/.test(tz) ? 'CAD' : 'USD');
+  set(guess);
+  if (reduce) return;
+  // live group animation
+  const tiles = [...root.querySelectorAll('#grid6 .m')];
+  const cue = root.querySelector('#cue');
+  const wkc = root.querySelector('#wkc');
+  const cues = ['Everyone: brace, then drive up through the heels', 'Priya, knees out. James, slower down', 'Aisha and Emma: take the harder version', 'Rahul, great depth. Two more, everyone!', 'Rest 45 seconds. Water!'];
+  let i = 0, ci = 0, p = 40;
+  setInterval(() => {
+    tiles.forEach((t) => t.classList.remove('on'));
+    tiles[i % tiles.length].classList.add('on');
+    i++;
+    p = p >= 100 ? 20 : p + 8; wkc.style.setProperty('--p', p + '%');
+    if (i % 3 === 0) { ci = (ci + 1) % cues.length; cue.style.opacity = 0; setTimeout(() => { cue.textContent = cues[ci]; cue.style.opacity = 1; }, 300); }
+  }, 1200);
+})();
+</script>
 </BaseLayout>

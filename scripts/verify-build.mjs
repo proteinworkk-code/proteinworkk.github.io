@@ -69,7 +69,7 @@ const PAGES = {
   '/contact/': { jsonLd: ['ContactPage', 'BreadcrumbList'], quick: true },
   '/online-personal-training/': { jsonLd: ['Service', 'BreadcrumbList', 'FAQPage'], quick: true, offers: 2 },
   '/dual-personal-training/': { jsonLd: ['Service', 'BreadcrumbList', 'FAQPage'], quick: true, offers: 1 },
-  '/online-group-training/': { jsonLd: ['Service', 'BreadcrumbList', 'FAQPage'], quick: true, offers: 1 },
+  '/online-group-training/': { jsonLd: ['Service', 'BreadcrumbList', 'FAQPage'], quick: true, offers: 2 },
   '/girl-power-womens-online-fitness/': { jsonLd: ['Service', 'BreadcrumbList', 'FAQPage'], quick: true, offers: girlConfirmed ? 1 : 0, provisional: !girlConfirmed },
   '/mens-online-fitness-training/': { jsonLd: ['Service', 'BreadcrumbList', 'FAQPage'], quick: true, offers: mensConfirmed ? 1 : 0, provisional: !mensConfirmed },
   '/online-personal-trainer/': { jsonLd: ['CollectionPage', 'BreadcrumbList', 'FAQPage', 'ItemList'], quick: true },
@@ -215,9 +215,11 @@ for (const file of htmlFiles) {
       const o = data.offers ? (Array.isArray(data.offers) ? data.offers : [data.offers]) : [];
       offerCount += o.length;
       for (const offer of o) {
-        if (offer.priceCurrency !== 'INR') fail(route, 'Offer without INR currency');
-        const shown = Number(offer.price).toLocaleString('en-IN');
-        if (!text.includes(`₹${shown}`)) fail(route, `Offer price ₹${shown} not visible on the page`);
+        // INR offers are the default; USD is allowed where the page shows a dollar base price (group training).
+        const sym = { INR: '₹', USD: '$' }[offer.priceCurrency];
+        if (!sym) fail(route, `Offer with unsupported currency ${offer.priceCurrency}`);
+        const shown = Number(offer.price).toLocaleString(offer.priceCurrency === 'INR' ? 'en-IN' : 'en-US');
+        if (sym && !text.includes(`${sym}${shown}`)) fail(route, `Offer price ${sym}${shown} not visible on the page`);
       }
     }
     if (data['@type'] === 'Organization') {

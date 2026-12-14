@@ -78,8 +78,9 @@ export const ROUTES = {
     path: '/online-group-training/',
     name: 'Online Group Training',
     nav: 'Group Training',
-    title: 'Online Group Training Classes in India | Proteinworkk',
-    description: `Trainer-guided online group workouts in groups of up to ${GROUP_CAP}. Structured strength and fitness training for ${PRICES.group.label}. Join Proteinworkk.`,
+    lastModified: '2026-12-14',
+    title: 'Online Group Fitness Classes on Zoom, $49/Month | Proteinworkk',
+    description: `Live online group fitness classes with a certified coach: 4 Zoom sessions a week, max ${GROUP_CAP} people, $49 (₹3,999) a month. Strength, fat loss and fitness from home.`,
     indexable: true,
   },
   girlPower: {
