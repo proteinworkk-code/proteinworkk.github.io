@@ -1,0 +1,861 @@
+---
+/**
+ * Online Yoga & Meditation Classes (December 2026).
+ * Live yoga, breathwork and guided meditation on Zoom, 1:1 or small group, plus the
+ * Strength + Yoga combo (3 strength-training days + 2 yoga & meditation days a week).
+ * Prices are NOT published: visitors get their price on WhatsApp or through the price form,
+ * which composes a WhatsApp message (the site-wide enquiry form backend is not connected).
+ * No Offer markup until a price is confirmed and visible. Styles are scoped under .yx.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ROUTES, crumbsFor } from '../config/routes';
+import { BRAND, abs } from '../config/site';
+import { breadcrumbs, faqPage, type FaqItem } from '../lib/schema';
+
+const route = ROUTES.yoga;
+const WA_NUM = '919831153184';
+const WA = (t: string) => `https://wa.me/${WA_NUM}?text=${encodeURIComponent(t)}`;
+const waPrice = WA('Hi Proteinworkk, I’d like the price for online Yoga & Meditation classes.');
+const waCombo = WA('Hi Proteinworkk, I’d like the price for the Strength + Yoga combo (3 training days + 2 yoga & meditation days a week).');
+const waAsk = WA('Hi Proteinworkk, I have a question about your online yoga and meditation classes.');
+
+const faqs: FaqItem[] = [
+  {
+    q: 'What are Proteinworkk online yoga and meditation classes?',
+    a: 'Live yoga, breathwork (pranayama) and guided meditation sessions on Zoom, taught by a Proteinworkk instructor who can see you on camera, adjust poses to your body and guide your breathing in real time. You can train 1:1, in a small group, or combine yoga with strength training in our Strength + Yoga combo.',
+  },
+  {
+    q: 'How much do online yoga classes cost at Proteinworkk?',
+    a: 'Your price depends on the format (1:1 or small group), how many sessions you want each week and how long you sign up for. Message us on WhatsApp or fill in the price form on this page and our team will send you your exact price before you start. There are no hidden fees.',
+  },
+  {
+    q: 'What is the Strength + Yoga combo?',
+    a: 'A weekly plan of 5 live sessions on Zoom: 3 days of coached strength training and 2 days of yoga and meditation. Strength days build muscle and burn energy; yoga days work on mobility, balance, breathing and recovery, so the two support each other.',
+  },
+  {
+    q: 'Can complete beginners join online yoga classes?',
+    a: 'Yes. Every pose has an easier version, and your instructor will show you how to use a cushion, books or a belt in place of yoga props. Tell us your experience and any injuries before you start and the first sessions will begin at your level.',
+  },
+  {
+    q: 'What styles of yoga do you teach?',
+    a: 'Sessions draw on Hatha yoga for alignment and foundations, Vinyasa flow for strength and stamina, Yin-style long holds for mobility and recovery, pranayama breathing practice, guided meditation and yoga nidra for deep relaxation. Your instructor blends them around your goal.',
+  },
+  {
+    q: 'What do I need for an online yoga class?',
+    a: 'A phone or laptop with a camera, a quiet space about the size of a yoga mat with room to stretch your arms, and a mat or a rug. Blocks and a strap help but are optional: two thick books and a belt or scarf work well.',
+  },
+  {
+    q: 'Can yoga and meditation help with stress and sleep?',
+    a: 'Research suggests that regular yoga, slow breathing and meditation may help many people feel less stressed and sleep better, and yoga can also improve flexibility and balance. Results vary from person to person, and yoga is not a replacement for medical or mental health care.',
+  },
+  {
+    q: 'Is online yoga as good as an in-person class?',
+    a: 'For most people, yes, as long as the class is live and your instructor can see you. On Zoom your instructor watches your alignment, gives you cues by name and offers modifications, which a pre-recorded video or a large class cannot do. You also save travel time and practise in your own space.',
+  },
+  {
+    q: 'Is yoga enough on its own for weight loss or building muscle?',
+    a: 'Yoga builds flexibility, balance, body awareness and some strength, but for fat loss and muscle gain, strength training and good nutrition do most of the work. That is why we offer the Strength + Yoga combo: 3 strength days for results and 2 yoga days for mobility, recovery and a calmer mind.',
+  },
+  {
+    q: 'Can I join from the UK, Australia, Canada or the UAE?',
+    a: 'Yes. All classes run live on Zoom, so you can join from anywhere. Tell us your time zone and preferred time of day and we will schedule your sessions in your local time.',
+  },
+  {
+    q: 'Is yoga safe if I have an injury, a health condition or I am pregnant?',
+    a: 'Many poses can be adapted, but please check with your doctor before you start and tell your instructor about any injury, condition or pregnancy. Proteinworkk provides fitness coaching and does not diagnose or treat medical conditions.',
+  },
+  {
+    q: 'How do I get started?',
+    a: 'Message us on WhatsApp or fill in the price form on this page with your goal, experience and time zone. We will recommend 1:1, small group or the Strength + Yoga combo, confirm your price and book your first session.',
+  },
+];
+
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Online Yoga & Meditation Classes',
+  serviceType: 'Live online yoga, breathwork and meditation classes',
+  description:
+    'Live yoga, pranayama breathwork and guided meditation on Zoom, 1:1 or in a small group, plus a Strength + Yoga combo of 3 strength-training days and 2 yoga and meditation days a week.',
+  provider: { '@type': 'Organization', name: BRAND.name, url: abs('/') },
+  areaServed: 'Worldwide',
+  availableChannel: { '@type': 'ServiceChannel', name: 'Zoom (live video)' },
+  url: abs(route.path),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Yoga & Meditation plans',
+    itemListElement: [
+      { '@type': 'OfferCatalog', name: 'Private 1:1 yoga and meditation' },
+      { '@type': 'OfferCatalog', name: 'Small-group online yoga and meditation' },
+      { '@type': 'OfferCatalog', name: 'Strength + Yoga combo: 3 strength days and 2 yoga and meditation days a week' },
+    ],
+  },
+};
+
+const schema = [serviceLd, breadcrumbs(crumbsFor(route)), faqPage(faqs)];
+
+const flow = [
+  ['Arrive and breathe', 'Settle in, check in with your instructor and slow your breathing down. Tell us how your body feels today.'],
+  ['Warm up and mobilise', 'Gentle joint circles, cat-cow and sun salutations to wake up the spine, hips and shoulders.'],
+  ['Asana practice', 'The main flow: standing, balancing, seated and floor poses, each adjusted live to your body and level.'],
+  ['Pranayama', 'Guided breathing such as slow belly breathing, box breathing and alternate-nostril breathing.'],
+  ['Meditation and rest', 'Guided meditation or yoga nidra to finish calm, focused and ready for the rest of your day.'],
+];
+
+const styles = [
+  ['lotus', 'Hatha yoga', 'Slower-paced poses with clear alignment cues. The best foundation for beginners and anyone returning to yoga.', 'Foundations · alignment'],
+  ['wave', 'Vinyasa flow', 'Poses linked to the breath in a steady flow that builds heat, strength and stamina.', 'Strength · stamina'],
+  ['moon', 'Yin and mobility', 'Long, supported holds that open tight hips, hamstrings and the upper back. Ideal after lifting days.', 'Flexibility · recovery'],
+  ['wind', 'Pranayama breathwork', 'Practical breathing techniques you can use at your desk, before sleep or before a big meeting.', 'Breath · focus'],
+  ['mind', 'Guided meditation', 'Simple, secular meditation for attention and calm, taught step by step with no experience needed.', 'Calm · attention'],
+  ['bed', 'Yoga nidra', 'A guided, lying-down relaxation practice that leaves many people feeling deeply rested.', 'Rest · sleep'],
+];
+
+const icons: Record<string, string> = {
+  lotus: '<path d="M12 20c-4.5 0-8-2.2-9-5 2.4-.4 4.8.1 6.6 1.3"/><path d="M12 20c4.5 0 8-2.2 9-5-2.4-.4-4.8.1-6.6 1.3"/><path d="M12 20c-2.2-2.3-3.2-5-3-8 .1-2.4 1.2-4.6 3-6.5 1.8 1.9 2.9 4.1 3 6.5.2 3-.8 5.7-3 8z"/>',
+  wave: '<path d="M2 12c2.5 0 2.5-4 5-4s2.5 4 5 4 2.5-4 5-4 2.5 4 5 4"/><path d="M2 18c2.5 0 2.5-4 5-4s2.5 4 5 4 2.5-4 5-4 2.5 4 5 4" opacity=".5"/>',
+  moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  wind: '<path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/>',
+  mind: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.5" opacity=".6"/><circle cx="12" cy="12" r="10" opacity=".3"/>',
+  bed: '<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M3 18v2M21 18v2"/><circle cx="7.5" cy="7" r="2"/>',
+  seed: '<path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 14c0-3-2.5-5.5-7-5.5 0 4 2.5 5.5 7 5.5z"/>',
+  brief: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M3 13h18"/>',
+  dumb: '<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
+  spine: '<path d="M12 3v18"/><path d="M8 6h8M7 10h10M8 14h8M9 18h6"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+};
+
+const benefits = [
+  ['Flexibility and mobility', 'Regular practice gradually improves your range of motion in the hips, hamstrings, shoulders and spine.'],
+  ['A calmer, steadier mind', 'Slow breathing and meditation give your nervous system a regular chance to switch off and reset.'],
+  ['Better-quality rest', 'Many people find evening yoga, breathwork and yoga nidra help them wind down and sleep more soundly.'],
+  ['Posture and a happier back', 'Strengthening the core and opening the chest and hips helps undo hours of sitting at a desk.'],
+  ['Balance and body control', 'Standing and balancing poses train stability, coordination and the small muscles that protect your joints.'],
+  ['Faster recovery from lifting', 'Gentle mobility days loosen tight muscles and help you come back stronger for your next strength session.'],
+];
+
+const who = [
+  ['seed', 'Complete beginners', 'Never done yoga, or think you are “not flexible enough”? That is exactly where everyone starts.'],
+  ['brief', 'Desk-bound professionals', 'Tight hips, stiff neck, busy mind. Live sessions fit before work, at lunch or in the evening.'],
+  ['dumb', 'People who lift', 'Add mobility, breathing and recovery to your training with the Strength + Yoga combo.'],
+  ['sun', 'Anyone feeling stretched thin', 'If stress follows you everywhere, a guided practice gives you time that is just for you.'],
+  ['spine', 'People returning to movement', 'Coming back after a break or a busy few years? Rebuild gently, with poses adapted to you.'],
+  ['globe', 'Indians abroad and global clients', 'Join from the UK, Australia, Canada, the UAE or anywhere, at times in your own time zone.'],
+];
+
+const cmp = [
+  ['Live instructor watching you', 'no', 'part', 'yes'],
+  ['Poses adjusted to your body', 'no', 'part', 'yes'],
+  ['Breathwork and meditation guided live', 'part', 'part', 'yes'],
+  ['Can be paired with strength training', 'no', 'no', 'yes'],
+  ['Times set in your time zone', 'yes', 'part', 'yes'],
+  ['Someone notices when you skip', 'no', 'no', 'yes'],
+];
+const mark = (v: string) =>
+  v === 'yes'
+    ? '<span class="mk y" aria-label="Yes">✓</span>'
+    : v === 'part'
+      ? '<span class="mk p" aria-label="Partly">~</span>'
+      : '<span class="mk n" aria-label="No">–</span>';
+
+/** Strength + Yoga combo: a sample week. Days are arranged around the client's schedule. */
+const week = [
+  { d: 'Mon', t: 's', name: 'Strength · Lower body', desc: 'Squats, hinges, lunges and glutes, coached live on Zoom with form checked on every rep.' },
+  { d: 'Tue', t: 'y', name: 'Yoga · Mobility flow', desc: 'Hip and hamstring openers, a gentle flow and slow breathing to recover from yesterday’s legs.' },
+  { d: 'Wed', t: 's', name: 'Strength · Upper body', desc: 'Push, pull and carry patterns for stronger shoulders, a stronger back and better posture.' },
+  { d: 'Thu', t: 'y', name: 'Yoga · Breath and meditation', desc: 'A balancing flow, pranayama practice and guided meditation or yoga nidra to reset mid-week.' },
+  { d: 'Fri', t: 's', name: 'Strength · Full body', desc: 'Compound lifts and conditioning to finish the training week strong.' },
+  { d: 'Sat', t: 'r', name: 'Rest or an easy walk', desc: 'Recovery is where progress happens. Walk, stretch lightly or simply rest.' },
+  { d: 'Sun', t: 'r', name: 'Rest', desc: 'A full rest day before the next week begins.' },
+];
+
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const waIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
+---
+<BaseLayout route={route} schema={schema}>
+<style is:global>
+.yx{--bg:#fff;--bg2:#f5f8f2;--ink:#0f1a0c;--mute:#5d6a58;--line:rgba(15,26,12,.09);--line2:rgba(15,26,12,.14);--green:#2f7a12;--lime:#c8ff4d;--mint:#0fb98a;--forest:#142010;--lav:#8b7bf0;--lav2:#efedff;--sh:0 1px 2px rgba(15,26,12,.04),0 12px 32px -12px rgba(15,26,12,.12);--sh2:0 2px 4px rgba(15,26,12,.04),0 30px 60px -20px rgba(15,26,12,.22);--ease:cubic-bezier(.2,.8,.2,1);font-family:var(--font-body);color:var(--ink);background:var(--bg);overflow-x:clip;line-height:1.6;font-size:16px}
+.yx *,.yx *::before,.yx *::after{box-sizing:border-box;min-width:0}
+.yx p,.yx ul,.yx ol,.yx h1,.yx h2,.yx h3,.yx figure,.yx fieldset{margin:0}
+.yx a{color:inherit;text-decoration:none}
+.yx button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.yx h1,.yx h2,.yx h3{font-family:var(--font-head);font-weight:500;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+.yx h2{font-size:clamp(28px,3.9vw,50px)}.yx h3{font-size:clamp(17px,1.4vw,20px);line-height:1.25}
+.yx .g{background:linear-gradient(100deg,#2f7a12,#0fb98a 55%,#8b7bf0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.yx .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.yx .band{padding:clamp(56px,7vw,104px) 0;position:relative}
+.yx .alt{background:var(--bg2);border-block:1px solid var(--line)}
+.yx .lead{color:var(--mute);font-size:clamp(16px,1.2vw,18px);max-width:62ch}
+.yx .head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;margin-bottom:clamp(30px,4vw,48px)}
+.yx .head h2{max-width:22ch}.yx .head .lead{margin-inline:auto}
+.yx .pbtn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;height:54px;padding:0 26px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap;transition:transform .35s var(--ease),background .2s,box-shadow .3s,border-color .2s}
+.yx .pbtn:hover{transform:translateY(-2px)}
+.yx .pbtn-p{background:var(--forest);color:#fff;box-shadow:0 10px 24px -10px rgba(20,32,16,.6)}
+.yx .pbtn-p:hover{background:#1d2e17;box-shadow:0 16px 34px -10px rgba(47,122,18,.55);color:#fff}
+.yx .pbtn .dot{width:24px;height:24px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:var(--forest)}
+.yx .pbtn .dot svg{width:13px;height:13px}
+.yx .pbtn-g{border:1px solid var(--line2);background:#fff}.yx .pbtn-g:hover{border-color:var(--green)}
+.yx .pbtn-l{background:var(--lime);color:var(--forest)}.yx .pbtn-l:hover{background:#d7ff7a}
+.yx .pbtn:focus-visible,.yx a:focus-visible,.yx button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.yx .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.yx .rv.in{opacity:1;transform:none}
+html:not(.js) .yx .rv{opacity:1;transform:none}
+@keyframes yxblink{50%{opacity:.25}}
+@keyframes yxfloat{50%{transform:translateY(-8px)}}
+@keyframes yxspin{to{transform:rotate(360deg)}}
+
+/* ---------- HERO ---------- */
+.yx .yhero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(40px,6vw,84px) 0 clamp(56px,7vw,96px)}
+.yx .yhero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(55% 60% at 14% 12%,#eef8e4 0%,rgba(238,248,228,0) 70%),radial-gradient(45% 55% at 90% 24%,#efedff 0%,rgba(239,237,255,0) 70%),radial-gradient(40% 40% at 70% 95%,#e3f6ef 0%,rgba(227,246,239,0) 70%),#fff}
+.yx .yhero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.45;background-image:radial-gradient(circle,var(--line2) 1px,transparent 1.4px);background-size:26px 26px;-webkit-mask-image:radial-gradient(70% 70% at 60% 40%,#000,transparent 75%);mask-image:radial-gradient(70% 70% at 60% 40%,#000,transparent 75%)}
+.yx .crumbs{display:flex;gap:8px;font-size:13px;color:var(--mute);margin-bottom:26px}.yx .crumbs a:hover{color:var(--green)}
+.yx .hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,64px);align-items:center}
+.yx .badge{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 8px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.85);backdrop-filter:blur(10px);font-size:13.5px;color:var(--mute);box-shadow:var(--sh)}
+.yx .badge b{display:grid;place-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--forest);color:var(--lime);font-size:11.5px;font-weight:600}
+.yx .yhero h1{font-size:clamp(36px,4.6vw,68px);line-height:1.02;letter-spacing:-.04em;margin-top:22px}
+.yx .yhero h1 .l2{display:block}
+.yx .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.16em;margin-bottom:-.08em}
+.yx .w>span{display:inline-block;transform:translateY(110%);transition:transform 1s var(--ease)}
+.yx .go .w>span,html:not(.js) .yx .w>span{transform:none}
+.yx .l2 .w>span{background:linear-gradient(100deg,#2f7a12,#0fb98a 45%,#8b7bf0);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+.yx .yhero .lead{margin-top:22px;max-width:52ch}
+.yx .fade{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.yx .go .fade,html:not(.js) .yx .fade{opacity:1;transform:none}
+.yx .chips3{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.yx .chips3 span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;box-shadow:var(--sh)}
+.yx .chips3 i{width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.yx .chips3 span:nth-child(2) i{background:var(--lav)}.yx .chips3 span:nth-child(3) i{background:#ffb648}
+.yx .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.yx .fx{margin-top:12px;font-size:13px;color:var(--mute)}
+
+/* hero visual: live breathing session */
+.yx .call{position:relative;border-radius:30px;background:linear-gradient(165deg,#18271a,#121c17 60%,#1b1a33);padding:14px;box-shadow:0 40px 80px -30px rgba(20,32,16,.55);animation:yxfloat 8s ease-in-out infinite}
+.yx .call-top{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 12px;color:rgba(255,255,255,.7);font-size:12.5px}
+.yx .live{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(255,59,59,.15);color:#ff7b7b;font-weight:600;letter-spacing:.04em;font-size:11px}
+.yx .live::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 8px #ff3b3b;animation:yxblink 1.4s steps(2) infinite}
+.yx .stage{position:relative;aspect-ratio:1/0.82;border-radius:22px;overflow:hidden;background:radial-gradient(70% 70% at 50% 50%,rgba(139,123,240,.18),rgba(0,0,0,0) 70%),linear-gradient(160deg,#1f3320,#152418);display:grid;place-items:center}
+.yx .ring{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;border:1px dashed rgba(200,255,77,.25);animation:yxspin 40s linear infinite}
+.yx .ring.r2{width:80%;border-color:rgba(139,123,240,.22);animation-duration:60s;animation-direction:reverse}
+.yx .orb{position:relative;width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e4ffa8,#c8ff4d 30%,#0fb98a 70%,#4d6fd8);box-shadow:0 0 60px rgba(200,255,77,.45),0 0 120px rgba(139,123,240,.35);transform:scale(.72);transition:transform 4s cubic-bezier(.45,0,.55,1),box-shadow 4s}
+.yx .orb.big{transform:scale(1.32);box-shadow:0 0 90px rgba(200,255,77,.6),0 0 160px rgba(139,123,240,.5)}
+.yx .cue{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;text-align:center}
+.yx .cue b{font-family:var(--font-head);font-weight:500;font-size:clamp(18px,1.8vw,22px);letter-spacing:-.01em;transition:opacity .4s}
+.yx .cue small{font-size:12px;color:rgba(255,255,255,.6)}
+.yx .cnt{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:var(--lime);font-family:var(--font-head);font-size:17px}
+.yx .inst{position:absolute;left:12px;top:12px;font-size:12px;color:#fff;background:rgba(0,0,0,.35);padding:4px 10px;border-radius:999px}
+.yx .phases{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.yx .phases span{padding:9px 10px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.6);font-size:12px;text-align:center;transition:background .4s,color .4s,border-color .4s}
+.yx .phases span b{display:block;font-family:var(--font-head);font-weight:500;font-size:16px;color:#fff}
+.yx .phases span.on{background:rgba(200,255,77,.14);border-color:rgba(200,255,77,.45);color:var(--lime)}
+.yx .phases span.on b{color:var(--lime)}
+.yx .chip{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:16px;background:#fff;box-shadow:var(--sh2);font-size:13px;font-weight:600;white-space:nowrap}
+.yx .chip small{display:block;font-weight:500;color:var(--mute);font-size:11.5px}
+.yx .chip .ci{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--bg2);color:var(--green)}
+.yx .chip.c1{left:-30px;bottom:70px}.yx .chip.c2{right:-24px;top:64px}
+.yx .chip.c2 .ci{background:var(--lav2);color:var(--lav)}
+@media(max-width:980px){.yx .hgrid{grid-template-columns:1fr}.yx .call{max-width:520px;width:100%;margin:10px auto 0}.yx .chip.c1{left:-6px}.yx .chip.c2{right:-6px}}
+@media(max-width:560px){.yx .chip{display:none}.yx .ctas .pbtn{width:100%}.yx .phases span{font-size:11px;padding:8px 6px}.yx .phases span b{font-size:14px}}
+
+/* ---------- QUICK ANSWER ---------- */
+.yx .qa{max-width:900px;margin:0 auto;padding:22px 26px;border-radius:22px;border:1px solid var(--line);background:#fff;box-shadow:var(--sh)}
+.yx .quick__label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.yx .quick__text{margin-top:8px;font-size:clamp(15px,1.15vw,17px)}
+.yx .updated{text-align:center;margin-top:10px;font-size:12.5px;color:var(--mute)}
+
+/* ---------- PLANS ---------- */
+.yx .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.yx .plan{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:clamp(24px,2.6vw,32px);border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);transition:transform .5s var(--ease),box-shadow .5s,border-color .3s}
+.yx .plan:hover{transform:translateY(-6px);box-shadow:var(--sh2);border-color:rgba(47,122,18,.3)}
+.yx .plan .orbg{position:absolute;width:260px;height:260px;right:-110px;top:-120px;border-radius:50%;filter:blur(40px);opacity:.6;pointer-events:none}
+.yx .plan .tag{position:relative;align-self:flex-start;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--bg2);color:var(--green)}
+.yx .plan h3{position:relative;margin-top:18px;font-size:clamp(20px,1.8vw,24px)}
+.yx .plan>p{position:relative;margin-top:8px;color:var(--mute);font-size:15px}
+.yx .plan ul{position:relative;list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.yx .plan li{display:flex;gap:10px;font-size:14.5px}
+.yx .plan li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:var(--bg2);color:var(--green);font-size:11px;font-weight:700;margin-top:2px}
+.yx .plan .pr{position:relative;margin-top:auto;padding-top:22px;display:flex;flex-direction:column;gap:12px}
+.yx .plan .pr small{font-size:13px;color:var(--mute)}
+.yx .plan .pr strong{display:block;font-family:var(--font-head);font-weight:500;font-size:22px;letter-spacing:-.02em;color:var(--ink)}
+.yx .plan .pbtn{width:100%}
+.yx .plan.combo{background:var(--forest);color:#fff;border-color:var(--forest)}
+.yx .plan.combo::after{content:"";position:absolute;width:520px;height:520px;right:-240px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(200,255,77,.25),transparent 65%);pointer-events:none}
+.yx .plan.combo .tag{background:var(--lime);color:var(--forest)}
+.yx .plan.combo>p,.yx .plan.combo .pr small{color:rgba(255,255,255,.7)}
+.yx .plan.combo .pr strong{color:var(--lime)}
+.yx .plan.combo li::before{background:rgba(200,255,77,.16);color:var(--lime)}
+.yx .plan.combo li{color:rgba(255,255,255,.9)}
+.yx .split32{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.yx .split32 div{padding:14px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.yx .split32 b{display:block;white-space:nowrap;font-family:var(--font-head);font-weight:500;font-size:28px;line-height:1;color:var(--lime)}
+.yx .split32 div:last-child b{color:#c9c0ff}
+.yx .split32 small{display:block;margin-top:6px;font-size:12.5px;color:rgba(255,255,255,.7);line-height:1.35}
+.yx .plan.combo .pr,.yx .plan.combo ul{z-index:1}
+@media(max-width:980px){.yx .plans{grid-template-columns:1fr 1fr}.yx .plan.combo{grid-column:1/-1;order:-1}}
+@media(max-width:620px){.yx .plans{grid-template-columns:1fr}}
+
+/* ---------- COMBO WEEK ---------- */
+.yx .cw{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:18px;align-items:stretch}
+.yx .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.yx .day{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;padding:16px 6px 14px;border-radius:22px;background:#fff;border:1px solid var(--line);min-height:170px;transition:transform .4s var(--ease),box-shadow .4s,border-color .3s,background .3s}
+.yx .day:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.yx .day .dn{font-size:13px;font-weight:600;color:var(--mute)}
+.yx .day .di{width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+.yx .day .di svg{width:22px;height:22px;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.yx .day .dt{font-size:12px;font-weight:600;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.yx .day.s .di{background:var(--forest)}.yx .day.s .di svg{stroke:var(--lime)}.yx .day.s .dt{background:var(--bg2);color:var(--green)}
+.yx .day.y .di{background:var(--lav2)}.yx .day.y .di svg{stroke:var(--lav)}.yx .day.y .dt{background:var(--lav2);color:#5b4bd1}
+.yx .day.r .di{background:#f4f4f1}.yx .day.r .di svg{stroke:#9aa496}.yx .day.r .dt{background:#f4f4f1;color:#7c8578}
+.yx .day[aria-pressed=true]{border-color:var(--forest);box-shadow:0 0 0 2px var(--forest),var(--sh2);transform:translateY(-4px)}
+.yx .day.y[aria-pressed=true]{border-color:var(--lav);box-shadow:0 0 0 2px var(--lav),var(--sh2)}
+.yx .dpanel{border-radius:28px;padding:clamp(24px,3vw,34px);background:var(--forest);color:#fff;box-shadow:var(--sh2);display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;min-height:100%}
+.yx .dpanel::after{content:"";position:absolute;width:360px;height:360px;right:-160px;bottom:-180px;border-radius:50%;background:radial-gradient(circle,rgba(139,123,240,.35),transparent 65%);pointer-events:none}
+.yx .dpanel small{font-size:12.5px;color:rgba(255,255,255,.6);letter-spacing:.02em}
+.yx .dpanel h3{color:#fff;font-size:clamp(22px,2.2vw,28px)}
+.yx .dpanel p{color:rgba(255,255,255,.78)}
+.yx .dpanel .flip{animation:yxflip .5s var(--ease)}@keyframes yxflip{from{opacity:0;transform:translateY(8px)}}
+.yx .tally{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;z-index:1}
+.yx .tally div{padding:12px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.yx .tally b{display:block;font-family:var(--font-head);font-weight:500;font-size:26px;line-height:1;color:var(--lime)}
+.yx .tally div:nth-child(2) b{color:#c9c0ff}.yx .tally div:nth-child(3) b{color:#fff}
+.yx .tally span{display:block;margin-top:4px;font-size:12px;color:rgba(255,255,255,.65)}
+.yx .cwnote{margin-top:16px;text-align:center;font-size:13.5px;color:var(--mute)}
+@media(max-width:1020px){.yx .cw{grid-template-columns:1fr}}
+@media(max-width:640px){.yx .days{grid-template-columns:repeat(4,minmax(0,1fr))}.yx .day{min-height:132px}.yx .day .dt{font-size:10.5px;padding:3px 6px}}
+
+/* ---------- SESSION FLOW ---------- */
+.yx .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative}
+.yx .flow::before{content:"";position:absolute;left:8%;right:8%;top:31px;height:2px;background:linear-gradient(90deg,var(--line2),var(--green),var(--lav),var(--line2))}
+.yx .st{position:relative;text-align:center;padding:0 6px}
+.yx .st .n{position:relative;margin:0 auto;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line2);font-family:var(--font-head);font-size:20px;color:var(--green);box-shadow:var(--sh);transition:background .4s,color .4s}
+.yx .st:hover .n{background:var(--forest);color:var(--lime)}
+.yx .st h3{margin-top:16px;font-size:17px}.yx .st p{margin-top:6px;color:var(--mute);font-size:14.5px}
+@media(max-width:980px){.yx .flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:30px}.yx .flow::before{display:none}}
+@media(max-width:560px){.yx .flow{grid-template-columns:1fr}}
+
+/* ---------- STYLES / WHO CARDS ---------- */
+.yx .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.yx .wc{position:relative;overflow:hidden;padding:26px;border-radius:26px;background:#fff;border:1px solid var(--line);transition:transform .5s var(--ease),box-shadow .5s,border-color .3s;display:flex;flex-direction:column}
+.yx .wc:hover{transform:translateY(-6px);box-shadow:var(--sh2);border-color:rgba(139,123,240,.35)}
+.yx .wc::after{content:"";position:absolute;width:220px;height:220px;right:-90px;bottom:-110px;border-radius:50%;background:radial-gradient(circle,rgba(139,123,240,.28),transparent 65%);opacity:0;transition:opacity .5s}
+.yx .wc:hover::after{opacity:1}
+.yx .wc .ic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:var(--bg2)}
+.yx .wc .ic svg{width:24px;height:24px;fill:none;stroke:var(--green);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.yx .cards.st2 .wc:nth-child(even) .ic{background:var(--lav2)}.yx .cards.st2 .wc:nth-child(even) .ic svg{stroke:var(--lav)}
+.yx .wc h3{margin-top:18px}.yx .wc p{margin-top:8px;color:var(--mute);font-size:15px}
+.yx .wc small{margin-top:auto;padding-top:14px;font-size:12.5px;font-weight:600;color:var(--green)}
+.yx .cards.st2 .wc:nth-child(even) small{color:#5b4bd1}
+@media(max-width:900px){.yx .cards{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.yx .cards{grid-template-columns:1fr}}
+
+/* ---------- BENEFITS ---------- */
+.yx .bgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:18px;align-items:stretch}
+.yx .calm{border-radius:30px;padding:clamp(26px,3vw,38px);background:linear-gradient(160deg,#16260f,#0f1a0c 55%,#1d1a3a);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:24px;box-shadow:var(--sh2);position:relative;overflow:hidden}
+.yx .calm h3{color:#fff;font-size:clamp(22px,2.2vw,30px)}
+.yx .calm p{color:rgba(255,255,255,.72);font-size:15px}
+.yx .wavebox{position:relative;height:clamp(120px,14vw,200px);flex:1;max-height:220px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);overflow:hidden}
+.yx .wavebox svg{position:absolute;inset:0;width:200%;height:100%;animation:yxslide 9s linear infinite}
+.yx .wavebox svg.b{animation-duration:14s;opacity:.6}
+@keyframes yxslide{to{transform:translateX(-50%)}}
+.yx .wavebox span{position:absolute;left:14px;bottom:10px;font-size:12px;color:rgba(255,255,255,.6)}
+.yx .blist{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.yx .bi{padding:22px;border-radius:22px;background:#fff;border:1px solid var(--line);transition:border-color .3s,box-shadow .4s}
+.yx .bi:hover{border-color:rgba(47,122,18,.3);box-shadow:var(--sh)}
+.yx .bi b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--bg2);color:var(--green);font-family:var(--font-head);font-size:13px}
+.yx .bi:nth-child(even) b{background:var(--lav2);color:var(--lav)}
+.yx .bi h3{margin-top:12px;font-size:17px}.yx .bi p{margin-top:6px;color:var(--mute);font-size:14.5px}
+@media(max-width:980px){.yx .bgrid{grid-template-columns:1fr}}
+@media(max-width:560px){.yx .blist{grid-template-columns:1fr}}
+
+/* ---------- COMPARE ---------- */
+.yx .tbl{border-radius:26px;border:1px solid var(--line);background:#fff;box-shadow:var(--sh);overflow:auto}
+.yx table{width:100%;border-collapse:collapse;min-width:560px}
+.yx th,.yx td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
+.yx thead th{font-size:13px;font-weight:600;color:var(--mute);background:var(--bg2)}
+.yx td{text-align:center}
+.yx th.dl,.yx td.dl{background:rgba(200,255,77,.14)}.yx thead th.dl{background:var(--forest);color:var(--lime)}
+.yx tbody tr:last-child th,.yx tbody tr:last-child td{border-bottom:0}
+.yx tbody th{font-weight:500}
+.yx .mk{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;font-weight:700;font-size:14px}
+.yx .mk.y{background:var(--forest);color:var(--lime)}.yx .mk.p{background:#fff4d6;color:#a06a00}.yx .mk.n{background:#f2f3f1;color:#9aa496}
+
+/* ---------- PRICE FORM ---------- */
+.yx .pf{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px;align-items:stretch}
+.yx .how{border-radius:30px;padding:clamp(26px,3vw,38px);background:var(--forest);color:#fff;box-shadow:var(--sh2);position:relative;overflow:hidden;display:flex;flex-direction:column;gap:18px}
+.yx .how::after{content:"";position:absolute;width:480px;height:480px;right:-220px;top:-240px;border-radius:50%;background:radial-gradient(circle,rgba(200,255,77,.22),transparent 65%);pointer-events:none}
+.yx .how h3{color:#fff;font-size:clamp(22px,2.2vw,28px)}
+.yx .how>p{color:rgba(255,255,255,.75)}
+.yx .fac{display:grid;gap:10px;position:relative;z-index:1}
+.yx .fac div{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.yx .fac i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--lime);color:var(--forest);font-style:normal;font-family:var(--font-head);font-size:16px}
+.yx .fac b{display:block;font-weight:600}.yx .fac span{font-size:13.5px;color:rgba(255,255,255,.7)}
+.yx .how .pbtn{position:relative;z-index:1;margin-top:auto;align-self:flex-start}
+.yx .form{border-radius:30px;padding:clamp(24px,3vw,36px);background:#fff;border:1px solid var(--line);box-shadow:var(--sh2)}
+.yx .form h3{font-size:clamp(20px,1.8vw,24px)}
+.yx .form>p{margin-top:6px;color:var(--mute);font-size:14.5px}
+.yx .fgrid{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.yx .fld{display:flex;flex-direction:column;gap:6px}
+.yx .fld.full{grid-column:1/-1}
+.yx .fld label,.yx legend{font-size:13.5px;font-weight:600}
+.yx .fld label em{font-style:normal;font-weight:500;color:var(--mute)}
+.yx .fld input,.yx .fld select,.yx .fld textarea{width:100%;height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--line2);background:#fff;font:inherit;font-size:15px;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.yx .fld textarea{height:auto;min-height:88px;padding:12px 14px;resize:vertical}
+.yx .fld input:focus,.yx .fld select:focus,.yx .fld textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(47,122,18,.15)}
+.yx .fld .err{font-size:12.5px;color:#c0392b}
+.yx fieldset{border:0;padding:0;grid-column:1/-1}
+.yx .seg{margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.yx .seg label{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:16px;border:1px solid var(--line2);cursor:pointer;font-weight:600;font-size:14.5px;transition:border-color .2s,background .2s,box-shadow .2s}
+.yx .seg label small{font-weight:500;font-size:12.5px;color:var(--mute)}
+.yx .seg input{position:absolute;opacity:0;pointer-events:none}
+.yx .seg label:has(input:checked){border-color:var(--forest);background:rgba(200,255,77,.16);box-shadow:0 0 0 1px var(--forest)}
+.yx .seg label:has(input:focus-visible){outline:2px solid var(--green);outline-offset:2px}
+.yx .fsub{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.yx .fsub .pbtn{background:#25d366;color:#08310f;box-shadow:0 12px 26px -12px rgba(37,211,102,.8)}
+.yx .fsub .pbtn:hover{background:#2be070}
+.yx .fsub .pbtn svg{width:20px;height:20px}
+.yx .fsub small{font-size:12.5px;color:var(--mute);max-width:36ch}
+.yx .fsub small a{text-decoration:underline}
+@media(max-width:980px){.yx .pf{grid-template-columns:1fr}}
+@media(max-width:620px){.yx .fgrid{grid-template-columns:1fr}.yx .seg{grid-template-columns:1fr}.yx .fsub .pbtn{width:100%}}
+
+/* ---------- FAQ ---------- */
+.yx .dfaq{max-width:860px;margin:0 auto}
+.yx details{border-bottom:1px solid var(--line)}
+.yx summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0;font-family:var(--font-head);font-size:clamp(16px,1.3vw,18px);font-weight:500}
+.yx summary::-webkit-details-marker{display:none}
+.yx summary i{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);position:relative;transition:transform .35s var(--ease),background .3s}
+.yx summary i::before,.yx summary i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
+.yx summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.yx details[open] summary i{transform:rotate(45deg);background:var(--lime);border-color:var(--lime)}
+.yx details p{padding:0 50px 22px 0;color:var(--mute)}
+
+/* ---------- FINAL / RELATED ---------- */
+.yx .final{position:relative;overflow:hidden;border-radius:36px;padding:clamp(40px,6vw,80px) clamp(24px,5vw,72px);background:linear-gradient(160deg,#142010,#101a0d 55%,#1c1938);color:#fff;text-align:center;box-shadow:var(--sh2)}
+.yx .final::before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(closest-side,rgba(200,255,77,.24),transparent);pointer-events:none}
+.yx .final h2{position:relative;color:#fff;max-width:20ch;margin:0 auto}
+.yx .final h2 span{color:var(--lime)}
+.yx .final p{position:relative;margin:16px auto 0;max-width:56ch;color:rgba(255,255,255,.75)}
+.yx .final .ctas{justify-content:center;position:relative}
+.yx .final .pbtn-g{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}.yx .final .pbtn-g:hover{border-color:var(--lime);color:#fff}
+.yx .disc{margin-top:22px;font-size:12.5px;color:var(--mute);text-align:center;max-width:80ch;margin-inline:auto}
+.yx .rel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.yx .rel a{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:22px;background:#fff;border:1px solid var(--line);transition:border-color .3s,transform .4s var(--ease),box-shadow .4s}
+.yx .rel a:hover{border-color:rgba(47,122,18,.35);transform:translateY(-4px);box-shadow:var(--sh)}
+.yx .rel b{font-family:var(--font-head);font-weight:500;font-size:16.5px}.yx .rel span{font-size:14px;color:var(--mute)}
+.yx .rel em{font-style:normal;margin-top:auto;padding-top:8px;font-size:13.5px;font-weight:600;color:var(--green)}
+@media(max-width:900px){.yx .rel{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.yx .rel{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.yx *,.yx *::before,.yx *::after{animation:none!important;transition:none!important}.yx .rv,.yx .fade{opacity:1;transform:none}.yx .w>span{transform:none}}
+</style>
+
+<div class="yx">
+
+<!-- ============ HERO ============ -->
+<section class="yhero" id="top" aria-labelledby="yx-h1">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Yoga &amp; Meditation</span></nav>
+    <div class="hgrid">
+      <div>
+        <span class="badge fade"><b>New</b>Live yoga, breathwork &amp; meditation on Zoom</span>
+        <h1 id="yx-h1"><span class="l1"><span class="w"><span>Online</span></span> <span class="w"><span>yoga</span></span> <span class="w"><span>and</span></span> <span class="w"><span>meditation</span></span> <span class="w"><span>classes,</span></span></span> <span class="l2"><span class="w"><span>guided</span></span> <span class="w"><span>live,</span></span> <span class="w"><span>just</span></span> <span class="w"><span>for</span></span> <span class="w"><span>you</span></span></span></h1>
+        <p class="lead fade" style="transition-delay:.55s">Stretch, strengthen and slow down with a Proteinworkk instructor who can see you on camera. Every pose is adjusted to your body, every breath is guided, and every session ends calmer than it began. Practise 1:1, in a small group, or pair yoga with strength training in our 3 + 2 combo.</p>
+        <div class="chips3 fade" style="transition-delay:.7s">
+          <span><i></i>Yoga &amp; meditation, 1:1 or small group</span>
+          <span><i></i>Strength + Yoga combo: 3 + 2 days</span>
+          <span><i></i>Beginners welcome</span>
+        </div>
+        <div class="ctas fade" style="transition-delay:.85s">
+          <a class="pbtn pbtn-p" href={waPrice} target="_blank" rel="noopener noreferrer" data-track="yoga-hero-whatsapp">Get my price on WhatsApp <span class="dot" set:html={arrow} /></a>
+          <a class="pbtn pbtn-g" href="#combo">See the 3 + 2 combo</a>
+        </div>
+        <p class="fx fade" style="transition-delay:.95s">Prices depend on format and schedule. We confirm yours before you start.</p>
+      </div>
+
+      <div class="call fade" style="transition-delay:.4s" aria-hidden="true">
+        <div class="call-top"><span>Yoga &amp; meditation · live</span><span class="live">LIVE</span></div>
+        <div class="stage">
+          <span class="ring"></span><span class="ring r2"></span>
+          <span class="orb" id="orb"></span>
+          <span class="inst">Your instructor</span>
+          <span class="cnt" id="cnt">4</span>
+          <span class="cue"><b id="cueTxt">Breathe in</b><small id="cueSub">through the nose, belly rises</small></span>
+        </div>
+        <div class="phases" id="phases">
+          <span data-ph="0" class="on"><b>4s</b>Inhale</span>
+          <span data-ph="1"><b>4s</b>Hold</span>
+          <span data-ph="2"><b>6s</b>Exhale</span>
+        </div>
+        <div class="chip c1"><span class="ci"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></span><span>Pose adjusted live<small>Seen on camera, cued by name</small></span></div>
+        <div class="chip c2"><span class="ci"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" opacity=".5"/></svg></span><span>Guided breathwork<small>Try it: follow the circle</small></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUICK ANSWER ============ -->
+<section class="band" style="padding-top:0" aria-label="Quick answer">
+  <div class="wrap">
+    <div class="qa rv">
+      <p class="quick__label">What are Proteinworkk online yoga and meditation classes?</p>
+      <p class="quick__text"><strong>Proteinworkk Yoga &amp; Meditation</strong> is live yoga, pranayama breathwork and guided meditation on Zoom, taught by an instructor who watches you on camera and adapts every pose to your body. Choose private 1:1 sessions, a small group, or the Strength + Yoga combo: 3 strength-training days and 2 yoga and meditation days a week. Your price is confirmed on WhatsApp or by form.</p>
+    </div>
+    <p class="updated">Last updated: December 2026</p>
+  </div>
+</section>
+
+<!-- ============ PLANS ============ -->
+<section class="band alt" id="plans" aria-labelledby="plans-h">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 id="plans-h">Choose how you want <span class="g">to practise</span></h2>
+      <p class="lead">Three ways to train, all live on Zoom. Not sure which fits? Tell us your goal and schedule and we will recommend one, with your exact price.</p>
+    </div>
+    <div class="plans">
+      <article class="plan rv">
+        <span class="orbg" style="background:#d8f5a6"></span>
+        <span class="tag">Private</span>
+        <h3>1:1 Yoga &amp; Meditation</h3>
+        <p>Your instructor’s full attention. The sequence, the pace and the focus are built entirely around your body and your goal.</p>
+        <ul><li>Live private sessions on Zoom</li><li>Poses adapted to injuries and stiffness</li><li>Breathwork and meditation you can use daily</li><li>Times that suit your schedule</li></ul>
+        <div class="pr"><div><small>Price</small><strong>Confirmed on enquiry</strong></div><button type="button" class="pbtn pbtn-g" data-plan="1:1 Yoga & Meditation">Get my 1:1 price</button></div>
+      </article>
+
+      <article class="plan combo rv" style="transition-delay:.08s">
+        <span class="tag">Best of both · 3 + 2</span>
+        <h3>Strength + Yoga combo</h3>
+        <p>Five live sessions a week: get stronger on training days and move, breathe and recover on yoga days.</p>
+        <div class="split32">
+          <div><b>3 days</b><small>coached strength training for muscle, fat loss and energy</small></div>
+          <div><b>2 days</b><small>yoga and meditation for mobility and recovery</small></div>
+        </div>
+        <ul><li>One plan, one team, one weekly rhythm</li><li>Strength and yoga days balanced to help recovery</li><li>Form checked live on every session</li></ul>
+        <div class="pr"><div><small>Price</small><strong>Confirmed on enquiry</strong></div><button type="button" class="pbtn pbtn-l" data-plan="Strength + Yoga combo (3 + 2 days)">Get my combo price</button></div>
+      </article>
+
+      <article class="plan rv" style="transition-delay:.16s">
+        <span class="orbg" style="background:#d9d3ff"></span>
+        <span class="tag" style="background:var(--lav2);color:#5b4bd1">Small group</span>
+        <h3>Small-group yoga</h3>
+        <p>Practise with a few others on one Zoom call. Small enough for your instructor to see everyone and offer each person options.</p>
+        <ul><li>Live group sessions on Zoom</li><li>Easier and deeper options for every pose</li><li>A calm, consistent group each week</li><li>The most affordable way to start</li></ul>
+        <div class="pr"><div><small>Price</small><strong>Confirmed on enquiry</strong></div><button type="button" class="pbtn pbtn-g" data-plan="Small-group yoga">Get my group price</button></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMBO WEEK ============ -->
+<section class="band" id="combo" aria-labelledby="combo-h">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 id="combo-h">The Strength + Yoga combo: <span class="g">a sample week</span></h2>
+      <p class="lead">Three days of strength training and two days of yoga and meditation, live on Zoom. Tap a day to see what happens in that session.</p>
+    </div>
+    <div class="cw">
+      <div class="days rv" role="group" aria-label="Sample combo week">
+        {week.map((d, i) => (
+          <button type="button" class={`day ${d.t}`} aria-pressed={i === 0 ? 'true' : 'false'} data-i={i}>
+            <span class="dn">{d.d}</span>
+            <span class="di" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={d.t === 's' ? icons.dumb : d.t === 'y' ? icons.lotus : icons.moon} /></span>
+            <span class="dt">{d.t === 's' ? 'Strength' : d.t === 'y' ? 'Yoga' : 'Rest'}</span>
+          </button>
+        ))}
+      </div>
+      <div class="dpanel rv" aria-live="polite">
+        <small id="dpDay">Monday · session 1 of 5</small>
+        <h3 id="dpName">{week[0].name}</h3>
+        <p id="dpDesc">{week[0].desc}</p>
+        <div class="tally"><div><b>3</b><span>strength days</span></div><div><b>2</b><span>yoga days</span></div><div><b>5</b><span>live sessions</span></div></div>
+      </div>
+    </div>
+    <p class="cwnote rv">This is a sample. Your training and yoga days are arranged around your week and your time zone.</p>
+  </div>
+</section>
+
+<!-- ============ SESSION FLOW ============ -->
+<section class="band alt" id="session" aria-labelledby="ses-h">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 id="ses-h">What happens in an <span class="g">online yoga class?</span></h2>
+      <p class="lead">Every session follows a calm, steady arc, from your first breath to a quiet finish. Your instructor shapes each part around how your body feels that day.</p>
+    </div>
+    <div class="flow">
+      {flow.map(([t, d], i) => (
+        <div class="st rv" style={`transition-delay:${i * 0.07}s`}><div class="n">{i + 1}</div><h3>{t}</h3><p>{d}</p></div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ STYLES ============ -->
+<section class="band" id="styles" aria-labelledby="sty-h">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 id="sty-h">Yoga styles and practices <span class="g">we teach</span></h2>
+      <p class="lead">You do not need to pick a style. Your instructor blends these into one practice that fits your goal, your energy and your experience.</p>
+    </div>
+    <div class="cards st2">
+      {styles.map(([ic, t, d, tag], i) => (
+        <article class="wc rv" style={`transition-delay:${(i % 3) * 0.06}s`}>
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={icons[ic]} /></span>
+          <h3>{t}</h3>
+          <p>{d}</p>
+          <small>{tag}</small>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ BENEFITS ============ -->
+<section class="band alt" id="benefits" aria-labelledby="ben-h">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 id="ben-h">What regular yoga and meditation <span class="g">can do for you</span></h2>
+      <p class="lead">The changes build slowly, session by session. Most people notice they move more easily and feel calmer within a few weeks of practising regularly.</p>
+    </div>
+    <div class="bgrid">
+      <div class="calm rv">
+        <div>
+          <h3>Slow breathing is a skill you can learn</h3>
+          <p style="margin-top:10px">Breathing out for longer than you breathe in is one of the simplest ways to help your body settle. You will practise techniques like this in every session, then use them anywhere.</p>
+        </div>
+        <div class="wavebox" aria-hidden="true">
+          <svg viewBox="0 0 800 120" preserveAspectRatio="none"><path d="M0 60 C 50 20, 150 20, 200 60 S 350 100, 400 60 S 550 20, 600 60 S 750 100, 800 60" fill="none" stroke="#c8ff4d" stroke-width="2.5"/></svg>
+          <svg class="b" viewBox="0 0 800 120" preserveAspectRatio="none"><path d="M0 60 C 66 30, 133 30, 200 60 S 333 90, 400 60 S 533 30, 600 60 S 733 90, 800 60" fill="none" stroke="#a99cff" stroke-width="2"/></svg>
+          <span>Inhale 4 · Hold 4 · Exhale 6</span>
+        </div>
+      </div>
+      <div class="blist">
+        {benefits.map(([t, d], i) => (
+          <div class="bi rv"><b>0{i + 1}</b><h3>{t}</h3><p>{d}</p></div>
+        ))}
+      </div>
+    </div>
+    <p class="disc">Results vary from person to person. Yoga and meditation support your wellbeing but are not a replacement for medical or mental health care.</p>
+  </div>
+</section>
+
+<!-- ============ WHO ============ -->
+<section class="band" id="who" aria-labelledby="who-h">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 id="who-h">Who are online yoga classes <span class="g">best for?</span></h2>
+      <p class="lead">If you want to move better, feel calmer and have someone guiding you live, this is for you, whatever your age or starting point.</p>
+    </div>
+    <div class="cards">
+      {who.map(([ic, t, d]) => (
+        <article class="wc rv">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={icons[ic]} /></span>
+          <h3>{t}</h3>
+          <p>{d}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section class="band alt" aria-labelledby="cmp-h">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 id="cmp-h">Live online yoga vs apps <span class="g">and big classes</span></h2>
+      <p class="lead">Where Proteinworkk Yoga &amp; Meditation sits: real-time guidance and real accountability, from your own living room.</p>
+    </div>
+    <div class="tbl rv">
+      <table>
+        <thead><tr><th scope="col">What you get</th><th scope="col">Yoga app or video</th><th scope="col">Large live class</th><th scope="col" class="dl">Proteinworkk Yoga</th></tr></thead>
+        <tbody>
+          {cmp.map(([k, a, b, c]) => (
+            <tr><th scope="row">{k}</th><td set:html={mark(a)} /><td set:html={mark(b)} /><td class="dl" set:html={mark(c)} /></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICE FORM ============ -->
+<section class="band" id="price" aria-labelledby="price-h">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 id="price-h">How much are online yoga classes? <span class="g">Get your price.</span></h2>
+      <p class="lead">We do not believe in one-size pricing. Fill in the form and it opens WhatsApp with your details ready to send, or message us directly. Our team replies with your exact price and suggested schedule.</p>
+    </div>
+    <div class="pf">
+      <div class="how rv">
+        <h3>What your price depends on</h3>
+        <p>Three things set your price. We confirm it in writing before your first session, with no hidden fees.</p>
+        <div class="fac">
+          <div><i>1</i><p><b>Format</b><span>Private 1:1, small group, or the Strength + Yoga combo</span></p></div>
+          <div><i>2</i><p><b>Sessions per week</b><span>How often you want to practise live</span></p></div>
+          <div><i>3</i><p><b>Plan length</b><span>Monthly, or longer plans for better value</span></p></div>
+        </div>
+        <a class="pbtn pbtn-l" href={waPrice} target="_blank" rel="noopener noreferrer" data-track="yoga-price-whatsapp">Skip the form: chat now <span class="dot" style="background:var(--forest);color:var(--lime)" set:html={arrow} /></a>
+      </div>
+
+      <form class="form rv" id="yForm" novalidate>
+        <h3>Get your yoga price</h3>
+        <p>Takes under a minute. We only use your details to reply to you.</p>
+        <div class="fgrid">
+          <fieldset>
+            <legend>Which plan interests you?</legend>
+            <div class="seg">
+              <label><input type="radio" name="plan" value="1:1 Yoga & Meditation" />1:1 Yoga<small>Private sessions</small></label>
+              <label><input type="radio" name="plan" value="Strength + Yoga combo (3 + 2 days)" checked />3 + 2 Combo<small>Strength + yoga</small></label>
+              <label><input type="radio" name="plan" value="Small-group yoga" />Group yoga<small>Practise with a few others</small></label>
+            </div>
+          </fieldset>
+          <div class="fld"><label for="y-name">Your name</label><input id="y-name" name="name" type="text" autocomplete="name" required aria-describedby="y-name-err" /><span class="err" id="y-name-err" hidden>Please enter your name.</span></div>
+          <div class="fld"><label for="y-country">Country or city <em>(for your time zone)</em></label><input id="y-country" name="country" type="text" autocomplete="country-name" /></div>
+          <div class="fld"><label for="y-level">Yoga experience</label>
+            <select id="y-level" name="level"><option>Complete beginner</option><option>Tried it a few times</option><option>Practise regularly</option></select></div>
+          <div class="fld"><label for="y-time">Preferred time of day</label>
+            <select id="y-time" name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Flexible</option></select></div>
+          <div class="fld full"><label for="y-goal">Main goal</label>
+            <select id="y-goal" name="goal"><option>Flexibility and mobility</option><option>Stress, sleep and relaxation</option><option>Posture and back comfort</option><option>Strength plus recovery</option><option>Weight management</option><option>General wellbeing</option></select></div>
+          <div class="fld full"><label for="y-note">Anything we should know? <em>(optional)</em></label><textarea id="y-note" name="note" rows="3" placeholder="Injuries, schedule, questions…"></textarea></div>
+        </div>
+        <div class="fsub">
+          <button type="submit" class="pbtn" data-track="yoga-form-whatsapp"><span set:html={waIcon} />Send on WhatsApp</button>
+          <small>Opens WhatsApp with your answers filled in. Prefer email? Write to <a href={`mailto:${BRAND.email}?subject=${encodeURIComponent('Yoga & Meditation price')}`}>{BRAND.email}</a>.</small>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="band alt" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="head rv"><h2 id="faq-h">Online yoga and meditation <span class="g">questions, answered</span></h2></div>
+    <div class="dfaq">
+      {faqs.map((f, i) => (
+        <details class="rv" open={i === 0}><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="band" aria-labelledby="final-h">
+  <div class="wrap">
+    <div class="final rv">
+      <h2 id="final-h">Move better. Breathe slower. <span>Start this week.</span></h2>
+      <p>Live online yoga and meditation, 1:1 or in a small group, or the Strength + Yoga combo with 3 training days and 2 yoga days. Tell us your goal and we will send your price.</p>
+      <div class="ctas">
+        <a class="pbtn pbtn-l" href={waCombo} target="_blank" rel="noopener noreferrer" data-track="yoga-final-whatsapp">Get my combo price <span class="dot" style="background:var(--forest);color:var(--lime)" set:html={arrow} /></a>
+        <a class="pbtn pbtn-g" href={waAsk} target="_blank" rel="noopener noreferrer">Ask a question first</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RELATED ============ -->
+<section class="band alt" aria-labelledby="rel-h" style="padding-block:clamp(44px,5vw,72px)">
+  <div class="wrap">
+    <div class="head rv" style="margin-bottom:24px"><h2 id="rel-h" style="font-size:clamp(24px,2.6vw,34px)">Other ways to <span class="g">train with us</span></h2></div>
+    <div class="rel">
+      <a class="rv" href={ROUTES.oneToOne.path}><b>Virtual 1:1 training</b><span>A strength coach and a plan entirely for you.</span><em>Explore →</em></a>
+      <a class="rv" href={ROUTES.dual.path}><b>Dual training for two</b><span>Two people, one coach, two plans.</span><em>Explore →</em></a>
+      <a class="rv" href={ROUTES.group.path}><b>Online group training</b><span>4 live sessions a week, max 6 people.</span><em>Explore →</em></a>
+      <a class="rv" href={ROUTES.girlPower.path}><b>Girl Power</b><span>Women-only online strength training.</span><em>Explore →</em></a>
+    </div>
+    <p class="disc">Proteinworkk provides fitness coaching and wellbeing education, not medical advice. Check with your doctor before starting a new exercise or breathing practice, especially if you have a health condition, an injury or are pregnant. Individual results vary.</p>
+  </div>
+</section>
+
+</div>
+
+<script is:inline define:vars={{ WEEK: week, WA_NUM }}>
+(() => {
+  const root = document.querySelector('.yx');
+  if (!root) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(() => setTimeout(() => {
+    const hero = root.querySelector('.yhero');
+    hero.classList.add('go');
+    hero.querySelectorAll('.w>span').forEach((s, i) => (s.style.transitionDelay = 0.08 + i * 0.07 + 's'));
+  }, 60));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  root.querySelectorAll('.rv').forEach((el) => io.observe(el));
+
+  // combo week
+  const names = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
+  const days = [...root.querySelectorAll('.day')];
+  const dpDay = root.querySelector('#dpDay'), dpName = root.querySelector('#dpName'), dpDesc = root.querySelector('#dpDesc');
+  const showDay = (i) => {
+    days.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+    const d = WEEK[i];
+    const n = WEEK.slice(0, i + 1).filter((x) => x.t !== 'r').length;
+    dpDay.textContent = names[d.d] + (d.t === 'r' ? ' · recovery' : ` · session ${n} of 5`);
+    dpName.textContent = d.name; dpDesc.textContent = d.desc;
+    [dpName, dpDesc].forEach((el) => { el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip'); });
+  };
+  let auto = null;
+  days.forEach((b, i) => b.addEventListener('click', () => { clearInterval(auto); auto = null; showDay(i); }));
+  if (!reduce) {
+    const cwIo = new IntersectionObserver((es) => {
+      if (es[0].isIntersecting && auto === null) { let k = 0; auto = setInterval(() => { k = (k + 1) % 5; showDay([0, 1, 2, 3, 4][k]); }, 3200); cwIo.disconnect(); }
+    }, { threshold: 0.4 });
+    cwIo.observe(root.querySelector('.cw'));
+  }
+
+  // plan buttons → preselect form and scroll
+  const form = root.querySelector('#yForm');
+  root.querySelectorAll('[data-plan]').forEach((b) => b.addEventListener('click', () => {
+    const r = form.querySelector(`input[name=plan][value="${b.dataset.plan}"]`);
+    if (r) r.checked = true;
+    root.querySelector('#price').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    setTimeout(() => form.querySelector('#y-name').focus({ preventScroll: true }), reduce ? 0 : 700);
+  }));
+
+  // form → WhatsApp
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const name = String(f.get('name') || '').trim();
+    const err = form.querySelector('#y-name-err');
+    const nameEl = form.querySelector('#y-name');
+    if (!name) { err.hidden = false; nameEl.setAttribute('aria-invalid', 'true'); nameEl.focus(); return; }
+    err.hidden = true; nameEl.removeAttribute('aria-invalid');
+    const lines = [
+      'Hi Proteinworkk, I’d like my price for Yoga & Meditation.',
+      `Name: ${name}`,
+      `Plan: ${f.get('plan')}`,
+      f.get('country') ? `Location: ${f.get('country')}` : '',
+      `Experience: ${f.get('level')}`,
+      `Preferred time: ${f.get('time')}`,
+      `Goal: ${f.get('goal')}`,
+      f.get('note') ? `Note: ${f.get('note')}` : '',
+    ].filter(Boolean);
+    try { window.gtag && window.gtag('event', 'whatsapp_click', { location: 'yoga-price-form', plan: String(f.get('plan')) }); } catch (_) {}
+    window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+  });
+
+  // breathing pacer (inhale 4 · hold 4 · exhale 6)
+  if (reduce) return;
+  const orb = root.querySelector('#orb'), cnt = root.querySelector('#cnt'), cue = root.querySelector('#cueTxt'), sub = root.querySelector('#cueSub');
+  const ph = [...root.querySelectorAll('#phases span')];
+  const P = [
+    { s: 4, t: 'Breathe in', d: 'through the nose, belly rises', big: true },
+    { s: 4, t: 'Hold', d: 'soft shoulders, relaxed jaw', big: true },
+    { s: 6, t: 'Breathe out', d: 'slowly, longer than the inhale', big: false },
+  ];
+  let p = 0, left = P[0].s, vis = true;
+  new IntersectionObserver((es) => (vis = es[0].isIntersecting)).observe(orb);
+  const apply = () => {
+    const c = P[p];
+    orb.style.transitionDuration = c.s + 's';
+    orb.classList.toggle('big', c.big);
+    cue.textContent = c.t; sub.textContent = c.d;
+    ph.forEach((el, i) => el.classList.toggle('on', i === p));
+  };
+  apply();
+  setInterval(() => {
+    if (!vis) return;
+    left--;
+    if (left <= 0) { p = (p + 1) % 3; left = P[p].s; apply(); }
+    cnt.textContent = left;
+  }, 1000);
+})();
+</script>
+</BaseLayout>

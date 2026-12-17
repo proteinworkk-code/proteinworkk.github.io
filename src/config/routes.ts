@@ -29,7 +29,7 @@ export const ROUTES = {
     path: '/',
     name: 'Home',
     nav: 'Home',
-    lastModified: '2026-12-12',
+    lastModified: '2026-12-17',
     title: 'Online Personal Trainer for Live 1:1 Coaching | Proteinworkk',
     description:
       'Work with a certified online personal trainer, live on Zoom. Online personal training 1:1, dual or in small groups for weight loss and strength. Book free.',
@@ -72,6 +72,16 @@ export const ROUTES = {
     title: 'Dual Personal Training for Two, Live Online | Proteinworkk',
     description:
       'Couples, friends or family: train together with one certified coach on Zoom. ₹20,000 for two people, 12 live sessions ($215 · €199 · £165).',
+    indexable: true,
+  },
+  yoga: {
+    path: '/online-yoga-classes/',
+    name: 'Online Yoga & Meditation Classes',
+    nav: 'Yoga & Meditation',
+    lastModified: '2026-12-17',
+    title: 'Online Yoga & Meditation Classes, Live on Zoom | Proteinworkk',
+    description:
+      'Live online yoga and meditation classes on Zoom, 1:1 or in a small group, plus a strength + yoga combo: 3 training days and 2 yoga days a week. Get your price.',
     indexable: true,
   },
   group: {
@@ -286,6 +296,7 @@ export interface NavItem {
 export const TRAINING_SERVICES: SubNavItem[] = [
   { label: 'Virtual 1:1 Personal Training', path: ROUTES.oneToOne.path, desc: '12 or 16 live sessions a month, custom plan & 1:1 coaching' },
   { label: 'Dual Training for Two (2:1)', path: ROUTES.dual.path, desc: '₹20,000 for 2 people · 12 live sessions together' },
+  { label: 'Yoga & Meditation (Online)', path: ROUTES.yoga.path, desc: 'Live yoga, breathwork & meditation · 3+2 strength-and-yoga combo' },
   { label: 'Online Group Training', path: ROUTES.group.path, desc: `Small groups capped at ${GROUP_CAP} members` },
   { label: 'Girl Power (Women’s Training)', path: ROUTES.girlPower.path, desc: 'Women-only online group training & strength' },
   { label: 'Men’s Online Training', path: ROUTES.mens.path, desc: 'Hypertrophy, strength & conditioning for men' },

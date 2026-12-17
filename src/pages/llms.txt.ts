@@ -19,6 +19,7 @@ export const GET: APIRoute = () => {
 
 - [${programs['one-to-one'].name}](${abs(ROUTES.oneToOne.path)}): Private online coaching. ${PRICES.oneToOneMonth.label} (12 or 16 live sessions/month, personalised exercise plan, weekly review, nutrition guidance & trainer accountability).
 - [Virtual Dual Personal Training (2:1)](${abs(ROUTES.dual.path)}): One trainer coaching two clients together in live sessions. ${PRICES.dualTraining.label}.
+- [Online Yoga & Meditation Classes](${abs(ROUTES.yoga.path)}): Live yoga, breathwork (pranayama) and guided meditation on Zoom, 1:1 or in a small group, plus a Strength + Yoga combo with 3 strength-training days and 2 yoga and meditation days a week. Price confirmed on WhatsApp or by enquiry, based on format and schedule.
 - [${programs.group.name}](${abs(ROUTES.group.path)}): Trainer-guided online groups, maximum ${GROUP_CAP} members. ${PRICES.group.label}.
 - Nutrition Support: Practical nutrition education and habit coaching. ${PRICES.nutrition.label}. Working with clients all across the world from all countries.
 - [Girl Power - Women's Online Group Training](${abs(ROUTES.girlPower.path)}): Women-only online group training, maximum ${SMALL_GROUP_CAP} members.${g.priceConfirmed ? ` ${g.priceLabel}.` : ''}
