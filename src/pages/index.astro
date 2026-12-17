@@ -114,7 +114,7 @@ const schema = [
   })),
 ];
 ---
-<BaseLayout route={ROUTES.home} schema={schema}>
+<BaseLayout route={ROUTES.home} schema={schema} preloadImage="/media/hero-bg.webp">
 <style is:global>
 .pw .phero{min-height:auto;padding-top:clamp(96px,11vw,150px);padding-bottom:clamp(48px,6vw,80px)}
 .pw .paper{position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 55% at 50% 0%,#f1f8e8 0%,rgba(241,248,232,0) 70%),linear-gradient(180deg,#fbfcf9 0%,#ffffff 70%)}
@@ -500,7 +500,7 @@ const schema = [
 .pw .fdot{width:10px;height:10px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 0 0 rgba(255,77,77,.6);animation:pdot 1.8s infinite}
 @keyframes floaty{50%{transform:translateY(-10px)}}@keyframes pdot{70%{box-shadow:0 0 0 10px rgba(255,77,77,0)}100%{box-shadow:0 0 0 0 rgba(255,77,77,0)}}
 @media(max-width:1180px){.pw .fcard{display:none}}
-@media (prefers-reduced-motion:reduce){.pw .hbg{display:none}.pw .phero{background:#0f180c url(/media/hero-bg.jpg) center/cover}}
+@media (prefers-reduced-motion:reduce){.pw .hbg{display:none}.pw .phero{background:#0f180c url(/media/hero-bg.webp) center/cover}}
 /* program grid with nutrition */
 .pw .pc2.yoga .lk{color:#5b4bd1}
 .pw .pc2.combo{background:linear-gradient(160deg,#142010,#101a0d 60%,#1c1938);border-color:transparent;color:#fff}
@@ -537,7 +537,7 @@ const schema = [
 <!-- ============ HERO ============ -->
 
 <section class="phero" id="top" aria-labelledby="h1">
-  <video class="hbg" autoplay muted loop playsinline preload="metadata" poster="/media/hero-bg.jpg" aria-hidden="true"><source src="/media/hero-bg.mp4" type="video/mp4"></video>
+  <video class="hbg" muted loop playsinline preload="none" poster="/media/hero-bg.webp" data-src="/media/hero-bg.mp4" aria-hidden="true"></video>
   <div class="hov" aria-hidden="true"></div>
   <div class="fcard fc1 fade" style="transition-delay:1.8s" aria-hidden="true"><span class="fdot"></span><span><strong>Live on Zoom</strong><small>Coach watching your form</small></span></div>
   <div class="fcard fc2 fade" style="transition-delay:2s" aria-hidden="true"><strong>Nutrition check-in</strong><ul><li>Protein target<b>✓</b></li><li>Water, 2.5 L<b>✓</b></li><li>Sleep, 7 h<b>✓</b></li></ul><small>Example of a daily check-in</small></div>
@@ -775,16 +775,16 @@ const schema = [
     <div class="head rv"><h2 id="bl-h">Latest from the <span class="g">Proteinworkk blog</span></h2><p class="lead">Practical, coach-written guides on live training, fat loss, muscle and nutrition.</p></div>
     <div class="bl">
       <a class="bl-f rv" href={ROUTES.blogLiveClasses.path}>
-        <img src="/images/blog/live-online-workout-classes.jpg" alt="Woman squatting at home while a coach leads a live online workout class on her laptop" width="1600" height="900" loading="lazy" decoding="async" />
+        <img src="/images/blog/home-live-online-workout-classes.webp" alt="Woman squatting at home while a coach leads a live online workout class on her laptop" width="1600" height="900" loading="lazy" decoding="async" />
         <div class="bl-b"><span class="bl-tag">New guide · Live training</span><h3>Live Online Workout Classes: Join Expert-Led Fitness Sessions From Home</h3><p>How a live class runs minute by minute, who it suits, the risks to avoid and how to choose between group, dual and 1:1 coaching.</p><span class="bl-m">18 min read · December 2026</span><span class="bl-go">Read the guide →</span></div>
       </a>
       <div class="bl-side">
         <a class="bl-c rv" href={ROUTES.blogBeginnerGuide.path}>
-          <img src="/images/blog/fitness-guide-for-beginners.jpg" alt="" width="800" height="450" loading="lazy" decoding="async" />
+          <img src="/images/blog/home-fitness-guide-for-beginners.webp" alt="" width="800" height="450" loading="lazy" decoding="async" />
           <div class="bl-b"><span class="bl-tag">Beginners</span><h3>Fitness Guide for Beginners: Workouts, Nutrition and Recovery</h3><span class="bl-go">Read →</span></div>
         </a>
         <a class="bl-c rv" href={ROUTES.blogWorthIt.path}>
-          <img src="/images/blog/online-personal-training-worth-it.png" alt="" width="800" height="500" loading="lazy" decoding="async" />
+          <img src="/images/blog/home-online-personal-training-worth-it.webp" alt="" width="800" height="500" loading="lazy" decoding="async" />
           <div class="bl-b"><span class="bl-tag">Online coaching</span><h3>Is Online Personal Training Worth It? Cost, Benefits and Results</h3><span class="bl-go">Read →</span></div>
         </a>
       </div>
@@ -818,7 +818,7 @@ const schema = [
 
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-try{if(matchMedia("(prefers-reduced-motion:reduce)").matches){const hv=document.querySelector(".hbg");hv&&hv.pause()}}catch(_){}
+try{const hv=document.querySelector(".hbg");const c=navigator.connection||{};const slow=c.saveData||/(^|-)2g|3g/.test(c.effectiveType||"");if(hv&&!slow&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const start=()=>{hv.src=hv.dataset.src;hv.play().catch(()=>{})};const later=()=>("requestIdleCallback" in window?requestIdleCallback(start,{timeout:2500}):setTimeout(start,1200));document.readyState==="complete"?later():addEventListener("load",later,{once:true})}}catch(_){}
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const WA='https://wa.me/919831153184?text=';
 

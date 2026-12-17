@@ -6,6 +6,8 @@
 import '@fontsource-variable/inter/wght.css';
 import '@fontsource-variable/bricolage-grotesque/wght.css';
 import '../styles/global.css';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import headLatin from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
@@ -17,8 +19,10 @@ interface Props {
   route: Route;
   schema?: Record<string, unknown>[];
   theme?: 'default' | 'women' | 'men';
+  /** Optional above-the-fold image (e.g. hero background) to preload for a faster first paint. */
+  preloadImage?: string;
 }
-const { route, schema = [], theme = 'default' } = Astro.props;
+const { route, schema = [], theme = 'default', preloadImage } = Astro.props;
 const canonical = abs(route.path);
 const ogImage = abs(BRAND.ogImagePath);
 ---
@@ -32,6 +36,11 @@ const ogImage = abs(BRAND.ogImagePath);
     <link rel="canonical" href={canonical} />
     {!route.indexable && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#20291B" />
+
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={headLatin} as="font" type="font/woff2" crossorigin />
+    {preloadImage && <link rel="preload" href={preloadImage} as="image" fetchpriority="high" />}
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
 
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/png" href="/images/favicon-32.png" sizes="32x32" />

@@ -5,3 +5,16 @@ https://:project.pages.dev/*
 
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
+
+# Long-lived caching. /_astro files have content hashes, so they can be cached forever.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/media/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/images/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/start/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
