@@ -501,6 +501,10 @@ const schema = [
 @keyframes floaty{50%{transform:translateY(-10px)}}@keyframes pdot{70%{box-shadow:0 0 0 10px rgba(255,77,77,0)}100%{box-shadow:0 0 0 0 rgba(255,77,77,0)}}
 @media(max-width:1180px){.pw .fcard{display:none}}
 @media (prefers-reduced-motion:reduce){.pw .hbg{display:none}.pw .phero{background:#0f180c url(/media/hero-bg.webp) center/cover}}
+/* program section heading: one line on desktop, three-line intro */
+.pw .pg-head h2{max-width:none;white-space:nowrap;font-size:clamp(26px,3.3vw,46px)}
+.pw .pg-head .lead{max-width:60ch}
+@media(max-width:760px){.pw .pg-head h2{white-space:normal;max-width:18ch}}
 /* program grid with nutrition */
 .pw .pc2.yoga .lk{color:#5b4bd1}
 .pw .pc2.combo{background:linear-gradient(160deg,#142010,#101a0d 60%,#1c1938);border-color:transparent;color:#fff}
@@ -612,8 +616,8 @@ const schema = [
 
 <section class="band" id="programs" aria-labelledby="pg-h">
   <div class="wrap">
-    <div class="head rv"><h2 id="pg-h">Which online training program <span class="g">is right for me?</span></h2>
-    <p class="lead">Everyone trains differently. Some want a coach all to themselves, some do better with a friend beside them, and some love the energy of a small group. Choose 1:1 with 16 or 12 sessions a month, dual 2:1, a group of up to 6 in Girl Power or Men's Online Training, live online yoga and meditation, a Strength + Yoga combo, or nutrition support on its own. Every plan is shaped around your goal and your week.</p></div>
+    <div class="head rv pg-head"><h2 id="pg-h">Which online training program <span class="g">is right for me?</span></h2>
+    <p class="lead">Train 1:1, with a partner, or in a small group of up to 6. Add live yoga and meditation, our Strength + Yoga combo, or nutrition support. Every plan is built around your goal and your week.</p></div>
     <div class="cur rv" id="cur" role="group" aria-label="Show prices in"><span class="k"></span><button data-c="INR" aria-pressed="true">₹ INR</button><button data-c="GBP" aria-pressed="false">£ GBP</button><button data-c="USD" aria-pressed="false">$ USD</button><button data-c="AED" aria-pressed="false">AED</button></div>
 
     <div class="pgrid">
