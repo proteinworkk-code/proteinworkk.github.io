@@ -506,7 +506,7 @@ const schema = [
 .pw .pc2.combo{background:linear-gradient(160deg,#142010,#101a0d 60%,#1c1938);border-color:transparent;color:#fff}
 .pw .pc2.combo>p{color:rgba(255,255,255,.75)}.pw .pc2.combo h3{color:#fff}
 .pw .pc2.combo .tag{background:var(--lime);color:#142010}
-.pw .pc2.combo .amt small{color:rgba(255,255,255,.65)}.pw .pc2.combo .px{color:#c8ff4d}
+.pw .pc2.combo .amt small{color:rgba(255,255,255,.65)}.pw .pc2.combo .pxr{color:#c8ff4d}
 .pw .pc2.combo .lk{color:#c8ff4d}.pw .pc2.combo .ft{border-color:rgba(255,255,255,.12)}.pw .pc2.combo .pbtn-p{background:var(--lime);color:var(--forest)}.pw .pc2.combo .orb{opacity:.25}
 .pw .pc2 .cmb{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .pw .pc2 .cmb span{font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:999px}
@@ -646,11 +646,11 @@ const schema = [
       <article class="pc2 w3 yoga rv"><span class="orb" style="background:#d9d3ff"></span><span class="tag" style="color:#5b4bd1;background:#efedff">New · Mind &amp; body</span><h3>Online yoga &amp; meditation</h3>
         <p>Live yoga, breathwork and guided meditation on Zoom, with an instructor who adjusts every pose to your body. Practise 1:1 or in a small group.</p>
         <ul><li>Hatha, flow, mobility and yoga nidra</li><li>Pranayama breathing and guided meditation</li><li>Beginner-friendly, in your time zone</li></ul>
-        <div class="ft"><div class="amt"><span class="px">Price on request</span><small>confirmed on WhatsApp or by form</small></div><a class="pbtn pbtn-g" href="https://wa.me/919831153184?text=Hi%20Proteinworkk%2C%20I%27d%20like%20the%20price%20for%20online%20Yoga%20%26%20Meditation%20classes" target="_blank" rel="noopener noreferrer">Get my yoga price</a></div><a class="lk" href="/online-yoga-classes/" style="position:relative;margin-top:14px">Yoga &amp; meditation details →</a></article>
+        <div class="ft"><div class="amt"><span class="pxr">Price on request</span><small>confirmed on WhatsApp or by form</small></div><a class="pbtn pbtn-g" href="https://wa.me/919831153184?text=Hi%20Proteinworkk%2C%20I%27d%20like%20the%20price%20for%20online%20Yoga%20%26%20Meditation%20classes" target="_blank" rel="noopener noreferrer">Get my yoga price</a></div><a class="lk" href="/online-yoga-classes/" style="position:relative;margin-top:14px">Yoga &amp; meditation details →</a></article>
       <article class="pc2 w3 combo rv"><span class="orb" style="background:#c8ff4d"></span><span class="tag">Strength + Yoga · 3 + 2</span><h3>Strength + Yoga combo</h3>
         <p>Five live sessions a week: 3 days of coached strength training for muscle and fat loss, plus 2 days of yoga and meditation for mobility and recovery.</p>
         <div class="cmb" aria-label="3 strength days and 2 yoga days a week"><span class="s">Mon · Strength</span><span class="y">Tue · Yoga</span><span class="s">Wed · Strength</span><span class="y">Thu · Yoga</span><span class="s">Fri · Strength</span></div>
-        <div class="ft"><div class="amt"><span class="px">Price on request</span><small>confirmed on WhatsApp or by form</small></div><a class="pbtn pbtn-p" href="https://wa.me/919831153184?text=Hi%20Proteinworkk%2C%20I%27d%20like%20the%20price%20for%20the%20Strength%20%2B%20Yoga%20combo%20%283%20training%20days%20%2B%202%20yoga%20days%29" target="_blank" rel="noopener noreferrer">Get my combo price</a></div><a class="lk" href="/online-yoga-classes/#combo" style="position:relative;margin-top:14px">See the sample week →</a></article>
+        <div class="ft"><div class="amt"><span class="pxr">Price on request</span><small>confirmed on WhatsApp or by form</small></div><a class="pbtn pbtn-p" href="https://wa.me/919831153184?text=Hi%20Proteinworkk%2C%20I%27d%20like%20the%20price%20for%20the%20Strength%20%2B%20Yoga%20combo%20%283%20training%20days%20%2B%202%20yoga%20days%29" target="_blank" rel="noopener noreferrer">Get my combo price</a></div><a class="lk" href="/online-yoga-classes/#combo" style="position:relative;margin-top:14px">See the sample week →</a></article>
     </div>
 
     <div class="pkg rv" id="packages">
@@ -884,7 +884,7 @@ $$('#terms button').forEach(b=>b.addEventListener('click',()=>{TERM=b.dataset.t;
 const curs=[$('#cur'),$('#cur2')];
 const moveCK=g=>{const b=g.querySelector('[aria-pressed=true]'),k=g.querySelector('.k');k.style.width=b.offsetWidth+'px';k.style.transform=`translateX(${b.offsetLeft}px)`};
 const setCur=c=>{CUR=c;curs.forEach(g=>{g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c));moveCK(g)});
- $$('.px').forEach(el=>{const s=sufx(el);el.textContent=P[el.dataset.k][c]+s;el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip')});drawPk();try{localStorage.setItem('pw-cur2',c)}catch(_){}};
+ $$('.px').forEach(el=>{if(!P[el.dataset.k])return;const s=sufx(el);el.textContent=P[el.dataset.k][c]+s;el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip')});drawPk();try{localStorage.setItem('pw-cur2',c)}catch(_){}};
 curs.forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCur(b.dataset.c)}));
 addEventListener('resize',()=>curs.forEach(moveCK));
 let saved=null;try{saved=localStorage.getItem('pw-cur2')}catch(_){}
