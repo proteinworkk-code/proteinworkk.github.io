@@ -133,7 +133,16 @@ export const ROUTES = {
     description:
       'Evidence-based guides on online personal training, muscle building, fat loss, and sustainable nutrition habits from certified fitness coaches.',
     indexable: true,
-    lastModified: '2026-12-13',
+    lastModified: '2026-12-17',
+  },
+  blogDietPlan: {
+    path: '/blog/online-personal-training-with-diet-plan/',
+    name: 'Online Personal Training With Diet Plan',
+    title: 'Online Personal Training With Diet Plan: Combine Exercise and Nutrition',
+    description:
+      'Get online personal training with a diet plan built around your food, schedule and goals. Live coaching plus nutrition for lasting weight loss and strength.',
+    indexable: true,
+    lastModified: '2026-12-17',
   },
   blogLivePersonalTraining: {
     path: '/blog/live-online-personal-training-classes/',

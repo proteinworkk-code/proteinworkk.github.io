@@ -21,10 +21,15 @@ interface Props {
   theme?: 'default' | 'women' | 'men';
   /** Optional above-the-fold image (e.g. hero background) to preload for a faster first paint. */
   preloadImage?: string;
+  /** Optional page-specific social share image (defaults to the brand image). */
+  ogImage?: { path: string; width: number; height: number; alt: string };
 }
-const { route, schema = [], theme = 'default', preloadImage } = Astro.props;
+const { route, schema = [], theme = 'default', preloadImage, ogImage: pageOg } = Astro.props;
 const canonical = abs(route.path);
-const ogImage = abs(BRAND.ogImagePath);
+const ogImage = abs(pageOg?.path ?? BRAND.ogImagePath);
+const ogWidth = pageOg?.width ?? 1200;
+const ogHeight = pageOg?.height ?? 630;
+const ogAlt = pageOg?.alt ?? BRAND.ogImageAlt;
 ---
 <!doctype html>
 <html lang="en-IN">
@@ -54,14 +59,14 @@ const ogImage = abs(BRAND.ogImagePath);
     <meta property="og:description" content={route.description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={BRAND.ogImageAlt} />
+    <meta property="og:image:width" content={String(ogWidth)} />
+    <meta property="og:image:height" content={String(ogHeight)} />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={route.title} />
     <meta name="twitter:description" content={route.description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content={BRAND.ogImageAlt} />
+    <meta name="twitter:image:alt" content={ogAlt} />
 
     <script is:inline>document.documentElement.classList.add('js');</script>
 

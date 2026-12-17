@@ -112,6 +112,42 @@ const upcomingArticles = [
     </div>
 
     <div class="blog-grid">
+      <!-- Card: Online Personal Training With Diet Plan -->
+      <article class="blog-card" aria-labelledby="card-diet-plan-title">
+        <div class="blog-card__media">
+          <img
+            src="/images/blog/online-personal-training-with-diet-plan-card.jpg"
+            alt="Woman training in front of a laptop with a salad and fruit beside her"
+            class="blog-card__img"
+            width="800"
+            height="450"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="blog-card__body">
+          <div class="blog-card__tags">
+            <span class="tag-badge tag-badge--accent">New</span>
+            <span class="tag-badge">Nutrition</span>
+          </div>
+          <h3 id="card-diet-plan-title" class="blog-card__title">
+            <a href={ROUTES.blogDietPlan.path}>Online Personal Training With Diet Plan: Combine Exercise and Nutrition</a>
+          </h3>
+          <p class="blog-card__excerpt">
+            Why workouts alone stall, how a personal diet plan and live coaching work together, protein targets, a sample day of eating and a first-month plan.
+          </p>
+          <div class="blog-card__meta">
+            <span>19 min read</span>
+            <span>December 2026</span>
+          </div>
+          <div style="margin-top: 1rem;">
+            <Button href={ROUTES.blogDietPlan.path} variant="secondary" location="blog-card-diet-plan">
+              Read Guide
+            </Button>
+          </div>
+        </div>
+      </article>
+
       <!-- Card: Live Online Personal Training Classes -->
       <article class="blog-card" aria-labelledby="card-live-pt-title">
         <div class="blog-card__media">
