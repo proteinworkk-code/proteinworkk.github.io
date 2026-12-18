@@ -133,7 +133,16 @@ export const ROUTES = {
     description:
       'Evidence-based guides on online personal training, muscle building, fat loss, and sustainable nutrition habits from certified fitness coaches.',
     indexable: true,
-    lastModified: '2026-12-17',
+    lastModified: '2026-12-18',
+  },
+  blogExpertCoaching: {
+    path: '/blog/online-personal-training-expert-coaching/',
+    name: 'Online Personal Training: Expert Coaching From Anywhere',
+    title: 'Online Personal Training: Get Expert Fitness Coaching From Anywhere',
+    description:
+      'Train live with a certified coach from home, office or hotel room. How online personal training works, who it suits, costs, setup and a diet plan that fits.',
+    indexable: true,
+    lastModified: '2026-12-18',
   },
   blogDietPlan: {
     path: '/blog/online-personal-training-with-diet-plan/',
