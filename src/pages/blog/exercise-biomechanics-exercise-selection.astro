@@ -229,8 +229,8 @@ const schema = [
               <text class="lbl" x={px(50) - 22} y={H - 12}>Optimal</text>
               <text class="lbl" x={px(100) - 28} y={H - 12}>Long</text>
               <text class="lbl" x="12" y={padT + 10} transform={`rotate(-90 12 ${padT + 10})`} text-anchor="end">Force</text>
-              <text class="lbl lbl--main" x={px(30)} y={py(0.9)}>Active force</text>
-              <text class="lbl lbl--dash" x={px(76)} y={py(0.42)}>Passive tension</text>
+              <text class="lbl lbl--main" x={px(3)} y={py(0.58)}>Active force</text>
+              <text class="lbl lbl--dash" x={px(100)} y={py(0.9)} text-anchor="end">Passive tension</text>
             </svg>
             <figcaption id="lt-caption">Muscles produce the most active force near the middle of their range. Stretching adds passive tension from connective tissue.</figcaption>
           </figure>
@@ -269,7 +269,7 @@ const schema = [
           </p>
 
           <figure class="diagram" aria-labelledby="ma-caption">
-            <svg viewBox="0 0 480 240" role="img" aria-labelledby="ma-title ma-desc">
+            <svg viewBox="0 0 480 268" role="img" aria-labelledby="ma-title ma-desc">
               <title id="ma-title">Moment arm in a dumbbell curl at three elbow angles</title>
               <desc id="ma-desc">At 20 degrees the moment arm is short and effort is low, at 90 degrees it is longest and effort peaks, and at 150 degrees it is short again.</desc>
               {armPanels.map((p, i) => (
@@ -284,10 +284,10 @@ const schema = [
                   {p.arm > 0.05 && (
                     <line class="marm" x1={p.ex} y1={p.ey} x2={p.hx} y2={p.ey} />
                   )}
-                  <text class="lbl" x="70" y="186" text-anchor="middle">{p.deg}° elbow bend</text>
-                  <rect class="bar-bg" x="25" y="198" width="90" height="12" rx="6" />
-                  <rect class="bar" x="25" y="198" width={Math.max(6, 90 * p.arm)} height="12" rx="6" />
-                  <text class="lbl lbl--sm" x="70" y="228" text-anchor="middle">{p.arm > 0.9 ? 'Hardest point' : 'Easier'}</text>
+                  <text class="lbl" x="70" y="214" text-anchor="middle">{p.deg}° elbow bend</text>
+                  <rect class="bar-bg" x="25" y="226" width="90" height="12" rx="6" />
+                  <rect class="bar" x="25" y="226" width={Math.max(6, 90 * p.arm)} height="12" rx="6" />
+                  <text class="lbl lbl--sm" x="70" y="256" text-anchor="middle">{p.arm > 0.9 ? 'Hardest point' : 'Easier'}</text>
                 </g>
               ))}
             </svg>
