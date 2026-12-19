@@ -112,6 +112,42 @@ const upcomingArticles = [
     </div>
 
     <div class="blog-grid">
+      <!-- Card: Exercise Biomechanics -->
+      <article class="blog-card" aria-labelledby="card-biomechanics-title">
+        <div class="blog-card__media">
+          <img
+            src="/images/blog/exercise-biomechanics-card.jpg"
+            alt="Client doing an incline dumbbell press at home while a coach watches live on a video call"
+            class="blog-card__img"
+            width="800"
+            height="450"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="blog-card__body">
+          <div class="blog-card__tags">
+            <span class="tag-badge tag-badge--accent">New</span>
+            <span class="tag-badge">Training Science</span>
+          </div>
+          <h3 id="card-biomechanics-title" class="blog-card__title">
+            <a href={ROUTES.blogBiomechanics.path}>Exercise Biomechanics Explained: How to Choose the Right Exercises for Your Body and Goals</a>
+          </h3>
+          <p class="blog-card__excerpt">
+            How muscles produce force, why every lift has a hardest point, how your body proportions change each exercise, and a six-step framework for choosing exercises.
+          </p>
+          <div class="blog-card__meta">
+            <span>21 min read</span>
+            <span>December 2026</span>
+          </div>
+          <div style="margin-top: 1rem;">
+            <Button href={ROUTES.blogBiomechanics.path} variant="secondary" location="blog-card-biomechanics">
+              Read Guide
+            </Button>
+          </div>
+        </div>
+      </article>
+
       <!-- Card: Online Personal Training: Expert Coaching From Anywhere -->
       <article class="blog-card" aria-labelledby="card-expert-coaching-title">
         <div class="blog-card__media">
@@ -127,7 +163,6 @@ const upcomingArticles = [
         </div>
         <div class="blog-card__body">
           <div class="blog-card__tags">
-            <span class="tag-badge tag-badge--accent">New</span>
             <span class="tag-badge">Online Coaching</span>
           </div>
           <h3 id="card-expert-coaching-title" class="blog-card__title">

@@ -1,0 +1,820 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import DataTable from '../../components/DataTable.astro';
+import MedicalNote from '../../components/MedicalNote.astro';
+import FAQ from '../../components/FAQ.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Button from '../../components/Button.astro';
+import { ROUTES, blogPostCrumbs } from '../../config/routes';
+import { WHATSAPP } from '../../config/site';
+import { blogPosting, breadcrumbs, faqPage, type FaqItem } from '../../lib/schema';
+import { PRICES, SMALL_GROUP_CAP, enquiryHref } from '../../data/programs';
+
+const route = ROUTES.blogBiomechanics;
+const headline = 'Exercise Biomechanics Explained: How to Choose the Right Exercises for Your Body and Goals';
+const image = '/images/blog/exercise-biomechanics.jpg';
+const img = (name: string) => `/images/blog/biomechanics/${name}.jpg`;
+
+const waConsult = WHATSAPP.buildUrl(
+  'Hi Proteinworkk, I read your guide on exercise biomechanics and would like a free consultation to choose the right exercises for my body and goals.',
+);
+
+/* ---------- Diagram data (computed once at build time) ---------- */
+
+// Moment arm panels: elbow flexion angles (degrees from a straight arm)
+const armPanels = [20, 90, 150].map((deg) => {
+  const r = (deg * Math.PI) / 180;
+  const ex = 70, ey = 100, len = 62;
+  const hx = ex + len * Math.sin(r);
+  const hy = ey + len * Math.cos(r);
+  const arm = Math.sin(r); // relative moment arm (0–1)
+  return { deg, ex, ey, hx: +hx.toFixed(1), hy: +hy.toFixed(1), arm };
+});
+
+// Resistance curves across a biceps curl (0 = arm straight, 100 = top)
+const W = 480, H = 220, padL = 46, padB = 34, padT = 16, padR = 16;
+const px = (t: number) => padL + (t / 100) * (W - padL - padR);
+const py = (v: number) => H - padB - v * (H - padB - padT);
+const line = (fn: (t: number) => number) =>
+  Array.from({ length: 51 }, (_, i) => i * 2)
+    .map((t) => `${px(t).toFixed(1)},${py(fn(t)).toFixed(1)}`)
+    .join(' ');
+const dumbbellCurve = line((t) => Math.sin(((20 + t * 1.3) * Math.PI) / 180));
+const cableCurve = line((t) => 0.72 + 0.12 * Math.sin(((t * 1.8) * Math.PI) / 180));
+const bandCurve = line((t) => 0.25 + 0.7 * (t / 100));
+
+// Length–tension curve
+const lt = Array.from({ length: 51 }, (_, i) => i * 2)
+  .map((t) => {
+    const v = Math.exp(-Math.pow((t - 50) / 24, 2));
+    return `${px(t).toFixed(1)},${py(v * 0.95).toFixed(1)}`;
+  })
+  .join(' ');
+const passive = Array.from({ length: 26 }, (_, i) => 50 + i * 2)
+  .map((t) => `${px(t).toFixed(1)},${py(Math.pow((t - 50) / 50, 2.2) * 0.7).toFixed(1)}`)
+  .join(' ');
+
+const steps = [
+  { n: '01', t: 'Start with the goal', d: 'Fat loss, muscle, strength, stamina, mobility or pain-free daily life. The goal sets the loads, reps and exercise style.' },
+  { n: '02', t: 'Cover the movement patterns', d: 'Squat, hinge, push, pull, single-leg work, carry and core. Patterns first, specific exercises second.' },
+  { n: '03', t: 'Fit the exercise to your body', d: 'Limb lengths, hip and shoulder structure, mobility and injury history decide which version of each pattern suits you.' },
+  { n: '04', t: 'Match your equipment', d: 'Body weight, bands, dumbbells or a full gym. Every pattern has an effective option for every setup.' },
+  { n: '05', t: 'Balance stability and challenge', d: 'Stable exercises let you push hard safely; less stable ones build coordination. Most programs need both.' },
+  { n: '06', t: 'Plan the progression', d: 'Choose exercises you can load or make harder for months, then track reps, load and technique every week.' },
+];
+
+const faqs: FaqItem[] = [
+  {
+    q: 'What is exercise biomechanics?',
+    a: 'Exercise biomechanics is the study of how forces, muscles, joints and levers work together when you move. It explains why an exercise feels hardest at a certain point, which muscles do most of the work, and how small changes in grip, stance or angle change the effect of an exercise.',
+  },
+  {
+    q: 'How do I choose the right exercises for my goals?',
+    a: 'Start with your goal, make sure your program covers the main movement patterns (squat, hinge, push, pull, single-leg work, carry and core), choose the version of each pattern that fits your body and equipment, and pick exercises you can steadily progress for months. A coach can speed this up by watching how you move.',
+  },
+  {
+    q: 'Are free weights better than machines?',
+    a: 'Neither is better in every case. Free weights build coordination and balance and work well at home. Machines and cables are more stable and give more even resistance, which makes them excellent for building muscle and for beginners. Most well-designed programs use both.',
+  },
+  {
+    q: 'Why do squats hurt my back or feel different from other people?',
+    a: 'Body proportions change squat mechanics. People with long thigh bones usually lean further forward, which puts more load on the back. Adjusting stance width, using heel elevation, or choosing a goblet squat, box squat or trap bar deadlift often solves the problem.',
+  },
+  {
+    q: 'What are the best exercises for building muscle?',
+    a: 'Exercises that let you train close to failure safely and that load the muscle hard in a stretched position tend to work best. Examples include Romanian deadlifts, deep squats, incline dumbbell presses, overhead triceps extensions, seated leg curls and incline curls.',
+  },
+  {
+    q: 'How many exercises should I do per workout?',
+    a: 'Most people do well with four to six exercises per session, covering the main movement patterns across the week. Doing a few exercises well and progressively beats doing many exercises with little effort.',
+  },
+  {
+    q: 'How often should I change my exercises?',
+    a: 'Keep your main exercises for at least six to twelve weeks so you can progress them. Change an exercise when it causes pain, stops progressing for several weeks despite good sleep and food, or no longer fits your goal.',
+  },
+  {
+    q: 'Can an online coach check my exercise technique?',
+    a: `Yes. In live one-to-one sessions, a coach watches every set on camera, adjusts angles, stance and grip, and swaps exercises that do not suit your body. Proteinworkk Virtual 1:1 coaching costs ${PRICES.oneToOne12.label} or ${PRICES.oneToOne16.label}.`,
+  },
+];
+
+const schema = [
+  blogPosting({
+    headline,
+    description: route.description,
+    path: route.path,
+    datePublished: '2026-12-19',
+    dateModified: '2026-12-19',
+    image,
+    authorName: 'Proteinworkk Coaching Team',
+    inLanguage: 'en-US',
+    keywords: [
+      'exercise biomechanics',
+      'optimal exercise selection',
+      'how to choose exercises',
+      'muscle mechanics',
+      'exercise mechanics',
+      'best exercises for muscle growth',
+      'movement patterns',
+      'online personal training',
+    ],
+  }),
+  breadcrumbs(blogPostCrumbs(route)),
+  faqPage(faqs),
+];
+---
+
+<BaseLayout route={route} schema={schema} ogImage={{ path: image, width: 1280, height: 720, alt: 'Client doing an incline dumbbell press at home while a Proteinworkk coach watches live on a video call' }}>
+  <header class="article-header" aria-labelledby="article-h1">
+    <div class="container article-header__inner">
+      <Breadcrumbs items={blogPostCrumbs(route)} />
+      <p class="hero__tag">Training Science Guide</p>
+      <h1 id="article-h1" class="article-header__title">{headline}</h1>
+      <p class="article-header__sub">
+        How muscles produce force, why every exercise has a hardest point, how your own body proportions change each lift, and a simple six-step framework for choosing exercises that actually fit your body and goals.
+      </p>
+      <div class="article-header__meta">
+        <div class="article-author-tag">
+          <div class="article-author-avatar" aria-hidden="true">PW</div>
+          <span>Proteinworkk Coaching Team (K11 Certified)</span>
+        </div>
+        <span>Published: December 2026</span>
+        <span>Reading Time: 21 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <QuickAnswer label="Quick answer: how do you choose the right exercises?" updatedOn="December 2026">
+    Choose exercises in this order: your goal, then the movement patterns you need (squat, hinge, push, pull, single-leg, carry and core), then the version of each pattern that suits your body, equipment and experience. Favor exercises that load the target muscle through a full range, especially in the stretched position, and that you can progress safely for months. Biomechanics simply explains why some choices work better for you than others.
+  </QuickAnswer>
+
+  <div class="container">
+    <figure class="article-hero-media">
+      <img
+        src={image}
+        alt="Client doing an incline dumbbell press on a bench at home while a Proteinworkk coach watches and cues the movement live on a video call"
+        width="1280"
+        height="720"
+        loading="eager"
+        decoding="async"
+      />
+      <figcaption>
+        A live Proteinworkk session: bench angle, elbow path and tempo are all biomechanics decisions, adjusted rep by rep.
+      </figcaption>
+    </figure>
+
+    <div class="article-layout">
+      <article class="article-main" aria-label="Article content">
+        <div class="article-body">
+          <p>
+            Two friends follow the same online workout. Both do barbell back squats, three sets of ten. One walks away with tired thighs and a sense of achievement. The other feels it mostly in the lower back and quietly decides squats are "not for him." Same exercise, same sets, same effort. Completely different result.
+          </p>
+          <p>
+            Nothing was wrong with either of them. The second friend is taller with longer thigh bones, so to keep his balance over his feet he has to lean his chest further forward. That shifts more of the load onto his back and less onto his quads. A small change, such as a goblet squat, a slightly wider stance or a small heel lift, would have given him the workout his friend got.
+          </p>
+          <p>
+            That is <strong>exercise biomechanics</strong> in action: the physics of how your body and the weight interact. It explains why "the 10 best exercises" lists so often disappoint, and why two people can get very different results from the same plan. This guide explains the core ideas in plain language, then turns them into a practical framework for <strong>choosing the right exercises for your body and goals</strong>.
+          </p>
+
+          <div class="callout callout--takeaway">
+            <p class="callout__title"><strong>Key Takeaways</strong></p>
+            <ul>
+              <li>There is no single "best exercise." There is the best exercise for your goal, body, equipment and experience.</li>
+              <li>Every exercise has a hardest point, set by leverage (moment arms) and the type of resistance used.</li>
+              <li>Muscles produce different amounts of force at different lengths, and loading them in a stretched position is especially effective for growth.</li>
+              <li>Limb lengths, joint structure, mobility and injury history change how an exercise feels and what it trains.</li>
+              <li>Cover the main movement patterns, choose exercises you can progress for months, and let technique and comfort guide the final choice.</li>
+            </ul>
+          </div>
+
+          <h2 id="what-is-biomechanics">What Is Exercise Biomechanics?</h2>
+          <p>
+            Biomechanics applies the laws of physics to the human body. In the gym or the living room, it answers practical questions: Which muscles are really working in this movement? Where is the exercise hardest? Why does turning my feet out, changing my grip or adjusting a bench angle change how it feels?
+          </p>
+          <p>
+            You do not need equations to use it. Three ideas explain most of what matters:
+          </p>
+          <ul>
+            <li><strong>Force:</strong> what your muscles produce, and what the weight, band or cable pushes back with.</li>
+            <li><strong>Levers:</strong> your bones act as levers and your joints as pivots. The longer the lever, the harder the work.</li>
+            <li><strong>Direction:</strong> gravity pulls weights straight down, while cables and bands pull along their own line. The direction of resistance decides which muscles have to resist it.</li>
+          </ul>
+
+          <h3 id="motion-and-forces">Movement Versus the Forces Behind It</h3>
+          <p>
+            It helps to separate what you see from what you feel. What you see is the movement itself: how far a joint bends, how fast the weight moves, the path of the bar. What you feel is the force behind it: how hard each muscle is working at each moment. Two exercises can look almost identical yet load muscles very differently. A barbell row and a chest-supported row both pull a weight toward your body, but the chest support removes the need for your lower back to hold you in position, which lets you focus effort on your upper back.
+          </p>
+
+          <h2 id="muscle-mechanics">Muscle Mechanics: How Muscles Actually Produce Force</h2>
+          <p>
+            Muscles can only pull. Every movement you make comes from muscles shortening, lengthening under control, or holding still while tension pulls on bones through tendons. How much force they can produce depends on a few factors worth understanding.
+          </p>
+
+          <h3 id="length-tension">The Length–Tension Relationship</h3>
+          <p>
+            Inside each muscle fiber, tiny protein filaments overlap and pull against each other. When a muscle is very short, the filaments crowd together; when it is very long, they barely overlap. Somewhere in the middle, overlap is ideal and active force is highest. As a muscle stretches further, its connective tissue also starts to resist, like an elastic band, adding passive tension.
+          </p>
+
+          <figure class="diagram" aria-labelledby="lt-caption">
+            <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="lt-title lt-desc">
+              <title id="lt-title">Length–tension relationship of a muscle</title>
+              <desc id="lt-desc">Active force is low when the muscle is short, peaks at a middle length and falls again when long, while passive tension rises as the muscle is stretched.</desc>
+              <line class="axis" x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} />
+              <line class="axis" x1={padL} y1={padT} x2={padL} y2={H - padB} />
+              <polyline class="curve curve--main" points={lt} />
+              <polyline class="curve curve--dash" points={passive} />
+              <text class="lbl" x={px(0)} y={H - 12}>Short</text>
+              <text class="lbl" x={px(50) - 22} y={H - 12}>Optimal</text>
+              <text class="lbl" x={px(100) - 28} y={H - 12}>Long</text>
+              <text class="lbl" x="12" y={padT + 10} transform={`rotate(-90 12 ${padT + 10})`} text-anchor="end">Force</text>
+              <text class="lbl lbl--main" x={px(30)} y={py(0.9)}>Active force</text>
+              <text class="lbl lbl--dash" x={px(76)} y={py(0.42)}>Passive tension</text>
+            </svg>
+            <figcaption id="lt-caption">Muscles produce the most active force near the middle of their range. Stretching adds passive tension from connective tissue.</figcaption>
+          </figure>
+
+          <p>
+            Why this matters for exercise selection: research over the past few years has repeatedly found that training a muscle hard while it is in a lengthened position tends to produce more growth than training it only in a shortened position. In one well-known study, seated leg curls, which stretch the hamstrings at the hip, built noticeably more hamstring muscle than lying leg curls. Another found that overhead triceps extensions grew the triceps more than pushdowns, and full-depth squats built more glute and inner-thigh muscle than half squats.
+          </p>
+
+          <h3 id="force-velocity">Speed and Force</h3>
+          <p>
+            Muscles produce less force the faster they shorten, which is why you cannot sprint while carrying a heavy load, and why your last hard reps slow down. When lowering a weight under control, muscles can handle more force than when lifting it. Practical takeaway: control the lowering phase, usually over two to three seconds, and lift with intent. You get more training effect from each rep and better control of your joints.
+          </p>
+
+          <h3 id="contraction-types">Three Ways Muscles Work</h3>
+          <DataTable
+            caption="Types of muscle action and how to use them"
+            headers={['Muscle action', 'What happens', 'Everyday example', 'How to use it in training']}
+            rows={[
+              ['Concentric (lifting)', 'Muscle shortens while producing force', 'Standing up from a chair', 'Lift with intent and good speed'],
+              ['Eccentric (lowering)', 'Muscle lengthens under control', 'Walking downstairs', 'Lower slowly, about 2–3 seconds, to build control and muscle'],
+              ['Isometric (holding)', 'Muscle produces force without moving', 'Holding a heavy bag still', 'Planks, wall sits and pauses at the hardest point'],
+            ]}
+          />
+
+          <h3 id="effort-and-recruitment">Why Effort Matters More Than the Exercise Name</h3>
+          <p>
+            Your nervous system recruits muscle fibers in order: small, fatigue-resistant ones first, then larger, more powerful ones as effort rises. The large fibers, which have the most growth potential, only work fully when a set becomes genuinely challenging. That is why the last few reps matter so much. Most sets for muscle and strength should end with about one to three reps "left in the tank." An exercise you can push close to that point safely is worth more than a fancier exercise you have to stop early because of balance, pain or poor technique.
+          </p>
+
+          <h2 id="levers-and-torque">Levers, Moment Arms and Torque: Why Exercises Get Harder and Easier</h2>
+          <p>
+            Turning force around a joint is called torque, and it depends on two things: how heavy the load is, and how far its line of pull sits from the joint. That horizontal distance is the <strong>moment arm</strong>. Double the distance and you double the effort, even with the same dumbbell.
+          </p>
+          <p>
+            A dumbbell curl shows this clearly. With your arm straight, the weight hangs almost directly below the elbow, so the moment arm is tiny and the curl feels easy. Halfway up, with the forearm horizontal, the weight is as far from the elbow as it can be, and the effort peaks. Near the top, the weight moves back toward the elbow and the effort drops again.
+          </p>
+
+          <figure class="diagram" aria-labelledby="ma-caption">
+            <svg viewBox="0 0 480 240" role="img" aria-labelledby="ma-title ma-desc">
+              <title id="ma-title">Moment arm in a dumbbell curl at three elbow angles</title>
+              <desc id="ma-desc">At 20 degrees the moment arm is short and effort is low, at 90 degrees it is longest and effort peaks, and at 150 degrees it is short again.</desc>
+              {armPanels.map((p, i) => (
+                <g transform={`translate(${i * 160} 0)`}>
+                  <line class="bone" x1={p.ex} y1="28" x2={p.ex} y2={p.ey} />
+                  <line class="bone" x1={p.ex} y1={p.ey} x2={p.hx} y2={p.hy} />
+                  <circle class="joint" cx={p.ex} cy={p.ey} r="6" />
+                  <circle class="joint" cx={p.ex} cy="28" r="5" />
+                  <rect class="dumbbell" x={p.hx - 9} y={p.hy - 6} width="18" height="12" rx="3" />
+                  <line class="gravity" x1={p.hx} y1={p.hy + 8} x2={p.hx} y2={p.hy + 30} />
+                  <polygon class="gravity-head" points={`${p.hx - 4},${p.hy + 26} ${p.hx + 4},${p.hy + 26} ${p.hx},${p.hy + 33}`} />
+                  {p.arm > 0.05 && (
+                    <line class="marm" x1={p.ex} y1={p.ey} x2={p.hx} y2={p.ey} />
+                  )}
+                  <text class="lbl" x="70" y="186" text-anchor="middle">{p.deg}° elbow bend</text>
+                  <rect class="bar-bg" x="25" y="198" width="90" height="12" rx="6" />
+                  <rect class="bar" x="25" y="198" width={Math.max(6, 90 * p.arm)} height="12" rx="6" />
+                  <text class="lbl lbl--sm" x="70" y="228" text-anchor="middle">{p.arm > 0.9 ? 'Hardest point' : 'Easier'}</text>
+                </g>
+              ))}
+            </svg>
+            <figcaption id="ma-caption">The orange line is the moment arm: the horizontal distance between the elbow and the weight. The bar shows relative effort for the same dumbbell.</figcaption>
+          </figure>
+
+          <h3 id="resistance-profiles">Resistance Profiles: Free Weights, Cables, Bands and Machines</h3>
+          <p>
+            Because gravity always pulls straight down, a free weight's difficulty changes as your joint angles change. Cables, bands and machines change that pattern. This "resistance profile" is one of the most useful and least discussed tools in exercise selection.
+          </p>
+
+          <figure class="diagram" aria-labelledby="rp-caption">
+            <svg viewBox={`0 0 ${W} ${H + 24}`} role="img" aria-labelledby="rp-title rp-desc">
+              <title id="rp-title">Resistance profiles of a biceps curl</title>
+              <desc id="rp-desc">A dumbbell curl is hardest in the middle, a cable curl stays fairly even across the range, and a band curl gets harder toward the top.</desc>
+              <line class="axis" x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} />
+              <line class="axis" x1={padL} y1={padT} x2={padL} y2={H - padB} />
+              <polyline class="curve curve--main" points={dumbbellCurve} />
+              <polyline class="curve curve--alt" points={cableCurve} />
+              <polyline class="curve curve--dash" points={bandCurve} />
+              <text class="lbl" x={px(0)} y={H - 12}>Arm straight</text>
+              <text class="lbl" x={px(100) - 52} y={H - 12}>Top of curl</text>
+              <text class="lbl" x="12" y={padT + 10} transform={`rotate(-90 12 ${padT + 10})`} text-anchor="end">Effort</text>
+              <g transform={`translate(${padL + 6} ${H + 12})`}>
+                <rect class="key key--main" width="14" height="4" y="-6" />
+                <text class="lbl lbl--sm" x="20">Dumbbell</text>
+                <rect class="key key--alt" x="110" width="14" height="4" y="-6" />
+                <text class="lbl lbl--sm" x="130">Cable</text>
+                <rect class="key key--dash" x="200" width="14" height="4" y="-6" />
+                <text class="lbl lbl--sm" x="220">Resistance band</text>
+              </g>
+            </svg>
+            <figcaption id="rp-caption">Same movement, three different effort patterns. Choosing the tool changes where the exercise is hardest.</figcaption>
+          </figure>
+
+          <DataTable
+            caption="How different types of resistance load your muscles"
+            headers={['Resistance type', 'Where it is hardest', 'Strengths', 'Limitations', 'Best uses']}
+            rows={[
+              ['Free weights (dumbbells, barbells, kettlebells)', 'Where the moment arm is longest, often mid-range', 'Builds balance and coordination, very versatile, home-friendly', 'Can be easy at the start or end of a movement', 'Compound lifts, home training, strength'],
+              ['Cables', 'Fairly even, depends on pulley angle', 'Constant tension, adjustable angles', 'Needs gym access', 'Muscle building, isolation work'],
+              ['Resistance bands', 'Near the end, where the band stretches most', 'Portable, cheap, joint-friendly', 'Little load at the start of the movement', 'Travel, warm-ups, beginners, finishing sets'],
+              ['Machines', 'Designed curve, often well matched to the muscle', 'Very stable, easy to learn, safe close to failure', 'Fixed path may not suit every body', 'Beginners, muscle building, training around injuries'],
+              ['Body weight', 'Depends on body angle and leverage', 'Free, anywhere, builds control', 'Harder to load progressively for strong legs', 'Home, travel, conditioning, beginners'],
+            ]}
+          />
+
+          <h2 id="your-body">Your Body Changes the Exercise</h2>
+          <p>
+            Anatomy textbooks show one "average" body. Real bodies vary a lot. Thigh bone length, arm length, the depth and angle of the hip socket, shoulder structure and ankle mobility all change how an exercise moves and which muscles take most of the load. This is why copying someone else's form exactly often fails.
+          </p>
+          <DataTable
+            caption="Common body differences and how they change exercise choice"
+            headers={['Body trait', 'What you may notice', 'Helpful adjustments']}
+            rows={[
+              ['Long thigh bones relative to torso', 'Big forward lean in squats, more lower-back strain', 'Goblet or front squat, heel lift, wider stance, trap bar deadlift'],
+              ['Long arms', 'Bench press and push-ups feel harder; deadlifts feel easier', 'Dumbbell presses, slight arch, focus on controlled range'],
+              ['Deep or forward-facing hip sockets', 'Pinching at the front of the hip in deep squats', 'Wider stance with toes turned out, adjust depth gradually'],
+              ['Stiff ankles', 'Heels lift or knees cannot travel forward in squats', 'Heel elevation, box squats, ankle mobility work'],
+              ['Shoulder discomfort overhead', 'Pain or arching when pressing overhead', 'Landmine press, neutral-grip dumbbell press, incline press'],
+              ['Previous injury', 'Some movements feel unsafe or painful', 'Pain-free variations, slower progression, medical guidance where needed'],
+            ]}
+          />
+          <p>
+            The goal is not to avoid hard exercises. It is to find the version of each movement that lets you train hard, through a good range, without pain. Discomfort from effort is normal; sharp or joint pain is a signal to change the exercise, not to push through.
+          </p>
+
+          <h2 id="movement-patterns">The Movement Patterns Every Program Needs</h2>
+          <p>
+            Rather than chasing individual exercises, coaches build programs from movement patterns. Covering each pattern trains every major muscle group and prepares you for real life: lifting, carrying, climbing stairs, getting up from the floor.
+          </p>
+          <DataTable
+            caption="Fundamental movement patterns with home and gym exercise options"
+            headers={['Pattern', 'Main muscles', 'Home option', 'Gym option']}
+            rows={[
+              ['Squat', 'Quads, glutes, inner thighs', 'Goblet squat with a dumbbell', 'Back squat, hack squat, leg press'],
+              ['Hinge', 'Hamstrings, glutes, back', 'Dumbbell Romanian deadlift', 'Barbell or trap bar deadlift, hip thrust'],
+              ['Horizontal push', 'Chest, front shoulders, triceps', 'Push-up, floor or bench dumbbell press', 'Bench press, chest press machine'],
+              ['Vertical push', 'Shoulders, triceps', 'Seated dumbbell shoulder press', 'Overhead press, landmine press'],
+              ['Horizontal pull', 'Upper back, lats, biceps', 'One-arm dumbbell row, band row', 'Chest-supported row, cable row'],
+              ['Vertical pull', 'Lats, biceps', 'Band pulldown, doorway pull-up bar', 'Pull-up, lat pulldown'],
+              ['Single-leg', 'Glutes, quads, balance', 'Split squat, step-up', 'Bulgarian split squat, walking lunge'],
+              ['Carry', 'Grip, core, shoulders', "Farmer's carry with dumbbells or bags", 'Heavy farmer’s or suitcase carry'],
+              ['Core control', 'Abs, obliques, deep core', 'Plank, dead bug, side plank', 'Cable anti-rotation press, ab wheel'],
+            ]}
+          />
+
+          <figure class="inline-figure">
+            <img
+              src={img('three-clients-movement-patterns')}
+              alt="Live Proteinworkk group session on Zoom with three clients performing dumbbell exercises at home while the coach watches"
+              width="1280"
+              height="720"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>One session, three bodies: each client works on the same movement patterns with the version and load that suits them.</figcaption>
+          </figure>
+
+          <h2 id="selection-framework">How to Choose the Right Exercises: A Six-Step Framework</h2>
+          <p>
+            Here is the process our coaches use to build programs. You can use it to check your own plan.
+          </p>
+
+          <ol class="journey" aria-label="Six-step exercise selection framework">
+            {steps.map((s) => (
+              <li class="journey__step">
+                <span class="journey__num" aria-hidden="true">{s.n}</span>
+                <span class="journey__title">{s.t}</span>
+                <span class="journey__desc">{s.d}</span>
+              </li>
+            ))}
+          </ol>
+
+          <h3 id="stability-vs-challenge">Stability Versus Challenge</h3>
+          <p>
+            Stable exercises, such as machines, chest-supported rows and seated presses, let your muscles work hard without balance limiting the set. Less stable exercises, such as single-leg work, standing dumbbell presses and carries, build coordination and the kind of strength that transfers to daily life. For muscle building, lean toward stability. For athletic ability, balance and older adults, include more of the less stable work, scaled to your level.
+          </p>
+
+          <h3 id="exercise-checklist">A Quick Exercise Checklist</h3>
+          <ul>
+            <li><strong>Can I feel the target muscle working</strong> more than my joints?</li>
+            <li><strong>Can I use a full, comfortable range of motion,</strong> including a good stretch?</li>
+            <li><strong>Can I safely push close to failure,</strong> with one to three reps left?</li>
+            <li><strong>Can I add load or reps</strong> week after week for at least two to three months?</li>
+            <li><strong>Is it pain-free</strong> during and the day after training?</li>
+            <li><strong>Does it fit my equipment and schedule</strong> so I will actually do it?</li>
+          </ul>
+          <p>
+            If an exercise passes all six, it is a strong choice for you, regardless of whether it appears on anyone's top-ten list.
+          </p>
+
+          <h2 id="by-goal">Optimal Exercise Selection by Goal</h2>
+          <p>
+            Movement patterns stay the same across goals. What changes is which versions you favor, how heavy you go and how you structure your sessions.
+          </p>
+          <DataTable
+            caption="How exercise selection changes with your goal"
+            headers={['Goal', 'Exercise priorities', 'Typical reps', 'Example choices']}
+            rows={[
+              ['Fat loss and weight loss', 'Large compound movements to keep muscle, plus daily walking', '8–15', 'Goblet squat, Romanian deadlift, push-up, row, carries'],
+              ['Muscle building', 'Stable exercises with a deep stretch, trained close to failure', '6–15', 'Hack squat, seated leg curl, incline dumbbell press, overhead triceps extension'],
+              ['Strength', 'A few main lifts practiced often with heavier loads', '3–6', 'Squat, deadlift, bench press, overhead press, pull-up'],
+              ['Stamina and conditioning', 'Full-body circuits and intervals', '10–20 or timed', 'Kettlebell swings, step-ups, thrusters, rowing intervals'],
+              ['Mobility and joint health', 'Full-range, controlled exercises', '8–12, slow', 'Split squat, Romanian deadlift, Cossack squat, face pull'],
+              ['Adults over 50 and seniors', 'Balance, leg strength and power for daily life', '8–12', 'Sit-to-stand, step-up, suitcase carry, wall push-up progressions'],
+            ]}
+          />
+
+          <h3 id="muscle-building-choices">Muscle Building: Choose Exercises That Load the Stretch</h3>
+          <p>
+            For people focused on body transformation and muscle growth, the most useful biomechanics lesson is simple: pick at least one exercise per muscle that challenges it hard in its lengthened position.
+          </p>
+          <DataTable
+            caption="Stretch-focused exercise choices for major muscle groups"
+            headers={['Muscle', 'Stretch-focused choice', 'Why it works']}
+            rows={[
+              ['Chest', 'Incline or flat dumbbell press, deep push-up on handles', 'Dumbbells allow a deeper stretch than a barbell'],
+              ['Back (lats)', 'Lat pulldown or pull-up with a full stretch at the top', 'Arms overhead lengthen the lats under load'],
+              ['Shoulders (side)', 'Cable lateral raise from behind the body', 'Cable keeps tension at the bottom, where dumbbells go slack'],
+              ['Triceps', 'Overhead triceps extension', 'Arm overhead stretches the long head of the triceps'],
+              ['Biceps', 'Incline dumbbell curl', 'Arm behind the body stretches the biceps at the shoulder'],
+              ['Quads', 'Deep squat, hack squat, split squat', 'Deep knee bend loads the quads at long lengths'],
+              ['Hamstrings', 'Romanian deadlift, seated leg curl', 'Hip bend stretches the hamstrings while they work'],
+              ['Glutes', 'Deep squat, lunge, Romanian deadlift', 'Deep hip bend loads the glutes when stretched'],
+              ['Calves', 'Calf raise with a pause at the bottom', 'The stretched bottom position drives most of the growth'],
+            ]}
+          />
+
+          <h2 id="real-world-examples">Real-World Examples: Small Changes, Big Differences</h2>
+          <p>
+            These examples are composites of situations our coaches see regularly. Details are illustrative, but the problems and solutions are real.
+          </p>
+
+          <h3 id="example-tall-professional">The Tall IT Professional Who "Couldn't Squat"</h3>
+          <p>
+            A 6-foot-2 software engineer in Bengaluru felt his lower back after every squat session and had dropped squats entirely. On camera, his coach saw long thigh bones and stiff ankles forcing a steep forward lean. The fix was a goblet squat with heels raised on small plates, plus a trap bar deadlift later in the week. His back stopped complaining within two weeks, and three months later his goblet squat weight had more than doubled.
+          </p>
+
+          <h3 id="example-shoulder-press">The Professional Whose Shoulder Hurt Overhead</h3>
+          <p>
+            A 41-year-old marketing manager in London had a nagging pinch at the front of her shoulder during overhead presses. Her coach swapped them for a half-kneeling landmine press and a neutral-grip dumbbell press on a slight incline, both of which follow a more natural path for her shoulder. She kept training her shoulders hard, without pain, and gradually rebuilt comfortable overhead range with mobility work.
+          </p>
+
+          <h3 id="example-arm-plateau">The Lifter Whose Arms Stopped Growing</h3>
+          <p>
+            A 29-year-old in Toronto had done cable pushdowns and standing barbell curls for two years with little visible change. His coach kept one of each and added overhead cable extensions and incline dumbbell curls, both of which load the muscles in a stretched position, while pushing sets closer to failure. His arm measurement went up by about a centimeter over the next twelve weeks after a long plateau.
+          </p>
+
+          <h3 id="example-older-adult">The 56-Year-Old Who Wanted Strong Knees</h3>
+          <p>
+            A business owner in Dubai avoided leg training because deep squats bothered his knees. His coach started with box squats to a comfortable height, step-ups and slow split squats, lowering the box a little every few weeks. Within four months he was squatting below parallel without pain and climbing stairs two at a time.
+          </p>
+
+          <div class="callout callout--takeaway">
+            <p class="callout__title"><strong>The Common Thread</strong></p>
+            <p>
+              None of these people needed to train less hard. They needed exercises matched to their bodies, chosen by someone who could see how they actually moved.
+            </p>
+          </div>
+
+          <h2 id="risks-and-mistakes">Risks, Challenges and Common Mistakes</h2>
+          <DataTable
+            caption="Common exercise selection mistakes and how to fix them"
+            headers={['Mistake', 'Why it is a problem', 'Better approach']}
+            rows={[
+              ['Copying a favorite athlete’s routine', 'Their body, history and recovery are different', 'Use the same patterns, choose versions that fit you'],
+              ['Changing exercises every week', 'No chance to progress or measure improvement', 'Keep main exercises for 6–12 weeks'],
+              ['Chasing “muscle confusion”', 'Muscles respond to tension and progress, not novelty', 'Change exercises only for a clear reason'],
+              ['Only using short ranges of motion', 'Misses the stretched position that drives growth', 'Use a full, controlled, pain-free range'],
+              ['Pushing through joint pain', 'Raises injury risk and stalls progress', 'Swap to a pain-free variation and adjust load'],
+              ['Too many exercises per session', 'Effort drops, recovery suffers', '4–6 well-chosen exercises done with real effort'],
+              ['Ignoring weak patterns', 'Imbalances build up over time', 'Train every major pattern every week'],
+              ['Ego loading', 'Form breaks down and target muscle loses tension', 'Use loads you can control with good technique'],
+            ]}
+          />
+
+          <h3 id="pain-vs-effort">Telling Effort From Pain</h3>
+          <p>
+            Burning in the working muscle, heavy breathing and muscle soreness a day or two later are normal. Sharp, pinching or joint pain, pain that changes how you move, or pain that worsens over several sessions are not. If you have an existing injury or a medical condition, involve your doctor or physiotherapist and share their guidance with your coach.
+          </p>
+
+          <h2 id="best-practices">Practical Recommendations: Putting Biomechanics to Work</h2>
+          <ul>
+            <li><strong>Film yourself from the side</strong> on key lifts. You will spot depth, lean and bar path issues immediately.</li>
+            <li><strong>Control the lowering phase</strong> for two to three seconds and pause briefly at the stretch on muscle-building exercises.</li>
+            <li><strong>Adjust before you abandon.</strong> Try changes to stance, grip, angle, range or equipment before dropping an exercise.</li>
+            <li><strong>Warm up with the movement itself</strong> using lighter sets, so joints and muscles are ready for the working angles.</li>
+            <li><strong>Track every session:</strong> exercise, load, reps and how it felt. Progress on paper is the best test of a good exercise.</li>
+            <li><strong>Balance pushing and pulling</strong> across the week to protect your shoulders and posture.</li>
+          </ul>
+
+          <figure class="inline-figure">
+            <img
+              src={img('gym-warm-up-mobility')}
+              alt="Client warming up with arm swings in a gym while a Proteinworkk coach guides her live on a video call"
+              width="1280"
+              height="720"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>A targeted warm-up prepares the exact joints and ranges the session will use.</figcaption>
+          </figure>
+
+          <h3 id="sample-week">A Sample Full-Body Week Built on These Principles</h3>
+          <DataTable
+            caption="Sample three-day full-body program with home and gym options"
+            headers={['Day', 'Exercises (home version)', 'Exercises (gym version)']}
+            rows={[
+              ['Day 1', 'Goblet squat, dumbbell press, one-arm row, Romanian deadlift, plank', 'Hack squat, incline dumbbell press, chest-supported row, Romanian deadlift, cable anti-rotation press'],
+              ['Day 2', 'Split squat, band pulldown, seated dumbbell shoulder press, glute bridge, farmer’s carry', 'Bulgarian split squat, lat pulldown, landmine press, hip thrust, farmer’s carry'],
+              ['Day 3', 'Step-up, push-up, dumbbell row, single-leg Romanian deadlift, overhead triceps extension and incline curl', 'Leg press, bench press, cable row, seated leg curl, overhead cable extension and incline curl'],
+            ]}
+          />
+          <p>
+            Each day covers squat or single-leg, hinge, push, pull and core or carry work. Two to four sets per exercise, ending each set with one to three reps in reserve, is a strong starting point for most people. Pair this with steady protein intake and enough sleep; see our guide to <a href={ROUTES.blogProteinPerDay.path}>how much protein you need per day</a>.
+          </p>
+
+          <h2 id="coach-on-camera">How a Coach Applies Biomechanics on a Live Call</h2>
+          <p>
+            Understanding these ideas helps, but applying them to your own body is where most people get stuck. You cannot see your own back angle, and it is hard to feel whether your hips shift during a split squat. In a live session, a coach does this for you in real time: asking you to turn side-on for squats and hinges, moving your feet a few centimeters, changing your bench angle, cueing your elbow path, and swapping an exercise on the spot if it does not suit you. Over weeks, those small adjustments add up to faster progress and fewer setbacks. Read more about how this works in our guide to <a href={ROUTES.blogExpertCoaching.path}>online personal training from anywhere</a>.
+          </p>
+
+          <h2 id="how-proteinworkk-supports">How Proteinworkk Supports People</h2>
+          <p>
+            For five years, Proteinworkk has coached clients live over Zoom from Bengaluru, India, with more than 50 people trained worldwide and over 30 documented results.
+          </p>
+          <ul>
+            <li><strong>Movement assessment first:</strong> your coach checks how you squat, hinge, push and pull on camera before writing a single exercise.</li>
+            <li><strong>Exercises chosen for your body:</strong> programs adapted to your proportions, mobility, injury history and equipment.</li>
+            <li><strong>Live technique coaching:</strong> every set watched, with real-time cues on angles, range, tempo and load.</li>
+            <li><strong>Certified, experienced coaches:</strong> K11 and internationally certified trainers with five years of hands-on coaching.</li>
+            <li><strong>Virtual 1:1 training:</strong> {PRICES.oneToOne12.label} or {PRICES.oneToOne16.label}, with quarterly, half-yearly and yearly packages.</li>
+            <li><strong>Dual 2:1 training:</strong> {PRICES.dualTraining.label}, each person’s exercises adjusted to their own body.</li>
+            <li><strong>Small group training:</strong> {PRICES.group.label}, capped at {SMALL_GROUP_CAP} members so the coach can still check form.</li>
+            <li><strong>Nutrition support:</strong> {PRICES.nutrition.label}, with food-first plans that fuel your training.</li>
+            <li><strong>Training for real life:</strong> support for weight management, muscle building, stress, age-related muscle loss and joint-friendly strength, alongside your doctor’s care where needed.</li>
+            <li><strong>Your time zone:</strong> clients in India, the UK, the US, Canada, Australia, the UAE and Singapore.</li>
+          </ul>
+          <p>
+            Explore <a href={ROUTES.oneToOne.path}>online one-to-one personal training</a>, <a href={ROUTES.dual.path}>dual personal training</a> and <a href={ROUTES.group.path}>online group training</a>.
+          </p>
+
+          <h2 id="conclusion">Conclusion: The Best Exercise Is the One That Fits You</h2>
+          <p>
+            Biomechanics turns exercise selection from guesswork into a clear process. Muscles produce force best at certain lengths. Levers and resistance type decide where each exercise is hardest. Your proportions and joints decide which version of each movement suits you. Put those together and the "best exercises" stop being a list on the internet and become a plan built around your own body and goals.
+          </p>
+          <p>
+            Start with your goal, cover the core movement patterns, choose versions that let you train hard through a full and comfortable range, and progress them patiently. If you want someone to do that assessment with you and adjust it every week, that is exactly what a good coach is for.
+          </p>
+
+          <div class="callout callout--takeaway">
+            <p class="callout__title"><strong>Book a Consultation with Our Experts</strong></p>
+            <p>
+              Tell a certified Proteinworkk coach about your goals, training history and any aches or injuries. We will suggest the right format and show you how a program built around your body would look. There is no obligation to join.
+            </p>
+            <div class="cta-row">
+              <Button href={waConsult} variant="primary" location="blog-biomechanics-inline-wa">Book a Free Consultation on WhatsApp</Button>
+              <Button href={enquiryHref('one-to-one')} variant="secondary" location="blog-biomechanics-inline-form">Send an Enquiry</Button>
+            </div>
+          </div>
+
+          <MedicalNote>
+            This guide is general education, not medical advice. If you have an injury, joint pain, a medical condition, or are pregnant or postpartum, speak with your doctor or physiotherapist before starting or changing an exercise program.
+          </MedicalNote>
+
+          <div class="author-card">
+            <div class="author-card__avatar">PW</div>
+            <div>
+              <p class="author-card__name">Proteinworkk Coaching Team</p>
+              <p class="author-card__role">K11 Certified Personal Trainers and Nutrition Coaches</p>
+              <p class="author-card__bio">
+                Based in Bengaluru, India, and coaching clients live over Zoom worldwide. We specialize in one-to-one personal training, strength training, muscle building and practical nutrition that fits real life.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <aside class="article-sidebar" aria-label="Article navigation and programs">
+        <div class="sidebar-box sidebar-toc">
+          <p class="sidebar-box__title">In This Guide</p>
+          <ul>
+            <li><a href="#what-is-biomechanics">What Is Biomechanics</a></li>
+            <li><a href="#muscle-mechanics">Muscle Mechanics</a></li>
+            <li><a href="#levers-and-torque">Levers and Torque</a></li>
+            <li><a href="#your-body">Your Body Changes the Exercise</a></li>
+            <li><a href="#movement-patterns">Movement Patterns</a></li>
+            <li><a href="#selection-framework">Six-Step Framework</a></li>
+            <li><a href="#by-goal">Exercises by Goal</a></li>
+            <li><a href="#real-world-examples">Real-World Examples</a></li>
+            <li><a href="#risks-and-mistakes">Common Mistakes</a></li>
+            <li><a href="#best-practices">Best Practices</a></li>
+            <li><a href="#how-proteinworkk-supports">How Proteinworkk Helps</a></li>
+            <li><a href="#faq">FAQs</a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-box" style="background: var(--olive-100); border-color: var(--olive-700);">
+          <p class="sidebar-box__title" style="color: var(--olive-700);">Exercises Built for Your Body</p>
+          <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+            Movement assessment, live form coaching and a program that fits you.
+          </p>
+          <ul style="list-style: none; padding: 0; margin: 0 0 1rem; font-size: 0.88rem;">
+            <li style="margin-bottom: 0.4rem;"><strong>Virtual 1:1:</strong> from ₹14,999 a month</li>
+            <li style="margin-bottom: 0.4rem;"><strong>Dual 2:1:</strong> ₹20,000 for two, 12 sessions</li>
+            <li style="margin-bottom: 0.4rem;"><strong>Small groups (max {SMALL_GROUP_CAP}):</strong> $49 (₹3,999) a month</li>
+            <li><strong>Nutrition support:</strong> {PRICES.nutrition.label}</li>
+          </ul>
+          <Button href={waConsult} variant="primary" location="sidebar-blog-biomechanics">
+            Book a Free Consultation
+          </Button>
+        </div>
+
+        <div class="sidebar-box">
+          <p class="sidebar-box__title">Related Guides</p>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem;">
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.blogExpertCoaching.path}>Online Personal Training From Anywhere</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.blogWomensStrength.path}>Women’s Strength Training Guide</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.blogBeginnerGuide.path}>Fitness Guide for Beginners</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.blogProteinPerDay.path}>How Much Protein Per Day?</a></li>
+            <li><a href={ROUTES.blog.path}>All Fitness Articles</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="faq">
+    <FAQ items={faqs} tone="light" />
+  </div>
+
+  <CtaBand
+    headline="Book a Consultation with Our Experts"
+    primary={{ label: 'Book a Free Consultation', href: waConsult }}
+    secondary={{ label: 'Send an Enquiry', href: enquiryHref('one-to-one') }}
+  >
+    Share your goals, training history and any aches or injuries, and a certified Proteinworkk coach will recommend exercises and a training format built around your body. No pressure, no obligation.
+  </CtaBand>
+</BaseLayout>
+
+<style>
+  .inline-figure {
+    margin: 2rem 0;
+  }
+  .inline-figure img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+    display: block;
+  }
+  .inline-figure figcaption,
+  .diagram figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .diagram {
+    margin: 2rem 0;
+  }
+  .diagram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 0.75rem;
+  }
+  .diagram .axis {
+    stroke: var(--line-strong);
+    stroke-width: 1.5;
+  }
+  .diagram .curve {
+    fill: none;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .diagram .curve--main {
+    stroke: var(--olive-700);
+  }
+  .diagram .curve--alt {
+    stroke: var(--orange);
+  }
+  .diagram .curve--dash {
+    stroke: var(--olive);
+    stroke-dasharray: 7 6;
+  }
+  .diagram .lbl {
+    font-family: var(--font-body);
+    font-size: 12px;
+    fill: var(--muted);
+  }
+  .diagram .lbl--sm {
+    font-size: 11px;
+  }
+  .diagram .lbl--main {
+    fill: var(--olive-700);
+    font-weight: 600;
+  }
+  .diagram .lbl--dash {
+    fill: var(--olive-700);
+  }
+  .diagram .key--main {
+    fill: var(--olive-700);
+  }
+  .diagram .key--alt {
+    fill: var(--orange);
+  }
+  .diagram .key--dash {
+    fill: var(--olive);
+  }
+  .diagram .bone {
+    stroke: var(--forest);
+    stroke-width: 9;
+    stroke-linecap: round;
+  }
+  .diagram .joint {
+    fill: var(--white);
+    stroke: var(--forest);
+    stroke-width: 3;
+  }
+  .diagram .dumbbell {
+    fill: var(--olive-700);
+  }
+  .diagram .gravity {
+    stroke: var(--muted);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 3;
+  }
+  .diagram .gravity-head {
+    fill: var(--muted);
+  }
+  .diagram .marm {
+    stroke: var(--orange);
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  .diagram .bar-bg {
+    fill: var(--olive-100);
+  }
+  .diagram .bar {
+    fill: var(--orange);
+  }
+  .journey {
+    list-style: none;
+    padding: 0;
+    margin: 1.75rem 0 2rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .journey__step {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    column-gap: 1rem;
+    row-gap: 0.2rem;
+    align-items: start;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--olive-700);
+    border-radius: var(--radius-lg);
+    background: var(--olive-100);
+    margin: 0;
+  }
+  .journey__num {
+    grid-row: span 2;
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--olive-700);
+  }
+  .journey__title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+  .journey__desc {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+</style>

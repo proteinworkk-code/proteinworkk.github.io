@@ -133,7 +133,16 @@ export const ROUTES = {
     description:
       'Evidence-based guides on online personal training, muscle building, fat loss, and sustainable nutrition habits from certified fitness coaches.',
     indexable: true,
-    lastModified: '2026-12-18',
+    lastModified: '2026-12-19',
+  },
+  blogBiomechanics: {
+    path: '/blog/exercise-biomechanics-exercise-selection/',
+    name: 'Exercise Biomechanics and Exercise Selection',
+    title: 'Exercise Biomechanics: How to Choose the Right Exercises for You',
+    description:
+      'Learn how muscles, joints and levers shape every lift, and use a simple framework to choose the right exercises for your body, equipment and fitness goals.',
+    indexable: true,
+    lastModified: '2026-12-19',
   },
   blogExpertCoaching: {
     path: '/blog/online-personal-training-expert-coaching/',

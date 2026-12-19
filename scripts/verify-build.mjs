@@ -88,6 +88,7 @@ const PAGES = {
   '/blog/womens-strength-training-guide/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/blog/how-much-protein-per-day/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/blog/live-online-workout-classes/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
+  '/blog/exercise-biomechanics-exercise-selection/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/blog/online-personal-training-expert-coaching/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/blog/online-personal-training-with-diet-plan/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/blog/live-online-personal-training-classes/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
