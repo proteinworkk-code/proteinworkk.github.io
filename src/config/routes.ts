@@ -278,6 +278,15 @@ export const ROUTES = {
     indexable: true,
     lastModified: '2026-12-07',
   },
+  nutrition: {
+    path: '/online-nutrition-coaching/',
+    name: 'Nutrition Support',
+    title: 'Online Nutritionist & Diet Plan, Any Cuisine | Proteinworkk',
+    description:
+      'Online nutrition coaching with a certified nutritionist: a diet plan for any cuisine, weekly Sunday review and daily WhatsApp support. ₹2,999 ($36) a month.',
+    indexable: true,
+    lastModified: '2026-12-21',
+  },
   coaches: {
     path: '/coaches/',
     name: 'Our Coaches',
@@ -345,7 +354,7 @@ export const TRAINING_SERVICES: SubNavItem[] = [
   { label: 'Online Group Training', path: ROUTES.group.path, desc: `Small groups capped at ${GROUP_CAP} members` },
   { label: 'Girl Power (Women’s Training)', path: ROUTES.girlPower.path, desc: 'Women-only online group training & strength' },
   { label: 'Men’s Online Training', path: ROUTES.mens.path, desc: 'Hypertrophy, strength & conditioning for men' },
-  { label: 'Nutrition Support', path: enquiryHref('nutrition'), desc: 'Personalized meal planning and habit guidance' },
+  { label: 'Nutrition Support', path: ROUTES.nutrition.path, desc: 'Certified nutritionist · diet for any cuisine · daily WhatsApp' },
   { label: 'BMI Calculator (Free Tool)', path: ROUTES.bmiCalculator.path, desc: 'Calculate BMI with Indian & WHO reference ranges' },
 ];
 

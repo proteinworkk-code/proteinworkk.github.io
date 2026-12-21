@@ -77,6 +77,8 @@ export const CONTACT_METHODS: string[] = ['Email', 'WhatsApp'];
 
 /** Social profile URLs rendered in the footer. Add only real profiles. */
 export const SOCIAL_LINKS: { label: string; href: string }[] = [
+  { label: 'Instagram', href: 'https://www.instagram.com/proteinworkk/' },
+  { label: 'Google reviews', href: 'https://www.google.com/search?q=Proteinworkk' },
   { label: 'Instagram (Head Coach Shubham Kumar)', href: 'https://www.instagram.com/thisisshubhamkr/' },
 ];
 
@@ -84,7 +86,7 @@ export const SOCIAL_LINKS: { label: string; href: string }[] = [
  * The business's OWN profiles (Proteinworkk Instagram, YouTube, LinkedIn, Google Business Profile).
  * Used as Organization sameAs. A coach's personal profile belongs on the coach, not here.
  */
-export const ORG_PROFILES: string[] = [];
+export const ORG_PROFILES: string[] = ['https://www.instagram.com/proteinworkk/'];
 
 /** Countries the business serves online (confirmed December 2026). ISO 3166-1 alpha-2 codes. */
 export const AREA_SERVED: { name: string; code: string }[] = [

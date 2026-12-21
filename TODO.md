@@ -17,11 +17,11 @@ Done in branch `seo-aeo-audit-fixes`:
 
 Still open:
 - [ ] Deploy the Apps Script and paste its /exec URL (form stays "not connected" until then).
-- [ ] Days of the week for the Men's group (8:30 PM IST) and the mixed 7:00 AM IST group (4 a week).
-- [ ] Are there group slots for UK/Canada time zones? The group page says members are matched to a group in their time zone; 7:00 AM IST is 1:30 AM in London.
-- [ ] What Nutrition Support includes and who delivers it, then build /nutrition-coaching/.
-- [ ] Payment methods and GST treatment.
-- [ ] Proteinworkk's own Instagram / YouTube / Google Business Profile URLs → `ORG_PROFILES` in src/config/site.ts.
+- [x] Men's group and mixed group: Monday to Thursday (applied to both; confirm men's days).
+- [x] Removed the 'matched to a group in your time zone' claim; group page now states the fixed 7:00 AM IST slot.
+- [x] Nutrition Support page built at /online-nutrition-coaching/. Still wanted: the nutritionist's name and certification.
+- [x] Online payment; prices include GST and all taxes (`POLICIES.payment`).
+- [x] Instagram @proteinworkk added to footer and ORG_PROFILES. Still wanted: Facebook page URL and a Google Maps / Business Profile share link (maps.app.goo.gl/...) for ORG_PROFILES.
 - [ ] Coach photo → public/images/trainers/ and `photo` in trainers.ts.
 
 ## Launch blockers (do these first)

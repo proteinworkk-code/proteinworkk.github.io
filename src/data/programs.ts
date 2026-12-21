@@ -43,16 +43,17 @@ export const SESSION_MINUTES = 45;
 
 /**
  * Group class times, confirmed by the owner (December 2026). Times are India Standard Time.
- * Men's days and the unisex group's days were not specified yet: add them here when confirmed.
  */
 export const SCHEDULE = {
   girlPower: { days: 'Monday, Wednesday and Friday', time: '7:30 PM IST', perWeek: 3 },
-  mens: { days: '', time: '8:30 PM IST' },
-  group: { days: '', time: '7:00 AM IST' },
+  mens: { days: 'Monday to Thursday', time: '8:30 PM IST', perWeek: 4 },
+  group: { days: 'Monday to Thursday', time: '7:00 AM IST', perWeek: 4 },
 } as const;
 
 /** Booking and policy facts, confirmed by the owner (December 2026). Reused on pages, FAQs and llms.txt. */
 export const POLICIES = {
+  payment:
+    'Pay online. All prices include GST and all other taxes, so the price you see is the price you pay.',
   freeConsultation:
     'Every program starts with a free consultation call on WhatsApp or Zoom. You talk through your goals, schedule and any health considerations, and the coach recommends a plan. There is no obligation to join.',
   reschedule:
@@ -71,6 +72,7 @@ export const PRICES = {
   dualTraining: { amount: 20000, label: '₹20,000 for two people, 12 live sessions' },
   group: { amount: 3999, label: '$49 (₹3,999) per month for 4 live sessions a week' },
   nutrition: { amount: 2999, label: '₹2,999 / $36 per month' },
+  nutritionShort: { amount: 2999, label: '₹2,999 a month' },
 } as const;
 
 /**
@@ -189,7 +191,7 @@ export const programs: Record<ProgramId, Program> = {
     short: 'Men’s Training',
     href: '/mens-online-fitness-training/',
     audience: 'Strength, muscle and conditioning in a group',
-    format: `Men’s group of up to ${SMALL_GROUP_CAP}, live on Zoom at ${SCHEDULE.mens.time}`,
+    format: `Men’s group of up to ${SMALL_GROUP_CAP}, live on Zoom ${SCHEDULE.mens.days} at ${SCHEDULE.mens.time}`,
     summary:
       'Structured group workouts centered on strength, muscle development, endurance and conditioning, with a practical approach to weight management. Built on progression, not ego lifting.',
     benefits: [

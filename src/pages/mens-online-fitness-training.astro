@@ -36,7 +36,7 @@ const faqs: FaqItem[] = [
   { q: 'How many men are in each group?', a: `A maximum of ${SMALL_GROUP_CAP}.` },
   {
     q: 'What time are the men’s classes, and how long is each session?',
-    a: `Classes run live on Zoom at ${SCHEDULE.mens.time} (3:00 PM in London in winter, 7:00 PM in Dubai, 11:00 PM in Singapore). Each session lasts ${SESSION_MINUTES} minutes.`,
+    a: `Classes run live on Zoom ${SCHEDULE.mens.days} at ${SCHEDULE.mens.time} (3:00 PM in London in winter, 7:00 PM in Dubai, 11:00 PM in Singapore). That is ${SCHEDULE.mens.perWeek} sessions a week, ${SESSION_MINUTES} minutes each.`,
   },
   { q: 'Can I try it before I pay?', a: POLICIES.freeConsultation },
   {
@@ -68,7 +68,7 @@ const schema = [
     crumbs={crumbsFor(ROUTES.mens)}
     primary={{ label: 'Start Men’s Training', href: enquiryHref('mens') }}
     secondary={{ label: 'Compare Programs', href: `${ROUTES.home.path}#programs` }}
-    trust={['Strength and muscle focus', `Live at ${SCHEDULE.mens.time}`, `Max ${SMALL_GROUP_CAP} members`, ...(priced ? [p.priceLabel] : [])]}
+    trust={['Strength and muscle focus', `Mon–Thu · ${SCHEDULE.mens.time}`, `Max ${SMALL_GROUP_CAP} members`, ...(priced ? [p.priceLabel] : [])]}
   >
     Structured online group training built on progression, not ego. Train in a small group of up to {SMALL_GROUP_CAP} with a trainer who
     tracks what matters.
@@ -76,7 +76,7 @@ const schema = [
 
   <QuickAnswer>
     <strong>Men’s Online Group Training at Proteinworkk</strong> is a structured group program focused on strength, muscle
-    development, endurance and conditioning. Classes run live on Zoom at {SCHEDULE.mens.time}, each session lasts {SESSION_MINUTES} minutes, groups have a maximum of {SMALL_GROUP_CAP} members, a trainer guides the program, and
+    development, endurance and conditioning. Classes run live on Zoom {SCHEDULE.mens.days} at {SCHEDULE.mens.time}, each session lasts {SESSION_MINUTES} minutes, groups have a maximum of {SMALL_GROUP_CAP} members, a trainer guides the program, and
     nutrition guidance supports your goals.{priced ? ` It costs ${p.priceLabel}.` : ' Ask the team for current pricing.'}
   </QuickAnswer>
 
@@ -140,7 +140,7 @@ const schema = [
         <p>
           Muscle gain and fat loss both depend on nutrition. We provide practical guidance on protein, balanced meals, portion
           awareness and habits that fit a working week. This guidance is part of the program. For a personalised meal plan, add
-          Nutrition Support for {PRICES.nutrition.label}.
+          <a href={ROUTES.nutrition.path}>Nutrition Support</a> for {PRICES.nutrition.label}.
         </p>
       </div>
       <MedicalNote />
@@ -161,7 +161,7 @@ const schema = [
           headers={['Detail', 'What to expect']}
           rows={[
             ['Platform', 'Live on Zoom, camera on, coach watching every rep'],
-            ['Class time', `${SCHEDULE.mens.time} (3:00 PM London in winter, 7:00 PM Dubai, 11:00 PM Singapore)`],
+            ['Class time', `${SCHEDULE.mens.days}, ${SCHEDULE.mens.time} (3:00 PM London in winter, 7:00 PM Dubai, 11:00 PM Singapore)`],
             ['Session length', `${SESSION_MINUTES} minutes`],
             ['Group size', `Up to ${SMALL_GROUP_CAP} men`],
             ['Equipment', 'Bodyweight, dumbbells or bands; options for every move'],
@@ -181,7 +181,7 @@ const schema = [
             ? `Men’s Online Group Training costs ${p.priceLabel}, with a maximum of ${SMALL_GROUP_CAP} men per group.`
             : `Men’s program pricing is being finalised. Send an enquiry and the team will share current pricing and what is included. Each group has a maximum of ${SMALL_GROUP_CAP} men.`}
         </p>
-        <p>Every class is a live {SESSION_MINUTES}-minute Zoom session at {SCHEDULE.mens.time}. You start with a free consultation call.</p>
+        <p>Every class is a live {SESSION_MINUTES}-minute Zoom session, {SCHEDULE.mens.days} at {SCHEDULE.mens.time}. You start with a free consultation call. Prices include GST and all taxes.</p>
         <Button href={enquiryHref('mens')} variant="primary" location="pricing">{priced ? 'Start Men’s Training' : 'Ask About Men’s Program Pricing'}</Button>
       </div>
     </div>

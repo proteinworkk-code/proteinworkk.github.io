@@ -14,6 +14,7 @@ const faqs: FaqItem[] = [
   { q: 'Is the first consultation free?', a: POLICIES.freeConsultation },
   { q: 'What happens if I miss a session?', a: POLICIES.reschedule },
   { q: 'Can I get a refund?', a: POLICIES.refund },
+  { q: 'Do prices include GST?', a: POLICIES.payment },
   { q: 'How long is each session?', a: `Every live session (1:1, dual or group) lasts ${SESSION_MINUTES} minutes on Zoom.` },
 ];
 
@@ -28,6 +29,9 @@ const schema = [breadcrumbs(crumbsFor(route)), faqPage(faqs)];
     <div class="prose">
       <h2>Free consultation</h2>
       <p>{POLICIES.freeConsultation}</p>
+
+      <h2>Payment and taxes</h2>
+      <p>{POLICIES.payment}</p>
 
       <h2>Session length</h2>
       <p>Every live session lasts {SESSION_MINUTES} minutes on Zoom, whether you train 1:1, as a pair or in a group.</p>

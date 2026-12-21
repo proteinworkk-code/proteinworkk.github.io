@@ -33,6 +33,10 @@ const faqs: FaqItem[] = [
     a: POLICIES.reschedule,
   },
   {
+    q: 'How do I pay, and do prices include GST?',
+    a: POLICIES.payment,
+  },
+  {
     q: 'Can I get a refund?',
     a: `${POLICIES.refund} See the refund and rescheduling policy for details.`,
   },
@@ -215,8 +219,8 @@ const schema = [
           train. This is education and habit support, not medical advice.
         </p>
         <p>
-          Nutrition guidance is included in every Virtual 1:1 plan. For closer, ongoing meal planning you can add Nutrition Support
-          for {PRICES.nutrition.label}.
+          Nutrition guidance is included in every Virtual 1:1 plan. For a full personalised diet plan from a certified nutritionist,
+          with a Sunday review and daily WhatsApp support, add <a href={ROUTES.nutrition.path}>Nutrition Support</a> for {PRICES.nutrition.label}.
         </p>
       </div>
     </div>
@@ -244,7 +248,7 @@ const schema = [
     <script is:inline>if (location.hash === '#dual-training') location.replace('/dual-personal-training/');</script>
     <p style="margin-top:1.25rem">
       Every session lasts {SESSION_MINUTES} minutes. You start with a free consultation call, missed sessions are always rescheduled,
-      and fees are not refundable once your program starts. Read the <a href={ROUTES.policies.path}>refund and rescheduling policy</a>.
+      and fees are not refundable once your program starts. You pay online, and prices include GST and all taxes. Read the <a href={ROUTES.policies.path}>refund and rescheduling policy</a>.
     </p>
     <Button href={enquiryHref('one-to-one')} variant="primary" location="pricing">Choose Personal Training</Button>
   </Section>

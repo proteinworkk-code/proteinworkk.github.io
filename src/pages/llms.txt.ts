@@ -22,7 +22,7 @@ export const GET: APIRoute = () => {
 - [Virtual Dual Personal Training (2:1)](${abs(ROUTES.dual.path)}): One trainer coaching two clients together in live sessions. ${PRICES.dualTraining.label}.
 - [Online Yoga & Meditation Classes](${abs(ROUTES.yoga.path)}): Live yoga, breathwork (pranayama) and guided meditation on Zoom, 1:1 or in a small group, plus a Strength + Yoga combo with 3 strength-training days and 2 yoga and meditation days a week. Price confirmed on WhatsApp or by enquiry, based on format and schedule.
 - [${programs.group.name}](${abs(ROUTES.group.path)}): Trainer-guided online groups, maximum ${GROUP_CAP} members. ${PRICES.group.label}.
-- Nutrition Support: Practical nutrition education and habit coaching. ${PRICES.nutrition.label}. Available to clients worldwide, on its own or added to any training plan.
+- [Nutrition Support](${abs(ROUTES.nutrition.path)}): Online nutrition coaching with a certified nutritionist (50+ clients guided): personalised diet plan for any cuisine and food choice, food education, weekly review every Sunday and daily WhatsApp support. ${PRICES.nutrition.label}. Available to clients worldwide, on its own or added to any training plan.
 - [Girl Power - Women's Online Group Training](${abs(ROUTES.girlPower.path)}): Women-only online group training, maximum ${SMALL_GROUP_CAP} members, live ${SCHEDULE.girlPower.days} at ${SCHEDULE.girlPower.time}.${g.priceConfirmed ? ` ${g.priceLabel}.` : ''}
 - [Men's Online Group Training](${abs(ROUTES.mens.path)}): Online group training for strength and muscle, maximum ${SMALL_GROUP_CAP} members, live at ${SCHEDULE.mens.time}.${m.priceConfirmed ? ` ${m.priceLabel}.` : ''}
 
@@ -30,6 +30,7 @@ export const GET: APIRoute = () => {
 
 - Every live session (1:1, dual or group) lasts ${SESSION_MINUTES} minutes on Zoom.
 - Free consultation: ${POLICIES.freeConsultation}
+- Payment: ${POLICIES.payment}
 - Missed sessions: ${POLICIES.reschedule}
 - Refunds: ${POLICIES.refund} Policy: ${abs(ROUTES.policies.path)}
 - Coaches: ${trainers.filter((t) => t.verified).map((t) => `${t.name} (${t.role}; ${t.credentials.join(', ')}; ${t.experience}; specialities: ${t.specialities.join(', ')})`).join('; ')}. Profile: ${abs(ROUTES.coaches.path)}

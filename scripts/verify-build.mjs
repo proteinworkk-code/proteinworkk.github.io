@@ -82,6 +82,7 @@ const PAGES = {
   '/online-personal-trainer/singapore/': { jsonLd: ['Service', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/online-personal-trainer/india/': { jsonLd: ['Service', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/privacy-policy/': { jsonLd: [] },
+  '/online-nutrition-coaching/': { jsonLd: ['Service', 'BreadcrumbList', 'FAQPage'], quick: true, offers: 1 },
   '/coaches/': { jsonLd: ['Person', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/refund-and-cancellation-policy/': { jsonLd: ['BreadcrumbList', 'FAQPage'] },
   '/blog/': { jsonLd: ['CollectionPage', 'BreadcrumbList'], quick: true },
@@ -229,7 +230,8 @@ for (const file of htmlFiles) {
       }
     }
     if (data['@type'] === 'Organization') {
-      for (const key of ['telephone', 'sameAs', 'aggregateRating', 'review']) if (key in data) fail(route, `unexpected ${key} in Organization`);
+      for (const key of ['telephone', 'aggregateRating', 'review']) if (key in data) fail(route, `unexpected ${key} in Organization`);
+      if ('sameAs' in data && !(Array.isArray(data.sameAs) && data.sameAs.every((u) => /^https:\/\//.test(u)))) fail(route, 'sameAs must be a list of https profile URLs');
       if (data.address?.streetAddress) fail(route, 'street address in Organization JSON-LD');
     }
     if (['LocalBusiness', 'Review', 'AggregateRating'].includes(data['@type'])) fail(route, `${data['@type']} markup not allowed yet`);

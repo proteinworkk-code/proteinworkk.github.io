@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import QuickAnswer from '../components/QuickAnswer.astro';
+import Section from '../components/Section.astro';
+import DataTable from '../components/DataTable.astro';
+import MedicalNote from '../components/MedicalNote.astro';
+import FAQ from '../components/FAQ.astro';
+import CtaBand from '../components/CtaBand.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import { ROUTES, crumbsFor } from '../config/routes';
+import { BRAND, abs, WHATSAPP, AREA_SERVED } from '../config/site';
+import { programs, PRICES, POLICIES, enquiryHref } from '../data/programs';
+import { COUNTRIES } from '../data/countries';
+import { breadcrumbs, faqPage, type FaqItem } from '../lib/schema';
+
+const route = ROUTES.nutrition;
+const waJoin = WHATSAPP.buildUrl('Hi Proteinworkk, I’d like to start Nutrition Support with your nutritionist.');
+
+const faqs: FaqItem[] = [
+  {
+    q: 'What is Proteinworkk Nutrition Support?',
+    a: `Online nutrition coaching with a certified nutritionist. You get a personalised diet plan built around your goal, food choices and routine, a weekly review every Sunday and daily WhatsApp support. It costs ${PRICES.nutrition.label}, including GST and all taxes.`,
+  },
+  {
+    q: 'Who is the nutritionist?',
+    a: 'A certified nutritionist who has guided 50+ clients to fix their diet and nutrition, building plans around each person’s needs, cuisine and food preferences.',
+  },
+  {
+    q: 'Can my diet plan follow my cuisine and food choices?',
+    a: 'Yes. Plans are built around any cuisine and any food choice, whether you eat vegetarian, non-vegetarian, eggetarian or vegan, Indian home food or international meals. You keep the food you enjoy and learn how to balance it.',
+  },
+  {
+    q: 'How often is my diet reviewed?',
+    a: 'Every week, on Sunday. The nutritionist reviews your progress and adjusts your plan, and you can ask questions on WhatsApp every day.',
+  },
+  {
+    q: 'Do I need to join a training program to get Nutrition Support?',
+    a: `No. Nutrition Support works on its own, or alongside ${programs['one-to-one'].name}, dual training or a group class.`,
+  },
+  {
+    q: 'Can I get Nutrition Support from outside India?',
+    a: 'Yes. Everything happens online and on WhatsApp, so it works from the UK, Australia, Canada, the USA, the UAE, Singapore or anywhere else.',
+  },
+  {
+    q: 'Can nutrition coaching help with PCOS, thyroid or diabetes?',
+    a: 'Your plan can be built around a diagnosed condition, alongside your doctor’s care. Nutrition Support is coaching and food education, not medical treatment, so keep following your doctor’s advice and share it with the nutritionist.',
+  },
+  { q: 'How do I pay?', a: POLICIES.payment },
+  { q: 'Can I talk to someone before I pay?', a: POLICIES.freeConsultation },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Nutrition Support: online nutrition coaching',
+    serviceType: 'Online nutrition coaching and personalised diet planning',
+    description:
+      'Personalised diet plans from a certified nutritionist, built around any cuisine and food choice, with a weekly Sunday review and daily WhatsApp support.',
+    provider: { '@type': 'Organization', name: BRAND.name, url: abs('/') },
+    areaServed: AREA_SERVED.map((c) => ({ '@type': 'Country', name: c.name })),
+    url: abs(route.path),
+    offers: {
+      '@type': 'Offer',
+      name: 'Nutrition Support, monthly',
+      price: String(PRICES.nutrition.amount),
+      priceCurrency: 'INR',
+      url: abs(route.path),
+    },
+  },
+  breadcrumbs(crumbsFor(route)),
+  faqPage(faqs),
+];
+---
+<BaseLayout route={route} schema={schema}>
+  <PageHero
+    title="Online nutritionist and diet coaching, built around the food you love"
+    crumbs={crumbsFor(route)}
+    primary={{ label: 'Start on WhatsApp', href: waJoin }}
+    secondary={{ label: 'Book a Free Consultation', href: enquiryHref('nutrition') }}
+    trust={['Certified nutritionist', '50+ clients guided', PRICES.nutrition.label, 'Any cuisine, any food choice']}
+  >
+    A personalised diet plan from a certified nutritionist, reviewed every Sunday, with WhatsApp support every day.
+  </PageHero>
+
+  <QuickAnswer>
+    <strong>Nutrition Support at Proteinworkk</strong> is online nutrition coaching with a certified nutritionist who has guided 50+
+    clients. You get a diet plan built around your goal, cuisine and food choices, practical food education, a weekly review every
+    Sunday and daily WhatsApp support, for {PRICES.nutrition.label} including GST and all taxes.
+  </QuickAnswer>
+
+  <Section id="whats-included" tone="white" labelledby="included-title">
+    <div class="section__lead">
+      <h2 id="included-title">What’s included in Nutrition Support?</h2>
+      <p class="lede">Everything you need to eat well without giving up the food you love.</p>
+    </div>
+    <DataTable
+      caption="What Nutrition Support includes"
+      headers={['Included', 'What it means for you']}
+      rows={[
+        ['Personalised diet plan', 'Built around your goal (fat loss, muscle gain, energy or health), routine, budget and needs.'],
+        ['Any cuisine, any food choice', 'Vegetarian, non-vegetarian, eggetarian or vegan; Indian home food or international meals.'],
+        ['Food awareness', 'Learn what is in your food: protein, carbs, fats and portions, so good choices become habits.'],
+        ['Weekly review every Sunday', 'Your nutritionist checks your progress and adjusts the plan for the week ahead.'],
+        ['Daily WhatsApp support', 'Ask questions about meals, eating out or travel, every day.'],
+        ['Certified nutritionist', 'Experienced with 50+ clients and their diet and nutrition goals.'],
+      ]}
+    />
+  </Section>
+
+  <Section id="how-it-works" labelledby="how-title">
+    <div class="section__lead">
+      <h2 id="how-title">How does online nutrition coaching work?</h2>
+      <p class="lede">Four simple steps, all online.</p>
+    </div>
+    <ol class="steps steps--4">
+      <li><strong>Free consultation.</strong><span>Share your goal, routine, food preferences and any health conditions on WhatsApp or a call.</span></li>
+      <li><strong>Your plan.</strong><span>The nutritionist builds a diet plan around your cuisine, food choices and schedule.</span></li>
+      <li><strong>Daily support.</strong><span>Follow the plan and message on WhatsApp whenever you have a question.</span></li>
+      <li><strong>Sunday review.</strong><span>Every week your progress is reviewed and the plan is adjusted.</span></li>
+    </ol>
+  </Section>
+
+  <Section id="price" tone="tint" labelledby="price-title">
+    <div class="two-col two-col--wide-left">
+      <div>
+        <h2 id="price-title">How much does an online nutritionist cost at Proteinworkk?</h2>
+        <p>
+          Nutrition Support costs <strong>{PRICES.nutrition.label}</strong>. Approximate local prices:
+          {COUNTRIES.filter((c) => c.prices.code !== 'INR').map((c, i, arr) => <>{c.prices.sym}{c.prices.nutrition} in {c.inName}{i < arr.length - 1 ? ', ' : '.'}</>)}
+        </p>
+        <p>{POLICIES.payment} It works on its own or alongside any training program.</p>
+      </div>
+      <MedicalNote />
+    </div>
+  </Section>
+
+  <FAQ items={faqs} tone="light" />
+
+  <CtaBand
+    headline="Eat for your goal, without giving up your food."
+    primary={{ label: 'Start on WhatsApp', href: waJoin }}
+    secondary={{ label: 'Book a Free Consultation', href: enquiryHref('nutrition') }}
+  >
+    Tell us your goal and what you like to eat. We will build a plan around it and review it with you every Sunday.
+  </CtaBand>
+
+  <RelatedLinks
+    items={[
+      { href: programs['one-to-one'].href, text: 'Online personal training', desc: `Virtual 1:1 coaching for ${PRICES.oneToOneMonth.label}.` },
+      { href: ROUTES.blogProteinPerDay.path, text: 'How much protein per day?', desc: 'Protein targets and high-protein Indian foods.' },
+      { href: ROUTES.blogDietPlan.path, text: 'Online training with a diet plan', desc: 'How training and nutrition work together.' },
+      { href: ROUTES.coaches.path, text: 'Meet your coach', desc: 'Head coach Shubham Kumar, K11 certified.' },
+    ]}
+  />
+</BaseLayout>

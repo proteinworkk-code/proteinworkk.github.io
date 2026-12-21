@@ -31,7 +31,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: 'What time are the online group classes?',
-    a: `The current mixed group meets live on Zoom at ${SCHEDULE.group.time} (9:30 AM in Singapore, 12:30 PM in Sydney in summer, 5:30 AM in Dubai). Each class lasts ${SESSION_MINUTES} minutes. Women-only Girl Power runs Monday, Wednesday and Friday at 7:30 PM IST, and the men’s group at 8:30 PM IST.`,
+    a: `The mixed group meets live on Zoom ${SCHEDULE.group.days} at ${SCHEDULE.group.time} (9:30 AM in Singapore, 12:30 PM in Sydney in summer, 5:30 AM in Dubai). Each class lasts ${SESSION_MINUTES} minutes. Women-only Girl Power runs Monday, Wednesday and Friday at 7:30 PM IST, and the men’s group Monday to Thursday at 8:30 PM IST.`,
   },
   { q: 'Can I try a class before I pay?', a: POLICIES.freeConsultation },
   {
@@ -48,7 +48,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: 'Can I join from the UK, Australia, Canada or the UAE?',
-    a: 'Yes. All sessions run live on Zoom, so you can train from anywhere. Message us with your time zone and we will match you to a group whose session times suit you.',
+    a: `Yes. All sessions run live on Zoom, so you can join from anywhere. The mixed group meets ${SCHEDULE.group.days} at ${SCHEDULE.group.time}, which suits members in India, the UAE, Singapore and Australia best. If that time doesn’t work for you, Virtual 1:1 or dual training is scheduled around your own time zone.`,
   },
   {
     q: 'What happens if I miss a session?',
@@ -60,7 +60,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: 'How do I join?',
-    a: 'Send us a message on WhatsApp or use the enquiry form. Tell us your goal, experience and time zone, and we will suggest a group and confirm your 4 weekly session times.',
+    a: `Send us a message on WhatsApp or use the enquiry form. Tell us your goal and experience, and we will add you to the group that meets ${SCHEDULE.group.days} at ${SCHEDULE.group.time}.`,
   },
 ];
 
@@ -94,7 +94,7 @@ const who = [
   ['flame', 'Fat loss goals', 'Strength plus conditioning, 4 times a week, is one of the most reliable ways to lose fat and keep muscle.'],
   ['bolt', 'People getting back in shape', 'Coming back after a break, a baby or a busy few years? Rebuild at a sensible pace with people on the same path.'],
   ['users', 'People who need company', 'If you skip workouts alone but never let a group down, a small group is your secret weapon.'],
-  ['globe', 'Indians abroad and global members', 'Train from the UK, Australia, Canada, the UAE or anywhere, in a group that matches your time zone.'],
+  ['globe', 'Indians abroad and global members', 'Train from India, the UAE, Singapore, Australia or anywhere the 7:00 AM IST class fits your day.'],
 ];
 
 const icons: Record<string, string> = {
@@ -490,7 +490,7 @@ html:not(.js) .gx .rv{opacity:1;transform:none}
       <span class="pill"><b>4</b> sessions a week</span>
       <span class="pill"><b>≈16</b> sessions a month</span>
       <span class="pill"><b>Max {GROUP_CAP}</b> people per group</span>
-      <span class="pill"><b>Fixed</b> times in your time zone</span>
+      <span class="pill"><b>Mon–Thu</b> 7:00 AM IST</span>
     </div>
   </div>
 </section>
@@ -522,7 +522,7 @@ html:not(.js) .gx .rv{opacity:1;transform:none}
           <li>Real-time form correction</li>
           <li>Easier and harder options for every move</li>
           <li>A progressive monthly plan</li>
-          <li>Group times in your time zone</li>
+          <li>Fixed class time: Monday to Thursday, 7:00 AM IST</li>
           <li>Bodyweight or dumbbell options</li>
           <li>A small group that keeps you going</li>
         </ul>
@@ -625,7 +625,7 @@ html:not(.js) .gx .rv{opacity:1;transform:none}
       <p class="lead">From first message to your first session usually takes just a few days.</p>
     </div>
     <div class="flow">
-      <div class="st rv"><div class="n">1</div><h3>Message us</h3><p>Tell us your goal, your experience, any injuries and your time zone.</p></div>
+      <div class="st rv"><div class="n">1</div><h3>Message us</h3><p>Tell us your goal, your experience and any injuries.</p></div>
       <div class="st rv"><div class="n">2</div><h3>Get your group</h3><p>We match you to a group of up to {GROUP_CAP} at a level and time that suits you.</p></div>
       <div class="st rv"><div class="n">3</div><h3>Train 4× a week</h3><p>Join live on Zoom. Your coach scales every exercise and corrects your form.</p></div>
       <div class="st rv"><div class="n">4</div><h3>Progress monthly</h3><p>The plan builds each week, so you get stronger and fitter month after month.</p></div>
