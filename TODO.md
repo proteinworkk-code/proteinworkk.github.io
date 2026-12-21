@@ -16,7 +16,7 @@ Done in branch `seo-aeo-audit-fixes`:
 - Enquiry form can post to a Google Sheet via Google Apps Script (scripts/google-sheet-enquiries.gs). Paste the /exec URL into `SHEET_FORM_ENDPOINT` in src/config/site.ts.
 
 Still open:
-- [ ] Deploy the Apps Script and paste its /exec URL (form stays "not connected" until then).
+- [x] Apps Script deployed and connected; test enquiries reached the Google Sheet (21 Dec 2026).
 - [x] Men's group and mixed group: Monday to Thursday (applied to both; confirm men's days).
 - [x] Removed the 'matched to a group in your time zone' claim; group page now states the fixed 7:00 AM IST slot.
 - [x] Nutrition Support page built at /online-nutrition-coaching/. Still wanted: the nutritionist's name and certification.
