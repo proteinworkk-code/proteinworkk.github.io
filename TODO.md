@@ -21,7 +21,7 @@ Still open:
 - [x] Removed the 'matched to a group in your time zone' claim; group page now states the fixed 7:00 AM IST slot.
 - [x] Nutrition Support page built at /online-nutrition-coaching/. Still wanted: the nutritionist's name and certification.
 - [x] Online payment; prices include GST and all taxes (`POLICIES.payment`).
-- [x] Instagram @proteinworkk added to footer and ORG_PROFILES. Still wanted: Facebook page URL and a Google Maps / Business Profile share link (maps.app.goo.gl/...) for ORG_PROFILES.
+- [x] Instagram @proteinworkk added to footer and ORG_PROFILES. Facebook and Google Business Profile links added (21 Dec 2026).
 - [ ] Coach photo → public/images/trainers/ and `photo` in trainers.ts.
 
 ## Launch blockers (do these first)
