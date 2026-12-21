@@ -17,7 +17,11 @@ const ok = (c, m) => { if (c) pass++; else { failN++; console.log('  FAIL:', m);
 
 function load(page, { url = 'https://proteinworkk.com/contact/', endpoint, fetchImpl } = {}) {
   let html = readFileSync(D + page, 'utf8');
-  if (endpoint) html = html.replace('<form id="enquiry-form"', `<form data-endpoint="${endpoint}" id="enquiry-form"`).replace(/(<form[^>]*?) data-endpoint="[^"]*"(?=[^>]*data-endpoint)/, '$1');
+  if (endpoint !== undefined) {
+    // Remove whatever endpoint the build baked in, then inject the one this test wants ('' = not configured).
+    html = html.replace(/(<form[^>]*?id="enquiry-form"[^>]*?) data-endpoint="[^"]*"/, '$1').replace(/(<form[^>]*?) data-endpoint="[^"]*"([^>]*?id="enquiry-form")/, '$1$2');
+    if (endpoint) html = html.replace('<form id="enquiry-form"', `<form data-endpoint="${endpoint}" id="enquiry-form"`);
+  }
   const modules = [];
   const scriptTags = [...html.matchAll(/<script type="module"(?:\s+src="([^"]+)")?>([\s\S]*?)<\/script>/g)];
   for (const m of scriptTags) {
@@ -65,8 +69,10 @@ console.log('2. Bad email / bad phone messages');
   ok(/valid phone/i.test(doc.getElementById('f-phone-error').textContent), 'phone message'); }
 
 console.log('3. Endpoint NOT configured: honest error, mailto draft, no fake success');
-{ const { w, doc, calls } = load('contact/index.html', { fetchImpl: async () => ({ ok: true }) });
-  ok(!!doc.getElementById('form-config-notice'), 'config notice rendered');
+{ const builtConfigured = /data-endpoint="https:/.test(readFileSync(D + 'contact/index.html', 'utf8'));
+  const { w, doc, calls } = load('contact/index.html', { endpoint: '', fetchImpl: async () => ({ ok: true }) });
+  // The "not connected" notice is server-rendered only when the build has no endpoint.
+  ok(builtConfigured ? !doc.getElementById('form-config-notice') : !!doc.getElementById('form-config-notice'), builtConfigured ? 'no "not connected" notice on a configured build' : 'config notice rendered');
   fill(doc, good); await submit(w, doc);
   ok(calls.length === 0, 'no network call');
   ok(visible(doc.getElementById('form-error')), 'error box shown');
