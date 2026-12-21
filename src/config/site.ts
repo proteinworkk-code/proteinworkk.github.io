@@ -42,7 +42,7 @@ export const SHORT_MEDICAL_NOTE =
  * owner's Google Sheet (see scripts/google-sheet-enquiries.gs). Paste its /exec URL below once deployed.
  * PUBLIC_FORM_ENDPOINT, if set, overrides it. Empty string = form not connected yet.
  */
-const SHEET_FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyWdNGRipJvRhu1sV6aXdWZZH4-0317W-1G5ipVMJ6BaDlil2PWWcFDdcJeuMvnBgza/exec';
+const SHEET_FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz78pMZiOoRntS9Ydi7JG_PEvbUyow0t_EDkxll75NFKvef5RLcImjsGyFt_nlNujrW/exec';
 export const FORM_ENDPOINT: string = String(import.meta.env.PUBLIC_FORM_ENDPOINT || SHEET_FORM_ENDPOINT).trim();
 
 /** GA4 measurement ID for site analytics. */
