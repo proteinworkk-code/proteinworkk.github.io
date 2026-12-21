@@ -7,7 +7,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { ROUTES, crumbsFor } from '../config/routes';
 import { abs } from '../config/site';
-import { GROUP_CAP, GROUP_SESSIONS_WEEK, GROUP_PRICES } from '../data/programs';
+import { GROUP_CAP, GROUP_SESSIONS_WEEK, GROUP_PRICES, SESSION_MINUTES, SCHEDULE, POLICIES } from '../data/programs';
 import { breadcrumbs, faqPage, type FaqItem } from '../lib/schema';
 
 const route = ROUTES.group;
@@ -27,8 +27,13 @@ const faqs: FaqItem[] = [
   },
   {
     q: 'How many sessions do I get each week?',
-    a: 'Four live coached sessions every week. A typical week covers lower-body strength, upper-body strength, conditioning and core, and a full-body session with mobility work.',
+    a: `Four live coached sessions every week, ${SESSION_MINUTES} minutes each. A typical week covers lower-body strength, upper-body strength, conditioning and core, and a full-body session with mobility work.`,
   },
+  {
+    q: 'What time are the online group classes?',
+    a: `The current mixed group meets live on Zoom at ${SCHEDULE.group.time} (9:30 AM in Singapore, 12:30 PM in Sydney in summer, 5:30 AM in Dubai). Each class lasts ${SESSION_MINUTES} minutes. Women-only Girl Power runs Monday, Wednesday and Friday at 7:30 PM IST, and the men’s group at 8:30 PM IST.`,
+  },
+  { q: 'Can I try a class before I pay?', a: POLICIES.freeConsultation },
   {
     q: 'How many people are in each group?',
     a: `A maximum of ${GROUP_CAP} people. That is small enough for your coach to see everyone on screen, learn your name, scale exercises to your level and correct your technique during the session.`,
@@ -47,7 +52,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: 'What happens if I miss a session?',
-    a: 'Life happens. Your coach will check in, and where a place is free you may be able to join another group’s session that week. Ask the team about current options when you join.',
+    a: 'Life happens. Your coach will check in, and where a place is free you can join another group’s session that week, so you keep your training on track.',
   },
   {
     q: 'Is group training as effective as 1:1 personal training?',

@@ -4,12 +4,32 @@ Every item below was marked "NEEDS BUSINESS CONFIRMATION" (or highlighted/bracke
 
 Source: content pack Part 12 and the in-line confirmation notes. Tick items off as they are resolved.
 
+## Update 21 December 2026 (SEO/AEO audit fixes)
+
+Done in branch `seo-aeo-audit-fixes`:
+- Session length 45 minutes, free consultation, "missed 1:1 sessions are always rescheduled" and "no refunds once started" are now on the site (`SESSION_MINUTES`, `POLICIES` in src/data/programs.ts) plus a new /refund-and-cancellation-policy/ page.
+- Group class times added (`SCHEDULE`): Girl Power Mon/Wed/Fri 7:30 PM IST, Men's 8:30 PM IST, mixed group 7:00 AM IST.
+- Head coach Shubham Kumar added (src/data/trainers.ts) with a new /coaches/ page and Person schema.
+- Homepage stat counters now read 5+ / 50+ / 30+ in the HTML (were 0 before JavaScript ran).
+- "Groups of up to 12" removed everywhere (cap is 6).
+- Organization and Service schema now include areaServed.
+- Enquiry form can post to a Google Sheet via Google Apps Script (scripts/google-sheet-enquiries.gs). Paste the /exec URL into `SHEET_FORM_ENDPOINT` in src/config/site.ts.
+
+Still open:
+- [ ] Deploy the Apps Script and paste its /exec URL (form stays "not connected" until then).
+- [ ] Days of the week for the Men's group (8:30 PM IST) and the mixed 7:00 AM IST group (4 a week).
+- [ ] Are there group slots for UK/Canada time zones? The group page says members are matched to a group in their time zone; 7:00 AM IST is 1:30 AM in London.
+- [ ] What Nutrition Support includes and who delivers it, then build /nutrition-coaching/.
+- [ ] Payment methods and GST treatment.
+- [ ] Proteinworkk's own Instagram / YouTube / Google Business Profile URLs → `ORG_PROFILES` in src/config/site.ts.
+- [ ] Coach photo → public/images/trainers/ and `photo` in trainers.ts.
+
 ## Launch blockers (do these first)
 
 - [ ] **Confirm the canonical domain.** `https://proteinworkk.com` is assumed from `contact@proteinworkk.com`. Verify the business owns it, and whether the canonical form is with or without `www`. Set `PUBLIC_SITE_URL`. *Affects: every canonical tag, sitemap, robots.txt, llms.txt, JSON-LD.*
 - [ ] **Create the form endpoint** (e.g. Formspree), set `PUBLIC_FORM_ENDPOINT`, enable provider spam protection, send a real test enquiry. Until then the form honestly says it is not connected. *Affects: `/contact/` (`EnquiryForm.astro`).*
-- [ ] **Confirm the Girl Power price** (provisional ₹2,999 per month). Then set `girlPowerConfirmed = true` in `src/data/programs.ts`. *Affects: homepage cards and pricing table, Girl Power page, About, Contact FAQ, meta description, llms.txt, Offer markup.*
-- [ ] **Confirm the Men's program price** (provisional ₹2,999 per month). Then set `mensConfirmed = true`. *Affects: same places as above, on the Men's page.*
+- [x] **Confirm the Girl Power price**: ₹3,999 per month (confirmed December 2026). Was provisional ₹2,999. Then set `girlPowerConfirmed = true` in `src/data/programs.ts`. *Affects: homepage cards and pricing table, Girl Power page, About, Contact FAQ, meta description, llms.txt, Offer markup.*
+- [x] **Confirm the Men's program price**: ₹3,999 per month (confirmed December 2026). Was provisional ₹2,999. Then set `mensConfirmed = true`. *Affects: same places as above, on the Men's page.*
 - [x] **Privacy policy added to sitemap**: Enabled `indexable: true` in `src/config/routes.ts` and included in `sitemap.xml`.
 - [ ] **Add legal pages the business needs.** The footer links to the privacy policy. Decide on Terms, Cancellation/Refund and Disclaimer pages. *Affects: footer, checkout/enquiry trust.*
 
@@ -17,7 +37,7 @@ Source: content pack Part 12 and the in-line confirmation notes. Tick items off 
 
 - [ ] Group programs: live or recorded sessions? Sessions per week, session length, platform, schedule, how members are assigned to groups, onboarding. *Affects: Group, Girl Power, Men's pages ("Ask the team for current details…" lines).*
 - [ ] Confirm the real onboarding steps used for one-to-one coaching (the "How it works" steps are generic). Do not name apps, check-in intervals or measurements until confirmed. *Affects: One-to-one page, homepage "How does Proteinworkk work?".*
-- [ ] Group size: confirm 12 is a firm maximum for every program. *Affects: all pages, schema descriptions.*
+- [x] Group size: 6 is the maximum for every group program (confirmed December 2026). *Affects: all pages, schema descriptions.*
 - [ ] Girl Power and Men's: any in-session modifications, level groupings or trial availability. *Affects: Girl Power, Men's pages.*
 
 ## One-to-one pricing and membership

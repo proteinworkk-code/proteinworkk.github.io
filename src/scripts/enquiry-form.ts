@@ -13,7 +13,7 @@ if (form) {
   const errorText = document.getElementById('form-error-text') as HTMLElement;
   const mailto = document.getElementById('form-mailto') as HTMLAnchorElement;
   const notice = document.getElementById('form-config-notice');
-  const submitLabel = submit.textContent ?? 'Request a Consultation';
+  const submitLabel = submit.textContent ?? 'Request a Free Consultation';
 
   // Pre-select a program from ?program=... (e.g. links from program pages).
   const wanted = new URLSearchParams(window.location.search).get('program');
@@ -137,20 +137,32 @@ if (form) {
 
     setLoading(true);
     try {
+      // Google Apps Script (Google Sheet) endpoints only read URL-encoded bodies, and always answer
+      // HTTP 200, so success is read from the JSON { ok } they return. Other backends get multipart.
+      const isAppsScript = /script\.google(usercontent)?\.com/.test(endpoint);
+      if (isAppsScript) data.set('page', window.location.pathname);
+      const body = isAppsScript
+        ? new URLSearchParams([...data.entries()].map(([k, v]) => [k, String(v)]))
+        : data;
       const response = await fetch(endpoint, {
         method: 'POST',
-        body: data,
+        body,
         headers: { Accept: 'application/json' },
+        redirect: 'follow',
       });
 
-      if (!response.ok) {
-        let detail = '';
-        try {
-          const json = await response.json();
-          if (Array.isArray(json?.errors)) detail = json.errors.map((e: { message?: string }) => e.message).filter(Boolean).join(' ');
-        } catch {
-          /* response was not JSON */
-        }
+      let json: { ok?: boolean; errors?: { message?: string }[] } | null = null;
+      try {
+        json = await response.json();
+      } catch {
+        /* response was not JSON */
+      }
+      const accepted = response.ok && (!isAppsScript || json?.ok === true);
+
+      if (!accepted) {
+        const detail = Array.isArray(json?.errors)
+          ? json!.errors!.map((e) => e.message).filter(Boolean).join(' ')
+          : '';
         showError(
           `Your enquiry could not be sent${detail ? ` (${detail})` : ''}. Please try again, or email us instead.`,
           data,

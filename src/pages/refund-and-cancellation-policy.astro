@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import FAQ from '../components/FAQ.astro';
+import { ROUTES, crumbsFor } from '../config/routes';
+import { BRAND, WHATSAPP } from '../config/site';
+import { SESSION_MINUTES, POLICIES } from '../data/programs';
+import { breadcrumbs, faqPage, type FaqItem } from '../lib/schema';
+
+const route = ROUTES.policies;
+
+const faqs: FaqItem[] = [
+  { q: 'Is the first consultation free?', a: POLICIES.freeConsultation },
+  { q: 'What happens if I miss a session?', a: POLICIES.reschedule },
+  { q: 'Can I get a refund?', a: POLICIES.refund },
+  { q: 'How long is each session?', a: `Every live session (1:1, dual or group) lasts ${SESSION_MINUTES} minutes on Zoom.` },
+];
+
+const schema = [breadcrumbs(crumbsFor(route)), faqPage(faqs)];
+---
+<BaseLayout route={route} schema={schema}>
+  <PageHero title="Refund, Rescheduling and Free Consultation Policy" crumbs={crumbsFor(route)}>
+    Clear answers before you start: what is free, what happens when you miss a session, and our refund rules.
+  </PageHero>
+
+  <Section tone="light">
+    <div class="prose">
+      <h2>Free consultation</h2>
+      <p>{POLICIES.freeConsultation}</p>
+
+      <h2>Session length</h2>
+      <p>Every live session lasts {SESSION_MINUTES} minutes on Zoom, whether you train 1:1, as a pair or in a group.</p>
+
+      <h2>Missed and rescheduled sessions (1:1 and dual)</h2>
+      <p>{POLICIES.reschedule}</p>
+      <p>
+        Please let your coach know as early as you can on WhatsApp so a new slot can be found quickly. For group classes, your coach
+        will help you join another group’s session that week where a place is free.
+      </p>
+
+      <h2>Refunds</h2>
+      <p>{POLICIES.refund}</p>
+      <p>
+        Because of this, we recommend the free consultation call before you pay, so you can be sure the program, coach and schedule
+        suit you.
+      </p>
+
+      <h2>Questions</h2>
+      <p>
+        Message us on <a href={WHATSAPP.buildUrl('Hi Proteinworkk, I have a question about your rescheduling or refund policy.')} rel="noopener">WhatsApp</a>
+        or email <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>.
+      </p>
+
+      <p class="updated">Last updated: December 2026</p>
+    </div>
+  </Section>
+
+  <FAQ items={faqs} tone="white" />
+</BaseLayout>

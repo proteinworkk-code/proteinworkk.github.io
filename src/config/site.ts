@@ -37,8 +37,13 @@ export const MEDICAL_DISCLAIMER =
 export const SHORT_MEDICAL_NOTE =
   'Proteinworkk is a fitness coaching service. We do not diagnose conditions or provide medical treatment. Please speak to your doctor before starting a new program if you have a health concern.';
 
-/** Enquiry form endpoint (e.g. Formspree). Empty string = form not connected yet. */
-export const FORM_ENDPOINT: string = String(import.meta.env.PUBLIC_FORM_ENDPOINT ?? '').trim();
+/**
+ * Enquiry form endpoint. Default: the Google Apps Script web app that writes enquiries into the
+ * owner's Google Sheet (see scripts/google-sheet-enquiries.gs). Paste its /exec URL below once deployed.
+ * PUBLIC_FORM_ENDPOINT, if set, overrides it. Empty string = form not connected yet.
+ */
+const SHEET_FORM_ENDPOINT = '';
+export const FORM_ENDPOINT: string = String(import.meta.env.PUBLIC_FORM_ENDPOINT || SHEET_FORM_ENDPOINT).trim();
 
 /** GA4 measurement ID for site analytics. */
 export const GA4_ID: string = (() => {
@@ -70,6 +75,25 @@ export const WHATSAPP = {
  */
 export const CONTACT_METHODS: string[] = ['Email', 'WhatsApp'];
 
-/** Social profile URLs. Leave empty until real profiles exist: nothing is rendered for empty values. */
-export const SOCIAL_LINKS: { label: string; href: string }[] = [];
+/** Social profile URLs rendered in the footer. Add only real profiles. */
+export const SOCIAL_LINKS: { label: string; href: string }[] = [
+  { label: 'Instagram (Head Coach Shubham Kumar)', href: 'https://www.instagram.com/thisisshubhamkr/' },
+];
+
+/**
+ * The business's OWN profiles (Proteinworkk Instagram, YouTube, LinkedIn, Google Business Profile).
+ * Used as Organization sameAs. A coach's personal profile belongs on the coach, not here.
+ */
+export const ORG_PROFILES: string[] = [];
+
+/** Countries the business serves online (confirmed December 2026). ISO 3166-1 alpha-2 codes. */
+export const AREA_SERVED: { name: string; code: string }[] = [
+  { name: 'India', code: 'IN' },
+  { name: 'United Kingdom', code: 'GB' },
+  { name: 'Australia', code: 'AU' },
+  { name: 'Canada', code: 'CA' },
+  { name: 'United States', code: 'US' },
+  { name: 'United Arab Emirates', code: 'AE' },
+  { name: 'Singapore', code: 'SG' },
+];
 

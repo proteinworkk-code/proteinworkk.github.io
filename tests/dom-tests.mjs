@@ -93,6 +93,21 @@ console.log('5. Server rejects (422) -> error, no success, no analytics');
   ok(!visible(doc.getElementById('form-success')) === true, 'success hidden'); ok(!tracked.some((t) => t[1] === 'enquiry_submitted'), 'no conversion event');
   ok(!doc.getElementById('form-submit').disabled, 'button re-enabled'); }
 
+console.log('5b. Google Sheet (Apps Script) endpoint: URL-encoded body, success only on { ok: true }');
+{ const GS = 'https://script.google.com/macros/s/TEST/exec';
+  const { w, doc, calls } = load('contact/index.html', { endpoint: GS, fetchImpl: async () => ({ ok: true, json: async () => ({ ok: true }) }) });
+  fill(doc, { ...good }); await submit(w, doc);
+  ok(calls.length === 1 && calls[0].u === GS, 'one POST to the Apps Script URL');
+  const b = calls[0].opts.body;
+  ok(b instanceof w.URLSearchParams || (b && typeof b.get === 'function' && String(b).includes('name=')), 'body is URL-encoded');
+  ok(String(b).includes('page='), 'page path included');
+  ok(visible(doc.getElementById('form-success')), 'success shown'); }
+{ const GS = 'https://script.google.com/macros/s/TEST/exec';
+  const { w, doc, tracked } = load('contact/index.html', { endpoint: GS, fetchImpl: async () => ({ ok: true, json: async () => ({ ok: false, errors: [{ message: 'Name and a valid email are required.' }] }) }) });
+  fill(doc, { ...good }); await submit(w, doc);
+  ok(visible(doc.getElementById('form-error')) && /valid email/.test(doc.getElementById('form-error-text').textContent), 'Apps Script rejection shown as error');
+  ok(!visible(doc.getElementById('form-success')) === true, 'no success'); ok(!tracked.some((t) => t[1] === 'enquiry_submitted'), 'no conversion event'); }
+
 console.log('6. Network failure -> error, no success');
 { const { w, doc, tracked } = load('contact/index.html', { endpoint: 'https://formspree.io/f/test', fetchImpl: async () => { throw new Error('offline'); } });
   fill(doc, good); await submit(w, doc);

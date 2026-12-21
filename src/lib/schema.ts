@@ -2,10 +2,13 @@
  * JSON-LD builders. Everything here reads from the same config and data as the visible pages,
  * so structured data and visible copy cannot drift apart.
  *
- * Deliberately NOT generated: LocalBusiness, Review, AggregateRating, telephone, street address,
- * sameAs, areaServed (service area is unconfirmed). Add them only when the facts are real and visible.
+ * Deliberately NOT generated: LocalBusiness, Review, AggregateRating, telephone, street address.
+ * Add them only when the facts are real and visible. Organization sameAs (ORG_PROFILES) and areaServed come from site.ts.
  */
-import { BRAND, abs } from '../config/site';
+import { BRAND, abs, ORG_PROFILES, AREA_SERVED } from '../config/site';
+import type { Trainer } from '../data/trainers';
+
+const areaServed = () => AREA_SERVED.map((c) => ({ '@type': 'Country', name: c.name }));
 import type { Crumb } from '../config/routes';
 import type { Program } from '../data/programs';
 
@@ -29,6 +32,24 @@ export const organization = () => ({
     addressCountry: BRAND.countryCode,
   },
   slogan: BRAND.tagline,
+  areaServed: areaServed(),
+  ...(ORG_PROFILES.length ? { sameAs: ORG_PROFILES } : {}),
+});
+
+/** Person markup for a verified coach, linked to the Organization. */
+export const person = (t: Trainer, path: string) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${abs(path)}#${t.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+  name: t.name,
+  jobTitle: t.role,
+  description: t.approach,
+  knowsAbout: t.specialities,
+  hasCredential: t.credentials.map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c })),
+  worksFor: { '@type': 'Organization', name: BRAND.name, url: abs('/') },
+  url: abs(path),
+  ...(t.photo ? { image: abs(t.photo) } : {}),
+  ...(t.profiles?.length ? { sameAs: t.profiles.map((p) => p.href) } : {}),
 });
 
 export const website = () => ({
@@ -79,6 +100,7 @@ export const service = (opts: {
     serviceType,
     description,
     provider: { '@type': 'Organization', name: BRAND.name, url: abs('/') },
+    areaServed: areaServed(),
     url: abs(program.href),
     // Offer markup only exists once a price is confirmed.
     ...(offers.length === 1 ? { offers: offers[0] } : {}),

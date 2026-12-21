@@ -82,6 +82,8 @@ const PAGES = {
   '/online-personal-trainer/singapore/': { jsonLd: ['Service', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/online-personal-trainer/india/': { jsonLd: ['Service', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/privacy-policy/': { jsonLd: [] },
+  '/coaches/': { jsonLd: ['Person', 'BreadcrumbList', 'FAQPage'], quick: true },
+  '/refund-and-cancellation-policy/': { jsonLd: ['BreadcrumbList', 'FAQPage'] },
   '/blog/': { jsonLd: ['CollectionPage', 'BreadcrumbList'], quick: true },
   '/blog/is-online-personal-training-worth-it/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/blog/best-weight-loss-programs/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },

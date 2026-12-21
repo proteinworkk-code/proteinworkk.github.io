@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import QuickAnswer from '../components/QuickAnswer.astro';
+import Section from '../components/Section.astro';
+import MedicalNote from '../components/MedicalNote.astro';
+import FAQ from '../components/FAQ.astro';
+import CtaBand from '../components/CtaBand.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import { ROUTES, crumbsFor } from '../config/routes';
+import { programs, PRICES, SESSION_MINUTES, POLICIES, enquiryHref } from '../data/programs';
+import { trainers } from '../data/trainers';
+import { breadcrumbs, faqPage, person, type FaqItem } from '../lib/schema';
+
+const route = ROUTES.coaches;
+const coaches = trainers.filter((t) => t.verified);
+const lead = coaches[0];
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Who will be my online personal trainer at Proteinworkk?',
+    a: `${lead.name}, Proteinworkk’s head coach, leads the coaching. He is K11 certified and has 5 years of experience coaching clients live on Zoom.`,
+  },
+  {
+    q: 'What is K11 certification?',
+    a: 'K11 School of Fitness Sciences is an established Indian fitness education academy that trains and certifies personal trainers in exercise science, program design and nutrition.',
+  },
+  {
+    q: 'What does the coach specialise in?',
+    a: `${lead.specialities.join('; ')}. Health-related coaching always works alongside your doctor’s care, never in place of it.`,
+  },
+  {
+    q: 'Can I speak to the coach before I join?',
+    a: POLICIES.freeConsultation,
+  },
+  {
+    q: 'How are sessions coached?',
+    a: `Live on Zoom with your camera on. Each session lasts ${SESSION_MINUTES} minutes, and your coach watches every rep and corrects your form in real time, whether you train 1:1, as a pair or in a group of up to 6.`,
+  },
+];
+
+const schema = [...coaches.map((t) => person(t, route.path)), breadcrumbs(crumbsFor(route)), faqPage(faqs)];
+---
+<BaseLayout route={route} schema={schema}>
+  <PageHero
+    title="Meet your online personal trainer"
+    crumbs={crumbsFor(route)}
+    primary={{ label: 'Book a Free Consultation', href: enquiryHref('not-sure') }}
+    secondary={{ label: 'See Programs', href: `${ROUTES.home.path}#programs` }}
+    trust={['K11 certified', '5 years coaching', '50+ clients trained']}
+  >
+    Real coaching from a real, certified coach, live on Zoom, wherever you are.
+  </PageHero>
+
+  <QuickAnswer>
+    <strong>{lead.name}</strong> is Proteinworkk’s head coach. He is a K11 certified trainer with 5 years of experience, specialising
+    in weight management, muscle building, strength and conditioning, and training around thyroid, PCOS/PCOD, gut health and
+    stress. He coaches 1:1, dual and small-group clients live on Zoom.
+  </QuickAnswer>
+
+  {coaches.map((t) => (
+    <Section id={t.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')} tone="white" labelledby={`${t.name.split(' ')[0].toLowerCase()}-title`}>
+      <div class="two-col two-col--wide-left">
+        <div>
+          <h2 id={`${t.name.split(' ')[0].toLowerCase()}-title`}>{t.name}</h2>
+          <p class="muted">{t.role} · {t.experience}</p>
+          <p>{t.approach}</p>
+          <h3>Credentials</h3>
+          <ul class="checklist">{t.credentials.map((c) => <li>{c}</li>)}</ul>
+          <h3>Specialities</h3>
+          <ul class="checklist">{t.specialities.map((c) => <li>{c}</li>)}</ul>
+          {t.profiles && t.profiles.length > 0 && (
+            <p>Follow {t.name.split(' ')[0]}: {t.profiles.map((pr, i) => <>{i > 0 && ' · '}<a href={pr.href} rel="noopener" target="_blank">{pr.label}</a></>)}</p>
+          )}
+        </div>
+        <MedicalNote />
+      </div>
+    </Section>
+  ))}
+
+  <Section id="how-coaching-works" labelledby="how-title">
+    <div class="section__lead">
+      <h2 id="how-title">How does coaching with Proteinworkk work?</h2>
+      <p class="lede">
+        You start with a free consultation call, get a plan built for your goals, then train live on Zoom in {SESSION_MINUTES}-minute
+        sessions with weekly check-ins. Choose <a href={programs['one-to-one'].href}>Virtual 1:1</a> ({PRICES.oneToOneMonth.label}),
+        <a href={ROUTES.dual.path}>dual training for two</a> or a <a href={programs.group.href}>small group</a>.
+      </p>
+    </div>
+  </Section>
+
+  <FAQ items={faqs} tone="light" />
+
+  <CtaBand
+    headline="Talk to your coach before you commit."
+    primary={{ label: 'Book a Free Consultation', href: enquiryHref('not-sure') }}
+    secondary={{ label: 'Contact Us', href: ROUTES.contact.path }}
+  >
+    Tell us your goals, schedule and any health considerations. We will recommend the right program, with no obligation to join.
+  </CtaBand>
+
+  <RelatedLinks
+    items={[
+      { href: programs['one-to-one'].href, text: 'Online personal training', desc: `Virtual 1:1 coaching for ${PRICES.oneToOneMonth.label}.` },
+      { href: ROUTES.globalPresence.path, text: 'Where we coach', desc: 'UK, Australia, Canada, USA, UAE, Singapore and India.' },
+      { href: ROUTES.about.path, text: 'About Proteinworkk', desc: 'Our story and how we work.' },
+      { href: ROUTES.policies.path, text: 'Refund & rescheduling policy', desc: 'Free consultation, missed sessions and refunds.' },
+    ]}
+  />
+</BaseLayout>

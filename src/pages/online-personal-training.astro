@@ -10,7 +10,7 @@ import CtaBand from '../components/CtaBand.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import Button from '../components/Button.astro';
 import { ROUTES, crumbsFor } from '../config/routes';
-import { programs, PRICES, enquiryHref } from '../data/programs';
+import { programs, PRICES, GROUP_CAP, SESSION_MINUTES, POLICIES, enquiryHref } from '../data/programs';
 import { breadcrumbs, faqPage, service, type FaqItem } from '../lib/schema';
 
 const p = programs['one-to-one'];
@@ -18,7 +18,23 @@ const p = programs['one-to-one'];
 const faqs: FaqItem[] = [
   {
     q: 'What does Proteinworkk’s Virtual 1:1 personal training include?',
-    a: `Virtual 1:1 personal training costs ${PRICES.oneToOneMonth.label}. It includes 12 or 16 live sessions a month, a personalised exercise plan, weekly progress review, nutrition guidance, and trainer accountability.`,
+    a: `Virtual 1:1 personal training costs ${PRICES.oneToOneMonth.label}. It includes 12 or 16 live ${SESSION_MINUTES}-minute Zoom sessions a month, a personalised exercise plan, weekly progress review, nutrition guidance, and trainer accountability.`,
+  },
+  {
+    q: 'How long is each online personal training session?',
+    a: `Each live session lasts ${SESSION_MINUTES} minutes on Zoom: a warm-up, the main strength or conditioning block with real-time form correction, and a cool-down.`,
+  },
+  {
+    q: 'Is there a free consultation or trial?',
+    a: POLICIES.freeConsultation,
+  },
+  {
+    q: 'What happens if I miss a session?',
+    a: POLICIES.reschedule,
+  },
+  {
+    q: 'Can I get a refund?',
+    a: `${POLICIES.refund} See the refund and rescheduling policy for details.`,
   },
   {
     q: 'Can two people train together?',
@@ -34,11 +50,11 @@ const faqs: FaqItem[] = [
   },
   {
     q: 'Is this only for people in Bangalore?',
-    a: 'No. Proteinworkk is based in Bengaluru but delivers training online, so you can work with the team from anywhere you can train. If you are outside India, contact the team to check availability and time-zone fit.',
+    a: 'No. Proteinworkk is based in Bengaluru but delivers training online, so you can train from anywhere. We coach clients in the UK, Australia, Canada, the USA, the UAE, Singapore and India, and fix a weekly session time that suits your time zone.',
   },
   {
     q: 'Do I need equipment?',
-    a: 'Your trainer plans around what you have. Tell us what equipment you have when you get in touch.',
+    a: 'No gym is needed. Your trainer plans around what you have, from bodyweight only to a pair of dumbbells, resistance bands or a home or condo gym. Tell us what you have on your free consultation call.',
   },
   {
     q: 'Can I train with an injury or health condition?',
@@ -51,9 +67,9 @@ const faqs: FaqItem[] = [
 ];
 
 const steps = [
-  ['Talk about your goals.', 'Share your goals, experience, schedule, equipment and any injuries or health considerations your doctor has advised on.'],
+  ['Book a free consultation.', 'Message us on WhatsApp and share your goals, experience, schedule, equipment and any health considerations your doctor has advised on.'],
   ['Get a plan built for you.', 'Your trainer designs a structured program matched to your starting point.'],
-  ['Train with guidance.', 'You complete your sessions online, with your trainer guiding the work.'],
+  ['Train live on Zoom.', `Your coach guides every ${SESSION_MINUTES}-minute session live and corrects your form in real time.`],
   ['Review and adjust.', 'Your progress and consistency are reviewed, and the plan evolves as you improve.'],
 ];
 
@@ -114,7 +130,7 @@ const schema = [
       rows={[
         ['Location', 'Anywhere you can train', 'At the gym'],
         ['Travel time', 'None', 'Commute to and from the gym'],
-        ['Scheduling', 'Not tied to gym opening hours. Ask the team how scheduling works.', 'Tied to gym hours and trainer availability'],
+        ['Scheduling', 'Fixed weekly slots agreed with your coach, in your time zone. Missed sessions are always rescheduled.', 'Tied to gym hours and trainer availability'],
         ['Equipment', 'What you have at home, or what your plan uses', 'Full gym equipment'],
         ['Hands-on help', 'Visual guidance and verbal cues; a trainer cannot physically adjust or spot you', 'Trainer can adjust your position and spot heavy lifts'],
         ['Privacy', 'Train in your own space', 'Shared gym floor'],
@@ -198,7 +214,10 @@ const schema = [
           sustainable eating habits. We also take a practical view of sleep, stress and recovery, since they shape how well you
           train. This is education and habit support, not medical advice.
         </p>
-        <p>Ask the team what nutrition support comes with your plan.</p>
+        <p>
+          Nutrition guidance is included in every Virtual 1:1 plan. For closer, ongoing meal planning you can add Nutrition Support
+          for {PRICES.nutrition.label}.
+        </p>
       </div>
     </div>
   </Section>
@@ -214,13 +233,18 @@ const schema = [
       caption="Online personal training pricing options"
       headers={['Option', 'Price', 'Inclusions & Format']}
       rows={[
-        ['Virtual 1:1 personal training', PRICES.oneToOneMonth.label, '12 or 16 live sessions a month, personalised exercise plan, weekly progress review, nutrition guidance, trainer accountability'],
+        ['Virtual 1:1, 16 sessions a month', PRICES.oneToOne16.label, `16 live ${SESSION_MINUTES}-minute sessions, personalised plan, weekly review, nutrition guidance`],
+        ['Virtual 1:1, 12 sessions a month', PRICES.oneToOne12.label, `12 live ${SESSION_MINUTES}-minute sessions, personalised plan, weekly review, nutrition guidance`],
+        ['1:1 quarterly package (16 a month)', PRICES.packageQuarterly.label, 'About 30% less than paying monthly'],
+        ['1:1 half-yearly package (16 a month)', PRICES.packageHalfYearly.label, 'About 30% less than paying monthly'],
+        ['1:1 yearly package (16 a month)', PRICES.packageYearly.label, 'About 30% less than paying monthly'],
       ]}
     />
     <span id="dual-training" hidden></span>
     <script is:inline>if (location.hash === '#dual-training') location.replace('/dual-personal-training/');</script>
     <p style="margin-top:1.25rem">
-      Session length, scheduling and exactly what each option includes are confirmed when you enquire. Ask the team before you commit.
+      Every session lasts {SESSION_MINUTES} minutes. You start with a free consultation call, missed sessions are always rescheduled,
+      and fees are not refundable once your program starts. Read the <a href={ROUTES.policies.path}>refund and rescheduling policy</a>.
     </p>
     <Button href={enquiryHref('one-to-one')} variant="primary" location="pricing">Choose Personal Training</Button>
   </Section>
@@ -238,8 +262,8 @@ const schema = [
 
   <RelatedLinks
     items={[
-      { href: programs.group.href, text: 'Online group training', desc: `Trainer-guided groups of up to 12 for ${PRICES.group.label}.` },
-      { href: enquiryHref('nutrition'), text: 'Ask about nutrition support', desc: 'Practical guidance on protein, meals and habits.' },
+      { href: programs.group.href, text: 'Online group training', desc: `Trainer-guided groups of up to ${GROUP_CAP} for ${PRICES.group.label}.` },
+      { href: ROUTES.coaches.path, text: 'Meet your coach', desc: 'Head coach Shubham Kumar, K11 certified, 5 years coaching.' },
       { href: ROUTES.contact.path, text: 'Contact the Proteinworkk team', desc: 'Ask a question or request a consultation.' },
       { href: ROUTES.home.path, text: 'Proteinworkk home', desc: 'See all four ways to train.' },
     ]}

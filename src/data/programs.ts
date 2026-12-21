@@ -38,6 +38,29 @@ export const GROUP_PRICES = {
 /** Girl Power and Men's groups: up to 6 people on the same Zoom call. */
 export const SMALL_GROUP_CAP = 6;
 
+/** Every live session (1:1, dual and group) lasts 45 minutes (confirmed by the owner, December 2026). */
+export const SESSION_MINUTES = 45;
+
+/**
+ * Group class times, confirmed by the owner (December 2026). Times are India Standard Time.
+ * Men's days and the unisex group's days were not specified yet: add them here when confirmed.
+ */
+export const SCHEDULE = {
+  girlPower: { days: 'Monday, Wednesday and Friday', time: '7:30 PM IST', perWeek: 3 },
+  mens: { days: '', time: '8:30 PM IST' },
+  group: { days: '', time: '7:00 AM IST' },
+} as const;
+
+/** Booking and policy facts, confirmed by the owner (December 2026). Reused on pages, FAQs and llms.txt. */
+export const POLICIES = {
+  freeConsultation:
+    'Every program starts with a free consultation call on WhatsApp or Zoom. You talk through your goals, schedule and any health considerations, and the coach recommends a plan. There is no obligation to join.',
+  reschedule:
+    'Missed 1:1 sessions are always rescheduled. Tell your coach when you can’t make a session and you’ll agree a new slot, so you never lose a session you have paid for.',
+  refund:
+    'Fees are not refundable once your program has started. Sessions you miss are rescheduled instead, so you still get every session you paid for.',
+} as const;
+
 export const PRICES = {
   oneToOneMonth: { amount: 19999, label: '₹14,999–₹19,999 per month (12 or 16 sessions)' },
   oneToOne16: { amount: 19999, label: '₹19,999 per month for 16 sessions' },
@@ -146,7 +169,7 @@ export const programs: Record<ProgramId, Program> = {
     short: 'Girl Power',
     href: '/girl-power-womens-online-fitness/',
     audience: 'A women-only, beginner-friendly space',
-    format: `Women-only group of up to ${SMALL_GROUP_CAP}, delivered online`,
+    format: `Women-only group of up to ${SMALL_GROUP_CAP}, live on Zoom ${SCHEDULE.girlPower.days} at ${SCHEDULE.girlPower.time}`,
     summary:
       'A women-only online community focused on strength, confidence, conditioning and habits you can maintain. Beginners are welcome and training progresses at a sensible pace.',
     benefits: [
@@ -166,7 +189,7 @@ export const programs: Record<ProgramId, Program> = {
     short: 'Men’s Training',
     href: '/mens-online-fitness-training/',
     audience: 'Strength, muscle and conditioning in a group',
-    format: `Men’s group of up to ${SMALL_GROUP_CAP}, delivered online`,
+    format: `Men’s group of up to ${SMALL_GROUP_CAP}, live on Zoom at ${SCHEDULE.mens.time}`,
     summary:
       'Structured group workouts centered on strength, muscle development, endurance and conditioning, with a practical approach to weight management. Built on progression, not ego lifting.',
     benefits: [

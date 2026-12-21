@@ -10,7 +10,7 @@ import CtaBand from '../components/CtaBand.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import Button from '../components/Button.astro';
 import { ROUTES, crumbsFor } from '../config/routes';
-import { programs, PRICES, GROUP_CAP, SMALL_GROUP_CAP, enquiryHref } from '../data/programs';
+import { programs, PRICES, GROUP_CAP, SMALL_GROUP_CAP, SESSION_MINUTES, SCHEDULE, POLICIES, enquiryHref } from '../data/programs';
 import { breadcrumbs, faqPage, service, type FaqItem } from '../lib/schema';
 
 const p = programs.mens;
@@ -31,9 +31,14 @@ const faqs: FaqItem[] = [
   },
   {
     q: 'Do I need a gym?',
-    a: 'No. Training is delivered online, so you can train at home or anywhere suitable. Tell us what equipment you have when you get in touch.',
+    a: 'No. Training is live on Zoom, so you can train at home or anywhere suitable. Workouts can be done with bodyweight, dumbbells or resistance bands, and the coach gives options for every move.',
   },
   { q: 'How many men are in each group?', a: `A maximum of ${SMALL_GROUP_CAP}.` },
+  {
+    q: 'What time are the men’s classes, and how long is each session?',
+    a: `Classes run live on Zoom at ${SCHEDULE.mens.time} (3:00 PM in London in winter, 7:00 PM in Dubai, 11:00 PM in Singapore). Each session lasts ${SESSION_MINUTES} minutes.`,
+  },
+  { q: 'Can I try it before I pay?', a: POLICIES.freeConsultation },
   {
     q: 'How much does it cost?',
     a: priced
@@ -63,7 +68,7 @@ const schema = [
     crumbs={crumbsFor(ROUTES.mens)}
     primary={{ label: 'Start Men’s Training', href: enquiryHref('mens') }}
     secondary={{ label: 'Compare Programs', href: `${ROUTES.home.path}#programs` }}
-    trust={['Strength and muscle focus', `Max ${SMALL_GROUP_CAP} members`, ...(priced ? [p.priceLabel] : [])]}
+    trust={['Strength and muscle focus', `Live at ${SCHEDULE.mens.time}`, `Max ${SMALL_GROUP_CAP} members`, ...(priced ? [p.priceLabel] : [])]}
   >
     Structured online group training built on progression, not ego. Train in a small group of up to {SMALL_GROUP_CAP} with a trainer who
     tracks what matters.
@@ -71,7 +76,7 @@ const schema = [
 
   <QuickAnswer>
     <strong>Men’s Online Group Training at Proteinworkk</strong> is a structured group program focused on strength, muscle
-    development, endurance and conditioning. Groups have a maximum of {SMALL_GROUP_CAP} members, a trainer guides the program, and
+    development, endurance and conditioning. Classes run live on Zoom at {SCHEDULE.mens.time}, each session lasts {SESSION_MINUTES} minutes, groups have a maximum of {SMALL_GROUP_CAP} members, a trainer guides the program, and
     nutrition guidance supports your goals.{priced ? ` It costs ${p.priceLabel}.` : ' Ask the team for current pricing.'}
   </QuickAnswer>
 
@@ -134,7 +139,8 @@ const schema = [
         <h2 id="nutrition-title">What nutrition support goes with men’s training?</h2>
         <p>
           Muscle gain and fat loss both depend on nutrition. We provide practical guidance on protein, balanced meals, portion
-          awareness and habits that fit a working week. Ask the team what nutrition support is included with the program.
+          awareness and habits that fit a working week. This guidance is part of the program. For a personalised meal plan, add
+          Nutrition Support for {PRICES.nutrition.label}.
         </p>
       </div>
       <MedicalNote />
@@ -150,7 +156,18 @@ const schema = [
           the group adds accountability and a little healthy competition. Group training is not one-to-one coaching. For individual
           planning, see <a href={programs['one-to-one'].href}>Online One-to-One Personal Training</a>.
         </p>
-        <p>Ask the team for current details on session format, frequency, duration and platform.</p>
+        <DataTable
+          caption="Men’s online group training at a glance"
+          headers={['Detail', 'What to expect']}
+          rows={[
+            ['Platform', 'Live on Zoom, camera on, coach watching every rep'],
+            ['Class time', `${SCHEDULE.mens.time} (3:00 PM London in winter, 7:00 PM Dubai, 11:00 PM Singapore)`],
+            ['Session length', `${SESSION_MINUTES} minutes`],
+            ['Group size', `Up to ${SMALL_GROUP_CAP} men`],
+            ['Equipment', 'Bodyweight, dumbbells or bands; options for every move'],
+            ['Getting started', 'Free consultation call on WhatsApp, then join your group'],
+          ]}
+        />
       </div>
     </div>
   </Section>
@@ -164,7 +181,7 @@ const schema = [
             ? `Men’s Online Group Training costs ${p.priceLabel}, with a maximum of ${SMALL_GROUP_CAP} men per group.`
             : `Men’s program pricing is being finalised. Send an enquiry and the team will share current pricing and what is included. Each group has a maximum of ${SMALL_GROUP_CAP} men.`}
         </p>
-        <p>Session counts, session length, frequency and other plan details are confirmed when you enquire.</p>
+        <p>Every class is a live {SESSION_MINUTES}-minute Zoom session at {SCHEDULE.mens.time}. You start with a free consultation call.</p>
         <Button href={enquiryHref('mens')} variant="primary" location="pricing">{priced ? 'Start Men’s Training' : 'Ask About Men’s Program Pricing'}</Button>
       </div>
     </div>

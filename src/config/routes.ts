@@ -32,7 +32,7 @@ export const ROUTES = {
     lastModified: '2026-12-17',
     title: 'Online Personal Trainer for Live 1:1 Coaching | Proteinworkk',
     description:
-      'Work with a certified online personal trainer, live on Zoom. Online personal training 1:1, dual or in small groups for weight loss and strength. Book free.',
+      'Work with a certified online personal trainer, live on Zoom. 1:1, dual or small-group online personal training for weight loss and strength. Free consultation.',
     indexable: true,
   },
   /** Static page in public/start/index.html: keep its title and description in sync. */
@@ -278,12 +278,30 @@ export const ROUTES = {
     indexable: true,
     lastModified: '2026-12-07',
   },
+  coaches: {
+    path: '/coaches/',
+    name: 'Our Coaches',
+    title: 'Meet Your Online Personal Trainer: Shubham Kumar | Proteinworkk',
+    description:
+      'Meet Proteinworkk head coach Shubham Kumar: K11 certified, 5 years coaching weight management, muscle building, strength and hormonal health, live on Zoom.',
+    indexable: true,
+    lastModified: '2026-12-21',
+  },
+  policies: {
+    path: '/refund-and-cancellation-policy/',
+    name: 'Refund & Rescheduling Policy',
+    title: 'Refund, Rescheduling & Free Consultation Policy | Proteinworkk',
+    description:
+      'How Proteinworkk handles free consultations, missed and rescheduled sessions, and refunds for online personal training and group classes.',
+    indexable: true,
+    lastModified: '2026-12-21',
+  },
   globalPresence: {
     path: '/online-personal-trainer/',
     name: 'Global Presence',
     title: 'Online Personal Trainer Worldwide | Proteinworkk',
     description:
-      'Live online personal training on Zoom for clients in the UK, Australia, Canada, the USA, the UAE and India. See local prices and time zones for your country.',
+      'Live online personal training on Zoom for clients in the UK, Australia, Canada, the USA, the UAE, Singapore and India. Local prices and time zones.',
     indexable: true,
     lastModified: '2026-12-12',
   },
@@ -333,7 +351,8 @@ export const TRAINING_SERVICES: SubNavItem[] = [
 
 /** Company dropdown: about, global presence (country pages), client reviews, contact. */
 export const COMPANY_LINKS: SubNavItem[] = [
-  { label: 'About Us', path: ROUTES.about.path, desc: 'Our coaches, our story and how we work' },
+  { label: 'About Us', path: ROUTES.about.path, desc: 'Our story and how we work' },
+  { label: 'Our Coaches', path: ROUTES.coaches.path, desc: 'Meet head coach Shubham Kumar' },
   { label: 'Global Presence', path: ROUTES.globalPresence.path, desc: 'UK, Australia, Canada, USA, UAE, Singapore and India' },
   { label: 'Client Reviews', path: '/#reviews', desc: '5-star reviews from our clients on Google' },
   { label: 'Contact Us', path: ROUTES.contact.path, desc: 'WhatsApp, email or send an enquiry' },

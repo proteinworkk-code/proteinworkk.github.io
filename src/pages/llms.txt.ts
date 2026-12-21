@@ -2,7 +2,8 @@ import type { APIRoute } from 'astro';
 import { BRAND, abs } from '../config/site';
 import { ROUTES, COUNTRY_ROUTES } from '../config/routes';
 import { COUNTRIES } from '../data/countries';
-import { programs, PRICES, GROUP_CAP, SMALL_GROUP_CAP } from '../data/programs';
+import { programs, PRICES, GROUP_CAP, SMALL_GROUP_CAP, SESSION_MINUTES, SCHEDULE, POLICIES } from '../data/programs';
+import { trainers } from '../data/trainers';
 
 /**
  * Optional llms.txt (a proposed convention; no search engine has confirmed it affects results).
@@ -21,9 +22,18 @@ export const GET: APIRoute = () => {
 - [Virtual Dual Personal Training (2:1)](${abs(ROUTES.dual.path)}): One trainer coaching two clients together in live sessions. ${PRICES.dualTraining.label}.
 - [Online Yoga & Meditation Classes](${abs(ROUTES.yoga.path)}): Live yoga, breathwork (pranayama) and guided meditation on Zoom, 1:1 or in a small group, plus a Strength + Yoga combo with 3 strength-training days and 2 yoga and meditation days a week. Price confirmed on WhatsApp or by enquiry, based on format and schedule.
 - [${programs.group.name}](${abs(ROUTES.group.path)}): Trainer-guided online groups, maximum ${GROUP_CAP} members. ${PRICES.group.label}.
-- Nutrition Support: Practical nutrition education and habit coaching. ${PRICES.nutrition.label}. Working with clients all across the world from all countries.
-- [Girl Power - Women's Online Group Training](${abs(ROUTES.girlPower.path)}): Women-only online group training, maximum ${SMALL_GROUP_CAP} members.${g.priceConfirmed ? ` ${g.priceLabel}.` : ''}
-- [Men's Online Group Training](${abs(ROUTES.mens.path)}): Online group training for strength and muscle, maximum ${SMALL_GROUP_CAP} members.${m.priceConfirmed ? ` ${m.priceLabel}.` : ''}
+- Nutrition Support: Practical nutrition education and habit coaching. ${PRICES.nutrition.label}. Available to clients worldwide, on its own or added to any training plan.
+- [Girl Power - Women's Online Group Training](${abs(ROUTES.girlPower.path)}): Women-only online group training, maximum ${SMALL_GROUP_CAP} members, live ${SCHEDULE.girlPower.days} at ${SCHEDULE.girlPower.time}.${g.priceConfirmed ? ` ${g.priceLabel}.` : ''}
+- [Men's Online Group Training](${abs(ROUTES.mens.path)}): Online group training for strength and muscle, maximum ${SMALL_GROUP_CAP} members, live at ${SCHEDULE.mens.time}.${m.priceConfirmed ? ` ${m.priceLabel}.` : ''}
+
+## Key facts
+
+- Every live session (1:1, dual or group) lasts ${SESSION_MINUTES} minutes on Zoom.
+- Free consultation: ${POLICIES.freeConsultation}
+- Missed sessions: ${POLICIES.reschedule}
+- Refunds: ${POLICIES.refund} Policy: ${abs(ROUTES.policies.path)}
+- Coaches: ${trainers.filter((t) => t.verified).map((t) => `${t.name} (${t.role}; ${t.credentials.join(', ')}; ${t.experience}; specialities: ${t.specialities.join(', ')})`).join('; ')}. Profile: ${abs(ROUTES.coaches.path)}
+- 5 years in business, 50+ clients trained, 30+ documented results.
 
 ## Online personal trainer by location
 

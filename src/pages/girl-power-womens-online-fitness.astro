@@ -11,7 +11,7 @@ import RelatedLinks from '../components/RelatedLinks.astro';
 import Button from '../components/Button.astro';
 import { ROUTES, crumbsFor } from '../config/routes';
 import { BRAND } from '../config/site';
-import { programs, PRICES, GROUP_CAP, SMALL_GROUP_CAP, enquiryHref } from '../data/programs';
+import { programs, PRICES, GROUP_CAP, SMALL_GROUP_CAP, SESSION_MINUTES, SCHEDULE, POLICIES, enquiryHref } from '../data/programs';
 import { breadcrumbs, faqPage, service, type FaqItem } from '../lib/schema';
 
 const p = programs['girl-power'];
@@ -44,8 +44,13 @@ const faqs: FaqItem[] = [
   },
   { q: 'How much does Girl Power cost?', a: priceFaq },
   {
+    q: 'When are Girl Power classes, and how long is each session?',
+    a: `Girl Power runs live on Zoom ${SCHEDULE.girlPower.days} at ${SCHEDULE.girlPower.time} (2:00 PM in London in winter, 6:00 PM in Dubai, 10:00 PM in Singapore). That is ${SCHEDULE.girlPower.perWeek} classes a week, ${SESSION_MINUTES} minutes each.`,
+  },
+  { q: 'Can I try Girl Power before I pay?', a: POLICIES.freeConsultation },
+  {
     q: 'Do I need a gym or equipment?',
-    a: 'Girl Power is delivered online, so you train at home or in any suitable space. Tell us what equipment you have when you get in touch.',
+    a: 'No gym is needed. Girl Power is live on Zoom, so you train at home or in any suitable space, with bodyweight, dumbbells or resistance bands. The coach gives options for every move.',
   },
 ];
 
@@ -66,7 +71,7 @@ const schema = [
     crumbs={crumbsFor(ROUTES.girlPower)}
     primary={{ label: 'Join Girl Power', href: enquiryHref('girl-power') }}
     secondary={{ label: 'Ask a Question First', href: enquiryHref('girl-power') }}
-    trust={['Women-only', 'Beginner-friendly', `Max ${SMALL_GROUP_CAP} members`, ...(priced ? [p.priceLabel] : [])]}
+    trust={['Women-only', `Mon, Wed, Fri · ${SCHEDULE.girlPower.time}`, `Max ${SMALL_GROUP_CAP} members`, ...(priced ? [p.priceLabel] : [])]}
   >
     A women-only online group training program with trainer-led workouts, small groups of up to {SMALL_GROUP_CAP} and a community that
     backs your progress.
@@ -74,7 +79,7 @@ const schema = [
 
   <QuickAnswer>
     <strong>Girl Power</strong> is Proteinworkk’s women-only online group training program. Women train in small, trainer-led groups
-    of up to {SMALL_GROUP_CAP}, with progressive strength and conditioning workouts and practical nutrition guidance. Beginners are welcome.
+    of up to {SMALL_GROUP_CAP}, live on Zoom {SCHEDULE.girlPower.days} at {SCHEDULE.girlPower.time} ({SESSION_MINUTES} minutes each), with progressive strength and conditioning workouts and practical nutrition guidance. Beginners are welcome.
     {priced ? ` It costs ${p.priceLabel}.` : ' Ask the team for current pricing.'}
   </QuickAnswer>
 
@@ -192,7 +197,7 @@ const schema = [
           balanced meals and sustainable eating habits, with an emphasis on food that works with your culture, schedule and taste.
           We do not promote crash diets, extreme restriction or unproven supplements.
         </p>
-        <p>Ask the team what nutrition support is included with Girl Power.</p>
+        <p>This guidance is part of Girl Power. For a personalised meal plan, add Nutrition Support for {PRICES.nutrition.label}.</p>
       </div>
     </div>
   </Section>
