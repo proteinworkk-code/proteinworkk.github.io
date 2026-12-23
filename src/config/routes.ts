@@ -171,6 +171,15 @@ export const ROUTES = {
     indexable: true,
     lastModified: '2026-12-13',
   },
+  blogMuscleBuilding: {
+    path: '/blog/online-personal-training-for-muscle-building/',
+    name: 'Online Personal Training for Muscle Building',
+    title: 'Online Personal Training for Muscle Building: Build Strength From Home',
+    description:
+      'Build muscle and strength from home with personalized online training. Discover expert coaching, effective workouts and nutrition guidance.',
+    indexable: true,
+    lastModified: '2026-12-23',
+  },
   blogTwoBeginners: {
     path: '/blog/virtual-personal-training-for-two-beginners/',
     name: 'Virtual Personal Training for Two Beginners',

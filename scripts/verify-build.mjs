@@ -95,6 +95,7 @@ const PAGES = {
   '/blog/online-personal-training-expert-coaching/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/blog/online-personal-training-with-diet-plan/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/blog/live-online-personal-training-classes/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
+  '/blog/online-personal-training-for-muscle-building/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/blog/virtual-personal-training-for-two-beginners/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/blog/online-workout-sessions-for-busy-professionals/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/blog/fitness-guide-for-beginners/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },

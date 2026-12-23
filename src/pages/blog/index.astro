@@ -62,18 +62,18 @@ const upcomingArticles = [
   <Section id="featured-guide" tone="white" labelledby="featured-title">
     <div class="section__lead">
       <h2 id="featured-title">Featured Training Guide</h2>
-      <p class="lede">Our new guide for two beginners: how live dual coaching works, a 12-week roadmap, and how to lose weight and stay consistent together.</p>
+      <p class="lede">Our new guide to building muscle at home: what works, a three-day dumbbell plan, protein targets and a 12-week roadmap.</p>
     </div>
 
     <div class="blog-grid blog-grid--featured">
       <article class="blog-card blog-card--featured" aria-labelledby="featured-post-title">
         <div class="blog-card__media">
           <img
-            src="/images/blog/virtual-personal-training-for-two-beginners.jpg"
-            alt="Two beginners doing squats at home while following a live online personal trainer on a laptop"
+            src="/images/blog/muscle-building/dumbbell-romanian-deadlift-at-home.jpg"
+            alt="Man doing a dumbbell Romanian deadlift in a sunlit living room"
             class="blog-card__img"
-            width="1344"
-            height="756"
+            width="1600"
+            height="900"
             loading="eager"
             decoding="async"
           />
@@ -81,21 +81,21 @@ const upcomingArticles = [
         <div class="blog-card__body">
           <div class="blog-card__tags">
             <span class="tag-badge tag-badge--accent">Latest Guide</span>
-            <span class="tag-badge">Dual Training</span>
+            <span class="tag-badge">Strength Training</span>
           </div>
           <h3 id="featured-post-title" class="blog-card__title">
-            <a href={ROUTES.blogTwoBeginners.path}>Virtual Personal Training for Two Beginners: Learn With Expert Guidance</a>
+            <a href={ROUTES.blogMuscleBuilding.path}>Online Personal Training for Muscle Building: How to Build Strength From Home</a>
           </h3>
           <p class="blog-card__excerpt">
-            What happens in a live session for two, how one coach trains two different fitness levels, a 12-week beginner roadmap and simple shared nutrition for weight loss.
+            What the research says about coached home training, a three-day dumbbell plan, protein targets by body weight and a 12-week roadmap.
           </p>
           <div class="blog-card__meta">
             <span>By Proteinworkk Coaches</span>
-            <span>18 min read</span>
+            <span>19 min read</span>
             <span>December 2026</span>
           </div>
           <div style="margin-top: 1.25rem;">
-            <Button href={ROUTES.blogTwoBeginners.path} variant="primary" location="blog-featured-card">
+            <Button href={ROUTES.blogMuscleBuilding.path} variant="primary" location="blog-featured-card">
               Read Full Guide
             </Button>
           </div>
@@ -112,6 +112,42 @@ const upcomingArticles = [
     </div>
 
     <div class="blog-grid">
+      <!-- Card: Virtual Personal Training for Two Beginners -->
+      <article class="blog-card" aria-labelledby="card-two-beginners-title">
+        <div class="blog-card__media">
+          <img
+            src="/images/blog/virtual-personal-training-for-two-beginners-card.jpg"
+            alt="Two beginners doing squats at home while following a live online personal trainer on a laptop"
+            class="blog-card__img"
+            width="800"
+            height="450"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="blog-card__body">
+          <div class="blog-card__tags">
+            <span class="tag-badge tag-badge--accent">New</span>
+            <span class="tag-badge">Dual Training</span>
+          </div>
+          <h3 id="card-two-beginners-title" class="blog-card__title">
+            <a href={ROUTES.blogTwoBeginners.path}>Virtual Personal Training for Two Beginners: Learn With Expert Guidance</a>
+          </h3>
+          <p class="blog-card__excerpt">
+            What happens in a live session for two, how one coach trains two different fitness levels, a 12-week beginner roadmap and simple shared nutrition for weight loss.
+          </p>
+          <div class="blog-card__meta">
+            <span>18 min read</span>
+            <span>December 2026</span>
+          </div>
+          <div style="margin-top: 1rem;">
+            <Button href={ROUTES.blogTwoBeginners.path} variant="secondary" location="blog-card-two-beginners">
+              Read Guide
+            </Button>
+          </div>
+        </div>
+      </article>
+
       <!-- Card: Exercise Biomechanics -->
       <article class="blog-card" aria-labelledby="card-biomechanics-title">
         <div class="blog-card__media">
