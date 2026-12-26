@@ -62,15 +62,15 @@ const upcomingArticles = [
   <Section id="featured-guide" tone="white" labelledby="featured-title">
     <div class="section__lead">
       <h2 id="featured-title">Featured Training Guide</h2>
-      <p class="lede">Our new guide to building muscle at home: what works, a three-day dumbbell plan, protein targets and a 12-week roadmap.</p>
+      <p class="lede">Our new price guide: what personal trainers charge in seven countries, and how to get more coaching for your money.</p>
     </div>
 
     <div class="blog-grid blog-grid--featured">
       <article class="blog-card blog-card--featured" aria-labelledby="featured-post-title">
         <div class="blog-card__media">
           <img
-            src="/images/blog/muscle-building/dumbbell-romanian-deadlift-at-home.jpg"
-            alt="Man doing a dumbbell Romanian deadlift in a sunlit living room"
+            src="/images/blog/personal-trainer-cost/live-online-personal-training-setup-at-home.jpg"
+            alt="Home training space with a live coaching call on a laptop, dumbbells and a kettlebell on a green mat"
             class="blog-card__img"
             width="1600"
             height="900"
@@ -81,21 +81,21 @@ const upcomingArticles = [
         <div class="blog-card__body">
           <div class="blog-card__tags">
             <span class="tag-badge tag-badge--accent">Latest Guide</span>
-            <span class="tag-badge">Strength Training</span>
+            <span class="tag-badge">Cost Guide</span>
           </div>
           <h3 id="featured-post-title" class="blog-card__title">
-            <a href={ROUTES.blogMuscleBuilding.path}>Online Personal Training for Muscle Building: How to Build Strength From Home</a>
+            <a href={ROUTES.blogTrainerCost.path}>How Much Does a Personal Trainer Cost? 2026–27 Prices by Country and Format</a>
           </h3>
           <p class="blog-card__excerpt">
-            What the research says about coached home training, a three-day dumbbell plan, protein targets by body weight and a 12-week roadmap.
+            Typical prices per session and per month in seven countries, a cost calculator, hidden fees to ask about and seven ways to pay less.
           </p>
           <div class="blog-card__meta">
             <span>By Proteinworkk Coaches</span>
-            <span>19 min read</span>
+            <span>10 min read</span>
             <span>December 2026</span>
           </div>
           <div style="margin-top: 1.25rem;">
-            <Button href={ROUTES.blogMuscleBuilding.path} variant="primary" location="blog-featured-card">
+            <Button href={ROUTES.blogTrainerCost.path} variant="primary" location="blog-featured-card">
               Read Full Guide
             </Button>
           </div>
@@ -112,6 +112,42 @@ const upcomingArticles = [
     </div>
 
     <div class="blog-grid">
+      <!-- Card: Online Personal Training for Muscle Building -->
+      <article class="blog-card" aria-labelledby="card-muscle-building-title">
+        <div class="blog-card__media">
+          <img
+            src="/images/blog/muscle-building/dumbbell-romanian-deadlift-at-home.jpg"
+            alt="Man doing a dumbbell Romanian deadlift in a sunlit living room"
+            class="blog-card__img"
+            width="1600"
+            height="900"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="blog-card__body">
+          <div class="blog-card__tags">
+            <span class="tag-badge tag-badge--accent">New</span>
+            <span class="tag-badge">Strength Training</span>
+          </div>
+          <h3 id="card-muscle-building-title" class="blog-card__title">
+            <a href={ROUTES.blogMuscleBuilding.path}>Online Personal Training for Muscle Building: How to Build Strength From Home</a>
+          </h3>
+          <p class="blog-card__excerpt">
+            What the research says about coached home training, a three-day dumbbell plan, protein targets by body weight and a 12-week roadmap.
+          </p>
+          <div class="blog-card__meta">
+            <span>19 min read</span>
+            <span>December 2026</span>
+          </div>
+          <div style="margin-top: 1rem;">
+            <Button href={ROUTES.blogMuscleBuilding.path} variant="secondary" location="blog-card-muscle-building">
+              Read Guide
+            </Button>
+          </div>
+        </div>
+      </article>
+
       <!-- Card: Virtual Personal Training for Two Beginners -->
       <article class="blog-card" aria-labelledby="card-two-beginners-title">
         <div class="blog-card__media">

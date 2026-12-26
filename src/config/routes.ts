@@ -171,6 +171,15 @@ export const ROUTES = {
     indexable: true,
     lastModified: '2026-12-13',
   },
+  blogTrainerCost: {
+    path: '/blog/personal-trainer-cost/',
+    name: 'How Much Does a Personal Trainer Cost?',
+    title: 'How Much Does a Personal Trainer Cost? 2026–27 Prices',
+    description:
+      'Personal trainer cost per session and per month in the US, UK, Canada, Australia, Dubai, Singapore and India, plus a free calculator.',
+    indexable: true,
+    lastModified: '2026-12-26',
+  },
   blogMuscleBuilding: {
     path: '/blog/online-personal-training-for-muscle-building/',
     name: 'Online Personal Training for Muscle Building',
