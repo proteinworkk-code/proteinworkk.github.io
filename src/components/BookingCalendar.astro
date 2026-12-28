@@ -1,0 +1,46 @@
+---
+/** Calendly calendar for new clients, with a confirmation note and fallback links. Use once per page. */
+import { ROUTES } from '../config/routes';
+import { BOOKING_URL, WHATSAPP } from '../config/site';
+---
+<div class="booking">
+  <p id="booked" class="booking__done" role="status" tabindex="-1" hidden>
+    <strong>Your call is booked.</strong> The details are in your email. Want to look ahead? <a href={`${ROUTES.start.path}#prices`}>See programs and prices</a>
+  </p>
+  <div id="calendar" class="booking__box" data-url={BOOKING_URL}>Loading the calendar…</div>
+  <p class="booking__note">This calendar is for new clients only, not for class or training sessions. Already training with us? <a href={WHATSAPP.buildUrl('Hi Proteinworkk, I am an existing client and I need help with my sessions.')} rel="noopener" data-cta-location="consultation_existing">Message your coach on WhatsApp</a>.</p>
+  <p class="booking__note">Calendar not showing? <a href={BOOKING_URL} target="_blank" rel="noopener">Open it in a new tab</a> or <a href={WHATSAPP.buildUrl('Hi Proteinworkk, I would like to book a free consultation.')} rel="noopener" data-cta-location="consultation">message us on WhatsApp</a>.</p>
+</div>
+
+<script>
+  import { showCalendar } from '../scripts/booking';
+  const box = document.getElementById('calendar');
+  if (box) {
+    const start = () =>
+      showCalendar(box, {}, () => {
+        const note = document.getElementById('booked') as HTMLElement;
+        note.hidden = false;
+        note.focus({ preventScroll: true });
+        window.pwTrack?.('consultation_booked');
+      });
+    // Load Calendly only when the visitor is about to reach the calendar.
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries, watcher) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        watcher.disconnect();
+        start();
+      }, { rootMargin: '400px' }).observe(box);
+    } else start();
+  }
+</script>
+
+<style>
+  .booking { text-align: center; }
+  .booking__box { max-width: 1000px; min-width: 0; height: 700px; margin: 0 auto; color: var(--muted); }
+  .booking__box:global(.failed) { height: auto; padding: 28px 0; }
+  .booking .booking__note { max-width: none; margin: 16px 0 0; color: var(--muted); }
+  .booking .booking__done { max-width: 760px; margin: 0 auto 24px; padding: 16px 20px; border-radius: 16px; background: #f5f8f2; }
+  .booking__done:focus { outline: none; }
+  .booking a { color: #2f7a12; text-decoration: underline; text-underline-offset: 3px; }
+  .booking [hidden] { display: none !important; }
+</style>

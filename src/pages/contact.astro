@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BookingCalendar from '../components/BookingCalendar.astro';
 import PageHero from '../components/PageHero.astro';
 import QuickAnswer from '../components/QuickAnswer.astro';
 import Section from '../components/Section.astro';
@@ -59,7 +60,7 @@ const schema = [
   <PageHero
     title="Contact Proteinworkk: Let’s Find the Right Way for You to Start"
     crumbs={crumbsFor(ROUTES.contact)}
-    primary={{ label: 'Book a Free Consultation', href: ROUTES.consultation.path }}
+    primary={{ label: 'Book a Free Consultation', href: '#book-a-call' }}
     secondary={{ label: 'Send an Enquiry', href: '#enquiry' }}
   >
     Have a question about online personal training, group workouts or nutrition support? Tell us your goals and the team will help
@@ -71,6 +72,14 @@ const schema = [
     or by sending the enquiry form on this page. Proteinworkk is based in Bengaluru, Karnataka, India, and delivers all training online.
     Tell us your goals and the team will help you choose between one-to-one, group, Girl Power, men’s or nutrition support.
   </QuickAnswer>
+
+  <Section id="book-a-call" tone="white" labelledby="book-title">
+    <div class="book-lead">
+      <h2 id="book-title">Book a free video call</h2>
+      <p class="lede">New to Proteinworkk? Pick a time for a free 30-minute call with head coach Shubham Kumar.</p>
+    </div>
+    <BookingCalendar />
+  </Section>
 
   <Section id="contact-details" labelledby="details-title">
     <div class="section__lead">
@@ -140,3 +149,8 @@ const schema = [
     toward a more consistent routine.
   </CtaBand>
 </BaseLayout>
+
+<style>
+  .book-lead { max-width: 46rem; margin: 0 auto 1rem; text-align: center; }
+  .book-lead p { margin-inline: auto; }
+</style>
