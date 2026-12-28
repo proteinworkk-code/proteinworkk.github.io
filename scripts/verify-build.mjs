@@ -104,6 +104,7 @@ const PAGES = {
   '/blog/are-carbohydrates-bad-for-weight-loss/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/bmi-calculator/': { jsonLd: ['WebPage', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/start/': { jsonLd: [] },
+  '/pay/': { jsonLd: ['BreadcrumbList'], noindex: true },
   '/404/': { jsonLd: [], noindex: true },
 };
 

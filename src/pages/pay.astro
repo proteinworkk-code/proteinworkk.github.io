@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PwBase from '../components/home/PwBase.astro';
+import { ROUTES, crumbsFor } from '../config/routes';
+import { WHATSAPP } from '../config/site';
+import { POLICIES } from '../data/programs';
+import { PAY_PLANS, PAY_SESSION_NOTE, inr } from '../data/pay-plans';
+import { breadcrumbs } from '../lib/schema';
+
+const route = ROUTES.pay;
+const groups = [...new Set(PAY_PLANS.map((p) => p.group))];
+---
+<BaseLayout route={route} schema={[breadcrumbs(crumbsFor(route))]}>
+  <PwBase />
+  <div class="pw">
+    <section class="phero pay">
+      <div class="wrap">
+        <div id="pay-choose">
+          <div class="head">
+            <h1>Pay for your <span class="g">Proteinworkk program</span></h1>
+            <p class="lead">Choose your program and pay online through Razorpay. Not sure which one fits? <a class="inline" href={WHATSAPP.buildUrl('Hi Proteinworkk, please help me choose a program.')} rel="noopener" data-cta-location="pay_intro">Talk to us first</a>, it’s free.</p>
+          </div>
+
+          <form id="pay-form" class="grid" data-wa={WHATSAPP.numberDigits} novalidate>
+            <div class="plans">
+              {groups.map((g) => (
+                <fieldset>
+                  <legend>{g}</legend>
+                  {PAY_PLANS.filter((p) => p.group === g).map((p) => (
+                    <label class="plan">
+                      <input type="radio" name="plan" value={p.id} data-name={p.name} data-detail={p.detail} data-price={inr(p.amount)} />
+                      <span class="what"><strong>{p.name}</strong><span>{p.detail}</span></span>
+                      <span class="cost">{inr(p.amount)}</span>
+                    </label>
+                  ))}
+                </fieldset>
+              ))}
+            </div>
+
+            <aside class="summary" id="pay-summary" aria-labelledby="sum-title">
+              <h2 id="sum-title">Your order</h2>
+              <div aria-live="polite">
+                <p class="s-name" id="sum-name">No program selected yet</p>
+                <p class="s-detail" id="sum-detail">Pick a program to see your total.</p>
+                <p class="s-total"><span>Total</span><strong id="sum-total">₹0</strong></p>
+              </div>
+              <p class="s-tax">Includes GST and all taxes. Charged in Indian rupees; if you pay with a card from another country, your bank converts the amount.</p>
+              <button type="submit" id="pay-button" class="pay-btn">Choose a program</button>
+              <p id="pay-status" class="s-status" role="alert" hidden></p>
+              <a id="pay-help" class="s-help" href={WHATSAPP.buildUrl()} rel="noopener" data-cta-location="pay_help" hidden>Get help on WhatsApp</a>
+              <ul>
+                <li>{PAY_SESSION_NOTE}</li>
+                <li>{POLICIES.refund} <a class="inline" href={ROUTES.policies.path}>Read the refund policy</a></li>
+              </ul>
+              <noscript><p class="s-status">Online payment needs JavaScript. Please turn it on, or email us to pay another way.</p></noscript>
+            </aside>
+          </form>
+        </div>
+
+        <div id="pay-done" class="done" tabindex="-1" aria-labelledby="done-title" hidden>
+          <h2 id="done-title">Payment received. <span class="g">Welcome to Proteinworkk!</span></h2>
+          <dl>
+            <div><dt>Program</dt><dd id="done-name"></dd></div>
+            <div><dt>Paid</dt><dd id="done-price"></dd></div>
+            <div><dt>Payment ID</dt><dd id="done-id"></dd></div>
+          </dl>
+          <p class="lead">Send us this confirmation on WhatsApp and we’ll schedule your first session.</p>
+          <a id="done-wa" class="pay-btn" href={WHATSAPP.buildUrl()} rel="noopener" data-cta-location="pay_success">Schedule my first session</a>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script is:inline async src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script>
+    import '../scripts/pay.ts';
+  </script>
+</BaseLayout>
+
+<style>
+  .pay { padding: clamp(36px, 5vw, 72px) 0 clamp(56px, 7vw, 100px); }
+  .pay h1 { font-size: clamp(34px, 4.8vw, 62px); max-width: 18ch; }
+  .pw a.inline { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+  .grid { display: grid; gap: 28px; margin-top: clamp(28px, 4vw, 52px); }
+  .plans { display: grid; gap: 26px; align-content: start; }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+  legend { font-family: var(--font-head); font-size: 19px; font-weight: 500; padding: 0 0 10px; }
+  .plan { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border: 1px solid var(--line2); border-radius: 16px; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+  .plan:hover { border-color: var(--green); }
+  .plan:has(input:checked) { border-color: var(--green); background: var(--bg2); box-shadow: inset 0 0 0 1px var(--green); }
+  .plan:has(input:focus-visible) { outline: 2px solid var(--green); outline-offset: 3px; }
+  .plan input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--green); outline: none; }
+  .what { flex: 1; display: grid; line-height: 1.4; }
+  .what strong { font-weight: 600; }
+  .what span { color: var(--mute); font-size: 14.5px; }
+  .cost { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .summary { align-self: start; padding: clamp(22px, 2.4vw, 32px); border-radius: 24px; background: #fff; border: 1px solid var(--line2); box-shadow: var(--sh2); scroll-margin: 90px; }
+  .summary h2 { font-size: 24px; margin-bottom: 16px; }
+  .s-name { font-weight: 600; }
+  .s-detail, .s-tax { color: var(--mute); font-size: 14.5px; }
+  .s-total { display: flex; justify-content: space-between; align-items: baseline; margin: 18px 0 8px !important; padding-top: 16px; border-top: 1px solid var(--line2); }
+  .s-total strong { font-family: var(--font-head); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; }
+  .pw .pay-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; margin-top: 18px; padding: 10px 24px; border-radius: 999px; background: var(--forest); color: #fff; font-weight: 600; font-size: 16px; text-align: center; transition: background 0.2s; }
+  .pw .pay-btn:hover { background: #2c4023; color: #fff; }
+  .pw .pay-btn:disabled { opacity: 0.65; cursor: progress; }
+  .s-status { margin-top: 14px !important; padding: 12px 14px; border-radius: 12px; background: #fdf0e6; color: #7a2e00; font-size: 14.5px; overflow-wrap: anywhere; }
+  .pw a.s-help { display: inline-block; margin-top: 10px; color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .summary ul { margin-top: 20px; padding-left: 18px; display: grid; gap: 8px; color: var(--mute); font-size: 14.5px; }
+  .done { max-width: 620px; margin: 0 auto; text-align: center; display: grid; gap: 24px; justify-items: center; }
+  .done:focus { outline: none; }
+  .done dl { width: 100%; margin: 0; border: 1px solid var(--line2); border-radius: 20px; padding: 6px 22px; text-align: left; }
+  .done dl div { display: flex; justify-content: space-between; gap: 18px; padding: 14px 0; }
+  .done dl div + div { border-top: 1px solid var(--line); }
+  .done dt { color: var(--mute); }
+  .done dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+  .done .pay-btn { width: auto; margin-top: 0; }
+  [hidden] { display: none !important; }
+  @media (min-width: 900px) {
+    .grid { grid-template-columns: 1.35fr 1fr; gap: 48px; }
+    .summary { position: sticky; top: 96px; }
+  }
+</style>

@@ -10,8 +10,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "verify": "node scripts/verify-build.mjs",
-    "check": "npm run build && npm run verify && npm run test:dom",
-    "test:dom": "node tests/dom-tests.mjs"
+    "check": "npm run build && npm run verify && npm run test:dom && npm run test:pay",
+    "test:dom": "node tests/dom-tests.mjs",
+    "test:pay": "node tests/pay-tests.mjs"
   },
   "engines": {
     "node": ">=22.0.0"

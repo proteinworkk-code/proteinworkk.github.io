@@ -17,6 +17,7 @@ Static, multi-page marketing site for **Proteinworkk**, an online fitness coachi
 | Men's Online Group Training | `/mens-online-fitness-training/` |
 | Contact Us (enquiry form) | `/contact/` |
 | Privacy Policy (**draft**, `noindex`) | `/privacy-policy/` |
+| Pay online (`noindex`) | `/pay/` |
 | 404 | `/404.html` |
 | Generated | `/sitemap.xml`, `/robots.txt`, `/llms.txt` |
 
@@ -98,6 +99,16 @@ Set `PUBLIC_GA4_ID` and rebuild. The site then sends:
 - `program_enquiry_click` (links that pre-select a program)
 
 No names, emails, phone numbers or message text are ever sent. Depending on your audience and legal advice you may need a consent banner before enabling analytics; none is included.
+
+### Online payments (Razorpay)
+
+`/pay/` uses Razorpay Standard Checkout. Two Cloudflare Pages Functions do the server work: `functions/api/create-order.ts` and `functions/api/verify-payment.ts`. They run on Cloudflare Pages only, not on GitHub Pages or `npm run dev`.
+
+- **Keys:** set `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` in Cloudflare Pages > Settings > Variables and Secrets. Use test keys for Preview and live keys for Production, then redeploy.
+- **Plans and prices:** `src/data/pay-plans.ts`, with amounts from `src/data/programs.ts`. The browser sends a plan id and the server decides the amount.
+- **Direct links:** `/pay/?plan=dual` opens with a plan selected.
+- **Run locally:** `npm run build && npx wrangler pages dev dist` (reads `.env`).
+- **Tests:** `npm run test:pay` (Razorpay is simulated).
 
 ## 5. Where to edit things
 
