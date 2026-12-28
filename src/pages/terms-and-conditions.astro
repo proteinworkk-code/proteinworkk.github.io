@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import { ROUTES, crumbsFor } from '../config/routes';
+import { BRAND, MEDICAL_DISCLAIMER, WHATSAPP } from '../config/site';
+import { POLICIES, SESSION_MINUTES, GROUP_CAP } from '../data/programs';
+import { breadcrumbs } from '../lib/schema';
+
+const route = ROUTES.terms;
+---
+<BaseLayout route={route} schema={[breadcrumbs(crumbsFor(route))]}>
+  <PageHero title="Terms and Conditions" crumbs={crumbsFor(route)}>
+    The terms that apply when you use this website or join a Proteinworkk program.
+  </PageHero>
+
+  <Section tone="light">
+    <div class="prose">
+      <h2>About these terms</h2>
+      <p>
+        {BRAND.description} In these terms, “we” and “us” mean Proteinworkk, and “you” means the person using this website or joining a
+        program. By paying for a program, you agree to these terms.
+      </p>
+
+      <h2>Our services</h2>
+      <p>
+        We offer live online personal training, dual training for two people, small-group classes, yoga and meditation, and nutrition
+        support. Live training sessions last {SESSION_MINUTES} minutes and take place on Zoom. Group classes have no more than {GROUP_CAP} members.
+        The page for each program explains what it includes.
+      </p>
+
+      <h2>Who can join</h2>
+      <p>You must be 18 or older to buy a program. Anyone under 18 needs a parent or guardian to agree to these terms and pay for them.</p>
+
+      <h2>Your health and safety</h2>
+      <p>{MEDICAL_DISCLAIMER}</p>
+      <ul>
+        <li>Tell your coach about any injury, health condition, pregnancy or medicine that could affect your training.</li>
+        <li>Train in a clear, safe space with equipment in good condition.</li>
+        <li>Stop straight away and get medical help if you feel pain, dizziness, chest discomfort or unusual breathlessness.</li>
+      </ul>
+
+      <h2>Results</h2>
+      <p>Results are different for everyone and depend on your effort, food, sleep, health and consistency. We do not promise a specific result.</p>
+
+      <h2>Prices and payment</h2>
+      <p>
+        {POLICIES.payment} Prices are charged in Indian rupees. If you pay with a card from another country, your bank sets the exchange rate and may
+        add its own fee. Online payments are handled by Razorpay. Each payment covers only the program and period you choose; it does not
+        renew automatically.
+      </p>
+      <p>We may change our prices. A change does not affect a program you have already paid for.</p>
+
+      <h2>Scheduling and missed sessions</h2>
+      <p>
+        You agree your session times with your coach. Missed 1:1 and dual sessions are rescheduled. If you miss a group class, your coach will help you
+        join another group’s session that week where a place is free. If a coach cannot take a session, we will offer another time or another coach.
+      </p>
+
+      <h2>Refunds</h2>
+      <p>{POLICIES.refund} See our full <a href={ROUTES.policies.path}>refund and rescheduling policy</a>.</p>
+
+      <h2>Fair use</h2>
+      <ul>
+        <li>Your place is for you alone, or for the two people named in a dual program. Please do not share session links.</li>
+        <li>Treat coaches and other members with respect. We may remove someone who harasses others or puts anyone at risk.</li>
+        <li>Do not record a session or share images of other members without their permission.</li>
+      </ul>
+
+      <h2>Our content</h2>
+      <p>
+        Workout plans, diet plans, videos and website content belong to Proteinworkk or are used with permission. You may use the plans we give you for
+        your own training, but not copy, sell or publish them.
+      </p>
+
+      <h2>Services we rely on</h2>
+      <p>
+        We use services such as Zoom, WhatsApp and Razorpay, which have their own terms. If a technical problem on our side stops a session, we will
+        reschedule it.
+      </p>
+
+      <h2>Our responsibility to you</h2>
+      <p>
+        We will deliver our services with reasonable care and skill. As far as the law allows, we are not responsible for loss or injury caused by
+        ignoring your coach’s instructions, not telling us about a health condition, or unsafe equipment or surroundings. Nothing in these terms removes
+        rights you have by law.
+      </p>
+
+      <h2>Your information</h2>
+      <p>Our <a href={ROUTES.privacy.path}>privacy policy</a> explains how we use your details.</p>
+
+      <h2>Law and disputes</h2>
+      <p>
+        Please contact us first so we can try to put things right. These terms follow the laws of India, and the courts of Bengaluru, Karnataka handle
+        any dispute, unless the law where you live gives you other rights.
+      </p>
+
+      <h2>Changes to these terms</h2>
+      <p>We may update this page. The terms shown when you pay apply to that program.</p>
+
+      <h2>Contact us</h2>
+      <p>
+        Email <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a> or message us on
+        <a href={WHATSAPP.buildUrl('Hi Proteinworkk, I have a question about your terms.')} rel="noopener">WhatsApp</a>.
+      </p>
+
+      <p class="updated">Last updated: December 2026</p>
+    </div>
+  </Section>
+</BaseLayout>

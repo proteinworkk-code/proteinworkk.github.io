@@ -51,6 +51,7 @@ const groups = [...new Set(PAY_PLANS.map((p) => p.group))];
               <ul>
                 <li>{PAY_SESSION_NOTE}</li>
                 <li>{POLICIES.refund} <a class="inline" href={ROUTES.policies.path}>Read the refund policy</a></li>
+                <li>By paying, you agree to our <a class="inline" href={ROUTES.terms.path}>terms and conditions</a>.</li>
               </ul>
               <noscript><p class="s-status">Online payment needs JavaScript. Please turn it on, or email us to pay another way.</p></noscript>
             </aside>

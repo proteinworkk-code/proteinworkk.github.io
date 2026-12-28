@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import { ROUTES, crumbsFor } from '../config/routes';
+import { BRAND, WHATSAPP } from '../config/site';
+import { SESSION_MINUTES } from '../data/programs';
+import { breadcrumbs } from '../lib/schema';
+
+const route = ROUTES.shipping;
+const wa = WHATSAPP.buildUrl('Hi Proteinworkk, I have paid for a program and have a question about getting started.');
+---
+<BaseLayout route={route} schema={[breadcrumbs(crumbsFor(route))]}>
+  <PageHero title="Shipping and Delivery Policy" crumbs={crumbsFor(route)}>
+    Everything we sell is delivered online. We do not ship physical products.
+  </PageHero>
+
+  <Section tone="light">
+    <div class="prose">
+      <h2>No physical shipping</h2>
+      <p>
+        Proteinworkk sells online coaching services only. Nothing is sent by post or courier, so there are no shipping charges, customs duties or
+        delivery addresses.
+      </p>
+
+      <h2>How your program is delivered</h2>
+      <ul>
+        <li><strong>Live training, yoga and group classes:</strong> {SESSION_MINUTES}-minute sessions on Zoom.</li>
+        <li><strong>Nutrition support:</strong> your diet plan, weekly review and daily support online and on WhatsApp.</li>
+      </ul>
+
+      <h2>When your program starts</h2>
+      <ol>
+        <li>After you pay, the payment page shows your confirmation and payment ID.</li>
+        <li>Send us that confirmation on WhatsApp. We will contact you within 24 hours to arrange your start.</li>
+        <li>For 1:1 and dual training, you agree your first session time with your coach. Group classes follow the times shown on the program page.</li>
+      </ol>
+
+      <h2>Where we deliver</h2>
+      <p>
+        You can join from India or any other country where you can use Zoom and WhatsApp. Group class times are shown in India Standard Time (IST).
+      </p>
+
+      <h2>What you need</h2>
+      <p>A phone, tablet or computer with a camera, a steady internet connection and a clear space to train.</p>
+
+      <h2>If you have not heard from us</h2>
+      <p>
+        If 24 hours have passed since you sent your confirmation, message us on <a href={wa} rel="noopener">WhatsApp</a> or email
+        <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a> with your payment ID.
+      </p>
+
+      <h2>Missed sessions and refunds</h2>
+      <p>These are covered in our <a href={ROUTES.policies.path}>refund and rescheduling policy</a>.</p>
+
+      <p class="updated">Last updated: December 2026</p>
+    </div>
+  </Section>
+</BaseLayout>

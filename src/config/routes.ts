@@ -323,6 +323,22 @@ export const ROUTES = {
     indexable: true,
     lastModified: '2026-12-21',
   },
+  terms: {
+    path: '/terms-and-conditions/',
+    name: 'Terms and Conditions',
+    title: 'Terms and Conditions | Proteinworkk',
+    description: 'The terms for using the Proteinworkk website and joining our online training, group classes and nutrition programs.',
+    indexable: true,
+    lastModified: '2026-12-28',
+  },
+  shipping: {
+    path: '/shipping-and-delivery-policy/',
+    name: 'Shipping & Delivery Policy',
+    title: 'Shipping & Delivery Policy | Proteinworkk',
+    description: 'Proteinworkk programs are delivered online over Zoom and WhatsApp. No physical products are shipped. See how and when your program starts.',
+    indexable: true,
+    lastModified: '2026-12-28',
+  },
   /** Checkout page: kept out of search results. Uses the functions in /functions/api. */
   pay: {
     path: '/pay/',

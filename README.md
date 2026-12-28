@@ -18,6 +18,8 @@ Static, multi-page marketing site for **Proteinworkk**, an online fitness coachi
 | Contact Us (enquiry form) | `/contact/` |
 | Privacy Policy (**draft**, `noindex`) | `/privacy-policy/` |
 | Pay online (`noindex`) | `/pay/` |
+| Terms and Conditions | `/terms-and-conditions/` |
+| Shipping & Delivery Policy | `/shipping-and-delivery-policy/` |
 | 404 | `/404.html` |
 | Generated | `/sitemap.xml`, `/robots.txt`, `/llms.txt` |
 
