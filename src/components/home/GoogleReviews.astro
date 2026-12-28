@@ -15,6 +15,7 @@ interface Review {
   localGuide?: boolean;
   text?: string;          // omit for a rating with no written comment
   shortened?: boolean;    // text cut off in the Google preview
+  details?: string;       // options ticked on Google, for a rating with no written comment
   tag?: string;           // e.g. a Google highlight such as "Reasonable price"
   reply?: string;
   proof: { src: string; w: number; h: number };
@@ -30,6 +31,11 @@ const reviews: Review[] = [
     name: 'Adya Sanket Ray', initials: 'AR', date: 'December 2026', localGuide: true,
     text: "Very good ,we'll trained and experienced ,take care of exercise diet and progression .....soon will upload photos",
     proof: { src: '/images/reviews/google-review-adya.webp', w: 707, h: 147 },
+  },
+  {
+    name: 'Kruthin Kashyap', initials: 'KK', date: 'December 2026', tag: 'Reasonable price',
+    details: 'Services: Nutrition consulting, Crossfit. Class time: Evening.',
+    proof: { src: '/images/reviews/google-review-kruthin.webp', w: 736, h: 584 },
   },
   {
     name: 'Prachi William', initials: 'PW', date: 'April 2026', shortened: true,
@@ -108,6 +114,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
             {r.tag && <span class="gr-tag">{r.tag}</span>}
           </div>
           {r.text ? <blockquote>{r.text}</blockquote> : <p class="nc">5-star rating, no written comment</p>}
+          {r.details && <p class="nc">{r.details}</p>}
           {r.shortened && <p class="cut">Shortened, as it appears in the Google preview</p>}
           {r.reply && <div class="gr-rep"><b>{r.text ? 'Reply from Proteinworkk' : 'From the Proteinworkk team'}</b>{r.reply}</div>}
           <figcaption class="gr-who">
