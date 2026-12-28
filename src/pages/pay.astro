@@ -117,8 +117,8 @@ const groups = [...new Set(PAY_PLANS.map((p) => p.group))];
             <div><dt>Payment ID</dt><dd id="done-id"></dd></div>
           </dl>
           <div class="next">
-            <h3 id="next-title">Next: book your welcome call</h3>
-            <p class="lead" id="next-text">Pick a time for a 30-minute video call with your coach, Shubham. He’ll plan your start and set your training times with you.</p>
+            <h3 id="next-title">New to Proteinworkk? Book your welcome call</h3>
+            <p class="lead" id="next-text">Pick a time for a 30-minute video call with your coach, Shubham. He’ll plan your start and set your training times with you. Already training with us? You’re all set, no need to book.</p>
           </div>
           <div id="pay-calendar" class="calendar" data-url={BOOKING_URL}>Loading the calendar…</div>
           <p class="fine">No time that suits you, or calendar not showing? <a id="done-wa" class="inline" href={WHATSAPP.buildUrl()} rel="noopener" data-cta-location="pay_success">Arrange it on WhatsApp</a></p>
