@@ -6,6 +6,8 @@
  * To add a review: save its screenshot in /public/images/reviews/ and add one entry to `reviews` below.
  * Text is kept exactly as posted on Google.
  */
+import { GOOGLE_REVIEWS_URL } from '../../config/site';
+
 interface Review {
   name: string;
   initials: string;
@@ -131,7 +133,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 
   <div class="wrap">
     <div class="gr-cta rv">
-      <a class="pbtn pbtn-g" href="https://www.google.com/search?q=Proteinworkk+reviews" target="_blank" rel="noopener noreferrer">Read all reviews on Google</a>
+      <a class="pbtn pbtn-g" href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer">Read all reviews on Google</a>
       <a class="pbtn pbtn-p" href="https://wa.me/919831153184?text=Hi%20Proteinworkk%2C%20I%20read%20your%20Google%20reviews%20and%20I%27d%20like%20to%20start" target="_blank" rel="noopener noreferrer"><span class="dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span>Start your journey</a>
     </div>
   </div>

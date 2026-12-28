@@ -78,6 +78,10 @@ export const BOOKING_URL = 'https://calendly.com/proteinworkk/30min';
  */
 export const CONTACT_METHODS: string[] = ['Email', 'WhatsApp'];
 
+/** Opens the Proteinworkk Google Business Profile straight on its Reviews tab. */
+export const GOOGLE_REVIEWS_URL =
+  'https://www.google.com/maps/place/Proteinworkk/data=!4m8!3m7!1s0x3bae6d6a7f856559:0xb564bed1c684c7c3!8m2!3d12.8781904!4d77.6594214!9m1!1b1!16s%2Fg%2F11n4xljyv6';
+
 /** Social profile URLs rendered in the footer. Add only real profiles. */
 export const SOCIAL_LINKS: { label: string; href: string }[] = [
   { label: 'Instagram', href: 'https://www.instagram.com/proteinworkk/' },
