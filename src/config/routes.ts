@@ -339,6 +339,14 @@ export const ROUTES = {
     indexable: true,
     lastModified: '2026-12-28',
   },
+  consultation: {
+    path: '/free-consultation/',
+    name: 'Free Consultation',
+    title: 'Book a Free Fitness Consultation Online | Proteinworkk',
+    description: 'Pick a time for a free 30-minute video call with head coach Shubham Kumar. Discuss your goals and schedule, and find the right program. No obligation.',
+    indexable: true,
+    lastModified: '2026-12-28',
+  },
   /** Checkout page: kept out of search results. Uses the functions in /functions/api. */
   pay: {
     path: '/pay/',

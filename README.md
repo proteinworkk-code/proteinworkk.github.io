@@ -17,6 +17,7 @@ Static, multi-page marketing site for **Proteinworkk**, an online fitness coachi
 | Men's Online Group Training | `/mens-online-fitness-training/` |
 | Contact Us (enquiry form) | `/contact/` |
 | Privacy Policy (**draft**, `noindex`) | `/privacy-policy/` |
+| Free consultation (Calendly; link is `BOOKING_URL` in `src/config/site.ts`) | `/free-consultation/` |
 | Pay online (`noindex`) | `/pay/` |
 | Terms and Conditions | `/terms-and-conditions/` |
 | Shipping & Delivery Policy | `/shipping-and-delivery-policy/` |

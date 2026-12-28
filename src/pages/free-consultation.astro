@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PwBase from '../components/home/PwBase.astro';
+import { ROUTES, crumbsFor } from '../config/routes';
+import { BOOKING_URL, WHATSAPP } from '../config/site';
+import { breadcrumbs } from '../lib/schema';
+
+const route = ROUTES.consultation;
+---
+<BaseLayout route={route} schema={[breadcrumbs(crumbsFor(route))]}>
+  <PwBase />
+  <div class="pw">
+    <section class="phero book">
+      <div class="wrap">
+        <div class="head">
+          <h1>Book your <span class="g">free consultation</span></h1>
+          <p class="lead">New to Proteinworkk? Pick a time for a 30-minute video call with head coach Shubham Kumar. Talk through your goals, schedule and any health considerations, and he’ll recommend a program. There is no obligation to join.</p>
+        </div>
+        <p id="booked" class="booked" role="status" tabindex="-1" hidden>
+          <strong>Your call is booked.</strong> The details are in your email. Want to look ahead? <a class="inline" href={ROUTES.pay.path}>See programs and prices</a>
+        </p>
+        <div id="calendar" class="calendar" data-url={BOOKING_URL}>Loading the calendar…</div>
+        <p class="alt">This calendar is for new clients only, not for class or training sessions. Already training with us? <a class="inline" href={WHATSAPP.buildUrl('Hi Proteinworkk, I am an existing client and I need help with my sessions.')} rel="noopener" data-cta-location="consultation_existing">Message your coach on WhatsApp</a>.</p>
+        <p class="alt">
+          Calendar not showing? <a class="inline" href={BOOKING_URL} target="_blank" rel="noopener">Open it in a new tab</a> or
+          <a class="inline" href={WHATSAPP.buildUrl('Hi Proteinworkk, I would like to book a free consultation.')} rel="noopener" data-cta-location="consultation">message us on WhatsApp</a>.
+        </p>
+      </div>
+    </section>
+  </div>
+  <script>
+    import { showCalendar } from '../scripts/booking';
+    const box = document.getElementById('calendar');
+    if (box) {
+      showCalendar(box, {}, () => {
+        const note = document.getElementById('booked') as HTMLElement;
+        note.hidden = false;
+        note.focus({ preventScroll: true });
+        window.pwTrack?.('consultation_booked');
+      });
+    }
+  </script>
+</BaseLayout>
+
+<style>
+  .book { padding: clamp(36px, 5vw, 72px) 0 clamp(48px, 6vw, 90px); }
+  .book h1 { font-size: clamp(34px, 4.8vw, 62px); max-width: 18ch; }
+  .pw a.inline { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+  .calendar { max-width: 1000px; min-width: 0; height: 700px; margin: clamp(20px, 3vw, 36px) auto 0; text-align: center; color: var(--mute); }
+  .calendar.failed { height: auto; padding: 28px 0; }
+  .alt { max-width: none; text-align: center; margin-top: 20px !important; color: var(--mute); }
+  .booked { max-width: 760px; margin: 28px auto 0 !important; padding: 16px 20px; border-radius: 16px; background: var(--bg2); text-align: center; }
+  .booked:focus { outline: none; }
+  [hidden] { display: none !important; }
+</style>

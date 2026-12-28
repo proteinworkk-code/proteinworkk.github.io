@@ -70,6 +70,9 @@ export const WHATSAPP = {
   },
 } as const;
 
+/** Calendly page for 30-minute calls with Shubham: free consultations, and welcome calls after payment. */
+export const BOOKING_URL = 'https://calendly.com/proteinworkk/30min';
+
 /**
  * Contact methods the business has CONFIRMED it can support.
  */
