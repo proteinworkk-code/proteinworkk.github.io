@@ -106,6 +106,7 @@ const PAGES = {
   '/start/': { jsonLd: [] },
   '/terms-and-conditions/': { jsonLd: ['BreadcrumbList'] },
   '/shipping-and-delivery-policy/': { jsonLd: ['BreadcrumbList'] },
+  '/free-consultation/': { jsonLd: ['BreadcrumbList'] },
   '/pay/': { jsonLd: ['BreadcrumbList'], noindex: true },
   '/404/': { jsonLd: [], noindex: true },
 };

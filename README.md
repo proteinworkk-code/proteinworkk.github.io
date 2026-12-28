@@ -17,6 +17,7 @@ Static, multi-page marketing site for **Proteinworkk**, an online fitness coachi
 | Men's Online Group Training | `/mens-online-fitness-training/` |
 | Contact Us (enquiry form) | `/contact/` |
 | Privacy Policy (**draft**, `noindex`) | `/privacy-policy/` |
+| Free consultation (Calendly) | `/free-consultation/` |
 | Pay online (`noindex`) | `/pay/` |
 | Terms and Conditions | `/terms-and-conditions/` |
 | Shipping & Delivery Policy | `/shipping-and-delivery-policy/` |
@@ -108,7 +109,9 @@ No names, emails, phone numbers or message text are ever sent. Depending on your
 
 - **Keys:** set `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` in Cloudflare Pages > Settings > Variables and Secrets. Use test keys for Preview and live keys for Production, then redeploy.
 - **Plans and prices:** `src/data/pay-plans.ts`, with amounts from `src/data/programs.ts`. The browser sends a plan id and the server decides the amount.
-- **Direct links:** `/pay/?plan=dual` opens with a plan selected.
+- **Client details:** name, WhatsApp, email, goal and start date are checked in `src/lib/pay-details.ts` and saved in the Razorpay order notes.
+- **Booking calendar:** `BOOKING_URL` in `src/config/site.ts`, shown on `/free-consultation/` and after payment.
+- **Direct links:** `/pay/?plan=dual` opens the checkout for that plan.
 - **Run locally:** `npm run build && npx wrangler pages dev dist` (reads `.env`).
 - **Tests:** `npm run test:pay` (Razorpay is simulated).
 

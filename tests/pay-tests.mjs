@@ -15,6 +15,8 @@ const call = async (fn, body, e = env) => {
   const res = await fn({ request, env: e });
   return { status: res.status, data: await res.json() };
 };
+const start = new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10);
+const person = { name: 'Asha Rao', phone: '+91 98765 43210', email: 'asha@example.com', goal: 'Fat loss', start };
 let sent;
 const razorpayReplies = (status, body) => {
   sent = undefined;
@@ -27,24 +29,35 @@ const razorpayReplies = (status, body) => {
 console.log('1. Create order');
 for (const plan of PAY_PLANS) {
   razorpayReplies(200);
-  const r = await call(createOrder, { plan: plan.id });
+  const r = await call(createOrder, { ...person, plan: plan.id });
   ok(r.status === 200 && r.data.order_id === 'order_1' && r.data.amount === plan.amount * 100 && r.data.currency === 'INR', `${plan.id}: order amount`);
   ok(sent.body.receipt.length <= 40, `${plan.id}: receipt within 40 characters`);
   ok(!JSON.stringify(r.data).includes(env.RAZORPAY_KEY_SECRET), `${plan.id}: secret not returned`);
 }
 ok(sent.auth === `Basic ${btoa('rzp_test_dummy:dummy-secret')}`, 'uses basic auth');
 razorpayReplies(200);
-ok((await call(createOrder, { plan: 'one-to-one-16', amount: 100 })).data.amount === 1999900, 'amount sent by the browser is ignored');
+ok((await call(createOrder, { ...person, plan: 'one-to-one-16', amount: 100 })).data.amount === 1999900, 'amount sent by the browser is ignored');
 razorpayReplies(200);
-ok((await call(createOrder, { plan: 'nope' })).status === 400 && !sent, 'unknown plan: 400, Razorpay not called');
+ok((await call(createOrder, { ...person, plan: 'nope' })).status === 400 && !sent, 'unknown plan: 400, Razorpay not called');
 ok((await call(createOrder, 'not json')).status === 400, 'bad body: 400');
-ok((await call(createOrder, { plan: 'dual' }, {})).status === 500, 'keys missing: 500');
+ok((await call(createOrder, { ...person, plan: 'dual' }, {})).status === 500, 'keys missing: 500');
 razorpayReplies(401, {});
-ok((await call(createOrder, { plan: 'dual' })).status === 401, 'keys rejected: 401');
+ok((await call(createOrder, { ...person, plan: 'dual' })).status === 401, 'keys rejected: 401');
 razorpayReplies(400, {});
-ok((await call(createOrder, { plan: 'dual' })).status === 500, 'Razorpay error: 500');
+ok((await call(createOrder, { ...person, plan: 'dual' })).status === 500, 'Razorpay error: 500');
 globalThis.fetch = async () => { throw new TypeError('network'); };
-ok((await call(createOrder, { plan: 'dual' })).status === 500, 'Razorpay unreachable: 500');
+ok((await call(createOrder, { ...person, plan: 'dual' })).status === 500, 'Razorpay unreachable: 500');
+
+console.log('1b. Client details');
+razorpayReplies(200);
+await call(createOrder, { ...person, plan: 'dual' });
+ok(sent.body.notes.name === 'Asha Rao' && sent.body.notes.whatsapp === '+919876543210' && sent.body.notes.start_date === start && sent.body.notes.goal === 'Fat loss', 'details saved with the order');
+ok(Object.values(sent.body.notes).every((v) => v.length <= 256), 'notes within the Razorpay limit');
+for (const [key, bad] of [['name', ''], ['phone', '98765'], ['email', 'asha@'], ['goal', 'Anything'], ['start', '2020-01-01'], ['start', '2099-01-01'], ['start', 'soon']]) {
+  razorpayReplies(200);
+  const res = await call(createOrder, { ...person, plan: 'dual', [key]: bad });
+  ok(res.status === 400 && !sent, `bad ${key} "${bad}": 400, Razorpay not called`);
+}
 
 console.log('2. Verify payment');
 const sig = createHmac('sha256', env.RAZORPAY_KEY_SECRET).update('order_1|pay_1').digest('hex');

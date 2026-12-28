@@ -35,9 +35,18 @@ import { BRAND } from '../config/site';
 
       <h2>Online payments</h2>
       <p>
-        Payments on our <a href={ROUTES.pay.path}>payment page</a> are handled by Razorpay. You enter your contact and card, UPI or bank details in
-        Razorpay’s window, and we never see or store your full card details. Razorpay shares your contact details, the program you chose and the payment
-        status with us so we can start your program. It handles your information under its own privacy policy.
+        Payments on our <a href={ROUTES.pay.path}>payment page</a> are handled by Razorpay. At checkout we ask for your name, WhatsApp number,
+        email address, fitness goal and preferred start date. When you press Pay, we send these to Razorpay with your order, and we use them to set up your
+        program or to help you if a payment is not completed. You enter your card, UPI or bank details in Razorpay’s window, and we never see or store your
+        full card details. Razorpay tells us the payment status. It handles your information under its own privacy policy.
+      </p>
+
+      <h2>Booking a call</h2>
+      <p>
+        Our <a href={ROUTES.consultation.path}>booking calendar</a> is provided by Calendly, and calls take place on a video service such as Zoom. Calendly
+        receives the name, email address and notes you enter, and may use its own cookies. If you book after paying, we fill in your name, email, WhatsApp
+        number, program, goal, preferred start date and payment ID for you so your coach can prepare. You can change these before you book. Each service
+        handles your information under its own privacy policy.
       </p>
 
       <h2>WhatsApp</h2>

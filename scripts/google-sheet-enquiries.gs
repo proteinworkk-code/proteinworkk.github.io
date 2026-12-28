@@ -11,10 +11,15 @@
  * 4. Copy the Web app URL (it ends in /exec) and send it to whoever maintains the website.
  *    It goes in FORM_ENDPOINT (src/config/site.ts) or the PUBLIC_FORM_ENDPOINT variable.
  *
+ * EMAIL ALERTS: every new enquiry is also emailed to ALERT_EMAIL below. After pasting this version, choose
+ * "sendTestAlert" next to the Run button, click Run and approve the prompt (it asks to send email as you).
+ *
  * If you change this code later: Deploy → Manage deployments → edit → Version "New version".
  * The /exec URL stays the same.
  */
 
+/** Who gets an email for each enquiry. Separate several addresses with commas. */
+const ALERT_EMAIL = 'contact@proteinworkk.com';
 const SHEET_NAME = 'Sheet1';
 const HEADERS = [
   'Received (IST)',
@@ -64,12 +69,44 @@ function doPost(e) {
       clean_(p.message, 2000),
       clean_(p.page, 300),
     ]);
+    try {
+      sendAlert_(p);
+    } catch (err) {
+      console.error('Enquiry saved, but the email alert failed: ' + err);
+    }
     return json_({ ok: true });
   } catch (err) {
     return json_({ ok: false, errors: [{ message: 'Server error. Please email us instead.' }] });
   } finally {
     lock.releaseLock();
   }
+}
+
+/** Email the enquiry to ALERT_EMAIL. Replying to the email replies to the client. */
+function sendAlert_(p) {
+  const line = (v, max) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max || 200);
+  const phone = line(p.phone);
+  const rows = [
+    ['Name', line(p.name)],
+    ['Phone', phone],
+    ['Email', line(p.email)],
+    ['City', line(p.city)],
+    ['Program', line(p.program)],
+    ['Goal', line(p.goal)],
+    ['Preferred contact', line(p.contact_method)],
+    ['Message', line(p.message, 2000)],
+  ].filter((r) => r[1]);
+  MailApp.sendEmail({
+    to: ALERT_EMAIL,
+    replyTo: line(p.email),
+    subject: 'New website enquiry: ' + line(p.name, 80),
+    body: rows.map((r) => r[0] + ': ' + r[1]).join('\n') + '\n\nAlso saved in your enquiries Google Sheet.',
+  });
+}
+
+/** Run this once from the editor to approve sending email and check that the alert arrives. */
+function sendTestAlert() {
+  sendAlert_({ name: 'Test enquiry', email: ALERT_EMAIL.split(',')[0].trim(), phone: '+91 00000 00000', program: 'Test only', message: 'If you can read this, enquiry alerts work.' });
 }
 
 /** Trim, cap the length, and stop spreadsheet formula injection (cells starting with = + - @). */

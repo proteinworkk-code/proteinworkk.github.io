@@ -3,7 +3,7 @@
  * ever changes in one place. The server (functions/api/create-order.ts) reads this same list:
  * the browser sends a plan id, never an amount, so nobody can edit the price they pay.
  */
-import { PRICES, SCHEDULE, SESSION_MINUTES, programs } from './programs.ts';
+import { PRICES, SCHEDULE, programs } from './programs.ts';
 
 export interface PayPlan {
   id: string;
@@ -32,6 +32,5 @@ export const PAY_PLANS: PayPlan[] = [
   { id: 'nutrition', group: FOOD, name: 'Nutrition Support', detail: '1 month, weekly review and daily WhatsApp support', amount: PRICES.nutrition.amount },
 ];
 
-export const PAY_SESSION_NOTE = `Live sessions are ${SESSION_MINUTES} minutes on Zoom.`;
 export const findPlan = (id: unknown): PayPlan | undefined => PAY_PLANS.find((p) => p.id === id);
 export const inr = (rupees: number): string => `₹${rupees.toLocaleString('en-IN')}`;
