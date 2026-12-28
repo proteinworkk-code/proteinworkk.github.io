@@ -49,6 +49,11 @@ if (form) {
     button.textContent = text || label();
     form.querySelectorAll<HTMLInputElement>('input[name="plan"]').forEach((i) => (i.disabled = Boolean(text)));
   };
+  /** On slow connections the Razorpay script can still be loading when Pay is pressed: wait up to 10 seconds. */
+  const checkoutReady = async () => {
+    for (let i = 0; i < 40 && !window.Razorpay; i++) await new Promise((r) => setTimeout(r, 250));
+    return Boolean(window.Razorpay);
+  };
   const post = async (url: string, body: unknown) => {
     const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const data = await res.json().catch(() => ({}));
@@ -98,18 +103,19 @@ if (form) {
       form.querySelector<HTMLInputElement>('input[name="plan"]')?.focus();
       return;
     }
-    if (!window.Razorpay) {
+    busy('Opening secure payment…');
+    if (!(await checkoutReady())) {
+      busy();
       say('The payment window could not load. Check your connection or ad blocker, then refresh the page.', 'Hi Proteinworkk, the payment page is not loading for me.');
       return;
     }
     const { name = '', price = '' } = plan.dataset;
     const helpText = `Hi Proteinworkk, I need help paying for ${name}.`;
     say('');
-    busy('Opening secure payment…');
     try {
       const order = await post('/api/create-order', { plan: plan.value });
       let failure = '';
-      const checkout = new window.Razorpay({
+      const checkout = new window.Razorpay!({
         key: order.key_id,
         order_id: order.order_id,
         amount: order.amount,
