@@ -10,7 +10,7 @@ import CtaBand from '../components/CtaBand.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import { ROUTES, crumbsFor } from '../config/routes';
 import { BRAND, abs, WHATSAPP, AREA_SERVED } from '../config/site';
-import { programs, PRICES, POLICIES, enquiryHref } from '../data/programs';
+import { programs, PRICES, POLICIES } from '../data/programs';
 import { COUNTRIES } from '../data/countries';
 import { breadcrumbs, faqPage, type FaqItem } from '../lib/schema';
 
@@ -78,7 +78,7 @@ const schema = [
     title="Online nutritionist and diet coaching, built around the food you love"
     crumbs={crumbsFor(route)}
     primary={{ label: 'Start on WhatsApp', href: waJoin }}
-    secondary={{ label: 'Book a Free Consultation', href: enquiryHref('nutrition') }}
+    secondary={{ label: 'Book a Free Consultation', href: ROUTES.consultation.path }}
     trust={['Certified nutritionist', '50+ clients guided', PRICES.nutrition.label, 'Any cuisine, any food choice']}
   >
     A personalised diet plan from a certified nutritionist, reviewed every Sunday, with WhatsApp support every day.
@@ -141,7 +141,7 @@ const schema = [
   <CtaBand
     headline="Eat for your goal, without giving up your food."
     primary={{ label: 'Start on WhatsApp', href: waJoin }}
-    secondary={{ label: 'Book a Free Consultation', href: enquiryHref('nutrition') }}
+    secondary={{ label: 'Book a Free Consultation', href: ROUTES.consultation.path }}
   >
     Tell us your goal and what you like to eat. We will build a plan around it and review it with you every Sunday.
   </CtaBand>

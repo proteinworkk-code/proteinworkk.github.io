@@ -8,7 +8,7 @@ import FAQ from '../components/FAQ.astro';
 import CtaBand from '../components/CtaBand.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import { ROUTES, crumbsFor } from '../config/routes';
-import { programs, PRICES, SESSION_MINUTES, POLICIES, enquiryHref } from '../data/programs';
+import { programs, PRICES, SESSION_MINUTES, POLICIES } from '../data/programs';
 import { trainers } from '../data/trainers';
 import { breadcrumbs, faqPage, person, type FaqItem } from '../lib/schema';
 
@@ -45,7 +45,7 @@ const schema = [...coaches.map((t) => person(t, route.path)), breadcrumbs(crumbs
   <PageHero
     title="Meet your online personal trainer"
     crumbs={crumbsFor(route)}
-    primary={{ label: 'Book a Free Consultation', href: enquiryHref('not-sure') }}
+    primary={{ label: 'Book a Free Consultation', href: ROUTES.consultation.path }}
     secondary={{ label: 'See Programs', href: `${ROUTES.home.path}#programs` }}
     trust={['K11 certified', '5 years coaching', '50+ clients trained']}
   >
@@ -93,7 +93,7 @@ const schema = [...coaches.map((t) => person(t, route.path)), breadcrumbs(crumbs
 
   <CtaBand
     headline="Talk to your coach before you commit."
-    primary={{ label: 'Book a Free Consultation', href: enquiryHref('not-sure') }}
+    primary={{ label: 'Book a Free Consultation', href: ROUTES.consultation.path }}
     secondary={{ label: 'Contact Us', href: ROUTES.contact.path }}
   >
     Tell us your goals, schedule and any health considerations. We will recommend the right program, with no obligation to join.

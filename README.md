@@ -105,6 +105,8 @@ No names, emails, phone numbers or message text are ever sent. Depending on your
 
 ### Online payments (Razorpay)
 
+**On hold (December 2026):** `public/_redirects` sends `/pay/` to `/free-consultation/`. To bring it back, delete those lines, add the live keys and restore the footer link.
+
 `/pay/` uses Razorpay Standard Checkout. Two Cloudflare Pages Functions do the server work: `functions/api/create-order.ts` and `functions/api/verify-payment.ts`. They run on Cloudflare Pages only, not on GitHub Pages or `npm run dev`.
 
 - **Keys:** set `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` in Cloudflare Pages > Settings > Variables and Secrets. Use test keys for Preview and live keys for Production, then redeploy.

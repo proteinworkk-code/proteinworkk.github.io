@@ -1,0 +1,3 @@
+# Online payment is on hold: send visitors to the booking calendar. Delete these lines to bring /pay/ back.
+/pay /free-consultation/ 302
+/pay/ /free-consultation/ 302

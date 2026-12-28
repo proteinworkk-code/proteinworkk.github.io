@@ -17,7 +17,7 @@ const route = ROUTES.consultation;
           <p class="lead">New to Proteinworkk? Pick a time for a 30-minute video call with head coach Shubham Kumar. Talk through your goals, schedule and any health considerations, and he’ll recommend a program. There is no obligation to join.</p>
         </div>
         <p id="booked" class="booked" role="status" tabindex="-1" hidden>
-          <strong>Your call is booked.</strong> The details are in your email. Want to look ahead? <a class="inline" href={ROUTES.pay.path}>See programs and prices</a>
+          <strong>Your call is booked.</strong> The details are in your email. Want to look ahead? <a class="inline" href={`${ROUTES.start.path}#prices`}>See programs and prices</a>
         </p>
         <div id="calendar" class="calendar" data-url={BOOKING_URL}>Loading the calendar…</div>
         <p class="alt">This calendar is for new clients only, not for class or training sessions. Already training with us? <a class="inline" href={WHATSAPP.buildUrl('Hi Proteinworkk, I am an existing client and I need help with my sessions.')} rel="noopener" data-cta-location="consultation_existing">Message your coach on WhatsApp</a>.</p>
