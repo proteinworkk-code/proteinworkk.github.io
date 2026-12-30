@@ -38,6 +38,10 @@ export const GET: APIRoute = () => {
 - Coaches: ${trainers.filter((t) => t.verified).map((t) => `${t.name} (${t.role}; ${t.credentials.join(', ')}; ${t.experience}; specialities: ${t.specialities.join(', ')})`).join('; ')}. Profile: ${abs(ROUTES.coaches.path)}
 - 5 years in business, 50+ clients trained, 30+ documented results.
 
+## Pricing
+
+- [Online Personal Training Prices](${abs(ROUTES.pricing.path)}): Every plan and price in INR, USD, GBP, AED, CAD, AUD and SGD. 1:1 is ${PRICES.oneToOne12.label} or ${PRICES.oneToOne16.label}. Dual is ${PRICES.dualTraining.label}. Group is ${PRICES.group.label}. Nutrition support is ${PRICES.nutrition.label}. All prices include tax.
+
 ## Free resources
 
 - [Resources](${abs(ROUTES.resources.path)}): Free ebooks, the blog and a BMI calculator.

@@ -218,6 +218,7 @@ const schema = [serviceLd, breadcrumbs(crumbs), faqPage(faqs)];
             </div>
           ))}
         </div>
+        {!P.exact && <p class="fine"><a href={ROUTES.pricing.path} style="text-decoration:underline">Compare every plan and price</a></p>}
         {!P.exact && <p class="fine">Local amounts are approximate conversions at early-December 2026 exchange rates and change slightly with the rupee. Quarterly, half-yearly and yearly 1:1 packages are also available.</p>}
         {P.exact && <p class="fine">Long-term 1:1 packages: ₹25,200 quarterly, ₹50,400 half-yearly and ₹99,000 yearly (16 sessions a month).</p>}
       </div>

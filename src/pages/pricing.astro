@@ -1,0 +1,342 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PwBase from '../components/home/PwBase.astro';
+import QuickAnswer from '../components/QuickAnswer.astro';
+import DataTable from '../components/DataTable.astro';
+import FAQ from '../components/FAQ.astro';
+import { ROUTES, COUNTRY_ROUTES, crumbsFor } from '../config/routes';
+import { BRAND, FORM_ENDPOINT, WHATSAPP, abs } from '../config/site';
+import { MARKETS, type AmountKey } from '../data/pricing';
+import { PRICES, SESSION_MINUTES, GROUP_CAP, SCHEDULE, POLICIES, FORM_PROGRAMS } from '../data/programs';
+import { breadcrumbs, faqPage, webPage, type FaqItem } from '../lib/schema';
+
+const route = ROUTES.pricing;
+const inr = MARKETS[0].amounts;
+const by = (slug: string) => MARKETS.find((m) => m.slug === slug)!.amounts;
+const TZ: Record<string, string[]> = {
+  INR: ['Asia/Kolkata', 'Asia/Calcutta'],
+  GBP: ['Europe/London', 'Europe/Belfast'],
+  AED: ['Asia/Dubai'],
+  SGD: ['Asia/Singapore'],
+  AUD: ['Australia/'],
+  CAD: ['America/Toronto', 'America/Vancouver', 'America/Edmonton', 'America/Winnipeg', 'America/Halifax', 'America/Regina', 'America/St_Johns', 'America/Montreal'],
+  USD: ['America/New_York', 'America/Chicago', 'America/Denver', 'America/Los_Angeles', 'America/Phoenix', 'America/Detroit', 'America/Anchorage', 'America/Indiana/', 'America/Kentucky/', 'Pacific/Honolulu'],
+};
+const data = MARKETS.map((m) => ({ code: m.code, country: m.c.short, exact: m.exact, tz: TZ[m.code] ?? [], amounts: m.amounts }));
+const wa = (plan: string) => WHATSAPP.buildUrl(`Hi Proteinworkk, I'd like to know more about ${plan}.`);
+
+type Plan = { name: string; plan: string; program: string; key?: AmountKey; was?: AmountKey; per: string; points: string[]; href: string; link: string; best?: boolean };
+const personal: Plan[] = [
+  { name: '1:1 personal training, 12 sessions', plan: '1:1 personal training, 12 sessions a month', program: 'one-to-one', key: 'o12', was: 'o12w', per: 'a month', points: ['3 live sessions a week', 'A coach only for you', 'Your own workout plan', 'Nutrition guidance and weekly review'], href: ROUTES.oneToOne.path, link: 'About 1:1 training' },
+  { name: '1:1 personal training, 16 sessions', plan: '1:1 personal training, 16 sessions a month', program: 'one-to-one', key: 'o16', was: 'o16w', per: 'a month', points: ['4 live sessions a week', 'A coach only for you', 'Your own workout plan', 'Nutrition guidance and weekly review'], href: ROUTES.oneToOne.path, link: 'About 1:1 training', best: true },
+  { name: 'Dual training for two people', plan: 'dual training for two people', program: 'dual-training', key: 'du', was: 'duw', per: 'for both people, 12 sessions', points: ['One coach, two people', 'Train with a partner, friend or parent', 'Join from different homes or countries', 'One price covers both of you'], href: ROUTES.dual.path, link: 'About dual training' },
+];
+const classes: Plan[] = [
+  { name: 'Online group training', plan: 'online group training', program: 'group', key: 'gr', per: 'a month', points: [`4 live sessions a week`, `Up to ${GROUP_CAP} people`, `${SCHEDULE.group.days}, ${SCHEDULE.group.time}`], href: ROUTES.group.path, link: 'About group training' },
+  { name: 'Girl Power, women only', plan: 'Girl Power women’s classes', program: 'girl-power', key: 'gr', per: 'a month', points: ['3 live sessions a week', `Up to ${GROUP_CAP} women`, `${SCHEDULE.girlPower.days}, ${SCHEDULE.girlPower.time}`], href: ROUTES.girlPower.path, link: 'About Girl Power' },
+  { name: 'Men’s group training', plan: 'men’s group training', program: 'mens', key: 'gr', per: 'a month', points: ['4 live sessions a week', `Up to ${GROUP_CAP} men`, `${SCHEDULE.mens.days}, ${SCHEDULE.mens.time}`], href: ROUTES.mens.path, link: 'About men’s training' },
+  { name: 'Yoga and meditation classes', plan: 'online yoga and meditation classes', program: 'yoga', per: 'Ask us for the current price', points: ['Live yoga, breathwork and meditation', '1:1 or small group', 'Can be combined with strength training'], href: ROUTES.yoga.path, link: 'About yoga classes' },
+];
+
+const faqs: FaqItem[] = [
+  { q: 'How much does an online personal trainer cost per month?', a: `At Proteinworkk, a live online personal trainer costs ${inr.o12} a month for 12 sessions or ${inr.o16} for 16. That is about ${by('usa').o12} or ${by('usa').o16} in US dollars. Each session is one-to-one on Zoom and lasts ${SESSION_MINUTES} minutes.` },
+  { q: 'How much does one online personal training session cost?', a: 'A one-to-one session works out at ₹800 on the 12-session plan and ₹750 on the 16-session plan. On a quarterly or half-yearly package it is ₹525. We sell monthly plans and packages, not single sessions.' },
+  { q: 'What is the cheapest way to train with a live coach?', a: `Group training. It costs ${inr.gr} a month, about ${by('usa').gr}, with no more than ${GROUP_CAP} people on each call. Your coach can still see you and correct your form.` },
+  { q: 'How much does personal training for couples cost?', a: `Dual training costs ${inr.du} for 12 live sessions, and that one price covers both people. It works out at about ₹7,500 each. You can join from the same room or from two different countries.` },
+  { q: 'What are the personal trainer fees in India?', a: `At Proteinworkk, one-to-one online training is ${inr.o12} to ${inr.o16} a month and group classes are ${inr.gr}. Independent trainers in India often charge ₹500 to ₹1,500 an hour, and large metro gyms ₹15,000 to ₹25,000 a month.` },
+  { q: 'Do your prices include tax?', a: 'Yes. All prices include GST and all other taxes, so the price you see is the price you pay. You do not need a gym membership either.' },
+  { q: 'What happens if I miss a session?', a: 'Missed one-to-one sessions are always rescheduled. Tell your coach when you can’t make it and agree a new time. Fees are not refundable once your program has started.' },
+  { q: 'Is there a free trial?', a: 'There is a free consultation call before you pay. You talk through your goal, schedule and any health concerns, and the coach suggests a plan. There is no obligation to join.' },
+];
+
+const service = (name: string, path: string, serviceType: string, offers: [string, number][]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name,
+  serviceType,
+  url: abs(path),
+  provider: { '@type': 'Organization', name: BRAND.name, url: abs('/') },
+  areaServed: MARKETS.map((m) => ({ '@type': 'Country', name: m.c.inName.replace(/^the /, '') })),
+  offers: offers.map(([n, price]) => ({ '@type': 'Offer', name: n, price: String(price), priceCurrency: 'INR', url: abs(route.path) })),
+});
+const schema = [
+  webPage({ path: route.path, name: route.title, description: route.description, dateModified: route.lastModified }),
+  breadcrumbs(crumbsFor(route)),
+  service('Virtual 1:1 Personal Training', ROUTES.oneToOne.path, 'Online personal training', [
+    ['12 sessions a month', PRICES.oneToOne12.amount],
+    ['16 sessions a month', PRICES.oneToOne16.amount],
+    ['Quarterly package', PRICES.packageQuarterly.amount],
+    ['Half-yearly package', PRICES.packageHalfYearly.amount],
+    ['Yearly package', PRICES.packageYearly.amount],
+  ]),
+  service('Dual Personal Training for Two', ROUTES.dual.path, 'Online partner personal training', [['12 sessions for two people', PRICES.dualTraining.amount]]),
+  service('Online Group Training', ROUTES.group.path, 'Online group fitness classes', [['Monthly membership', PRICES.group.amount]]),
+  service('Nutrition Support', ROUTES.nutrition.path, 'Online nutrition coaching', [['Monthly nutrition support', PRICES.nutrition.amount]]),
+  faqPage(faqs),
+];
+---
+<BaseLayout route={route} schema={schema}>
+  <PwBase />
+  <div id="pricing-page" data-markets={JSON.stringify(data)} data-wa={WHATSAPP.numberDigits}>
+    <div class="pw">
+      <section class="phero top" aria-labelledby="p-h1">
+        <div class="wrap grid">
+          <div class="copy">
+            <h1 id="p-h1">Online personal training <span class="hl">prices and plans</span></h1>
+            <p class="lead">Train live on Zoom with a certified coach. See what 1:1 training, training for two, group classes and nutrition support cost in your currency.</p>
+            <ul class="from">
+              <li><span>1:1 personal trainer</span><b data-amt="o12">{inr.o12}</b><small>a month, 12 sessions</small></li>
+              <li><span>Group classes</span><b data-amt="gr">{inr.gr}</b><small>a month, up to {GROUP_CAP} people</small></li>
+              <li><span>Training for two</span><b data-amt="du">{inr.du}</b><small>both people, 12 sessions</small></li>
+            </ul>
+            <p class="btns"><a class="pbtn wa" data-plan="your prices" href={wa('your prices')} target="_blank" rel="noopener" data-cta="whatsapp" data-cta-location="pricing-hero">Ask on WhatsApp</a><a class="pbtn ghost" href="#plans">See all plans</a></p>
+          </div>
+
+          <div class="card" id="ask">
+            <div id="pf-head"><h2>Get help choosing a plan</h2><p class="sub">Tell us what you’re looking for and we’ll reply on WhatsApp.</p></div>
+            <div id="pf-done" role="status" tabindex="-1" hidden>
+              <h2>Thanks, we’ve got your details</h2>
+              <p class="sub">We’ll message you on WhatsApp. Want a quicker answer? Start the chat yourself.</p>
+              <p><a id="pf-wa-done" class="pbtn wa" href={wa('your prices')} target="_blank" rel="noopener" data-cta="whatsapp" data-cta-location="pricing-form-done">Continue on WhatsApp</a></p>
+            </div>
+            <form id="price-form" class="form" novalidate method="post" data-endpoint={FORM_ENDPOINT}>
+              <div class="field"><label for="pf-name">Your name</label><input id="pf-name" name="name" type="text" autocomplete="name" required aria-describedby="pf-name-error" /><p class="field__error" id="pf-name-error" hidden></p></div>
+              <div class="field"><label for="pf-phone">WhatsApp number</label><input id="pf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" required aria-describedby="pf-phone-error" /><p class="field__error" id="pf-phone-error" hidden></p></div>
+              <div class="field"><label for="pf-email">Email address</label><input id="pf-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="pf-email-error" /><p class="field__error" id="pf-email-error" hidden></p></div>
+              <div class="field"><label for="pf-country">Country</label><select id="pf-country" name="country">{MARKETS.map((m) => <option value={m.c.short}>{m.c.short}</option>)}<option value="Another country">Another country</option></select></div>
+              <div class="field wide"><label for="pf-program">I’m interested in</label><select id="pf-program" name="program">{FORM_PROGRAMS.map((p) => <option value={p.value} selected={p.value === 'not-sure'}>{p.label}</option>)}</select></div>
+              <div class="hp" aria-hidden="true"><label for="pf-gotcha">Leave this field empty</label><input id="pf-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" /></div>
+              <div class="field field--check wide"><input id="pf-consent" name="consent" type="checkbox" required aria-describedby="pf-consent-error" /><label for="pf-consent">I agree to Proteinworkk replying to my enquiry on WhatsApp or email, as described in the <a href={ROUTES.privacy.path}>Privacy Policy</a>.</label><p class="field__error" id="pf-consent-error" hidden></p></div>
+              <div class="wide">
+                <button id="pf-submit" class="pbtn go" type="submit">Send my enquiry</button>
+                <div id="pf-failed" class="failed" role="alert" hidden><p>We couldn’t send your details just now. Try again, or <a id="pf-wa-failed" href={wa('your prices')} target="_blank" rel="noopener">message us on WhatsApp</a>.</p></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <QuickAnswer label="How much does online personal training cost?" updatedOn="December 2026">
+      At Proteinworkk, live one-to-one online personal training costs {inr.o12} a month for 12 sessions (about {by('usa').o12}) or {inr.o16} for 16 (about {by('usa').o16}). Dual training costs {inr.du} for two people. Small-group classes cost {inr.gr} a month (about {by('usa').gr}). Every price includes tax.
+    </QuickAnswer>
+
+    <div class="pw">
+      <section class="phero plans" id="plans" aria-labelledby="pt-h">
+        <div class="wrap">
+          <div class="head">
+            <h2 id="pt-h">Personal training <span class="g">prices</span></h2>
+            <p class="lead">Every session is live, lasts {SESSION_MINUTES} minutes and is led by a certified coach who watches your form.</p>
+            <div class="cur" role="group" aria-label="Show prices in">{MARKETS.map((m, i) => <button type="button" data-cur={m.code} aria-pressed={i === 0 ? 'true' : 'false'}>{m.code}</button>)}</div>
+            <p class="ap" data-approx hidden>Local prices are approximate. You pay in Indian rupees, so the amount moves a little with the exchange rate.</p>
+          </div>
+          <div class="cards three">
+            {personal.map((p) => (
+              <article class:list={['pl', { best: p.best }]}>
+                <h3>{p.name}</h3>
+                <p class="was">Was <s data-amt={p.was}>{inr[p.was!]}</s></p>
+                <p class="amt"><span data-amt={p.key}>{inr[p.key!]}</span></p>
+                <p class="per">{p.per}</p>
+                <ul>{p.points.map((x) => <li>{x}</li>)}</ul>
+                <a class="pbtn wa" data-plan={p.plan} data-key={p.key} href={wa(p.plan)} target="_blank" rel="noopener" data-cta="whatsapp" data-cta-location="pricing-plan">Ask on WhatsApp</a>
+                <p class="more"><a href="#ask" data-program={p.program}>Use the form</a><a href={p.href}>{p.link}</a></p>
+              </article>
+            ))}
+          </div>
+
+          <div class="head gap"><h2>Group training and online <span class="g">fitness class prices</span></h2><p class="lead">The lowest-cost way to train with a live coach. No class has more than {GROUP_CAP} people.</p></div>
+          <div class="cards four">
+            {classes.map((p) => (
+              <article class="pl">
+                <h3>{p.name}</h3>
+                {p.key ? <p class="amt"><span data-amt={p.key}>{inr[p.key]}</span></p> : <p class="amt ask">On request</p>}
+                <p class="per">{p.per}</p>
+                <ul>{p.points.map((x) => <li>{x}</li>)}</ul>
+                <a class="pbtn wa" data-plan={p.plan} data-key={p.key} href={wa(p.plan)} target="_blank" rel="noopener" data-cta="whatsapp" data-cta-location="pricing-class">Ask on WhatsApp</a>
+                <p class="more"><a href="#ask" data-program={p.program}>Use the form</a><a href={p.href}>{p.link}</a></p>
+              </article>
+            ))}
+          </div>
+
+          <div class="split">
+            <div>
+              <h2>Long-term personal training <span class="g">packages</span></h2>
+              <p class="lead">16 one-to-one sessions a month. Paying for longer brings the monthly cost down.</p>
+              <table class="pk">
+                <caption class="visually-hidden">1:1 personal training package prices</caption>
+                <thead><tr><th scope="col">Package</th><th scope="col">Sessions</th><th scope="col">Total price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Quarterly, 3 months</th><td>48</td><td><b data-amt="q">{inr.q}</b></td></tr>
+                  <tr><th scope="row">Half-yearly, 6 months</th><td>96</td><td><b data-amt="hy">{inr.hy}</b></td></tr>
+                  <tr><th scope="row">Yearly, 12 months</th><td>192</td><td><b data-amt="y">{inr.y}</b></td></tr>
+                </tbody>
+              </table>
+              <p class="fine">That is ₹8,400 a month on the quarterly and half-yearly packages, and ₹8,250 on the yearly one, instead of {inr.o16}.</p>
+            </div>
+            <aside class="nu" aria-labelledby="nu-h">
+              <h2 id="nu-h">Nutrition support</h2>
+              <p class="amt"><span data-amt="nu">{inr.nu}</span></p><p class="per">a month</p>
+              <p>A certified nutritionist builds your diet around the food you already eat, with daily WhatsApp support and a weekly review.</p>
+              <a class="pbtn wa" data-plan="nutrition support" data-key="nu" href={wa('nutrition support')} target="_blank" rel="noopener" data-cta="whatsapp" data-cta-location="pricing-nutrition">Ask on WhatsApp</a>
+              <p class="more"><a href="#ask" data-program="nutrition">Use the form</a><a href={ROUTES.nutrition.path}>About nutrition support</a></p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="phero world" id="countries" aria-labelledby="co-h">
+        <div class="wrap">
+          <div class="head"><h2 id="co-h">Online personal trainer cost <span class="g">by country</span></h2><p class="lead">The same coaches and the same plans wherever you live. Prices outside India are approximate.</p></div>
+          <div class="cos">
+            {MARKETS.map((m) => (
+              <article class="co">
+                <h3><a href={COUNTRY_ROUTES[m.slug].path}>Personal trainer prices in {m.c.inName}</a></h3>
+                <dl>
+                  <div><dt>1:1, 12 sessions</dt><dd>{m.amounts.o12}</dd></div>
+                  <div><dt>1:1, 16 sessions</dt><dd>{m.amounts.o16}</dd></div>
+                  <div><dt>Dual, two people</dt><dd>{m.amounts.du}</dd></div>
+                  <div><dt>Group classes</dt><dd>{m.amounts.gr}</dd></div>
+                  <div><dt>Nutrition support</dt><dd>{m.amounts.nu}</dd></div>
+                </dl>
+                <p class="ct">{m.slug === 'singapore' ? 'Evening and lunchtime sessions available to book.' : `For ${m.c.cities.slice(0, 3).join(', ')} and across ${m.c.inName}.`}</p>
+                <a class="wal" href={WHATSAPP.buildUrl(`Hi Proteinworkk, I'm in ${m.c.inName} and I'd like to know your personal training prices.`)} target="_blank" rel="noopener" data-cta="whatsapp" data-cta-location={`pricing-${m.slug}`}>WhatsApp us from {m.c.inName}</a>
+              </article>
+            ))}
+            <div class="co other"><h3>Somewhere else?</h3><p>All our training is online, so you can join from any country. Tell us where you are and we’ll find a session time that works.</p><a class="wal" href={WHATSAPP.buildUrl("Hi Proteinworkk, I live in a country that isn't on your pricing page. Can you share your prices and session times?")} target="_blank" rel="noopener" data-cta="whatsapp" data-cta-location="pricing-other">Ask on WhatsApp</a></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="guide">
+      <div class="container">
+        <h2 id="compare">Online vs in-person personal trainer cost</h2>
+        <p>In-person trainers usually charge by the session, while our plans are monthly. This table shows typical local prices beside ours. The sources are listed in our guide to <a href={ROUTES.blogTrainerCost.path}>how much a personal trainer costs</a>.</p>
+        <DataTable caption="In-person personal trainer prices compared with Proteinworkk online training" headers={['Country', 'Typical in-person price', 'Proteinworkk, 12 live 1:1 sessions']} rows={MARKETS.map((m) => [{ text: m.c.short, href: COUNTRY_ROUTES[m.slug].path }, m.c.best.price, `${m.exact ? '' : 'About '}${m.amounts.o12} a month`])} />
+        <p>Our sessions last {SESSION_MINUTES} minutes and many in-person sessions last an hour, so allow for that when you compare. In India, an independent trainer near you may cost less than we do.</p>
+
+        <h2 id="included">What’s included in the price</h2>
+        <ul>
+          <li><strong>Live coaching:</strong> your coach is on the call for the whole session.</li>
+          <li><strong>A plan for you:</strong> 1:1 and dual clients get their own exercise plan, reviewed every week.</li>
+          <li><strong>All taxes:</strong> {POLICIES.payment.replace('Pay online. ', '')}</li>
+          <li><strong>Rescheduling:</strong> missed 1:1 sessions are moved to a new time. Fees are <a href={ROUTES.policies.path}>not refundable</a> once your program has started.</li>
+          <li><strong>A free first call:</strong> you can <a href={ROUTES.consultation.path}>talk to a coach</a> before you pay anything.</li>
+        </ul>
+
+        <h2 id="choose">Which plan should you choose?</h2>
+        <DataTable caption="Which Proteinworkk plan to choose" headers={['If you want', 'Choose', 'Price']} rows={[
+          ['A coach’s full attention and your own plan', { text: '1:1 personal training', href: ROUTES.oneToOne.path }, `From ${inr.o12} a month`],
+          ['To train with a partner, friend or parent', { text: 'Dual training', href: ROUTES.dual.path }, `${inr.du} for two`],
+          ['The lowest price, fixed class times and company', { text: 'Group training', href: ROUTES.group.path }, `${inr.gr} a month`],
+          ['Women-only classes', { text: 'Girl Power', href: ROUTES.girlPower.path }, `${inr.gr} a month`],
+          ['Help with food, with or without training', { text: 'Nutrition support', href: ROUTES.nutrition.path }, `${inr.nu} a month`],
+        ]} />
+      </div>
+    </div>
+
+    <FAQ items={faqs} tone="light" title="Personal training price questions" />
+
+    <div class="pw">
+      <section class="phero last" aria-labelledby="l-h">
+        <div class="wrap head"><h2 id="l-h">Not sure which plan fits your budget?</h2><p>Send us your goal and the days you can train. We’ll suggest a plan and tell you the price.</p>
+          <p class="btns"><a class="pbtn wa" data-plan="which plan fits my goal and budget" href={wa('which plan fits my goal and budget')} target="_blank" rel="noopener" data-cta="whatsapp" data-cta-location="pricing-end">Ask on WhatsApp</a><a class="pbtn ghost" href={ROUTES.consultation.path} data-cta="primary" data-cta-location="pricing-end">Book a free call</a></p></div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../scripts/pricing.ts';
+</script>
+
+<style>
+  .top { padding: clamp(30px, 4vw, 60px) 0 clamp(36px, 4.6vw, 64px); background: var(--forest); color: #fff; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 30px clamp(28px, 5vw, 72px); align-items: center; }
+  h1 { font-size: clamp(34px, 4.6vw, 64px); line-height: 1.05; }
+  .hl { color: #ff9a1a; }
+  .copy .lead { margin-top: 18px; color: rgba(255, 255, 255, .84); max-width: 50ch; }
+  .from { list-style: none; padding: 0; margin: 30px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .from li { padding-top: 14px; border-top: 2px solid #ff9a1a; }
+  .from span, .from small { display: block; font-size: 14.5px; color: rgba(255, 255, 255, .84); }
+  .from b { display: block; margin: 4px 0 2px; font-family: var(--font-head); font-weight: 600; font-size: clamp(24px, 2.5vw, 34px); line-height: 1.15; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px !important; }
+  .wa { background: #1fae58; color: #06210f !important; justify-content: center; }
+  .wa:hover { background: #25c465; }
+  .ghost { border: 1px solid rgba(255, 255, 255, .5); }
+  .ghost:hover { color: #fff !important; border-color: #fff; }
+  .card { padding: clamp(18px, 2.4vw, 30px); border-radius: 24px; background: #fff; color: var(--ink); scroll-margin-top: 90px; }
+  .card h2 { font-size: 25px; }
+  .sub { margin: 8px 0 16px !important; color: var(--mute); }
+  #pf-done:focus { outline: none; }
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+  .form[hidden] { display: none; }
+  .form .field { margin: 0; }
+  .wide { grid-column: 1 / -1; }
+  .field--check { font-size: 14.5px; }
+  .field--check a, .failed a { color: var(--green); text-decoration: underline; }
+  .go { width: 100%; justify-content: center; background: #ff9a1a !important; color: #1b2316 !important; font-size: 16.5px !important; }
+  .go:hover { background: #ffab42 !important; }
+  .go:disabled { opacity: .7; }
+  .failed { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: #fff0ec; }
+
+  .plans { padding: clamp(44px, 5vw, 72px) 0; scroll-margin-top: 70px; }
+  .head.gap { margin-top: clamp(48px, 6vw, 84px); }
+  .cur { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 5px; border-radius: 18px; background: var(--bg2); }
+  .cur button { min-height: 44px; padding: 0 17px; border-radius: 13px; font-weight: 600; font-size: 14.5px; }
+  .cur button[aria-pressed='true'] { background: var(--forest); color: #fff; }
+  .ap { font-size: 14.5px; color: var(--mute); max-width: 60ch; }
+  .cards { display: grid; gap: 18px; margin-top: 34px; }
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pl { display: flex; flex-direction: column; padding: clamp(20px, 2.2vw, 30px); border: 1px solid var(--line2); border-radius: 22px; background: #fff; }
+  .pl.best { border: 2px solid #ff9a1a; }
+  .pl h3 { font-size: 20px; min-height: 2.5em; }
+  .was { margin-top: 14px !important; font-size: 15px; color: var(--mute); }
+  .amt { font-family: var(--font-head); font-weight: 600; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.1; letter-spacing: -.02em; }
+  .four .amt { margin-top: 12px; font-size: 32px; }
+  .per { color: var(--mute); }
+  .pl ul { list-style: none; padding: 0; margin: 18px 0 22px; display: grid; gap: 9px; }
+  .pl li { position: relative; padding-left: 25px; font-size: 15.5px; line-height: 1.45; }
+  .pl li::before { content: ''; position: absolute; left: 2px; top: .34em; width: 12px; height: 6px; border: solid var(--green); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+  .pl .wa { margin-top: auto; padding: 0 16px; }
+  .more { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px !important; font-size: 14.5px; }
+  .more a, .co h3 a, .wal { text-decoration: underline !important; text-underline-offset: 3px; }
+  .split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(26px, 4vw, 60px); margin-top: clamp(48px, 6vw, 84px); align-items: start; }
+  .split h2 { font-size: clamp(26px, 3vw, 38px); }
+  .split .lead { margin-top: 12px; }
+  .pk { width: 100%; margin-top: 22px; border-collapse: collapse; }
+  .pk th, .pk td { padding: 15px 10px 15px 0; border-bottom: 1px solid var(--line2); text-align: left; }
+  .pk thead th { font-size: 14px; color: var(--mute); }
+  .pk td:last-child, .pk th:last-child { text-align: right; padding-right: 0; }
+  .pk tbody th { font-weight: 600; } .pk b { font-size: 20px; font-family: var(--font-head); }
+  .fine { margin-top: 14px !important; font-size: 14.5px; color: var(--mute); }
+  .nu { padding: clamp(22px, 2.6vw, 34px); border-radius: 22px; background: var(--bg2); }
+  .nu h2 { font-size: 25px; } .nu .amt { margin-top: 12px; } .nu p:not(.amt):not(.per):not(.more) { margin: 14px 0 20px; }
+
+  .world { padding: clamp(44px, 5vw, 76px) 0; background: var(--bg2); scroll-margin-top: 70px; }
+  .cos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 34px; }
+  .co { display: flex; flex-direction: column; padding: 24px; border-radius: 20px; background: #fff; border: 1px solid var(--line); }
+  .co h3 { font-size: 19px; min-height: 2.5em; } .co h3 a { text-decoration: none !important; } .co h3 a:hover { text-decoration: underline !important; }
+  .co dl { margin: 14px 0; }
+  .co dl div { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .co dt { color: var(--mute); } .co dd { margin: 0; font-weight: 700; white-space: nowrap; }
+  .ct { font-size: 14px; color: var(--mute); margin-bottom: 14px !important; }
+  .wal { margin-top: auto; padding: 8px 0; font-weight: 600; color: #12753a !important; font-size: 15px; }
+  .other { background: var(--forest); color: #fff; } .other p { margin-top: 10px; color: rgba(255, 255, 255, .84); } .other .wal { color: #7df0a5 !important; }
+
+  .guide { padding: clamp(44px, 5vw, 76px) 0; background: #fff; }
+  .guide .container { max-width: 960px; }
+  .guide h2 { font-size: clamp(26px, 3vw, 38px); margin: clamp(38px, 5vw, 60px) 0 12px; }
+  .guide h2:first-child { margin-top: 0; }
+  .guide p, .guide li { font-size: 17px; line-height: 1.65; }
+  .guide p { max-width: 72ch; margin: 0 0 16px; }
+  .guide ul { padding-left: 22px; } .guide li { margin-bottom: 10px; }
+  .guide :global(.table-wrap) { margin: 18px 0; }
+  .last { padding: clamp(44px, 6vw, 80px) 0; background: var(--forest); color: #fff; }
+  .last p { color: rgba(255, 255, 255, .84); max-width: 56ch; }
+  .last .btns { justify-content: center; margin-top: 8px !important; }
+  @media (max-width: 1080px) { .four, .cos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .grid, .three, .split { grid-template-columns: minmax(0, 1fr); } .pl h3 { min-height: 0; } }
+  @media (max-width: 600px) { .form, .four, .cos { grid-template-columns: minmax(0, 1fr); } .co h3 { min-height: 0; } .from { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 22px; } .from li { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding: 11px 0; border-top: 1px solid rgba(255, 255, 255, .22); } .from b { grid-column: 2; grid-row: 1 / 3; align-self: center; margin: 0; } }
+</style>

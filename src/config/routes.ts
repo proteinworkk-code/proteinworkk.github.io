@@ -374,6 +374,16 @@ export const ROUTES = {
     description: 'Pay securely online for your Proteinworkk 1:1, dual, group training or nutrition program.',
     indexable: false,
   },
+  pricing: {
+    path: '/pricing/',
+    name: 'Pricing',
+    nav: 'Pricing',
+    title: 'Online Personal Training Prices: 1:1, Group & Classes',
+    description:
+      'Online personal trainer prices from ₹9,600 (about $102) a month. Compare 1:1, couples and group class prices for India, USA, UK, UAE and more.',
+    indexable: true,
+    lastModified: '2026-12-30',
+  },
   resources: {
     path: '/resources/',
     name: 'Resources',
@@ -467,6 +477,7 @@ export const NAV_ITEMS: NavItem[] = [
     label: 'Training',
     children: TRAINING_SERVICES,
   },
+  { label: ROUTES.pricing.nav as string, path: ROUTES.pricing.path },
   {
     label: 'Company',
     children: COMPANY_LINKS,

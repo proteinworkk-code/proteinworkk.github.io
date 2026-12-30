@@ -258,5 +258,21 @@ console.log('13. Ebook download form');
   fill(b.doc, vals); await send(b.w, b.doc);
   ok(b.doc.getElementById('eb-done').hidden && !b.doc.getElementById('eb-failed').hidden, 'failed save shows an honest error'); }
 
+console.log('14. Pricing page: currency switch and lead form');
+{ const page = 'pricing/index.html', url = 'https://proteinworkk.com/pricing/';
+  const send = async (w, doc) => { doc.getElementById('price-form').dispatchEvent(new w.Event('submit', { cancelable: true, bubbles: true })); await new Promise((r) => setTimeout(r, 30)); };
+  const put = (doc) => { doc.getElementById('pf-name').value = 'Asha Rao'; doc.getElementById('pf-email').value = 'asha@example.com'; doc.getElementById('pf-phone').value = '+44 7700 900123'; doc.getElementById('pf-consent').checked = true; };
+  const a = load(page, { url, fetchImpl: async () => ({ ok: true, json: async () => ({ ok: true }) }) });
+  a.doc.querySelector('[data-cur="GBP"]').click();
+  ok(a.doc.querySelector('.pl [data-amt="o12"]').textContent === '£80', 'GBP price shown');
+  ok(decodeURIComponent(a.doc.querySelector('a[data-key="o12"]').href).includes('£80'), 'WhatsApp message carries the price');
+  ok(a.doc.getElementById('pf-country').value === 'UK', 'country follows currency');
+  await send(a.w, a.doc); ok(a.calls.length === 0, 'empty form sends nothing');
+  put(a.doc); await send(a.w, a.doc);
+  ok(a.calls[0]?.opts.body.get('city') === 'UK' && a.calls[0].opts.body.get('page') === '/pricing/', 'lead has country and page');
+  ok(!a.doc.getElementById('pf-done').hidden, 'thank-you shown');
+  const b = load(page, { url, fetchImpl: async () => ({ ok: true, json: async () => ({ ok: false }) }) });
+  put(b.doc); await send(b.w, b.doc); ok(b.doc.getElementById('pf-done').hidden && !b.doc.getElementById('pf-failed').hidden, 'failed save shows an honest error'); }
+
 console.log(`\n${pass} passed, ${failN} failed`);
 process.exit(failN ? 1 : 0);
