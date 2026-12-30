@@ -2,10 +2,11 @@
  * Programs, prices and group size: the single source for every page, card, table and JSON-LD offer.
  *
  * PRICE CONFIRMATION
- * - Confirmed (December 2026): Virtual 1:1 ₹19,999 per month for 16 sessions or ₹14,999 per month for 12 sessions;
- *   1:1 packages of 16 sessions a month: ₹41,999 quarterly, ₹83,998 half-yearly, ₹1,64,999 yearly.
+ * - Confirmed (30 December 2026): Virtual 1:1 ₹12,000 per month for 16 sessions (was ₹19,999) or ₹9,600 for 12 (was ₹14,999);
+ *   1:1 packages of 16 sessions a month: ₹25,200 quarterly, ₹50,400 half-yearly, ₹99,000 yearly (about 30% below monthly).
  *   Girl Power and Men's groups are capped at 6 (SMALL_GROUP_CAP).
- * - Confirmed (December 2026): Virtual Dual 2:1 is ₹20,000 for two people, 12 live sessions (₹10,000 each).
+ *   `was` values are the prices really charged until 30 December 2026. Remove them once the lower price is simply the normal price.
+ * - Confirmed (30 December 2026): Virtual Dual 2:1 is ₹14,999 for two people, 12 live sessions (₹7,500 each; was ₹20,000).
  *   Foreign-currency figures in DUAL_PRICES are rounded conversions at early-December 2026 rates.
  * - Previously confirmed: online group (₹3,999 / $49 per month), and nutrition support (₹2,999 / $36 per month).
  * - Provisional (NOT shown publicly, NOT in JSON-LD): Girl Power and Men's, ₹3,999 per month.
@@ -63,13 +64,13 @@ export const POLICIES = {
 } as const;
 
 export const PRICES = {
-  oneToOneMonth: { amount: 19999, label: '₹14,999–₹19,999 per month (12 or 16 sessions)' },
-  oneToOne16: { amount: 19999, label: '₹19,999 per month for 16 sessions' },
-  oneToOne12: { amount: 14999, label: '₹14,999 per month for 12 sessions' },
-  packageQuarterly: { amount: 41999, label: '₹41,999 for 3 months' },
-  packageHalfYearly: { amount: 83998, label: '₹83,998 for 6 months' },
-  packageYearly: { amount: 164999, label: '₹1,64,999 for 12 months' },
-  dualTraining: { amount: 20000, label: '₹20,000 for two people, 12 live sessions' },
+  oneToOneMonth: { amount: 12000, label: '₹9,600–₹12,000 per month (12 or 16 sessions)' },
+  oneToOne16: { amount: 12000, was: '₹19,999', off: '40% off', label: '₹12,000 per month for 16 sessions' },
+  oneToOne12: { amount: 9600, was: '₹14,999', off: '36% off', label: '₹9,600 per month for 12 sessions' },
+  packageQuarterly: { amount: 25200, was: '₹41,999', off: '40% off', label: '₹25,200 for 3 months' },
+  packageHalfYearly: { amount: 50400, was: '₹83,998', off: '40% off', label: '₹50,400 for 6 months' },
+  packageYearly: { amount: 99000, was: '₹1,64,999', off: '40% off', label: '₹99,000 for 12 months' },
+  dualTraining: { amount: 14999, was: '₹20,000', off: '25% off', label: '₹14,999 for two people, 12 live sessions' },
   group: { amount: 3999, label: '$49 (₹3,999) per month for 4 live sessions a week' },
   nutrition: { amount: 2999, label: '₹2,999 / $36 per month' },
   nutritionShort: { amount: 2999, label: '₹2,999 a month' },
@@ -82,11 +83,11 @@ export const PRICES = {
  * solo = 1:1 with 12 sessions for one person, save = what each person saves vs that 1:1 plan.
  */
 export const DUAL_PRICES = {
-  INR: { sym: '₹', total: '20,000', each: '10,000', sess: '1,667', pps: '833', solo: '14,999', save: '4,999' },
-  USD: { sym: '$', total: '215', each: '108', sess: '18', pps: '9', solo: '159', save: '51' },
-  EUR: { sym: '€', total: '199', each: '100', sess: '17', pps: '8', solo: '149', save: '49' },
-  GBP: { sym: '£', total: '165', each: '83', sess: '14', pps: '7', solo: '125', save: '42' },
-  AED: { sym: 'AED ', total: '789', each: '395', sess: '66', pps: '33', solo: '589', save: '194' },
+  INR: { sym: '₹', total: '14,999', was: '20,000', each: '7,500', sess: '1,250', pps: '625', solo: '9,600', save: '2,100' },
+  USD: { sym: '$', total: '159', was: '215', each: '80', sess: '13', pps: '7', solo: '102', save: '22' },
+  EUR: { sym: '€', total: '149', was: '199', each: '75', sess: '12', pps: '6', solo: '95', save: '20' },
+  GBP: { sym: '£', total: '125', was: '165', each: '63', sess: '10', pps: '5', solo: '80', save: '17' },
+  AED: { sym: 'AED ', total: '589', was: '789', each: '295', sess: '49', pps: '25', solo: '377', save: '82' },
 } as const;
 export const DUAL_SESSIONS = 12;
 

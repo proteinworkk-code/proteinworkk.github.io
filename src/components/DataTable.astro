@@ -4,7 +4,7 @@
  * becomes a stacked block using the data-label of every cell (no sideways scrolling needed).
  * A cell is either plain text or { text, href } for a link.
  */
-type Cell = string | { text: string; href: string };
+type Cell = string | { text: string; href?: string; /** earlier price, struck through */ was?: string; off?: string };
 interface Props {
   caption: string;
   headers: string[];
@@ -26,7 +26,7 @@ const { caption, headers, rows } = Astro.props;
       {rows.map((row) => (
         <tr>
           {row.map((cell, i) => {
-            const content = typeof cell === 'string' ? cell : <a href={cell.href}>{cell.text}</a>;
+            const content = typeof cell === 'string' ? cell : cell.href ? <a href={cell.href}>{cell.text}</a> : <>{cell.was && <><s>{cell.was}</s> </>}<strong>{cell.text}</strong>{cell.off && ` (${cell.off})`}</>;
             return i === 0 ? (
               <th scope="row">{content}</th>
             ) : (

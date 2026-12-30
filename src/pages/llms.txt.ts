@@ -39,7 +39,7 @@ export const GET: APIRoute = () => {
 ## Online personal trainer by location
 
 - [Global Presence: online personal trainer worldwide](${abs(ROUTES.globalPresence.path)}): Live Zoom coaching for clients in the UK, Australia, Canada, the USA, the UAE, Singapore and India, with local prices and time zones.
-${COUNTRIES.map((c) => `- [${COUNTRY_ROUTES[c.slug].name}](${abs(COUNTRY_ROUTES[c.slug].path)}): Live online personal training and nutrition coaching${c.hubCity === c.short ? '' : ` for ${c.hubCity} and ${c.inName}`}${c.hubCity === c.short ? ` in ${c.inName}` : ''}. Virtual 1:1 from ${c.prices.exact ? '' : 'about '}${c.prices.sym}${c.prices.oneToOne12} a month (₹14,999). ${c.timeDiff}.`).join('\n')}
+${COUNTRIES.map((c) => `- [${COUNTRY_ROUTES[c.slug].name}](${abs(COUNTRY_ROUTES[c.slug].path)}): Live online personal training and nutrition coaching${c.hubCity === c.short ? '' : ` for ${c.hubCity} and ${c.inName}`}${c.hubCity === c.short ? ` in ${c.inName}` : ''}. Virtual 1:1 from ${c.prices.exact ? '' : 'about '}${c.prices.sym}${c.prices.oneToOne12} a month (₹9,600). ${c.timeDiff}.`).join('\n')}
 
 ## About and contact
 

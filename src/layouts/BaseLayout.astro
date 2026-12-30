@@ -9,6 +9,7 @@ import '../styles/global.css';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import headLatin from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
+import OfferBar from '../components/OfferBar.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import JsonLd from '../components/JsonLd.astro';
@@ -88,6 +89,7 @@ const ogAlt = pageOg?.alt ?? BRAND.ogImageAlt;
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
+    <OfferBar />
     <Header />
     <main id="main" data-theme={theme}>
       <slot />

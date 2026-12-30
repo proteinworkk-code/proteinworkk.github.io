@@ -1,0 +1,18 @@
+---
+/**
+ * Slim price-drop bar at the top of every page. The struck price is the one charged until
+ * 30 December 2026. Remove this bar once the lower price is simply the normal price.
+ */
+import { PRICES } from '../data/programs';
+const p = PRICES.oneToOne12;
+---
+<a class="offer-bar" href="/#pricing" data-cta="offer-bar">
+  <span>New lower price: live 1:1 coaching <s>{p.was}</s> <strong>₹{p.amount.toLocaleString('en-IN')}</strong> a month (about $102) for 12 sessions.</span> <u>See all prices</u>
+</a>
+
+<style>
+  .offer-bar { display: block; padding: 0.6rem 1rem; background: var(--orange); color: #241300; text-align: center; font-size: 0.92rem; line-height: 1.35; text-decoration: none; }
+  .offer-bar:hover { color: #241300; }
+  .offer-bar u { white-space: nowrap; text-underline-offset: 3px; }
+  .offer-bar:focus-visible { outline: 3px solid var(--forest); outline-offset: -4px; }
+</style>

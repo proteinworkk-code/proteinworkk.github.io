@@ -34,7 +34,7 @@ for (const plan of PAY_PLANS) {
 }
 ok(sent.auth === `Basic ${btoa('rzp_test_dummy:dummy-secret')}`, 'uses basic auth');
 razorpayReplies(200);
-ok((await call(createOrder, { plan: 'one-to-one-16', amount: 100 })).data.amount === 1999900, 'amount sent by the browser is ignored');
+ok((await call(createOrder, { plan: 'one-to-one-16', amount: 100 })).data.amount === 1200000, 'amount sent by the browser is ignored');
 razorpayReplies(200);
 ok((await call(createOrder, { plan: 'nope' })).status === 400 && !sent, 'unknown plan: 400, Razorpay not called');
 ok((await call(createOrder, 'not json')).status === 400, 'bad body: 400');

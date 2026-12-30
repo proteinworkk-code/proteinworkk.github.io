@@ -58,9 +58,9 @@ const faqs: FaqItem[] = [
 ];
 
 const prices = [
-  { name: 'Virtual 1:1 · 12 sessions', amt: P.oneToOne12, per: 'per month', inr: '14,999', text: 'Private coaching three times a week, with a plan built only for you.' },
-  { name: 'Virtual 1:1 · 16 sessions', amt: P.oneToOne16, per: 'per month', inr: '19,999', text: 'Four sessions a week for faster progress and closer accountability.', feat: true },
-  { name: 'Dual 2:1 · for two people', amt: P.dual, per: '12 sessions, both people', inr: '20,000', text: 'Train with your partner, friend or family, even in another country.' },
+  { name: 'Virtual 1:1 · 12 sessions', amt: P.oneToOne12, was: P.was12, off: '36% off', per: 'per month', inr: '9,600', text: 'Private coaching three times a week, with a plan built only for you.' },
+  { name: 'Virtual 1:1 · 16 sessions', amt: P.oneToOne16, was: P.was16, off: '40% off', per: 'per month', inr: '12,000', text: 'Four sessions a week for faster progress and closer accountability.', feat: true },
+  { name: 'Dual 2:1 · for two people', amt: P.dual, was: P.wasDual, off: '25% off', per: '12 sessions, both people', inr: '14,999', text: 'Train with your partner, friend or family, even in another country.' },
   { name: 'Nutrition coaching', amt: P.nutrition, per: 'per month', inr: '2,999', text: 'Food-first meal guidance and habit coaching, on its own or with training.' },
 ];
 
@@ -211,6 +211,7 @@ const schema = [serviceLd, breadcrumbs(crumbs), faqPage(faqs)];
             <div class={`pc${x.feat ? ' feat' : ''}`}>
               {x.feat && <span class="tag">Most popular</span>}
               <h3>{x.name}</h3>
+              {x.was && <p class="wasl"><s>{money(x.was)}</s><em>{x.off}</em></p>}
               <p class="amt">{approx(x.amt)}</p>
               <span class="per">{x.per}{inrNote(x.inr) && ` · ${inrNote(x.inr)}`}</span>
               <p>{x.text}</p>
@@ -218,7 +219,7 @@ const schema = [serviceLd, breadcrumbs(crumbs), faqPage(faqs)];
           ))}
         </div>
         {!P.exact && <p class="fine">Local amounts are approximate conversions at early-December 2026 exchange rates and change slightly with the rupee. Quarterly, half-yearly and yearly 1:1 packages are also available.</p>}
-        {P.exact && <p class="fine">Long-term 1:1 packages: ₹41,999 quarterly, ₹83,998 half-yearly and ₹1,64,999 yearly (16 sessions a month).</p>}
+        {P.exact && <p class="fine">Long-term 1:1 packages: ₹25,200 quarterly, ₹50,400 half-yearly and ₹99,000 yearly (16 sessions a month).</p>}
       </div>
     </section>
 

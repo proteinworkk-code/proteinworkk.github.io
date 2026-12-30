@@ -38,7 +38,7 @@ const calcData = ORDER.map((slug) => {
 const faqs: FaqItem[] = [
   {
     q: 'How much does a personal trainer cost per month?',
-    a: 'In the US, in-person training costs about $480 to $1,440 a month for 12 sessions at $40 to $120 each. Training once a week at $60 comes to about $240 a month. Live online one-to-one training usually costs less. Proteinworkk charges about $159 a month for 12 live sessions.',
+    a: 'In the US, in-person training costs about $480 to $1,440 a month for 12 sessions at $40 to $120 each. Training once a week at $60 comes to about $240 a month. Live online one-to-one training usually costs less. Proteinworkk charges about $102 a month for 12 live sessions.',
   },
   {
     q: 'Is $300 a month a lot for a personal trainer?',
@@ -54,7 +54,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: 'How much does a personal trainer cost in India?',
-    a: 'Personal training at large gym chains in Delhi, Mumbai and Bengaluru commonly costs ₹15,000 to ₹25,000 a month, usually on top of a gym membership. Proteinworkk’s live online one-to-one training is ₹14,999 a month for 12 sessions or ₹19,999 for 16.',
+    a: 'Personal training at large gym chains in Delhi, Mumbai and Bengaluru commonly costs ₹15,000 to ₹25,000 a month, usually on top of a gym membership. Proteinworkk’s live online one-to-one training is ₹9,600 a month for 12 sessions or ₹12,000 for 16.',
   },
   {
     q: 'How many sessions a week do I need with a personal trainer?',
@@ -128,7 +128,7 @@ const SOURCES: [string, string][] = [
   </header>
 
   <QuickAnswer label="Quick answer: how much does a personal trainer cost?" updatedOn="December 2026">
-    A personal trainer costs about $40 to $120 per one-hour session in the US, or roughly $480 to $1,440 a month for 12 sessions. The UK average is about £40 an hour and Australia’s is about A$75 a session. Live online training usually costs less. At Proteinworkk, 12 live one-to-one sessions cost about $159 (₹14,999) a month.
+    A personal trainer costs about $40 to $120 per one-hour session in the US, or roughly $480 to $1,440 a month for 12 sessions. The UK average is about £40 an hour and Australia’s is about A$75 a session. Live online training usually costs less. At Proteinworkk, 12 live one-to-one sessions cost about $102 (₹9,600) a month.
   </QuickAnswer>
 
   <div class="container">
@@ -223,10 +223,10 @@ const SOURCES: [string, string][] = [
                 <div class="cost-bar"><i id="cc-bar1" style="width:100%"></i></div>
               </div>
               <div class="cost-row cost-row--pw">
-                <p><span>Proteinworkk live 1:1</span> <strong id="cc-pw">$159</strong></p>
-                <div class="cost-bar"><i id="cc-bar2" style="width:22.1%"></i></div>
+                <p><span>Proteinworkk live 1:1</span> <strong id="cc-pw">$102</strong></p>
+                <div class="cost-bar"><i id="cc-bar2" style="width:14.2%"></i></div>
               </div>
-              <p class="cost-calc__msg" id="cc-msg">Live online training would cost about $561 less a month, or $6,732 less over a year.</p>
+              <p class="cost-calc__msg" id="cc-msg">Live online training would cost about $618 less a month, or $7,416 less over a year.</p>
               <Button href={waConsult} variant="primary" location="blog-trainer-cost-calculator">Get My Plan and Price on WhatsApp</Button>
               <p class="cost-calc__note">Estimates only. Proteinworkk sessions are {SESSION_MINUTES} minutes. Prices outside India are rounded conversions.</p>
             </div>
@@ -277,11 +277,11 @@ const SOURCES: [string, string][] = [
           />
 
           <figure class="inline-figure inline-figure--graphic">
-            <div class="range" role="img" aria-label="Monthly cost of 12 one-to-one sessions in the US. In person: $480 to $1,440. Live online, market range: $360 to $960. Proteinworkk live online: about $159.">
+            <div class="range" role="img" aria-label="Monthly cost of 12 one-to-one sessions in the US. In person: $480 to $1,440. Live online, market range: $360 to $960. Proteinworkk live online: about $102.">
               <p class="range__h">12 one-to-one sessions a month, US prices</p>
               <div class="range__row"><p><span>In person</span> <strong>$480 to $1,440</strong></p><div class="range__track"><i style="left:32%;width:64%;background:var(--forest)"></i></div></div>
               <div class="range__row"><p><span>Live online, market range</span> <strong>$360 to $960</strong></p><div class="range__track"><i style="left:24%;width:40%;background:var(--olive)"></i></div></div>
-              <div class="range__row"><p><span>Proteinworkk, live online</span> <strong>About $159</strong></p><div class="range__track"><i style="left:0;width:10.6%;background:var(--orange)"></i></div></div>
+              <div class="range__row"><p><span>Proteinworkk, live online</span> <strong>About $102</strong></p><div class="range__track"><i style="left:0;width:6.8%;background:var(--orange)"></i></div></div>
               <div class="range__axis"><span>$0</span><span>$500</span><span>$1,000</span><span>$1,500</span></div>
             </div>
             <figcaption>In-person range uses $40 to $120 a session. The live online market range uses $30 to $80.</figcaption>
@@ -293,9 +293,10 @@ const SOURCES: [string, string][] = [
             headers={['Monthly budget', 'In person (US, $60 a session)', 'Live online with Proteinworkk']}
             rows={[
               ['Around $50', 'Less than one session', `Group training, 4 live sessions a week, up to ${GROUP_CAP} people`],
-              ['Around $160', '2 to 3 sessions', '12 one-to-one sessions'],
-              ['Around $215', '3 to 4 sessions', '16 one-to-one sessions, or 12 sessions for two people'],
-              ['Around $300', '5 sessions', '16 one-to-one sessions plus separate nutrition support'],
+              ['Around $100', '1 to 2 sessions', '12 one-to-one sessions'],
+              ['Around $160', '2 to 3 sessions', '16 one-to-one sessions, or 12 sessions for two people'],
+              ['Around $215', '3 to 4 sessions', '16 one-to-one sessions plus separate nutrition support'],
+              ['Around $300', '5 sessions', '12 sessions for two people plus nutrition support for both'],
               ['$700 or more', '12 sessions', 'More than you need. Spend the rest on good food and a pair of dumbbells.'],
             ]}
           />
@@ -352,10 +353,10 @@ const SOURCES: [string, string][] = [
 
           <h2 id="save-money">Seven Ways to Pay Less Without Losing the Coach</h2>
           <ol>
-            <li><strong>Train with someone.</strong> Our <a href={ROUTES.dual.path}>2:1 training</a> is ₹20,000 (about $215) for two people and 12 sessions, so each person pays about $108.</li>
+            <li><strong>Train with someone.</strong> Our <a href={ROUTES.dual.path}>2:1 training</a> is ₹14,999 (about $159) for two people and 12 sessions, so each person pays about $80.</li>
             <li><strong>Join a small group.</strong> Look for a cap on numbers. In a class of 25, nobody is checking your squat.</li>
             <li><strong>Choose live online training.</strong> You skip the commute and the membership.</li>
-            <li><strong>Commit for longer once you are sure.</strong> Our quarterly plan is ₹41,999 for 48 sessions. That is ₹875 a session instead of ₹1,250, or 30 percent less.</li>
+            <li><strong>Commit for longer once you are sure.</strong> Our quarterly plan is ₹25,200 for 48 sessions. That is ₹525 a session instead of ₹750, or 30 percent less.</li>
             <li><strong>Start with more, then taper.</strong> Book three sessions a week while you learn, then drop to fewer once your form is steady.</li>
             <li><strong>Ask for off-peak times.</strong> Some trainers charge less for mid-morning slots they struggle to fill.</li>
             <li><strong>Keep the equipment simple.</strong> A mat, two adjustable dumbbells and a band cover most home workouts.</li>
@@ -394,9 +395,9 @@ const SOURCES: [string, string][] = [
             caption="Proteinworkk online training prices"
             headers={['Program', 'Price', 'Works out at']}
             rows={[
-              [{ text: '1:1 training, 12 sessions', href: ROUTES.oneToOne.path }, '₹14,999 a month (about $159)', '₹1,250 a session (about $13)'],
-              [{ text: '1:1 training, 16 sessions', href: ROUTES.oneToOne.path }, '₹19,999 a month (about $215)', '₹1,250 a session (about $13)'],
-              [{ text: '2:1 training for two', href: ROUTES.dual.path }, '₹20,000 for 12 sessions (about $215)', '₹833 a person, per session (about $9)'],
+              [{ text: '1:1 training, 12 sessions', href: ROUTES.oneToOne.path }, { text: '₹9,600 a month (about $102)', was: '₹14,999', off: '36% off' }, '₹800 a session (about $9)'],
+              [{ text: '1:1 training, 16 sessions', href: ROUTES.oneToOne.path }, { text: '₹12,000 a month (about $129)', was: '₹19,999', off: '40% off' }, '₹750 a session (about $8)'],
+              [{ text: '2:1 training for two', href: ROUTES.dual.path }, { text: '₹14,999 for 12 sessions (about $159)', was: '₹20,000', off: '25% off' }, '₹625 a person, per session (about $7)'],
               [{ text: `Group training, up to ${GROUP_CAP} people`, href: ROUTES.group.path }, '$49 (₹3,999) a month', '₹250 a session (about $3)'],
               [{ text: 'Nutrition support', href: ROUTES.nutrition.path }, '$36 (₹2,999) a month', 'Daily WhatsApp support and a weekly review'],
             ]}
@@ -460,7 +461,7 @@ const SOURCES: [string, string][] = [
         </div>
 
         <div class="sidebar-box" style="background: var(--olive-100); border-color: var(--olive-700);">
-          <p class="sidebar-box__title" style="color: var(--olive-700);">Live 1:1 Training From $159</p>
+          <p class="sidebar-box__title" style="color: var(--olive-700);">Live 1:1 Training From $102</p>
           <p style="font-size: 0.9rem; margin-bottom: 1rem;">
             12 live sessions a month on Zoom with a certified coach. The first call is free.
           </p>

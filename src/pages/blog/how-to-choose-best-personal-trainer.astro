@@ -53,7 +53,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: 'How much should I pay for a good personal trainer?',
-    a: 'In-person sessions cost about $40 to $120 in the US and average about £40 in the UK. Live online training usually costs less. Proteinworkk charges about $159 (₹14,999) a month for 12 live one-to-one sessions. A higher price does not guarantee a better coach.',
+    a: 'In-person sessions cost about $40 to $120 in the US and average about £40 in the UK. Live online training usually costs less. Proteinworkk charges about $102 (₹9,600) a month for 12 live one-to-one sessions. A higher price does not guarantee a better coach.',
   },
   {
     q: 'What are the red flags when hiring a personal trainer?',
@@ -240,7 +240,7 @@ const SOURCES: [string, string][] = [
               ['Experience', 'Five years of coaching and 50+ clients trained'],
               ['Live feedback', `Every session is ${SESSION_MINUTES} minutes, live on Zoom, with your form corrected as you move`],
               ['Plan reviews', 'Your progress is reviewed every week'],
-              ['Price', `${PRICES.oneToOne12.label} (about $159), including all taxes`],
+              ['Price', { text: `${PRICES.oneToOne12.label} (about $102), including all taxes`, was: PRICES.oneToOne12.was, off: PRICES.oneToOne12.off }],
               ['Missed sessions', 'Missed one-to-one sessions are rescheduled'],
               ['Refunds', 'None once a program has started, so use the free call to decide first'],
               ['What we do not do', 'In-person sessions, spotting or medical rehabilitation'],
@@ -296,7 +296,7 @@ const SOURCES: [string, string][] = [
         <div class="sidebar-box" style="background: var(--olive-100); border-color: var(--olive-700);">
           <p class="sidebar-box__title" style="color: var(--olive-700);">Try a Live Coach</p>
           <p style="font-size: 0.9rem; margin-bottom: 1rem;">
-            12 live 1:1 sessions a month from ₹14,999 (about $159). The first call is free.
+            12 live 1:1 sessions a month from ₹9,600 (about $102). The first call is free.
           </p>
           <Button href={book} variant="primary" location="sidebar-blog-best-trainer">Book a Free Call</Button>
         </div>

@@ -42,7 +42,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: 'Can two people train together?',
-    a: 'Yes. Dual Personal Training (2:1) has its own page: two people, one coach, 12 live sessions for ₹20,000 for the pair.',
+    a: 'Yes. Dual Personal Training (2:1) has its own page: two people, one coach, 12 live sessions for ₹14,999 for the pair.',
   },
   {
     q: 'Is online personal training as good as training in a gym?',
@@ -237,11 +237,11 @@ const schema = [
       caption="Online personal training pricing options"
       headers={['Option', 'Price', 'Inclusions & Format']}
       rows={[
-        ['Virtual 1:1, 16 sessions a month', PRICES.oneToOne16.label, `16 live ${SESSION_MINUTES}-minute sessions, personalised plan, weekly review, nutrition guidance`],
-        ['Virtual 1:1, 12 sessions a month', PRICES.oneToOne12.label, `12 live ${SESSION_MINUTES}-minute sessions, personalised plan, weekly review, nutrition guidance`],
-        ['1:1 quarterly package (16 a month)', PRICES.packageQuarterly.label, 'About 30% less than paying monthly'],
-        ['1:1 half-yearly package (16 a month)', PRICES.packageHalfYearly.label, 'About 30% less than paying monthly'],
-        ['1:1 yearly package (16 a month)', PRICES.packageYearly.label, 'About 30% less than paying monthly'],
+        ['Virtual 1:1, 16 sessions a month', { text: PRICES.oneToOne16.label, was: PRICES.oneToOne16.was, off: PRICES.oneToOne16.off }, `16 live ${SESSION_MINUTES}-minute sessions, personalised plan, weekly review, nutrition guidance`],
+        ['Virtual 1:1, 12 sessions a month', { text: PRICES.oneToOne12.label, was: PRICES.oneToOne12.was, off: PRICES.oneToOne12.off }, `12 live ${SESSION_MINUTES}-minute sessions, personalised plan, weekly review, nutrition guidance`],
+        ['1:1 quarterly package (16 a month)', { text: PRICES.packageQuarterly.label, was: PRICES.packageQuarterly.was, off: PRICES.packageQuarterly.off }, 'About 30% less than paying monthly'],
+        ['1:1 half-yearly package (16 a month)', { text: PRICES.packageHalfYearly.label, was: PRICES.packageHalfYearly.was, off: PRICES.packageHalfYearly.off }, 'About 30% less than paying monthly'],
+        ['1:1 yearly package (16 a month)', { text: PRICES.packageYearly.label, was: PRICES.packageYearly.was, off: PRICES.packageYearly.off }, 'About 30% less than paying monthly'],
       ]}
     />
     <span id="dual-training" hidden></span>

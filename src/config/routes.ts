@@ -43,7 +43,7 @@ export const ROUTES = {
     description:
       'See Proteinworkk client results, watch live Zoom training sessions and compare prices for 1:1, dual and group coaching. Start with a free WhatsApp chat.',
     indexable: true,
-    lastModified: '2026-12-07',
+    lastModified: '2026-12-30',
   },
   about: {
     path: '/about/',
@@ -57,21 +57,21 @@ export const ROUTES = {
   },
   oneToOne: {
     path: '/online-personal-training/',
-    lastModified: '2026-12-05',
+    lastModified: '2026-12-30',
     name: 'Online Personal Training',
     nav: 'One-to-One Training',
     title: 'Live Online Personal Training, Worldwide | Proteinworkk',
-    description: `Virtual 1:1 online personal training on Zoom: 12 or 16 live sessions a month, custom plan and accountability from ₹14,999 a month. Dual 2:1 for two.`,
+    description: `Virtual 1:1 online personal training on Zoom: 12 or 16 live sessions a month, custom plan and accountability from ₹9,600 a month. Dual 2:1 for two.`,
     indexable: true,
   },
   dual: {
     path: '/dual-personal-training/',
-    lastModified: '2026-12-10',
+    lastModified: '2026-12-30',
     name: 'Dual Personal Training for Two',
     nav: 'Dual Training',
     title: 'Dual Personal Training for Two, Live Online | Proteinworkk',
     description:
-      'Couples, friends or family: train together with one certified coach on Zoom. ₹20,000 for two people, 12 live sessions ($215 · €199 · £165).',
+      'Couples, friends or family: train together with one certified coach on Zoom. ₹14,999 for two people, 12 live sessions ($159 · €149 · £125).',
     indexable: true,
   },
   yoga: {
@@ -88,7 +88,7 @@ export const ROUTES = {
     path: '/online-group-training/',
     name: 'Online Group Training',
     nav: 'Group Training',
-    lastModified: '2026-12-14',
+    lastModified: '2026-12-30',
     title: 'Online Group Fitness Classes on Zoom, $49/Month | Proteinworkk',
     description: `Live online group fitness classes with a certified coach: 4 Zoom sessions a week, max ${GROUP_CAP} people, $49 (₹3,999) a month. Strength, fat loss and fitness from home.`,
     indexable: true,
@@ -196,7 +196,7 @@ export const ROUTES = {
     description:
       'Personal trainer cost per session and per month in the US, UK, Canada, Australia, Dubai, Singapore and India, plus a free calculator.',
     indexable: true,
-    lastModified: '2026-12-26',
+    lastModified: '2026-12-30',
   },
   blogMuscleBuilding: {
     path: '/blog/online-personal-training-for-muscle-building/',
@@ -380,7 +380,7 @@ export const ROUTES = {
     description:
       'Live online personal training on Zoom for clients in the UK, Australia, Canada, the USA, the UAE, Singapore and India. Local prices and time zones.',
     indexable: true,
-    lastModified: '2026-12-12',
+    lastModified: '2026-12-30',
   },
 } satisfies Record<string, Route>;
 
@@ -417,7 +417,7 @@ export interface NavItem {
 
 export const TRAINING_SERVICES: SubNavItem[] = [
   { label: 'Virtual 1:1 Personal Training', path: ROUTES.oneToOne.path, desc: '12 or 16 live sessions a month, custom plan & 1:1 coaching' },
-  { label: 'Dual Training for Two (2:1)', path: ROUTES.dual.path, desc: '₹20,000 for 2 people · 12 live sessions together' },
+  { label: 'Dual Training for Two (2:1)', path: ROUTES.dual.path, desc: '₹14,999 for 2 people · 12 live sessions together' },
   { label: 'Yoga & Meditation (Online)', path: ROUTES.yoga.path, desc: 'Live yoga, breathwork & meditation · 3+2 strength-and-yoga combo' },
   { label: 'Online Group Training', path: ROUTES.group.path, desc: `Small groups capped at ${GROUP_CAP} members` },
   { label: 'Girl Power (Women’s Training)', path: ROUTES.girlPower.path, desc: 'Women-only online group training & strength' },
