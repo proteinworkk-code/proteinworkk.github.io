@@ -60,7 +60,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: 'How much does online personal training cost with Proteinworkk?',
-    a: `Virtual 1:1 coaching costs ${PRICES.oneToOne12.label} or ${PRICES.oneToOne16.label}. Dual 2:1 training is ${PRICES.dualTraining.label}, and small group training is ${PRICES.group.label}, with a maximum of ${SMALL_GROUP_CAP} members.`,
+    a: `Virtual 1:1 coaching costs ${PRICES.oneToOne12.label} or ${PRICES.oneToOne20.label}. Dual 2:1 training is ${PRICES.dualTraining.label}, and small group training is ${PRICES.group.label}, with a maximum of ${SMALL_GROUP_CAP} members.`,
   },
 ];
 
@@ -459,14 +459,14 @@ const schema = [
             caption="Proteinworkk online coaching formats broken down per session"
             headers={['Format', 'Price', 'Sessions', 'Approximate cost per session', 'Attention level']}
             rows={[
-              ['Virtual 1:1, 16 sessions', '₹12,000 a month', '16 a month', '₹750', 'Full, one coach for one person'],
-              ['Virtual 1:1, 12 sessions', '₹9,600 a month', '12 a month', '₹800', 'Full, one coach for one person'],
+              ['Virtual 1:1, 20 sessions', '₹17,999 a month', '20 a month', '₹900', 'Full, one coach for one person'],
+              ['Virtual 1:1, 12 sessions', '₹9,999 a month', '12 a month', '₹833', 'Full, one coach for one person'],
               ['Dual 2:1', '₹14,999 for two people', '12 sessions', '₹625 per person', 'High, one coach for two'],
               [`Small group (max ${SMALL_GROUP_CAP})`, '$49 (₹3,999) a month', '4 a week', 'About ₹235', 'Shared, with live form checks'],
             ]}
           />
           <p>
-            Long-term one-to-one packages lower the monthly price further for people committed to a 3, 6 or 12 month goal, which is also the timeframe in which the biggest body changes happen.
+            If you are committed to a 3, 6 or 12 month goal, ask us for a long-term price. That is also the timeframe in which the biggest body changes happen.
           </p>
 
           <h3 id="tracking-progress">Tracking Progress the Right Way</h3>
@@ -494,7 +494,7 @@ const schema = [
           <ul>
             <li><strong>Every session is live:</strong> a certified coach watches, cues and adjusts your workout in real time.</li>
             <li><strong>Certified, experienced coaches:</strong> K11 and internationally certified trainers with five years of hands-on coaching.</li>
-            <li><strong>Virtual 1:1 personal training:</strong> {PRICES.oneToOne12.label} or {PRICES.oneToOne16.label}, with quarterly, half-yearly and yearly packages for long-term goals.</li>
+            <li><strong>Virtual 1:1 personal training:</strong> {PRICES.oneToOne12.label} or {PRICES.oneToOne20.label}.</li>
             <li><strong>Dual 2:1 training:</strong> {PRICES.dualTraining.label}, ideal for couples, friends, siblings, or parents with adult children.</li>
             <li><strong>Small group training:</strong> {PRICES.group.label}, capped at {SMALL_GROUP_CAP} members, including Girl Power for women and a men’s group.</li>
             <li><strong>Personal diet plans:</strong> nutrition support for {PRICES.nutrition.label}, built around your food, culture and schedule, whether you are vegetarian, eggetarian or non-vegetarian.</li>
@@ -571,7 +571,7 @@ const schema = [
             Certified coaches on Zoom, in your time zone, with a diet plan that fits.
           </p>
           <ul style="list-style: none; padding: 0; margin: 0 0 1rem; font-size: 0.88rem;">
-            <li style="margin-bottom: 0.4rem;"><strong>Virtual 1:1:</strong> from <s>₹14,999</s> <b>₹9,600</b> a month (36% off)</li>
+            <li style="margin-bottom: 0.4rem;"><strong>Virtual 1:1:</strong> from <s>₹14,999</s> <b>₹9,999</b> a month</li>
             <li style="margin-bottom: 0.4rem;"><strong>Dual 2:1:</strong> ₹14,999 for two, 12 sessions</li>
             <li style="margin-bottom: 0.4rem;"><strong>Small groups (max {SMALL_GROUP_CAP}):</strong> $49 (₹3,999) a month</li>
             <li><strong>Nutrition support:</strong> {PRICES.nutrition.label}</li>

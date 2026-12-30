@@ -67,7 +67,7 @@ const PAGES = {
   '/': { jsonLd: ['Organization', 'WebSite', 'FAQPage'], quick: true },
   '/about/': { jsonLd: ['AboutPage', 'BreadcrumbList'], quick: true },
   '/contact/': { jsonLd: ['ContactPage', 'BreadcrumbList'], quick: true },
-  '/online-personal-training/': { jsonLd: ['Service', 'BreadcrumbList', 'FAQPage'], quick: true, offers: 2 },
+  '/online-personal-training/': { jsonLd: ['Service', 'BreadcrumbList', 'FAQPage'], quick: true, offers: 3 },
   '/dual-personal-training/': { jsonLd: ['Service', 'BreadcrumbList', 'FAQPage'], quick: true, offers: 1 },
   '/online-yoga-classes/': { jsonLd: ['Service', 'BreadcrumbList', 'FAQPage'], quick: true, offers: 0 },
   '/online-group-training/': { jsonLd: ['Service', 'BreadcrumbList', 'FAQPage'], quick: true, offers: 2 },

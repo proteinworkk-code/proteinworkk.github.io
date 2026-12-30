@@ -62,7 +62,7 @@ export const ROUTES = {
     name: 'Online Personal Training',
     nav: 'One-to-One Training',
     title: 'Live Online Personal Training, Worldwide | Proteinworkk',
-    description: `Virtual 1:1 online personal training on Zoom: 12 or 16 live sessions a month, custom plan and accountability from ₹9,600 a month. Dual 2:1 for two.`,
+    description: `Virtual 1:1 online personal training on Zoom: 12 or 20 live sessions a month, custom plan and accountability from ₹9,999 a month. Dual 2:1 for two.`,
     indexable: true,
   },
   dual: {
@@ -72,7 +72,7 @@ export const ROUTES = {
     nav: 'Dual Training',
     title: 'Dual Personal Training for Two, Live Online | Proteinworkk',
     description:
-      'Couples, friends or family: train together with one certified coach on Zoom. ₹14,999 for two people, 12 live sessions ($159 · €149 · £125).',
+      'Couples, friends or family: train together with one certified coach on Zoom. ₹14,999 for two people, 12 live sessions ($189 · £149).',
     indexable: true,
   },
   yoga: {
@@ -445,7 +445,7 @@ export interface NavItem {
 }
 
 export const TRAINING_SERVICES: SubNavItem[] = [
-  { label: 'Virtual 1:1 Personal Training', path: ROUTES.oneToOne.path, desc: '12 or 16 live sessions a month, custom plan & 1:1 coaching' },
+  { label: 'Virtual 1:1 Personal Training', path: ROUTES.oneToOne.path, desc: '12 or 20 live sessions a month, custom plan & 1:1 coaching' },
   { label: 'Dual Training for Two (2:1)', path: ROUTES.dual.path, desc: '₹14,999 for 2 people · 12 live sessions together' },
   { label: 'Yoga & Meditation (Online)', path: ROUTES.yoga.path, desc: 'Live yoga, breathwork & meditation · 3+2 strength-and-yoga combo' },
   { label: 'Online Group Training', path: ROUTES.group.path, desc: `Small groups capped at ${GROUP_CAP} members` },

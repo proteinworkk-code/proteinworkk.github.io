@@ -18,7 +18,7 @@ const p = programs['one-to-one'];
 const faqs: FaqItem[] = [
   {
     q: 'What does Proteinworkk’s Virtual 1:1 personal training include?',
-    a: `Virtual 1:1 personal training costs ${PRICES.oneToOneMonth.label}. It includes 12 or 16 live ${SESSION_MINUTES}-minute Zoom sessions a month, a personalised exercise plan, weekly progress review, nutrition guidance, and trainer accountability.`,
+    a: `Virtual 1:1 personal training costs ${PRICES.oneToOneMonth.label}. It includes 12 or 20 live ${SESSION_MINUTES}-minute Zoom sessions a month, a personalised exercise plan, weekly progress review, nutrition guidance, and trainer accountability.`,
   },
   {
     q: 'How long is each online personal training session?',
@@ -82,7 +82,7 @@ const schema = [
     program: p,
     serviceType: 'Online personal training',
     description:
-      'Virtual 1:1 personal training delivered online by Proteinworkk, with 12 or 16 live sessions a month, custom exercise plan, nutrition guidance, and trainer accountability.',
+      'Virtual 1:1 personal training delivered online by Proteinworkk, with 12 or 20 live sessions a month, custom exercise plan, nutrition guidance, and trainer accountability.',
   }),
   breadcrumbs(crumbsFor(ROUTES.oneToOne)),
   faqPage(faqs),
@@ -94,14 +94,14 @@ const schema = [
     crumbs={crumbsFor(ROUTES.oneToOne)}
     primary={{ label: 'Choose Personal Training', href: enquiryHref('one-to-one') }}
     secondary={{ label: 'Book a Free Call First', href: ROUTES.consultation.path }}
-    trust={[PRICES.oneToOneMonth.label, '12 or 16 live sessions a month', 'Fully online']}
+    trust={[PRICES.oneToOneMonth.label, '12 or 20 live sessions a month', 'Fully online']}
   >
     Live one-to-one coaching for clients in the UK, Australia, Canada, India and beyond: a trainer who knows your goals, plans
     your progression and keeps you consistent, wherever you train.
   </PageHero>
 
   <QuickAnswer>
-    <strong>Online personal training at Proteinworkk</strong> is private, live coaching delivered online. Virtual 1:1 personal training costs {PRICES.oneToOneMonth.label} and includes 12 or 16 live sessions a month, a personalised exercise plan, weekly progress review, nutrition guidance and trainer accountability. Training as a pair has its own <a href={ROUTES.dual.path}>Dual Personal Training</a> plan.
+    <strong>Online personal training at Proteinworkk</strong> is private, live coaching delivered online. Virtual 1:1 personal training costs {PRICES.oneToOneMonth.label} and includes 12 or 20 live sessions a month, a personalised exercise plan, weekly progress review, nutrition guidance and trainer accountability. Training as a pair has its own <a href={ROUTES.dual.path}>Dual Personal Training</a> plan.
   </QuickAnswer>
 
   <Section id="what-is" labelledby="what-title">
@@ -230,18 +230,16 @@ const schema = [
     <div class="section__lead">
       <h2 id="cost-title">How much does online personal training cost at Proteinworkk?</h2>
       <p class="lede">
-        Virtual 1:1 personal training costs {PRICES.oneToOneMonth.label}. Training with someone? See <a href={ROUTES.dual.path}>Dual Personal Training for Two</a>.
+        Virtual 1:1 personal training costs {PRICES.oneToOneMonth.label}. Outside India, see the <a href={ROUTES.pricing.path}>price for your country</a>. Training with someone? See <a href={ROUTES.dual.path}>Dual Personal Training for Two</a>.
       </p>
     </div>
     <DataTable
       caption="Online personal training pricing options"
       headers={['Option', 'Price', 'Inclusions & Format']}
       rows={[
-        ['Virtual 1:1, 16 sessions a month', { text: PRICES.oneToOne16.label, was: PRICES.oneToOne16.was, off: PRICES.oneToOne16.off }, `16 live ${SESSION_MINUTES}-minute sessions, personalised plan, weekly review, nutrition guidance`],
-        ['Virtual 1:1, 12 sessions a month', { text: PRICES.oneToOne12.label, was: PRICES.oneToOne12.was, off: PRICES.oneToOne12.off }, `12 live ${SESSION_MINUTES}-minute sessions, personalised plan, weekly review, nutrition guidance`],
-        ['1:1 quarterly package (16 a month)', { text: PRICES.packageQuarterly.label, was: PRICES.packageQuarterly.was, off: PRICES.packageQuarterly.off }, 'About 30% less than paying monthly'],
-        ['1:1 half-yearly package (16 a month)', { text: PRICES.packageHalfYearly.label, was: PRICES.packageHalfYearly.was, off: PRICES.packageHalfYearly.off }, 'About 30% less than paying monthly'],
-        ['1:1 yearly package (16 a month)', { text: PRICES.packageYearly.label, was: PRICES.packageYearly.was, off: PRICES.packageYearly.off }, 'About 30% less than paying monthly'],
+        ['One 1:1 session', PRICES.oneToOne1.label, `1 live ${SESSION_MINUTES}-minute session at a time you agree with your coach`],
+        ['Virtual 1:1, 12 sessions a month', { text: PRICES.oneToOne12.label, was: PRICES.oneToOne12.was }, `12 live ${SESSION_MINUTES}-minute sessions, personalised plan, weekly review, nutrition guidance`],
+        ['Virtual 1:1, 20 sessions a month', PRICES.oneToOne20.label, `20 live ${SESSION_MINUTES}-minute sessions (5 a week), personalised plan, weekly review, nutrition guidance`],
       ]}
     />
     <span id="dual-training" hidden></span>

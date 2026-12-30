@@ -1,9 +1,11 @@
 /**
  * Country landing pages ("Global presence").
  *
- * Prices are set in Indian rupees (see programs.ts). Local amounts are rounded, approximate
- * conversions at early-December 2026 rates: USD≈92.9, GBP≈122, AED≈25.3 (same as DUAL_PRICES),
- * AUD≈62.5, CAD≈65, SGD≈73 per ₹. USD group ($49) and nutrition ($36) use confirmed USD prices.
+ * Prices are SET per country and fixed for 2027 (owner, 30 December 2026). They do not follow the exchange rate.
+ * India is the base; every other country is India plus 20%, converted once on 30 December 2026 (INR per unit:
+ * USD 93.7, GBP 119.2, AED 25.5, CAD 65, AUD 60.8, SGD 72) and rounded to a tidy local price. Group and
+ * nutrition overseas are about 15% to 20% above the rupee price. This table is the single source for
+ * pricing.ts, the country pages and the blog guides. DUAL_PRICES and GROUP_PRICES in programs.ts must match it.
  *
  * Time-zone rows are plain conversions to India Standard Time (IST, UTC+5:30) for December
  * (standard / summer time as noted). They are not promises of coach availability.
@@ -15,16 +17,17 @@ export interface LocalPrices {
   /** Currency label shown in headings, e.g. "GBP" */
   code: string;
   sym: string;
+  /** One live 1:1 session */
+  single: string;
   oneToOne12: string;
-  oneToOne16: string;
+  oneToOne20: string;
   /** Prices charged until 30 December 2026, shown struck through */
   was12: string;
-  was16: string;
   wasDual: string;
   dual: string;
   group: string;
   nutrition: string;
-  /** true for India (prices are exact, not converted) */
+  /** true for India, the base price */
   exact?: boolean;
 }
 
@@ -85,12 +88,12 @@ export const COUNTRIES: Country[] = [
     hubCity: 'London',
     title: 'Best Personal Trainer in London? Train Online',
     description:
-      'Certified online personal trainer and nutrition coach for London and the UK, live on Zoom. Private 1:1, dual and group coaching from about £80 a month.',
+      'Certified online personal trainer and nutrition coach for London and the UK, live on Zoom. Private 1:1, dual and group coaching from £99 a month.',
     heroSub:
       'Live 1:1, dual and small-group coaching on Zoom, planned around UK working hours. A certified coach watches every rep, so you get real personal training without the commute or the crowded gym.',
     quick:
-      'Yes. Proteinworkk coaches clients in the UK live over Zoom. A K11-certified trainer runs every session in real time, corrects your form and adjusts your plan each week. Virtual 1:1 training costs ₹9,600 a month for 12 sessions, about £80 at current rates. UK mornings and lunchtimes fall in the Indian afternoon and evening, so scheduling is straightforward.',
-    prices: { code: 'GBP', sym: '£', oneToOne12: '80', oneToOne16: '99', dual: '125', was12: '125', was16: '165', wasDual: '165', group: '33', nutrition: '25' },
+      'Yes. Proteinworkk coaches clients in the UK live over Zoom. A K11-certified trainer runs every session in real time, corrects your form and adjusts your plan each week. Virtual 1:1 training costs £99 a month for 12 sessions. UK mornings and lunchtimes fall in the Indian afternoon and evening, so scheduling is straightforward.',
+    prices: { code: 'GBP', sym: '£', single: '10', oneToOne12: '99', oneToOne20: '179', dual: '149', was12: '125', wasDual: '165', group: '39', nutrition: '29' },
     tzIntro:
       'Your coach works on India Standard Time, which is 5 hours 30 minutes ahead of the UK in winter (GMT) and 4 hours 30 minutes ahead in summer (BST).',
     tz: [
@@ -106,7 +109,7 @@ export const COUNTRIES: Country[] = [
     ],
     faqs: [
       { q: 'Can I hire an online personal trainer from the UK with Proteinworkk?', a: 'Yes. Proteinworkk coaches UK clients live over Zoom. Every session is run in real time by a K11-certified trainer who corrects your form and adjusts your plan each week.' },
-      { q: 'How much does an online personal trainer cost in the UK?', a: 'Proteinworkk Virtual 1:1 training is ₹9,600 a month for 12 live sessions, about £80, or ₹12,000 for 16 sessions, about £99. Prices are set in Indian rupees, so the pound amount moves slightly with exchange rates.' },
+      { q: 'How much does an online personal trainer cost in the UK?', a: 'Proteinworkk Virtual 1:1 training is £99 a month for 12 live sessions, or £179 for 20 sessions (5 a week). A single session is £10. These prices are fixed and include all taxes.' },
       { q: 'What time are sessions for UK clients?', a: 'India is 5 hours 30 minutes ahead of the UK in winter and 4 hours 30 minutes ahead in summer. UK mornings, lunchtimes and early evenings are the easiest slots to schedule. We confirm a fixed weekly time on your first call.' },
       { q: 'Do I need a gym membership?', a: 'No. Your coach builds sessions around the space and equipment you have at home. Many clients start with bodyweight, a mat and a pair of dumbbells.' },
     ],
@@ -131,12 +134,12 @@ export const COUNTRIES: Country[] = [
     hubCity: 'Sydney',
     title: 'Best Personal Trainer in Sydney? Train Online',
     description:
-      'Certified online personal trainer and nutrition coach for Sydney and Australia, live on Zoom. Private 1:1, dual and group coaching from about A$153 a month.',
+      'Certified online personal trainer and nutrition coach for Sydney and Australia, live on Zoom. Private 1:1, dual and group coaching from A$199 a month.',
     heroSub:
       'Live 1:1, dual and small-group coaching on Zoom. Your Australian evening is your coach’s afternoon, so after-work sessions fit naturally, with a certified trainer watching every rep.',
     quick:
-      'Yes. Proteinworkk coaches clients in Australia live over Zoom. A K11-certified trainer runs each session in real time, corrects your technique and updates your plan weekly. Virtual 1:1 training costs ₹9,600 a month for 12 sessions, about A$153 at current rates. Australian evenings fall in the Indian afternoon, which makes after-work sessions easy to schedule.',
-    prices: { code: 'AUD', sym: 'A$', oneToOne12: '153', oneToOne16: '191', dual: '239', was12: '239', was16: '319', wasDual: '319', group: '64', nutrition: '48' },
+      'Yes. Proteinworkk coaches clients in Australia live over Zoom. A K11-certified trainer runs each session in real time, corrects your technique and updates your plan weekly. Virtual 1:1 training costs A$199 a month for 12 sessions. Australian evenings fall in the Indian afternoon, which makes after-work sessions easy to schedule.',
+    prices: { code: 'AUD', sym: 'A$', single: '20', oneToOne12: '199', oneToOne20: '355', dual: '299', was12: '239', wasDual: '319', group: '74', nutrition: '59' },
     tzIntro:
       'Australia is ahead of India. In December, Sydney and Melbourne are 5 hours 30 minutes ahead, Brisbane 4 hours 30 minutes and Perth 2 hours 30 minutes.',
     tz: [
@@ -155,7 +158,7 @@ export const COUNTRIES: Country[] = [
     ],
     faqs: [
       { q: 'Can I get an online personal trainer in Australia through Proteinworkk?', a: 'Yes. Proteinworkk coaches Australian clients live over Zoom. A K11-certified trainer runs every session in real time and adjusts your training and nutrition each week.' },
-      { q: 'How much does an online personal trainer cost in Australia?', a: 'Virtual 1:1 training is ₹9,600 a month for 12 live sessions, about A$153, or ₹12,000 for 16 sessions, about A$191. Prices are set in Indian rupees, so the dollar amount moves slightly with exchange rates.' },
+      { q: 'How much does an online personal trainer cost in Australia?', a: 'Virtual 1:1 training is A$199 a month for 12 live sessions, or A$355 for 20 sessions (5 a week). A single session is A$20. These prices are fixed and include all taxes.' },
       { q: 'What time are sessions for Australian clients?', a: 'In December, Sydney and Melbourne are 5 hours 30 minutes ahead of India, Brisbane 4 hours 30 minutes and Perth 2 hours 30 minutes. Australian evenings fall in the Indian afternoon, the easiest time to schedule.' },
       { q: 'Can I train with a partner in another city?', a: 'Yes. With Dual (2:1) training you and a partner join the same live session from different homes, cities or even countries.' },
     ],
@@ -180,12 +183,12 @@ export const COUNTRIES: Country[] = [
     hubCity: 'Toronto',
     title: 'Best Personal Trainer in Toronto? Train Online',
     description:
-      'Certified online personal trainer and nutrition coach for Toronto and Canada, live on Zoom. Private 1:1, dual and group coaching from about C$147 a month.',
+      'Certified online personal trainer and nutrition coach for Toronto and Canada, live on Zoom. Private 1:1, dual and group coaching from C$185 a month.',
     heroSub:
       'Live 1:1, dual and small-group coaching on Zoom, from Toronto to Vancouver. Skip the icy commute to the gym and train at home with a certified coach watching every rep.',
     quick:
-      'Yes. Proteinworkk coaches clients in Canada live over Zoom. A K11-certified trainer runs each session in real time, corrects your form and updates your plan weekly. Virtual 1:1 training costs ₹9,600 a month for 12 sessions, about C$147 at current rates. Early mornings in Canada fall in the Indian evening, so before-work sessions are the easiest to book.',
-    prices: { code: 'CAD', sym: 'C$', oneToOne12: '147', oneToOne16: '185', dual: '229', was12: '229', was16: '309', wasDual: '309', group: '62', nutrition: '46' },
+      'Yes. Proteinworkk coaches clients in Canada live over Zoom. A K11-certified trainer runs each session in real time, corrects your form and updates your plan weekly. Virtual 1:1 training costs C$185 a month for 12 sessions. Early mornings in Canada fall in the Indian evening, so before-work sessions are the easiest to book.',
+    prices: { code: 'CAD', sym: 'C$', single: '18', oneToOne12: '185', oneToOne20: '329', dual: '279', was12: '229', wasDual: '309', group: '70', nutrition: '55' },
     tzIntro:
       'India is ahead of Canada. In winter, India is 10 hours 30 minutes ahead of Toronto, 12 hours 30 minutes ahead of Calgary and 13 hours 30 minutes ahead of Vancouver.',
     tz: [
@@ -204,7 +207,7 @@ export const COUNTRIES: Country[] = [
     ],
     faqs: [
       { q: 'Can I hire an online personal trainer in Canada with Proteinworkk?', a: 'Yes. Proteinworkk coaches Canadian clients live over Zoom. A K11-certified trainer runs every session in real time, corrects your technique and adjusts your plan weekly.' },
-      { q: 'How much does an online personal trainer cost in Canada?', a: 'Virtual 1:1 training is ₹9,600 a month for 12 live sessions, about C$147, or ₹12,000 for 16 sessions, about C$185. Prices are set in Indian rupees, so the dollar amount moves slightly with exchange rates.' },
+      { q: 'How much does an online personal trainer cost in Canada?', a: 'Virtual 1:1 training is C$185 a month for 12 live sessions, or C$329 for 20 sessions (5 a week). A single session is C$18. These prices are fixed and include all taxes.' },
       { q: 'What time are sessions for Canadian clients?', a: 'India is 10 hours 30 minutes ahead of Toronto and 13 hours 30 minutes ahead of Vancouver in winter. Early mornings in Canada fall in the Indian evening, which is usually the easiest time to book.' },
       { q: 'Do I need equipment for winter home workouts?', a: 'Not much. Many clients start with a mat, resistance bands and a pair of dumbbells. Your coach plans around what you already have.' },
     ],
@@ -229,12 +232,12 @@ export const COUNTRIES: Country[] = [
     hubCity: 'New York',
     title: 'Best Personal Trainer in New York? Train Online',
     description:
-      'Certified online personal trainer and nutrition coach for New York and the USA, live on Zoom. Private 1:1, dual and group coaching from about $102 a month.',
+      'Certified online personal trainer and nutrition coach for New York and the USA, live on Zoom. Private 1:1, dual and group coaching from $129 a month.',
     heroSub:
       'Live 1:1, dual and small-group coaching on Zoom, coast to coast. A real certified coach on every session, watching your form in real time, not an app sending you workouts.',
     quick:
-      'Yes. Proteinworkk coaches clients in the USA live over Zoom. A K11-certified trainer runs each session in real time, corrects your form and updates your plan weekly, unlike apps that only send workouts. Virtual 1:1 training costs ₹9,600 a month for 12 sessions, about $102 at current rates. Early mornings in the US fall in the Indian evening.',
-    prices: { code: 'USD', sym: '$', oneToOne12: '102', oneToOne16: '129', dual: '159', was12: '159', was16: '215', wasDual: '215', group: '49', nutrition: '36' },
+      'Yes. Proteinworkk coaches clients in the USA live over Zoom. A K11-certified trainer runs each session in real time, corrects your form and updates your plan weekly, unlike apps that only send workouts. Virtual 1:1 training costs $129 a month for 12 sessions. Early mornings in the US fall in the Indian evening.',
+    prices: { code: 'USD', sym: '$', single: '13', oneToOne12: '129', oneToOne20: '229', dual: '189', was12: '159', wasDual: '215', group: '49', nutrition: '36' },
     tzIntro:
       'India is ahead of the USA. In winter, India is 10 hours 30 minutes ahead of New York, 11 hours 30 minutes ahead of Chicago and 13 hours 30 minutes ahead of Los Angeles.',
     tz: [
@@ -253,7 +256,7 @@ export const COUNTRIES: Country[] = [
     ],
     faqs: [
       { q: 'Can I hire an online personal trainer in the USA with Proteinworkk?', a: 'Yes. Proteinworkk coaches US clients live over Zoom. A K11-certified trainer runs every session in real time and adjusts your training and nutrition every week.' },
-      { q: 'How much does an online personal trainer cost in the USA?', a: 'Virtual 1:1 training is ₹9,600 a month for 12 live sessions, about $102, or ₹12,000 for 16 sessions, about $129. Small-group training is $49 a month. Prices are set in Indian rupees, so dollar amounts move slightly with exchange rates.' },
+      { q: 'How much does an online personal trainer cost in the USA?', a: 'Virtual 1:1 training is $129 a month for 12 live sessions, or $229 for 20 sessions (5 a week). A single session is $13. Small-group training is $49 a month. These prices are fixed and include all taxes.' },
       { q: 'Is this a live trainer or an app?', a: 'A live trainer. Every session is a real-time Zoom call with your coach, who watches your form, corrects it on the spot and adjusts the plan as you progress.' },
       { q: 'What time are sessions for US clients?', a: 'India is 10 hours 30 minutes ahead of New York and 13 hours 30 minutes ahead of Los Angeles in winter. US early mornings fall in the Indian evening and are usually the easiest to book.' },
     ],
@@ -278,12 +281,12 @@ export const COUNTRIES: Country[] = [
     hubCity: 'Dubai',
     title: 'Best Personal Trainer in Dubai? Train Online',
     description:
-      'Certified online personal trainer and nutrition coach for Dubai and the UAE, live on Zoom. Private 1:1, dual and group coaching from about AED 377 a month.',
+      'Certified online personal trainer and nutrition coach for Dubai and the UAE, live on Zoom. Private 1:1, dual and group coaching from AED 469 a month.',
     heroSub:
       'Live 1:1, dual and small-group coaching on Zoom for Dubai, Abu Dhabi and Sharjah. Just 1 hour 30 minutes from your coach, so almost any time of day works.',
     quick:
-      'Yes. Proteinworkk coaches clients in Dubai, Abu Dhabi and across the UAE live over Zoom. A K11-certified trainer runs every session in real time, corrects your form and updates your plan weekly. Virtual 1:1 training costs ₹9,600 a month for 12 sessions, about AED 377. India is only 1 hour 30 minutes ahead, so morning and evening slots both fit.',
-    prices: { code: 'AED', sym: 'AED ', oneToOne12: '377', oneToOne16: '473', dual: '589', was12: '589', was16: '789', wasDual: '789', group: '158', nutrition: '119' },
+      'Yes. Proteinworkk coaches clients in Dubai, Abu Dhabi and across the UAE live over Zoom. A K11-certified trainer runs every session in real time, corrects your form and updates your plan weekly. Virtual 1:1 training costs AED 469 a month for 12 sessions. India is only 1 hour 30 minutes ahead, so morning and evening slots both fit.',
+    prices: { code: 'AED', sym: 'AED ', single: '47', oneToOne12: '469', oneToOne20: '849', dual: '709', was12: '589', wasDual: '789', group: '179', nutrition: '129' },
     tzIntro:
       'India is just 1 hour 30 minutes ahead of the UAE all year round. Neither country changes its clocks, so your slot never shifts.',
     tz: [
@@ -299,7 +302,7 @@ export const COUNTRIES: Country[] = [
     ],
     faqs: [
       { q: 'Can I hire an online personal trainer in Dubai with Proteinworkk?', a: 'Yes. Proteinworkk coaches clients in Dubai, Abu Dhabi, Sharjah and across the UAE live over Zoom. A K11-certified trainer runs every session in real time.' },
-      { q: 'How much does an online personal trainer cost in the UAE?', a: 'Virtual 1:1 training is ₹9,600 a month for 12 live sessions, about AED 377, or ₹12,000 for 16 sessions, about AED 473. Dual training for two is about AED 589 for both people. Prices are set in Indian rupees, so dirham amounts move slightly with exchange rates.' },
+      { q: 'How much does an online personal trainer cost in the UAE?', a: 'Virtual 1:1 training is AED 469 a month for 12 live sessions, or AED 849 for 20 sessions (5 a week). A single session is AED 47. Dual training for two is AED 709 for both people. These prices are fixed and include all taxes.' },
       { q: 'What time are sessions for UAE clients?', a: 'India is 1 hour 30 minutes ahead of the UAE all year, with no clock changes. A 7 am session in Dubai is 8:30 am in India, and a 7 pm session is 8:30 pm.' },
       { q: 'Can I keep training during Ramadan?', a: 'Yes. Share your fasting schedule with your coach and plan session timing and intensity together, for example lighter sessions after iftar.' },
     ],
@@ -324,12 +327,12 @@ export const COUNTRIES: Country[] = [
     hubCity: 'Singapore',
     title: 'Best Personal Trainer in Singapore? Train Online',
     description:
-      'Certified online personal trainer and nutrition coach in Singapore, live on Zoom. Private 1:1, dual and group coaching from about S$131 a month.',
+      'Certified online personal trainer and nutrition coach in Singapore, live on Zoom. Private 1:1, dual and group coaching from S$169 a month.',
     heroSub:
       'Private 1:1, dual and small-group coaching on Zoom, planned around long Singapore workdays. Your evening is your coach’s afternoon, and a certified trainer watches every rep.',
     quick:
-      'Yes. Proteinworkk coaches clients in Singapore live over Zoom. A K11-certified trainer runs each session in real time, corrects your form and adjusts your training and nutrition every week. Virtual 1:1 training costs ₹9,600 a month for 12 sessions, about S$131 at current rates. Singapore is 2 hours 30 minutes ahead of India, so evening sessions fall in the Indian afternoon.',
-    prices: { code: 'SGD', sym: 'S$', oneToOne12: '131', oneToOne16: '164', dual: '205', was12: '205', was16: '274', wasDual: '274', group: '55', nutrition: '41' },
+      'Yes. Proteinworkk coaches clients in Singapore live over Zoom. A K11-certified trainer runs each session in real time, corrects your form and adjusts your training and nutrition every week. Virtual 1:1 training costs S$169 a month for 12 sessions. Singapore is 2 hours 30 minutes ahead of India, so evening sessions fall in the Indian afternoon.',
+    prices: { code: 'SGD', sym: 'S$', single: '17', oneToOne12: '169', oneToOne20: '299', dual: '249', was12: '205', wasDual: '274', group: '62', nutrition: '49' },
     tzIntro:
       'Singapore is 2 hours 30 minutes ahead of India all year. Neither country changes its clocks, so your weekly slot never shifts.',
     tz: [
@@ -345,7 +348,7 @@ export const COUNTRIES: Country[] = [
     ],
     faqs: [
       { q: 'Can I hire an online personal trainer in Singapore with Proteinworkk?', a: 'Yes. Proteinworkk coaches clients in Singapore live over Zoom. A K11-certified trainer runs every session in real time and adjusts your training and nutrition each week.' },
-      { q: 'How much does an online personal trainer cost in Singapore?', a: 'Virtual 1:1 training is ₹9,600 a month for 12 live sessions, about S$131, or ₹12,000 for 16 sessions, about S$164. Prices are set in Indian rupees, so Singapore dollar amounts move slightly with exchange rates.' },
+      { q: 'How much does an online personal trainer cost in Singapore?', a: 'Virtual 1:1 training is S$169 a month for 12 live sessions, or S$299 for 20 sessions (5 a week). A single session is S$17. These prices are fixed and include all taxes.' },
       { q: 'What time are sessions for Singapore clients?', a: 'Singapore is 2 hours 30 minutes ahead of India all year. A 7 pm session in Singapore is 4:30 pm in India, and a 12:30 pm lunch session is 10 am in India.' },
       { q: 'Can I train in my condo gym?', a: 'Yes. Prop your phone or laptop so your coach can see you head to toe, and your trainer will plan sessions around the equipment your condo gym has.' },
     ],
@@ -370,12 +373,12 @@ export const COUNTRIES: Country[] = [
     hubCity: 'Bangalore',
     title: 'Best Personal Trainer in Bangalore? Train Online',
     description:
-      'Certified online personal trainer and nutrition coach in Bangalore and across India, live on Zoom. Private 1:1, dual and group coaching from ₹9,600 a month.',
+      'Certified online personal trainer and nutrition coach in Bangalore and across India, live on Zoom. Private 1:1, dual and group coaching from ₹9,999 a month.',
     heroSub:
       'Live 1:1, dual and small-group coaching on Zoom from our Bangalore (Bengaluru) team. No traffic, no commute, and Indian food-first nutrition, with a certified coach watching every rep.',
     quick:
-      'Yes. Proteinworkk is an online personal training service based in Bangalore (Bengaluru) that coaches clients across India live over Zoom. A K11-certified trainer runs each session in real time, corrects your form and adjusts your plan weekly. Virtual 1:1 training costs ₹9,600 a month for 12 sessions or ₹12,000 for 16, with Indian food-first nutrition guidance.',
-    prices: { code: 'INR', sym: '₹', oneToOne12: '9,600', oneToOne16: '12,000', dual: '14,999', was12: '14,999', was16: '19,999', wasDual: '20,000', group: '3,999', nutrition: '2,999', exact: true },
+      'Yes. Proteinworkk is an online personal training service based in Bangalore (Bengaluru) that coaches clients across India live over Zoom. A K11-certified trainer runs each session in real time, corrects your form and adjusts your plan weekly. Virtual 1:1 training costs ₹9,999 a month for 12 sessions or ₹17,999 for 20, with Indian food-first nutrition guidance.',
+    prices: { code: 'INR', sym: '₹', single: '999', oneToOne12: '9,999', oneToOne20: '17,999', dual: '14,999', was12: '14,999', wasDual: '20,000', group: '3,999', nutrition: '2,999', exact: true },
     tzIntro: 'Your coach is on India Standard Time too, so early mornings, lunch breaks and evenings are all available to schedule.',
     tz: [
       { place: 'Bengaluru, Mumbai, Delhi NCR, Hyderabad, Chennai, Pune, Kolkata', zone: 'IST (UTC+5:30)', morning: '7:00 am, same time', evening: '7:00 pm, same time' },
@@ -385,11 +388,11 @@ export const COUNTRIES: Country[] = [
     reasons: [
       { title: 'No traffic, no commute', text: 'Skip the drive to the gym through city traffic. Your session starts at home, on time, with your coach already on the call.' },
       { title: 'Indian food-first nutrition', text: 'Plans built around dal, roti, rice, paneer, eggs and the food you already eat, vegetarian or not. No imported diet products required.' },
-      { title: 'Clear rupee pricing', text: 'Virtual 1:1 from ₹9,600 a month and Dual for two at ₹14,999 for 12 sessions, with quarterly, half-yearly and yearly packages for long-term goals.' },
+      { title: 'Clear rupee pricing', text: 'Virtual 1:1 from ₹9,999 a month, Dual for two at ₹14,999 for 12 sessions, or a single session for ₹999.' },
     ],
     faqs: [
       { q: 'Who is the best online personal trainer in India for beginners?', a: 'Look for a certified coach who trains you live, not just a workout app. Proteinworkk’s K11-certified trainers coach beginners in real time over Zoom, starting at your level and correcting form on every rep.' },
-      { q: 'How much does an online personal trainer cost in India?', a: 'At Proteinworkk, Virtual 1:1 training is ₹9,600 a month for 12 live sessions or ₹12,000 for 16. Dual training for two is ₹14,999 for 12 sessions, and small-group classes are ₹3,999 a month.' },
+      { q: 'How much does an online personal trainer cost in India?', a: 'At Proteinworkk, Virtual 1:1 training is ₹9,999 a month for 12 live sessions or ₹17,999 for 20. A single session is ₹999. Dual training for two is ₹14,999 for 12 sessions, and small-group classes are ₹3,999 a month.' },
       { q: 'Do you coach outside Bengaluru?', a: 'Yes. Proteinworkk is based in Bengaluru but coaches clients across India, from Mumbai and Delhi NCR to Hyderabad, Chennai and Pune, live over Zoom.' },
       { q: 'Is the nutrition plan suitable for vegetarians?', a: 'Yes. Plans are food-first and built around Indian meals, including fully vegetarian diets. Your coach adjusts portions and protein sources to your preferences.' },
     ],

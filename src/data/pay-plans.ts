@@ -20,11 +20,9 @@ const GROUP = 'Small-group classes';
 const FOOD = 'Nutrition';
 
 export const PAY_PLANS: PayPlan[] = [
-  { id: 'one-to-one-16', group: ONE, name: 'Virtual 1:1, 16 sessions', detail: '1 month, 16 live sessions', amount: PRICES.oneToOne16.amount },
+  { id: 'one-to-one-single', group: ONE, name: 'Virtual 1:1, one session', detail: '1 live session', amount: PRICES.oneToOne1.amount },
   { id: 'one-to-one-12', group: ONE, name: 'Virtual 1:1, 12 sessions', detail: '1 month, 12 live sessions', amount: PRICES.oneToOne12.amount },
-  { id: 'one-to-one-quarterly', group: ONE, name: '1:1 Quarterly', detail: '3 months, 16 live sessions a month', amount: PRICES.packageQuarterly.amount },
-  { id: 'one-to-one-half-yearly', group: ONE, name: '1:1 Half-yearly', detail: '6 months, 16 live sessions a month', amount: PRICES.packageHalfYearly.amount },
-  { id: 'one-to-one-yearly', group: ONE, name: '1:1 Yearly', detail: '12 months, 16 live sessions a month', amount: PRICES.packageYearly.amount },
+  { id: 'one-to-one-20', group: ONE, name: 'Virtual 1:1, 20 sessions', detail: '1 month, 20 live sessions, 5 a week', amount: PRICES.oneToOne20.amount },
   { id: 'dual', group: PAIR, name: 'Dual 2:1', detail: '12 live sessions, price covers both people', amount: PRICES.dualTraining.amount },
   { id: 'group', group: GROUP, name: 'Online Group Training', detail: `1 month, ${SCHEDULE.group.days}, ${SCHEDULE.group.time}`, amount: PRICES.group.amount },
   { id: 'girl-power', group: GROUP, name: 'Girl Power (women only)', detail: `1 month, ${SCHEDULE.girlPower.days}, ${SCHEDULE.girlPower.time}`, amount: programs['girl-power'].offers[0].amount },

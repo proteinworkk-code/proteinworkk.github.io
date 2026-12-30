@@ -308,14 +308,14 @@ const schema = [
             caption="Proteinworkk programs for people using GLP-1 medication"
             headers={['Program', 'Good for', 'Price']}
             rows={[
-              [{ text: 'Virtual 1:1, 12 sessions a month', href: ROUTES.oneToOne.path }, 'Beginners, and anyone whose energy changes from week to week', `${PRICES.oneToOne12.label} (about ${pw12('usa')}, ${pw12('uk')}, ${pw12('australia')} or ${pw12('canada')})`],
+              [{ text: 'Virtual 1:1, 12 sessions a month', href: ROUTES.oneToOne.path }, 'Beginners, and anyone whose energy changes from week to week', `${PRICES.oneToOne12.label} in India, ${pw12('usa')} in the US, ${pw12('uk')} in the UK, ${pw12('australia')} in Australia or ${pw12('canada')} in Canada`],
               [{ text: 'Dual 2:1', href: ROUTES.dual.path }, 'Couples or friends training together', PRICES.dualTraining.label],
               [{ text: 'Online group training', href: ROUTES.group.path }, `Lower cost, up to ${GROUP_CAP} people a class`, PRICES.group.label],
               [{ text: 'Nutrition support', href: ROUTES.nutrition.path }, 'Meals that fit a small appetite and your own cuisine', PRICES.nutrition.label],
             ]}
           />
           <p>
-            Prices are set in Indian rupees, so other currencies are rounded and move a little with exchange rates. We coach clients in the <a href={COUNTRY_ROUTES.usa.path}>US</a>, <a href={COUNTRY_ROUTES.uk.path}>UK</a>, <a href={COUNTRY_ROUTES.australia.path}>Australia</a>, <a href={COUNTRY_ROUTES.canada.path}>Canada</a> and beyond. We do not sell, prescribe or advise on medication.
+            Each country has its own fixed price, with taxes included. We coach clients in the <a href={COUNTRY_ROUTES.usa.path}>US</a>, <a href={COUNTRY_ROUTES.uk.path}>UK</a>, <a href={COUNTRY_ROUTES.australia.path}>Australia</a>, <a href={COUNTRY_ROUTES.canada.path}>Canada</a> and beyond. We do not sell, prescribe or advise on medication.
           </p>
 
           <div class="callout callout--takeaway">
@@ -376,7 +376,7 @@ const schema = [
         <div class="sidebar-box" style="background: var(--olive-100); border-color: var(--olive-700);">
           <p class="sidebar-box__title" style="color: var(--olive-700);">Lift Three Times a Week, Live</p>
           <p style="font-size: 0.9rem; margin-bottom: 1rem;">
-            12 live 1:1 sessions a month on Zoom, about {pw12('usa')} (₹9,600). The first call is free.
+            12 live 1:1 sessions a month on Zoom, {pw12('usa')} in the US (₹9,999 in India). The first call is free.
           </p>
           <Button href={book} variant="primary" location="sidebar-blog-glp1">Book a Free Consultation</Button>
         </div>

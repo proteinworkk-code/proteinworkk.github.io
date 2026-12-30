@@ -22,8 +22,6 @@ const { c } = Astro.props as { c: Country };
 const route = COUNTRY_ROUTES[c.slug];
 const P = c.prices;
 const money = (v: string) => `${P.sym}${v}`;
-const approx = (v: string) => (P.exact ? money(v) : `≈ ${money(v)}`);
-const inrNote = (inr: string) => (P.exact ? '' : `₹${inr} in Indian rupees`);
 
 const crumbs = [
   { name: ROUTES.home.name, path: ROUTES.home.path },
@@ -35,11 +33,7 @@ const wa = WHATSAPP.buildUrl(
   `Hi Proteinworkk, I'm in ${c.hubCity === c.short ? c.short : `${c.hubCity}, ${c.short}`} and I'd like to book a free consultation for online personal training.`,
 );
 
-const nutritionPrice = P.exact
-  ? `₹${P.nutrition} a month`
-  : P.code === 'USD'
-    ? `$${P.nutrition} a month`
-    : `₹2,999 a month, about ${money(P.nutrition)}`;
+const nutritionPrice = `${money(P.nutrition)} a month`;
 
 const faqs: FaqItem[] = [
   {
@@ -57,11 +51,13 @@ const faqs: FaqItem[] = [
   },
 ];
 
-const prices = [
-  { name: 'Virtual 1:1 · 12 sessions', amt: P.oneToOne12, was: P.was12, off: '36% off', per: 'per month', inr: '9,600', text: 'Private coaching three times a week, with a plan built only for you.' },
-  { name: 'Virtual 1:1 · 16 sessions', amt: P.oneToOne16, was: P.was16, off: '40% off', per: 'per month', inr: '12,000', text: 'Four sessions a week for faster progress and closer accountability.', feat: true },
-  { name: 'Dual 2:1 · for two people', amt: P.dual, was: P.wasDual, off: '25% off', per: '12 sessions, both people', inr: '14,999', text: 'Train with your partner, friend or family, even in another country.' },
-  { name: 'Nutrition coaching', amt: P.nutrition, per: 'per month', inr: '2,999', text: 'Food-first meal guidance and habit coaching, on its own or with training.' },
+const prices: { name: string; amt: string; was?: string; per: string; text: string; feat?: boolean }[] = [
+  { name: 'One 1:1 session', amt: P.single, per: 'per session', text: 'Pick a day, chat with your coach about times and start training.' },
+  { name: 'Virtual 1:1 · 12 sessions', amt: P.oneToOne12, was: P.was12, per: 'per month', text: 'Private coaching three times a week, with a plan built only for you.', feat: true },
+  { name: 'Virtual 1:1 · 20 sessions', amt: P.oneToOne20, per: 'per month', text: 'Five sessions a week for faster progress and closer accountability.' },
+  { name: 'Dual 2:1 · for two people', amt: P.dual, was: P.wasDual, per: '12 sessions, both people', text: 'Train with your partner, friend or family, even in another country.' },
+  { name: 'Small-group classes', amt: P.group, per: 'per month', text: `Live group training with up to ${SMALL_GROUP_CAP} people on the call.` },
+  { name: 'Nutrition coaching', amt: P.nutrition, per: 'per month', text: 'Food-first meal guidance and habit coaching, on its own or with training.' },
 ];
 
 const steps = [
@@ -72,7 +68,7 @@ const steps = [
 ];
 
 const programs = [
-  { b: 'Virtual 1:1', s: 'Private coaching, 12 or 16 sessions a month', href: ROUTES.oneToOne.path },
+  { b: 'Virtual 1:1', s: 'Private coaching, 12 or 20 sessions a month', href: ROUTES.oneToOne.path },
   { b: 'Dual 2:1', s: 'Two people, one coach, one live session', href: ROUTES.dual.path },
   { b: 'Online group', s: 'Small, coached group classes', href: ROUTES.group.path },
   { b: 'Girl Power', s: `Women-only groups of up to ${SMALL_GROUP_CAP}`, href: ROUTES.girlPower.path },
@@ -204,23 +200,21 @@ const schema = [serviceLd, breadcrumbs(crumbs), faqPage(faqs)];
       <div class="wrap">
         <div class="head">
           <h2 id="pr-h">Online personal training prices <span class="g">in {P.code}</span></h2>
-          <p class="lead">Private coaching, coaching for two, and nutrition support. {P.exact ? 'All prices in Indian rupees.' : `Shown in ${P.code} for ${c.inName}; you are charged the rupee price.`}</p>
+          <p class="lead">The price you see is the price for {c.inName}, with all taxes included. It is fixed, so it does not move with the exchange rate.</p>
         </div>
         <div class="prices">
           {prices.map((x) => (
             <div class={`pc${x.feat ? ' feat' : ''}`}>
               {x.feat && <span class="tag">Most popular</span>}
               <h3>{x.name}</h3>
-              {x.was && <p class="wasl"><s>{money(x.was)}</s><em>{x.off}</em></p>}
-              <p class="amt">{approx(x.amt)}</p>
-              <span class="per">{x.per}{inrNote(x.inr) && ` · ${inrNote(x.inr)}`}</span>
+              {x.was && <p class="wasl"><s>{money(x.was)}</s></p>}
+              <p class="amt">{money(x.amt)}</p>
+              <span class="per">{x.per}</span>
               <p>{x.text}</p>
             </div>
           ))}
         </div>
-        {!P.exact && <p class="fine"><a href={ROUTES.pricing.path} style="text-decoration:underline">Compare every plan and price</a></p>}
-        {!P.exact && <p class="fine">Local amounts are approximate conversions at early-December 2026 exchange rates and change slightly with the rupee. Quarterly, half-yearly and yearly 1:1 packages are also available.</p>}
-        {P.exact && <p class="fine">Long-term 1:1 packages: ₹25,200 quarterly, ₹50,400 half-yearly and ₹99,000 yearly (16 sessions a month).</p>}
+        <p class="fine"><a href={`${ROUTES.pricing.path}?country=${c.slug}#plans`} style="text-decoration:underline">Compare every plan and price</a></p>
       </div>
     </section>
 

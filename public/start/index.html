@@ -142,8 +142,6 @@ h2 span,h1 span{color:var(--green)}
 .deal-l{padding:clamp(26px,4vw,52px)}.deal h3{font-size:clamp(26px,2.9vw,38px)}.deal-l p{color:#c3cfbb;margin:16px 0 22px}
 .tick li{position:relative;padding:6px 0 6px 30px}.tick li::before{content:"";position:absolute;left:3px;top:12px;width:14px;height:7px;border:solid var(--lime);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
 .deal-r{background:var(--lime);color:var(--ink);padding:clamp(22px,4vw,52px);display:flex;flex-direction:column}
-.terms{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.terms button{min-height:48px;border-radius:12px;border:1.5px solid var(--ink);font-weight:600;font-size:15px}.terms button[aria-pressed=true]{background:var(--ink);color:#fff}
 .big{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:30px 0 6px}.big .num{font-size:clamp(48px,6.4vw,84px);letter-spacing:-.045em}
 .per{font-size:17px}.save{margin:0 0 26px;font-weight:600;min-height:1.6em}.save s{font-weight:400;margin-right:6px}
 .deal-r .btn{margin-top:auto;background:var(--ink);color:#fff}.deal-r .btn:hover{background:#26391e}
@@ -153,7 +151,7 @@ h2 span,h1 span{color:var(--green)}
 .amt .num{display:block;font-size:28px;white-space:nowrap}.amt .wasl{display:block;font-size:14.5px;font-weight:600;margin-bottom:4px}.amt .wasl s{font-weight:400;color:var(--mute);margin-right:4px}.amt small{font-size:14.5px;color:var(--mute)}
 .row .btn{min-height:48px;padding:8px 16px;font-size:15.5px}
 @media(max-width:860px){.deal{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:1fr auto;gap:14px}.row>div:first-child{grid-column:1/-1}}
-@media(max-width:480px){.terms{grid-template-columns:1fr 1fr}.cur button{padding:0 14px}}
+@media(max-width:480px){.cur{width:auto;flex-wrap:wrap;justify-content:center;border-radius:26px}.cur button{padding:0 14px}}
 
 /* help + steps */
 .help{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);margin-top:48px}
@@ -181,7 +179,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-bottom:24px}footer na
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="w" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.888 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.456 5.711 1.457h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></svg>
 
-<a class="offer" href="#prices"><b>3 months of 1:1 coaching for <span data-p="q">₹25,200</span>.</b> Save <span id="offSave">₹10,800</span> on the monthly price. <u>See the package</u></a>
+<a class="offer" href="#prices"><b>12 live 1:1 sessions a month for <span data-p="p12">₹9,999</span>.</b> Was <s data-o="p12">₹14,999</s>. <u>See prices</u></a>
 
 <header class="top"><div class="wrap">
   <a class="logo" href="#main"><img src="../images/logo-h88.png" alt="" width="100" height="88">Proteinworkk</a>
@@ -197,7 +195,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-bottom:24px}footer na
     <a class="btn wa" data-loc="hero" data-msg="Hi Proteinworkk, I'm ready to start my fitness journey. What would you suggest for me?" href="https://wa.me/919831153184" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#w"/></svg>Start on WhatsApp</a>
     <a class="btn ghost" href="/free-consultation/">Book a free video call</a>
   </div>
-  <p class="note">The first chat is free. 1:1 coaching now starts at <s data-o="p12">₹14,999</s> <span data-p="p12">₹9,600</span> a month. <a href="#prices">See prices</a></p>
+  <p class="note">The first chat is free. 1:1 coaching now starts at <s data-o="p12">₹14,999</s> <span data-p="p12">₹9,999</span> a month. <a href="#prices">See prices</a></p>
   <div class="call">
     <video id="heroV" autoplay muted loop playsinline preload="metadata" poster="../media/hero-bg.jpg" aria-label="Proteinworkk clients and a coach training on video calls"><source src="../media/hero-bg.mp4" type="video/mp4"></video>
     <div class="call-bar"><p>Real clients, in real sessions with us</p><button type="button" id="heroP">Pause</button><a href="#sessions">Watch sessions</a></div>
@@ -268,29 +266,29 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-bottom:24px}footer na
 
 <section class="sec price" id="prices"><div class="wrap">
   <h2>Clear prices. <span>Pick what fits.</span></h2>
-  <p class="lead">Stay monthly, or commit for longer and pay less per month.</p>
-  <div class="cur" id="cur" role="group" aria-label="Show prices in"><button type="button" data-c="INR" aria-pressed="true">₹ INR</button><button type="button" data-c="GBP" aria-pressed="false">£ GBP</button><button type="button" data-c="USD" aria-pressed="false">$ USD</button><button type="button" data-c="AED" aria-pressed="false">AED</button></div>
+  <p class="lead">Pick your country to see its price. All taxes are included.</p>
+  <div class="cur" id="cur" role="group" aria-label="Show prices in"><button type="button" data-c="INR" aria-pressed="true">₹ INR</button><button type="button" data-c="GBP" aria-pressed="false">£ GBP</button><button type="button" data-c="USD" aria-pressed="false">$ USD</button><button type="button" data-c="AED" aria-pressed="false">AED</button><button type="button" data-c="CAD" aria-pressed="false">C$ CAD</button><button type="button" data-c="AUD" aria-pressed="false">A$ AUD</button><button type="button" data-c="SGD" aria-pressed="false">S$ SGD</button></div>
 
   <div class="deal">
-    <div class="deal-l"><h3>1:1 coaching, 16 live sessions a month</h3>
-      <p>Your own coach, about four times a week. The plan, the pace and every correction are for you alone.</p>
+    <div class="deal-l"><h3>1:1 coaching, 12 live sessions a month</h3>
+      <p>Your own coach, about three times a week. The plan, the pace and every correction are for you alone.</p>
       <ul class="tick"><li>Live 1:1 sessions on Zoom</li><li>Personal training and nutrition plan</li><li>Progress reviewed every week</li><li>Your coach on WhatsApp to keep you on track</li></ul></div>
     <div class="deal-r">
-      <div class="terms" id="terms" role="group" aria-label="Package length"><button type="button" data-t="m" aria-pressed="false">1 month</button><button type="button" data-t="q" aria-pressed="true">3 months</button><button type="button" data-t="h" aria-pressed="false">6 months</button><button type="button" data-t="y" aria-pressed="false">12 months</button></div>
-      <div aria-live="polite"><p class="big"><span class="num" id="dP">₹25,200</span><span class="per" id="dPer">for 3 months, 48 sessions</span></p>
-      <p class="save" id="dS"><s>₹36,000</s>Save 30%. That's ₹8,400 a month.</p></div>
-      <a class="btn" id="dGo" data-loc="package" data-msg="Hi Proteinworkk, I'm interested in the 3-month 1:1 package." href="https://wa.me/919831153184" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#w"/></svg>Choose 3 months</a>
+      <div aria-live="polite"><p class="big"><span class="num" data-p="p12">₹9,999</span><span class="per">per month</span></p>
+      <p class="save"><s data-o="p12">₹14,999</s>That's <span id="dS">₹833</span> a session.</p></div>
+      <a class="btn" data-loc="price_1to1_12" data-msg="Hi Proteinworkk, I'm interested in 1:1 training with 12 sessions a month." href="https://wa.me/919831153184" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#w"/></svg>Choose 12 sessions</a>
     </div>
   </div>
 
   <div class="rows">
-    <div class="row"><div><h3>1:1 coaching, 12 sessions</h3><p>The same personal coaching, about three times a week. Good for busy schedules.</p></div><div class="amt"><span class="wasl"><s data-o="p12">₹14,999</s> 36% off</span><span class="num" data-p="p12">₹9,600</span><small>per month</small></div><a class="btn ghost" data-loc="price_1to1_12" data-msg="Hi Proteinworkk, I'm interested in 1:1 training with 12 sessions a month." href="https://wa.me/919831153184" target="_blank" rel="noopener">Choose 12 sessions</a></div>
-    <div class="row"><div><h3>Dual training for two</h3><p>One coach, two people, 12 live sessions on one Zoom call. Bring your partner, a friend, a sibling or a parent. <a href="/dual-personal-training/" style="text-decoration:underline">See how it works</a></p></div><div class="amt"><span class="wasl"><s data-o="du">₹20,000</s> 25% off</span><span class="num" data-p="du">₹14,999</span><small>for two people · 12 sessions</small></div><a class="btn ghost" data-loc="price_dual" data-msg="Hi Proteinworkk, we'd like to start dual 2:1 training for two people (12 sessions)." href="https://wa.me/919831153184" target="_blank" rel="noopener">Start dual training</a></div>
+    <div class="row"><div><h3>One 1:1 session</h3><p>Chat with your coach, agree a time and start training.</p></div><div class="amt"><span class="num" data-p="s1">₹999</span><small>per session</small></div><a class="btn ghost" data-loc="price_single" data-msg="Hi Proteinworkk, I'd like to book one 1:1 session. What times are available?" href="https://wa.me/919831153184" target="_blank" rel="noopener">Chat with your coach</a></div>
+    <div class="row"><div><h3>1:1 coaching, 20 sessions</h3><p>The same personal coaching, five times a week, for faster progress.</p></div><div class="amt"><span class="num" data-p="p20">₹17,999</span><small>per month</small></div><a class="btn ghost" data-loc="price_1to1_20" data-msg="Hi Proteinworkk, I'm interested in 1:1 training with 20 sessions a month (5 a week)." href="https://wa.me/919831153184" target="_blank" rel="noopener">Choose 20 sessions</a></div>
+    <div class="row"><div><h3>Dual training for two</h3><p>One coach, two people, 12 live sessions on one Zoom call. Bring your partner, a friend, a sibling or a parent. <a href="/dual-personal-training/" style="text-decoration:underline">See how it works</a></p></div><div class="amt"><span class="wasl"><s data-o="du">₹20,000</s></span><span class="num" data-p="du">₹14,999</span><small>for two people · 12 sessions</small></div><a class="btn ghost" data-loc="price_dual" data-msg="Hi Proteinworkk, we'd like to start dual 2:1 training for two people (12 sessions)." href="https://wa.me/919831153184" target="_blank" rel="noopener">Start dual training</a></div>
     <div class="row"><div><h3>Girl Power women's group</h3><p>Women-only strength training for up to 6 people. Beginners are welcome.</p></div><div class="amt"><span class="num" data-p="gr">₹3,999</span><small>per month</small></div><a class="btn ghost" data-loc="price_girlpower" data-msg="Hi Proteinworkk, I'd like to join the Girl Power women's group." href="https://wa.me/919831153184" target="_blank" rel="noopener">Join Girl Power</a></div>
     <div class="row"><div><h3>Men's online group</h3><p>Strength, muscle and conditioning for up to 6 men, with progress tracked weekly.</p></div><div class="amt"><span class="num" data-p="gr">₹3,999</span><small>per month</small></div><a class="btn ghost" data-loc="price_mens" data-msg="Hi Proteinworkk, I'd like to join the men's online group." href="https://wa.me/919831153184" target="_blank" rel="noopener">Join the men's group</a></div>
     <div class="row"><div><h3>Nutrition support</h3><p>Meal planning around the food you already eat, with weekly check-ins.</p></div><div class="amt"><span class="num" data-p="nu">₹2,999</span><small>per month</small></div><a class="btn ghost" data-loc="price_nutrition" data-msg="Hi Proteinworkk, I'd like nutrition support." href="https://wa.me/919831153184" target="_blank" rel="noopener">Get nutrition help</a></div>
   </div>
-  <p class="fine">Prices outside India are rounded to your currency.</p>
+  <p class="fine">Each country has its own fixed price. <a href="/pricing/" style="text-decoration:underline">See every plan</a></p>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -320,7 +318,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-bottom:24px}footer na
     <details><summary>Can I join from the UK, Australia, Canada or the UAE?</summary><p>Yes. All coaching is live online and scheduled in your local time zone. We're based in Bengaluru, India.</p></details>
     <details><summary>Should I choose 1:1, dual or a group?</summary><p>Choose 1:1 for a fully personal plan or specific health needs, dual to train with someone you know, and a group for the energy of training with others.</p></details>
     <details><summary>How many people are in a group?</summary><p>Girl Power and the men's group are capped at 6 people on one Zoom call, so your coach can see and correct everyone.</p></details>
-    <details><summary>How much is dual training?</summary><p>₹14,999 for two people for 12 live sessions, so ₹7,500 each. Outside India that is about $159, €149 or £125 for the pair.</p></details>
+    <details><summary>How much is dual training?</summary><p>₹14,999 for two people for 12 live sessions, so ₹7,500 each. It is $189 in the USA and £149 in the UK for the pair.</p></details>
     <details><summary>Can I switch from 1:1 to dual?</summary><p>Yes. Bring a partner, friend or family member whenever you like.</p></details>
     <details><summary>Who are the coaches?</summary><p>K11 and internationally certified coaches, each with 5+ years of experience.</p></details>
     <details><summary>I have a health condition. Can I still train?</summary><p>Often, yes. Speak to your doctor first, then tell your coach, who will adapt training and food around it. We don't diagnose or treat medical conditions.</p></details>
@@ -341,7 +339,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-bottom:24px}footer na
   <p>© 2026 Proteinworkk</p>
 </div></footer>
 
-<div class="dock" id="dock"><p>1:1 from<b><span data-p="p12">₹9,600</span>/mo</b></p><a class="btn wa" data-loc="sticky" data-msg="Hi Proteinworkk, I'd like to know more about your online coaching." href="https://wa.me/919831153184" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#w"/></svg>Chat on WhatsApp</a></div>
+<div class="dock" id="dock"><p>1:1 from<b><span data-p="p12">₹9,999</span>/mo</b></p><a class="btn wa" data-loc="sticky" data-msg="Hi Proteinworkk, I'd like to know more about your online coaching." href="https://wa.me/919831153184" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#w"/></svg>Chat on WhatsApp</a></div>
 
 <script>
 {
@@ -366,31 +364,25 @@ const ref=src?'\n\nRef: '+src+(camp?' / '+camp:''):'';
 const link=a=>{a.href='https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent(a.dataset.msg+ref)};
 $$('[data-msg]').forEach(a=>{link(a);a.addEventListener('click',()=>track(a.dataset.loc))});
 
-/* Prices: keep in sync with the homepage */
-const P={INR:{du:14999,m:12000,q:25200,h:50400,y:99000,p12:9600,gr:3999,nu:2999},GBP:{du:125,m:99,q:207,h:413,y:809,p12:80,gr:39,nu:29},USD:{du:159,m:129,q:269,h:539,y:1065,p12:102,gr:49,nu:36},AED:{du:589,m:473,q:995,h:1991,y:3911,p12:377,gr:179,nu:129}};
+/* Prices: keep in sync with src/data/countries.ts */
+const P={GBP:{s1:10,p12:99,p20:179,du:149,gr:39,nu:29},AUD:{s1:20,p12:199,p20:355,du:299,gr:74,nu:59},CAD:{s1:18,p12:185,p20:329,du:279,gr:70,nu:55},USD:{s1:13,p12:129,p20:229,du:189,gr:49,nu:36},AED:{s1:47,p12:469,p20:849,du:709,gr:179,nu:129},SGD:{s1:17,p12:169,p20:299,du:249,gr:62,nu:49},INR:{s1:999,p12:9999,p20:17999,du:14999,gr:3999,nu:2999}};
 /* Prices charged until 30 December 2026, shown struck through */
-const OLD={INR:{du:20000,m:19999,p12:14999},GBP:{du:165,m:165,p12:125},USD:{du:215,m:215,p12:159},AED:{du:789,m:789,p12:589}};
-const S={INR:'₹',GBP:'£',USD:'$',AED:'AED '},T={m:[1,'1 month'],q:[3,'3 months'],h:[6,'6 months'],y:[12,'12 months']};
-let cur='INR',term='q';
+const OLD={GBP:{p12:125,du:165},AUD:{p12:239,du:319},CAD:{p12:229,du:309},USD:{p12:159,du:215},AED:{p12:589,du:789},SGD:{p12:205,du:274},INR:{p12:14999,du:20000}};
+const S={INR:'₹',GBP:'£',USD:'$',AED:'AED ',CAD:'C$',AUD:'A$',SGD:'S$'};
+let cur='INR';
 const fmt=n=>S[cur]+Math.round(n).toLocaleString(cur==='INR'?'en-IN':'en-GB');
 const press=(sel,k,v)=>$$(sel+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[k]===v));
 const draw=()=>{
-  const p=P[cur],[n,name]=T[term],full=p.m*n;
+  const p=P[cur];
   $$('[data-p]').forEach(e=>e.textContent=fmt(p[e.dataset.p]));
   $$('[data-o]').forEach(e=>e.textContent=fmt(OLD[cur][e.dataset.o]));
-  $('#offSave').textContent=fmt(p.m*3-p.q);
-  $('#dP').textContent=fmt(p[term]);$('#dPer').textContent=`for ${name}, ${16*n} sessions`;
-  const s=$('#dS');s.textContent='';
-  if(n>1){const o=document.createElement('s');o.textContent=fmt(full);s.append(o,`Save ${Math.round((1-p[term]/full)*100)}%. That's ${fmt(p[term]/n)} a month.`)}
-  else{const o=document.createElement('s');o.textContent=fmt(OLD[cur].m);s.append(o,'40% off. No long commitment.')}
-  const g=$('#dGo');g.lastChild.textContent='Choose '+name;g.dataset.msg=`Hi Proteinworkk, I'm interested in 1:1 coaching with 16 sessions a month, for ${name} (${fmt(p[term])}).`;link(g);
-  press('#cur','c',cur);press('#terms','t',term);
+  $('#dS').textContent=fmt(p.p12/12);
+  press('#cur','c',cur);
 };
 const store=(k,v)=>{try{if(v)localStorage.setItem(k,v);else return localStorage.getItem(k)}catch(_){}};
 $('#cur').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;store('pw-cur2',cur);draw()}});
-$('#terms').addEventListener('click',e=>{const b=e.target.closest('button');if(b){term=b.dataset.t;draw()}});
 const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
-const want=(Q.get('cur')||'').toUpperCase()||store('pw-cur2')||(/London|Belfast|Jersey|Guernsey|Isle_of_Man/.test(tz)?'GBP':/Dubai|Muscat/.test(tz)?'AED':/^(America|Australia|Pacific)/.test(tz)?'USD':'INR');
+const want=(Q.get('cur')||'').toUpperCase()||store('pw-cur2')||(/London|Belfast|Jersey|Guernsey|Isle_of_Man/.test(tz)?'GBP':/Dubai|Muscat/.test(tz)?'AED':/^Australia\//.test(tz)?'AUD':/Singapore/.test(tz)?'SGD':/Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Montreal/.test(tz)?'CAD':/^(America|Europe|Pacific)/.test(tz)?'USD':'INR');
 cur=Object.hasOwn(P,want)?want:'INR';draw();
 
 /* Message builder */

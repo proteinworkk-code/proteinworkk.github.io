@@ -23,7 +23,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: 'How much do the online group fitness classes cost?',
-    a: '$49 a month for 4 live sessions a week, which is about 16 sessions a month or roughly $3 a session. In India it is ₹3,999 a month (about ₹250 a session). Outside the US that is approximately £38, €45, A$74, C$70 or AED 180 a month.',
+    a: '$49 a month for 4 live sessions a week, which is about 16 sessions a month or roughly $3 a session. In India it is ₹3,999 a month (about ₹250 a session). It is £39 in the UK, A$74 in Australia, C$70 in Canada, AED 179 in the UAE and S$62 in Singapore.',
   },
   {
     q: 'How many sessions do I get each week?',
@@ -121,7 +121,7 @@ const cmp = [
   ['Structured weekly plan', 'part', 'no', 'yes', 'yes'],
   ['Exercises scaled to you', 'no', 'part', 'yes', 'yes'],
   ['Train from home, anywhere', 'yes', 'no', 'yes', 'yes'],
-  ['Monthly price', 'Varies', 'Varies', '$49 / ₹3,999', 'From $102 / ₹9,600'],
+  ['Monthly price', 'Varies', 'Varies', '$49 / ₹3,999', 'From $129 / ₹9,999'],
 ];
 const mark = (v: string) =>
   v === 'yes'
@@ -428,7 +428,7 @@ html:not(.js) .gx .rv{opacity:1;transform:none}
           <div class="pb-side">
             <div><i>4</i><span><b>4 live sessions a week</b>, about 16 a month</span></div>
             <div><i>{GROUP_CAP}</i><span><b>Max {GROUP_CAP} people</b> per group, one coach</span></div>
-            <div><i>₹</i><span><b>₹3,999</b> in India · ≈ <b>£38 · €45 · A$74</b></span></div>
+            <div><i>₹</i><span><b>₹3,999</b> in India · <b>£39 · A$74 · C$70</b></span></div>
           </div>
         </div>
         <div class="ctas fade" style="transition-delay:.85s">
@@ -503,7 +503,7 @@ html:not(.js) .gx .rv{opacity:1;transform:none}
       <p class="lead">One simple monthly price for 4 live coached sessions a week. Choose your currency to see the price where you live.</p>
     </div>
     <div class="cur rv" id="gxCur" role="group" aria-label="Show prices in"><span class="k"></span>
-      <button type="button" data-c="USD" aria-pressed="true">$ USD</button><button type="button" data-c="INR" aria-pressed="false">₹ INR</button><button type="button" data-c="GBP" aria-pressed="false">£ GBP</button><button type="button" data-c="EUR" aria-pressed="false">€ EUR</button><button type="button" data-c="AUD" aria-pressed="false">A$ AUD</button><button type="button" data-c="CAD" aria-pressed="false">C$ CAD</button><button type="button" data-c="AED" aria-pressed="false">AED</button>
+      <button type="button" data-c="USD" aria-pressed="true">USD</button><button type="button" data-c="INR" aria-pressed="false">INR</button><button type="button" data-c="GBP" aria-pressed="false">GBP</button><button type="button" data-c="AUD" aria-pressed="false">AUD</button><button type="button" data-c="CAD" aria-pressed="false">CAD</button><button type="button" data-c="AED" aria-pressed="false">AED</button><button type="button" data-c="SGD" aria-pressed="false">SGD</button>
     </div>
 
     <div class="pgrid">
@@ -538,11 +538,11 @@ html:not(.js) .gx .rv{opacity:1;transform:none}
           <div class="row hl"><span class="op">÷16</span><p>Per coached session<small>A live coach watching your form</small></p><strong data-p="per">$3.06</strong></div>
         </div>
         <div class="vs">
-          <div><small>Virtual 1:1, 16 sessions (India)</small><s>₹750</s><em>per session</em></div>
+          <div><small>Virtual 1:1, 12 sessions (India)</small><s>₹833</s><em>per session</em></div>
           <div class="win"><small>Group training (India)</small><b>₹250</b><em>per session</em></div>
           <p>Group sessions cost <strong>67% less per session</strong> than 1:1 coaching, with the same certified coaches.</p>
         </div>
-        <p class="note">$49 is the base price and ₹3,999 is the India price. Other currencies are approximate conversions from $49 at December 2026 exchange rates, rounded. You pay the amount agreed with our team before you start.</p>
+        <p class="note">Each country has its own fixed price, with all taxes included.</p>
       </div>
     </div>
   </div>
@@ -670,7 +670,7 @@ html:not(.js) .gx .rv{opacity:1;transform:none}
   <div class="wrap">
     <div class="final rv">
       <h2 id="final-h">Four sessions a week. <span>Six people. One coach.</span></h2>
-      <p>Live online group fitness classes for $49 a month (₹3,999 in India), about £38, €45, A$74, C$70 or AED 180. Places in each group are limited to {GROUP_CAP}.</p>
+      <p>Live online group fitness classes for $49 a month (₹3,999 in India), £39 in the UK, A$74 in Australia, C$70 in Canada, AED 179 in the UAE and S$62 in Singapore. Places in each group are limited to {GROUP_CAP}.</p>
       <div class="ctas">
         <a class="pbtn pbtn-p" href={waJoin} target="_blank" rel="noopener noreferrer" data-track="group-final-whatsapp">Join online group training <span class="dot" set:html={arrow} /></a>
         <a class="pbtn pbtn-g" href={waAsk} target="_blank" rel="noopener noreferrer">Ask a question first</a>
@@ -722,7 +722,7 @@ html:not(.js) .gx .rv{opacity:1;transform:none}
   addEventListener('resize', move);
   let saved = null; try { saved = localStorage.getItem('pw-cur-group'); } catch (_) {}
   const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
-  const guess = saved || (/Kolkata|Calcutta/.test(tz) ? 'INR' : /London|Belfast|Jersey|Guernsey|Isle_of_Man/.test(tz) ? 'GBP' : /^Europe\//.test(tz) ? 'EUR' : /Dubai|Muscat/.test(tz) ? 'AED' : /^Australia\//.test(tz) ? 'AUD' : /Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Montreal/.test(tz) ? 'CAD' : 'USD');
+  const guess = saved || (/Kolkata|Calcutta/.test(tz) ? 'INR' : /London|Belfast|Jersey|Guernsey|Isle_of_Man/.test(tz) ? 'GBP' : /Singapore/.test(tz) ? 'SGD' : /Dubai|Muscat/.test(tz) ? 'AED' : /^Australia\//.test(tz) ? 'AUD' : /Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Montreal/.test(tz) ? 'CAD' : 'USD');
   set(guess);
   if (reduce) return;
   // live group animation

@@ -2,12 +2,13 @@
  * Programs, prices and group size: the single source for every page, card, table and JSON-LD offer.
  *
  * PRICE CONFIRMATION
- * - Confirmed (30 December 2026): Virtual 1:1 ₹12,000 per month for 16 sessions (was ₹19,999) or ₹9,600 for 12 (was ₹14,999);
- *   1:1 packages of 16 sessions a month: ₹25,200 quarterly, ₹50,400 half-yearly, ₹99,000 yearly (about 30% below monthly).
+ * - Fixed for 2027 (owner, 30 December 2026): Virtual 1:1 ₹999 for one session, ₹9,999 a month for 12 sessions
+ *   (was ₹14,999), ₹17,999 a month for 20 sessions (5 a week). No fixed long-term packages: price on request.
+ *   Prices for other countries are in countries.ts.
  *   Girl Power and Men's groups are capped at 6 (SMALL_GROUP_CAP).
  *   `was` values are the prices really charged until 30 December 2026. Remove them once the lower price is simply the normal price.
  * - Confirmed (30 December 2026): Virtual Dual 2:1 is ₹14,999 for two people, 12 live sessions (₹7,500 each; was ₹20,000).
- *   Foreign-currency figures in DUAL_PRICES are rounded conversions at early-December 2026 rates.
+ *   Amounts in DUAL_PRICES are the set prices from countries.ts.
  * - Previously confirmed: online group (₹3,999 / $49 per month), and nutrition support (₹2,999 / $36 per month).
  * - Provisional (NOT shown publicly, NOT in JSON-LD): Girl Power and Men's, ₹3,999 per month.
  *   When the owner confirms a price, set the matching `...Confirmed` constant below to true.
@@ -23,17 +24,17 @@ export const GROUP_SESSIONS_WEEK = 4;
 
 /**
  * Online Group Training monthly price in each currency. $49 a month is the base price (₹3,999 in India).
- * Others are rounded conversions from $49 at early-December 2026 rates (EUR 0.92, GBP 0.77, AUD 1.52, CAD 1.42, AED 3.67).
+ * Set prices, matching countries.ts.
  * per = monthly price ÷ 16 sessions (4 a week).
  */
 export const GROUP_PRICES = {
   USD: { sym: '$', month: '49', per: '3.06' },
   INR: { sym: '₹', month: '3,999', per: '250' },
-  GBP: { sym: '£', month: '38', per: '2.38' },
-  EUR: { sym: '€', month: '45', per: '2.81' },
+  GBP: { sym: '£', month: '39', per: '2.44' },
   AUD: { sym: 'A$', month: '74', per: '4.63' },
   CAD: { sym: 'C$', month: '70', per: '4.38' },
-  AED: { sym: 'AED ', month: '180', per: '11.25' },
+  AED: { sym: 'AED ', month: '179', per: '11.19' },
+  SGD: { sym: 'S$', month: '62', per: '3.88' },
 } as const;
 
 /** Girl Power and Men's groups: up to 6 people on the same Zoom call. */
@@ -64,13 +65,11 @@ export const POLICIES = {
 } as const;
 
 export const PRICES = {
-  oneToOneMonth: { amount: 12000, label: '₹9,600–₹12,000 per month (12 or 16 sessions)' },
-  oneToOne16: { amount: 12000, was: '₹19,999', off: '40% off', label: '₹12,000 per month for 16 sessions' },
-  oneToOne12: { amount: 9600, was: '₹14,999', off: '36% off', label: '₹9,600 per month for 12 sessions' },
-  packageQuarterly: { amount: 25200, was: '₹41,999', off: '40% off', label: '₹25,200 for 3 months' },
-  packageHalfYearly: { amount: 50400, was: '₹83,998', off: '40% off', label: '₹50,400 for 6 months' },
-  packageYearly: { amount: 99000, was: '₹1,64,999', off: '40% off', label: '₹99,000 for 12 months' },
-  dualTraining: { amount: 14999, was: '₹20,000', off: '25% off', label: '₹14,999 for two people, 12 live sessions' },
+  oneToOneMonth: { amount: 9999, label: '₹9,999–₹17,999 per month (12 or 20 sessions)' },
+  oneToOne1: { amount: 999, label: '₹999 for one session' },
+  oneToOne12: { amount: 9999, was: '₹14,999', label: '₹9,999 per month for 12 sessions' },
+  oneToOne20: { amount: 17999, label: '₹17,999 per month for 20 sessions' },
+  dualTraining: { amount: 14999, was: '₹20,000', label: '₹14,999 for two people, 12 live sessions' },
   group: { amount: 3999, label: '$49 (₹3,999) per month for 4 live sessions a week' },
   nutrition: { amount: 2999, label: '₹2,999 / $36 per month' },
   nutritionShort: { amount: 2999, label: '₹2,999 a month' },
@@ -78,16 +77,18 @@ export const PRICES = {
 
 /**
  * Virtual Dual (2:1): one price covers BOTH people for 12 live sessions.
- * Rounded conversions at early-December 2026 rates (USD≈92.9, EUR≈101, GBP≈122, AED≈25.3 per ₹).
+ * Totals are the set country prices from countries.ts.
  * total = both people, each = per person, sess = per session for the pair, pps = per person per session,
  * solo = 1:1 with 12 sessions for one person, save = what each person saves vs that 1:1 plan.
  */
 export const DUAL_PRICES = {
-  INR: { sym: '₹', total: '14,999', was: '20,000', each: '7,500', sess: '1,250', pps: '625', solo: '9,600', save: '2,100' },
-  USD: { sym: '$', total: '159', was: '215', each: '80', sess: '13', pps: '7', solo: '102', save: '22' },
-  EUR: { sym: '€', total: '149', was: '199', each: '75', sess: '12', pps: '6', solo: '95', save: '20' },
-  GBP: { sym: '£', total: '125', was: '165', each: '63', sess: '10', pps: '5', solo: '80', save: '17' },
-  AED: { sym: 'AED ', total: '589', was: '789', each: '295', sess: '49', pps: '25', solo: '377', save: '82' },
+  INR: { sym: '₹', total: '14,999', was: '20,000', each: '7,500', sess: '1,250', pps: '625', solo: '9,999', save: '2,499' },
+  USD: { sym: '$', total: '189', was: '215', each: '95', sess: '16', pps: '8', solo: '129', save: '34' },
+  GBP: { sym: '£', total: '149', was: '165', each: '75', sess: '12', pps: '6', solo: '99', save: '24' },
+  AED: { sym: 'AED ', total: '709', was: '789', each: '355', sess: '59', pps: '30', solo: '469', save: '114' },
+  CAD: { sym: 'C$', total: '279', was: '309', each: '140', sess: '23', pps: '12', solo: '185', save: '45' },
+  AUD: { sym: 'A$', total: '299', was: '319', each: '150', sess: '25', pps: '12', solo: '199', save: '49' },
+  SGD: { sym: 'S$', total: '249', was: '274', each: '125', sess: '21', pps: '10', solo: '169', save: '44' },
 } as const;
 export const DUAL_SESSIONS = 12;
 
@@ -132,17 +133,18 @@ export const programs: Record<ProgramId, Program> = {
     summary:
       'Private online coaching built around your goals, schedule and experience, coached live by a certified trainer.',
     benefits: [
-      '12 or 16 live sessions a month',
+      '12 or 20 live sessions a month',
       'Personalised exercise plan',
       'Weekly progress review',
       'Nutrition guidance',
       'Trainer accountability',
     ],
     priceConfirmed: true,
-    priceLabel: `${PRICES.oneToOne16.label} or ${PRICES.oneToOne12.label}`,
+    priceLabel: `${PRICES.oneToOne12.label} or ${PRICES.oneToOne20.label}`,
     offers: [
-      { name: 'Virtual 1:1 Personal Training, 16 sessions a month', amount: PRICES.oneToOne16.amount },
       { name: 'Virtual 1:1 Personal Training, 12 sessions a month', amount: PRICES.oneToOne12.amount },
+      { name: 'Virtual 1:1 Personal Training, 20 sessions a month', amount: PRICES.oneToOne20.amount },
+      { name: 'Virtual 1:1 Personal Training, one session', amount: PRICES.oneToOne1.amount },
     ],
     cta: 'Choose Personal Training',
     tone: 'one',

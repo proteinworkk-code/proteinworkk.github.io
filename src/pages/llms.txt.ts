@@ -20,7 +20,7 @@ export const GET: APIRoute = () => {
 
 ## Programs
 
-- [${programs['one-to-one'].name}](${abs(ROUTES.oneToOne.path)}): Private online coaching. ${PRICES.oneToOneMonth.label} (12 or 16 live sessions/month, personalised exercise plan, weekly review, nutrition guidance & trainer accountability).
+- [${programs['one-to-one'].name}](${abs(ROUTES.oneToOne.path)}): Private online coaching. ${PRICES.oneToOneMonth.label} (12 or 20 live sessions/month, personalised exercise plan, weekly review, nutrition guidance & trainer accountability).
 - [Virtual Dual Personal Training (2:1)](${abs(ROUTES.dual.path)}): One trainer coaching two clients together in live sessions. ${PRICES.dualTraining.label}.
 - [Online Yoga & Meditation Classes](${abs(ROUTES.yoga.path)}): Live yoga, breathwork (pranayama) and guided meditation on Zoom, 1:1 or in a small group, plus a Strength + Yoga combo with 3 strength-training days and 2 yoga and meditation days a week. Price confirmed on WhatsApp or by enquiry, based on format and schedule.
 - [${programs.group.name}](${abs(ROUTES.group.path)}): Trainer-guided online groups, maximum ${GROUP_CAP} members. ${PRICES.group.label}.
@@ -40,7 +40,7 @@ export const GET: APIRoute = () => {
 
 ## Pricing
 
-- [Online Personal Training Prices](${abs(ROUTES.pricing.path)}): Every plan and price in INR, USD, GBP, AED, CAD, AUD and SGD. 1:1 is ${PRICES.oneToOne12.label} or ${PRICES.oneToOne16.label}. Dual is ${PRICES.dualTraining.label}. Group is ${PRICES.group.label}. Nutrition support is ${PRICES.nutrition.label}. All prices include tax.
+- [Online Personal Training Prices](${abs(ROUTES.pricing.path)}): Every plan and price in INR, USD, GBP, AED, CAD, AUD and SGD. 1:1 is ${PRICES.oneToOne1.label}, ${PRICES.oneToOne12.label} or ${PRICES.oneToOne20.label} in India. Dual is ${PRICES.dualTraining.label}. Group is ${PRICES.group.label}. Nutrition support is ${PRICES.nutrition.label}. All prices include tax.
 
 ## Free resources
 
@@ -50,7 +50,7 @@ ${EBOOKS.map((e) => `- [${e.topic} (free ebook, ${e.pages} pages, PDF)](${abs(EB
 ## Online personal trainer by location
 
 - [Global Presence: online personal trainer worldwide](${abs(ROUTES.globalPresence.path)}): Live Zoom coaching for clients in the UK, Australia, Canada, the USA, the UAE, Singapore and India, with local prices and time zones.
-${COUNTRIES.map((c) => `- [${COUNTRY_ROUTES[c.slug].name}](${abs(COUNTRY_ROUTES[c.slug].path)}): Live online personal training and nutrition coaching${c.hubCity === c.short ? '' : ` for ${c.hubCity} and ${c.inName}`}${c.hubCity === c.short ? ` in ${c.inName}` : ''}. Virtual 1:1 from ${c.prices.exact ? '' : 'about '}${c.prices.sym}${c.prices.oneToOne12} a month (₹9,600). ${c.timeDiff}.`).join('\n')}
+${COUNTRIES.map((c) => `- [${COUNTRY_ROUTES[c.slug].name}](${abs(COUNTRY_ROUTES[c.slug].path)}): Live online personal training and nutrition coaching${c.hubCity === c.short ? '' : ` for ${c.hubCity} and ${c.inName}`}${c.hubCity === c.short ? ` in ${c.inName}` : ''}. Virtual 1:1 from ${c.prices.sym}${c.prices.oneToOne12} a month for 12 sessions. ${c.timeDiff}.`).join('\n')}
 
 ## About and contact
 

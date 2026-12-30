@@ -26,11 +26,11 @@ const faqs: FaqItem[] = [
   },
   {
     q: 'How much does an online personal trainer cost?',
-    a: 'Virtual 1:1 training is ₹9,600 a month for 12 live sessions, about £80, $102, A$153, C$147, AED 377 or S$131, and ₹12,000 for 16 sessions. Prices are set in Indian rupees, so local amounts change slightly with exchange rates.',
+    a: 'Virtual 1:1 training is ₹9,999 a month in India for 12 live sessions, £99 in the UK, $129 in the USA, A$199 in Australia, C$185 in Canada, AED 469 in the UAE and S$169 in Singapore. Each country has its own fixed price, with taxes included.',
   },
   {
     q: 'Do you offer online nutrition coaching too?',
-    a: 'Yes. Online nutrition coaching is ₹2,999 a month ($36), on its own or alongside training. Plans are food-first and built around the meals you already eat. Our coaches are certified nutrition coaches, not medical dietitians.',
+    a: 'Yes. Online nutrition coaching is ₹2,999 a month in India ($36 in the USA), on its own or alongside training. Plans are food-first and built around the meals you already eat. Our coaches are certified nutrition coaches, not medical dietitians.',
   },
   {
     q: 'What if my country is not listed?',
@@ -90,7 +90,7 @@ const schema = [
     </section>
 
     <QuickAnswer label="Quick answer: can I get a live online personal trainer in my country?" updatedOn="December 2026">
-      Yes. Proteinworkk is a live online personal training and nutrition coaching service based in Bangalore. Certified coaches train clients over Zoom in the UK, Australia, Canada, the USA, the UAE, Singapore and India, at a fixed weekly time in your local time zone. Virtual 1:1 training starts at ₹9,600 a month for 12 sessions, about £80 or $102.
+      Yes. Proteinworkk is a live online personal training and nutrition coaching service based in Bangalore. Certified coaches train clients over Zoom in the UK, Australia, Canada, the USA, the UAE, Singapore and India, at a fixed weekly time in your local time zone. Virtual 1:1 training starts at ₹9,999 a month for 12 sessions in India, £99 in the UK and $129 in the USA.
     </QuickAnswer>
 
     <div class="pw"><PwBase /><LiveSessions /></div>
@@ -106,7 +106,7 @@ const schema = [
             <a class="cc" href={COUNTRY_ROUTES[c.slug].path}>
               <div class="top"><span class="code">{c.code}</span><span class="tdiff">{c.timeDiff}</span></div>
               <h3>{c.hubCity === c.short ? c.short : `${c.hubCity} & ${c.short}`}</h3>
-              <p class="from">1:1 from <b>{c.prices.exact ? '' : '≈ '}{c.prices.sym}{c.prices.oneToOne12}</b> / month</p>
+              <p class="from">1:1 from <b>{c.prices.sym}{c.prices.oneToOne12}</b> / month</p>
               <p>{c.cardHook}</p>
               <i>View {c.short} coaching <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>
             </a>
