@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BookingCalendar from '../components/BookingCalendar.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Section from '../components/Section.astro';
 import PwBase from '../components/home/PwBase.astro';
 import { ROUTES, crumbsFor } from '../config/routes';
 import { breadcrumbs } from '../lib/schema';
@@ -15,15 +17,26 @@ const route = ROUTES.consultation;
         <div class="head">
           <h1>Book your <span class="g">free consultation</span></h1>
           <p class="lead">New to Proteinworkk? Pick a time for a 30-minute video call with head coach Shubham Kumar. Talk through your goals, schedule and any health considerations, and he’ll recommend a program. There is no obligation to join.</p>
+          <p class="jump">No time that suits you? <a href="#enquiry">Send us your details instead</a></p>
         </div>
         <div class="cal"><BookingCalendar /></div>
       </div>
     </section>
   </div>
+
+  <Section id="enquiry" tone="tint" labelledby="enquiry-title">
+    <div class="section__lead">
+      <h2 id="enquiry-title">Can’t find a time? Send us your details</h2>
+      <p class="lede">Fill in this short form and we will contact you to arrange your free call and suggest a program.</p>
+    </div>
+    <EnquiryForm />
+  </Section>
 </BaseLayout>
 
 <style>
   .book { padding: clamp(36px, 5vw, 72px) 0 clamp(48px, 6vw, 90px); }
   .book h1 { font-size: clamp(34px, 4.8vw, 62px); max-width: 18ch; }
+  .jump { margin: 14px 0 0; }
+  .jump a { color: #2f7a12; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .cal { margin-top: clamp(20px, 3vw, 36px); }
 </style>

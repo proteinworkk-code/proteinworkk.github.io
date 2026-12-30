@@ -130,6 +130,12 @@ console.log('5c. WhatsApp handoff: full enquiry prefilled to the business number
   const d = await send({ contact_method: 'WhatsApp' }, async () => { throw new Error('offline'); });
   ok(d.nav === 0 && decodeURIComponent(d.doc.getElementById('form-wa-error').href).includes('Asha Rao'), 'failed save still offers WhatsApp with the details'); }
 
+console.log('5d. The form also works on the free consultation page');
+{ const { w, doc, calls } = load('free-consultation/index.html', { url: 'https://proteinworkk.com/free-consultation/', fetchImpl: async () => ({ ok: true, json: async () => ({ ok: true }) }) });
+  w.setTimeout = () => {}; fill(doc, good); await submit(w, doc);
+  ok(calls.length === 1 && String(calls[0].opts.body).includes('page=%2Ffree-consultation%2F'), 'saved to the sheet with its page name');
+  ok(visible(doc.getElementById('form-success')) && doc.getElementById('form-wa').href.includes('919831153184'), 'WhatsApp step ready'); }
+
 console.log('6. Network failure -> error, no success');
 { const { w, doc, tracked } = load('contact/index.html', { endpoint: 'https://formspree.io/f/test', fetchImpl: async () => { throw new Error('offline'); } });
   fill(doc, good); await submit(w, doc);
