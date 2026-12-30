@@ -42,6 +42,10 @@ const nutritionPrice = P.exact
     : `₹2,999 a month, about ${money(P.nutrition)}`;
 
 const faqs: FaqItem[] = [
+  {
+    q: `Who is the best personal trainer in ${c.hubCity}?`,
+    a: `There is no official ranking, so the best personal trainer in ${c.hubCity} is the one who fits your goal, schedule and budget. Look for a certificate you can verify, live feedback on your form and a plan that is reviewed every week. Proteinworkk offers all three live on Zoom, and the first call is free so you can judge for yourself. We coach online only, not in person.`,
+  },
   ...c.faqs,
   {
     q: `Do you offer an online nutritionist or nutrition coach in ${c.hubCity}?`,
@@ -265,6 +269,21 @@ const schema = [serviceLd, breadcrumbs(crumbs), faqPage(faqs)];
             </tbody>
           </table>
         </div>
+      </div>
+    </section>
+
+    <section class="sec" id="best" aria-labelledby="best-h" style="padding-top:clamp(44px,5vw,72px)">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="best-h">How to choose the best personal trainer <span class="g">in {c.hubCity}</span></h2>
+          <p class="lead">Use the same three checks on every trainer you speak to, online or in person, including us.</p>
+        </div>
+        <div class="cards3">
+          <div class="rc"><h3>Verify the certificate</h3><p>{c.best.credential} Our coaches work from Bangalore and are K11 certified. Ask to see the certificate on your first call.</p></div>
+          <div class="rc"><h3>Compare the monthly price</h3><p>In-person training typically costs {c.best.price}. Our live 1:1 training is {P.exact ? '' : 'about '}{money(P.oneToOne12)} a month for 12 sessions of 45 minutes, taxes included.</p></div>
+          <div class="rc"><h3>Test the coaching</h3><p>Ask how they correct form, how often your plan is reviewed and what happens when you miss a session. A trainer who watches every set beats one who only sends a plan.</p></div>
+        </div>
+        <p class="fine"><a href={ROUTES.blogBestTrainer.path} style="color:var(--green);font-weight:600">Read the full guide and score your trainer</a></p>
       </div>
     </section>
 

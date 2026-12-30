@@ -29,7 +29,7 @@ export const ROUTES = {
     path: '/',
     name: 'Home',
     nav: 'Home',
-    lastModified: '2026-12-17',
+    lastModified: '2026-12-30',
     title: 'Online Personal Trainer for Live 1:1 Coaching | Proteinworkk',
     description:
       'Work with a certified online personal trainer, live on Zoom. 1:1, dual or small-group online personal training for weight loss and strength. Free consultation.',
@@ -133,7 +133,16 @@ export const ROUTES = {
     description:
       'Evidence-based guides on online personal training, muscle building, fat loss, and sustainable nutrition habits from certified fitness coaches.',
     indexable: true,
-    lastModified: '2026-12-19',
+    lastModified: '2026-12-30',
+  },
+  blogBestTrainer: {
+    path: '/blog/how-to-choose-best-personal-trainer/',
+    name: 'How to Choose the Best Personal Trainer',
+    title: 'Best Personal Trainer: How to Choose the Right One for You',
+    description:
+      'How to choose the best personal trainer: 8 checks, 10 questions to ask, a free scorecard, and how to verify trainers in Dubai, London, New York and more.',
+    indexable: true,
+    lastModified: '2026-12-30',
   },
   blogGlp1Strength: {
     path: '/blog/strength-training-on-glp-1/',
@@ -385,7 +394,7 @@ export const COUNTRY_ROUTES = Object.fromEntries(
       title: `${c.title} | Proteinworkk`,
       description: c.description,
       indexable: true,
-      lastModified: '2026-12-12',
+      lastModified: '2026-12-30',
     } satisfies Route,
   ]),
 ) as Record<CountrySlug, Route>;

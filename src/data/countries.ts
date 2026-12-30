@@ -62,6 +62,8 @@ export interface Country {
   cities: string[];
   /** Premium neighbourhoods coached online */
   areas: string[];
+  /** "Best personal trainer in <city>" section: how to verify a trainer locally, and typical in-person prices (sources: personal-trainer-cost guide) */
+  best: { credential: string; price: string };
   cardHook: string;
   timeDiff: string;
 }
@@ -77,7 +79,7 @@ export const COUNTRIES: Country[] = [
     offsetMin: -330,
     h1City: 'in London & across the UK',
     hubCity: 'London',
-    title: 'Online Personal Trainer in London & the UK',
+    title: 'Best Personal Trainer in London? Train Online',
     description:
       'Certified online personal trainer and nutrition coach for London and the UK, live on Zoom. Private 1:1, dual and group coaching from about £125 a month.',
     heroSub:
@@ -106,6 +108,10 @@ export const COUNTRIES: Country[] = [
     ],
     cities: ['London', 'Manchester', 'Birmingham', 'Leeds', 'Glasgow', 'Edinburgh', 'Leicester', 'Bristol'],
     areas: ['Mayfair', 'Kensington & Chelsea', 'Hampstead', 'Canary Wharf', 'Richmond', 'Surrey', 'Cheshire', 'Edinburgh New Town'],
+    best: {
+      credential: 'Look for a Level 3 personal trainer qualification and search the name on CIMSPA’s public credentials site.',
+      price: '£25–£100+ a session, about £40 on average',
+    },
     cardHook: 'Morning and lunchtime sessions that fit the UK working day.',
     timeDiff: 'India is 5h 30m ahead (winter)',
   },
@@ -119,7 +125,7 @@ export const COUNTRIES: Country[] = [
     offsetMin: 330,
     h1City: 'in Sydney & across Australia',
     hubCity: 'Sydney',
-    title: 'Online Personal Trainer in Sydney & Australia',
+    title: 'Best Personal Trainer in Sydney? Train Online',
     description:
       'Certified online personal trainer and nutrition coach for Sydney and Australia, live on Zoom. Private 1:1, dual and group coaching from about A$239 a month.',
     heroSub:
@@ -151,6 +157,10 @@ export const COUNTRIES: Country[] = [
     ],
     cities: ['Sydney', 'Melbourne', 'Brisbane', 'Perth', 'Adelaide', 'Canberra', 'Gold Coast', 'Hobart'],
     areas: ['Eastern Suburbs', 'North Shore', 'Mosman', 'Toorak', 'South Yarra', 'Brighton (VIC)', 'Peppermint Grove', 'Ascot (QLD)'],
+    best: {
+      credential: 'Certificate IV in Fitness is the recommended minimum. Check the name in AUSactive’s directory of registered professionals.',
+      price: 'A$40–A$90 a session, about A$75 on average',
+    },
     cardHook: 'Your evening is your coach’s afternoon. After-work sessions fit.',
     timeDiff: 'Sydney is 5h 30m ahead (December)',
   },
@@ -164,7 +174,7 @@ export const COUNTRIES: Country[] = [
     offsetMin: -630,
     h1City: 'in Toronto & across Canada',
     hubCity: 'Toronto',
-    title: 'Online Personal Trainer in Toronto & Canada',
+    title: 'Best Personal Trainer in Toronto? Train Online',
     description:
       'Certified online personal trainer and nutrition coach for Toronto and Canada, live on Zoom. Private 1:1, dual and group coaching from about C$229 a month.',
     heroSub:
@@ -196,6 +206,10 @@ export const COUNTRIES: Country[] = [
     ],
     cities: ['Toronto', 'Vancouver', 'Montreal', 'Calgary', 'Ottawa', 'Edmonton', 'Mississauga', 'Brampton'],
     areas: ['Yorkville', 'Rosedale', 'Forest Hill', 'Oakville', 'West Vancouver', 'Shaughnessy', 'Westmount', 'Mount Royal (Calgary)'],
+    best: {
+      credential: 'Ask which body certified them, such as canfitpro or CSEP, and confirm the certificate is current with that body.',
+      price: 'C$50–C$120 a session',
+    },
     cardHook: 'Before-work mornings that fall in your coach’s evening.',
     timeDiff: 'India is 10h 30m ahead of Toronto',
   },
@@ -209,7 +223,7 @@ export const COUNTRIES: Country[] = [
     offsetMin: -630,
     h1City: 'in New York & across the USA',
     hubCity: 'New York',
-    title: 'Online Personal Trainer in New York & the USA',
+    title: 'Best Personal Trainer in New York? Train Online',
     description:
       'Certified online personal trainer and nutrition coach for New York and the USA, live on Zoom. Private 1:1, dual and group coaching from about $159 a month.',
     heroSub:
@@ -241,6 +255,10 @@ export const COUNTRIES: Country[] = [
     ],
     cities: ['New York', 'San Francisco', 'Los Angeles', 'Chicago', 'Dallas', 'Houston', 'Seattle', 'New Jersey'],
     areas: ['Manhattan', 'Brooklyn Heights', 'Greenwich (CT)', 'The Hamptons', 'Silicon Valley', 'Beverly Hills', 'Bellevue (WA)', 'Edison & Princeton (NJ)'],
+    best: {
+      credential: 'Look for an NCCA-accredited certificate, such as ACE, NASM, ACSM or NSCA, and search the name on the USREPS registry.',
+      price: '$40–$120 a session',
+    },
     cardHook: 'A real coach live on Zoom, not an app sending workouts.',
     timeDiff: 'India is 10h 30m ahead of New York',
   },
@@ -254,7 +272,7 @@ export const COUNTRIES: Country[] = [
     offsetMin: -90,
     h1City: 'in Dubai & across the UAE',
     hubCity: 'Dubai',
-    title: 'Online Personal Trainer in Dubai & the UAE',
+    title: 'Best Personal Trainer in Dubai? Train Online',
     description:
       'Certified online personal trainer and nutrition coach for Dubai and the UAE, live on Zoom. Private 1:1, dual and group coaching from about AED 589 a month.',
     heroSub:
@@ -283,6 +301,10 @@ export const COUNTRIES: Country[] = [
     ],
     cities: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Al Ain', 'Ras Al Khaimah', 'Fujairah'],
     areas: ['Palm Jumeirah', 'Emirates Hills', 'Downtown Dubai', 'Dubai Marina', 'Jumeirah', 'Arabian Ranches', 'Saadiyat Island', 'Al Reem Island'],
+    best: {
+      credential: 'Trainers working in the UAE register with REPs UAE, which vets their qualifications. Ask for the registration and check it.',
+      price: 'AED 250–AED 450 a session',
+    },
     cardHook: 'Just 1h 30m apart, so almost any slot works.',
     timeDiff: 'India is 1h 30m ahead, all year',
   },
@@ -296,7 +318,7 @@ export const COUNTRIES: Country[] = [
     offsetMin: 150,
     h1City: 'in Singapore',
     hubCity: 'Singapore',
-    title: 'Online Personal Trainer in Singapore',
+    title: 'Best Personal Trainer in Singapore? Train Online',
     description:
       'Certified online personal trainer and nutrition coach in Singapore, live on Zoom. Private 1:1, dual and group coaching from about S$205 a month.',
     heroSub:
@@ -325,6 +347,10 @@ export const COUNTRIES: Country[] = [
     ],
     cities: ['Singapore'],
     areas: ['Orchard', 'Marina Bay', 'Sentosa Cove', 'Holland Village', 'Bukit Timah', 'Tanglin', 'River Valley', 'East Coast'],
+    best: {
+      credential: 'Ask for a certificate from a recognised body, such as ACE, NASM, ACSM or NCSF, and confirm it with the issuer.',
+      price: 'S$100–S$150 a session',
+    },
     cardHook: 'Evening sessions that fall in your coach’s afternoon.',
     timeDiff: 'Singapore is 2h 30m ahead, all year',
   },
@@ -338,7 +364,7 @@ export const COUNTRIES: Country[] = [
     offsetMin: 0,
     h1City: 'in Bangalore & across India',
     hubCity: 'Bangalore',
-    title: 'Online Personal Trainer in Bangalore & India',
+    title: 'Best Personal Trainer in Bangalore? Train Online',
     description:
       'Certified online personal trainer and nutrition coach in Bangalore and across India, live on Zoom. Private 1:1, dual and group coaching from ₹14,999 a month.',
     heroSub:
@@ -365,6 +391,10 @@ export const COUNTRIES: Country[] = [
     ],
     cities: ['Bengaluru', 'Mumbai', 'Delhi NCR', 'Hyderabad', 'Chennai', 'Pune', 'Kolkata', 'Ahmedabad'],
     areas: ['Koramangala', 'Indiranagar', 'Whitefield', 'Sadashivanagar', 'HSR Layout', 'Bandra & Juhu (Mumbai)', 'South Mumbai', 'Golf Course Road (Gurugram)'],
+    best: {
+      credential: 'Ask for a certificate from a recognised academy or body, such as K11, ACE or ISSA, and confirm it with the issuer.',
+      price: '₹500–₹1,500 an hour with independent trainers, or ₹15,000–₹25,000 a month at large metro gyms',
+    },
     cardHook: 'Our home base. Food-first Indian nutrition, rupee pricing.',
     timeDiff: 'Same time zone as your coach',
   },

@@ -96,6 +96,7 @@ const PAGES = {
   '/blog/online-personal-training-with-diet-plan/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/blog/live-online-personal-training-classes/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/blog/strength-training-on-glp-1/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
+  '/blog/how-to-choose-best-personal-trainer/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/blog/personal-trainer-cost/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/blog/online-personal-training-for-muscle-building/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/blog/virtual-personal-training-for-two-beginners/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },

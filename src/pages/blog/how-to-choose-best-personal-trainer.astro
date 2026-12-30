@@ -1,0 +1,376 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import DataTable from '../../components/DataTable.astro';
+import MedicalNote from '../../components/MedicalNote.astro';
+import FAQ from '../../components/FAQ.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Button from '../../components/Button.astro';
+import { ROUTES, COUNTRY_ROUTES, blogPostCrumbs } from '../../config/routes';
+import { WHATSAPP } from '../../config/site';
+import { blogPosting, breadcrumbs, faqPage, type FaqItem } from '../../lib/schema';
+import { PRICES, SESSION_MINUTES } from '../../data/programs';
+import { COUNTRIES } from '../../data/countries';
+
+const route = ROUTES.blogBestTrainer;
+const headline = 'How to Choose the Best Personal Trainer for You: 8 Checks and a Scorecard';
+const image = '/images/blog/best-personal-trainer/personal-trainer-correcting-form.jpg';
+const imageAlt = 'Personal trainer correcting a client’s arm position during a dumbbell shoulder press at home';
+const book = ROUTES.consultation.path;
+
+const waAsk = WHATSAPP.buildUrl(
+  'Hi Proteinworkk, I read your guide to choosing the best personal trainer and would like to book a free consultation.',
+);
+
+const checks: [string, string][] = [
+  ['They showed me a certificate I can verify', 'Certificate'],
+  ['They asked about my health, injuries and past training', 'Health questions'],
+  ['They have coached people with a goal like mine', 'Relevant experience'],
+  ['They will watch me train and correct my form live', 'Live form feedback'],
+  ['They will review and change my plan as I progress', 'Plan reviews'],
+  ['I know the full monthly price and the refund rules', 'Clear price and rules'],
+  ['Their times fit my normal week', 'Schedule'],
+  ['They made no promise of a fixed result by a fixed date', 'Honest claims'],
+];
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Who is the best personal trainer?',
+    a: 'There is no official ranking of personal trainers. The best one for you holds a certificate you can verify, has coached people with your goal, watches you train and fits your schedule and budget. "Best trainer" lists online are sometimes written by a company that appears on them, so treat them as a starting point.',
+  },
+  {
+    q: 'How do I find the best personal trainer near me?',
+    a: 'Shortlist three trainers from recommendations, gyms and reviews. Check each certificate, then book a trial or a call with all three and ask the same questions. If nobody nearby fits your hours, add a live online trainer to the list.',
+  },
+  {
+    q: 'What qualifications should a personal trainer have?',
+    a: 'Look for a recognised certificate you can check. Examples are a Level 3 personal trainer qualification in the UK, Certificate IV in Fitness in Australia and an NCCA-accredited certificate in the US. Current first aid and CPR training is a plus, and it matters most when you train in person.',
+  },
+  {
+    q: 'Can the best personal trainer for me be online?',
+    a: 'Yes, if the sessions are live. A live coach on video can see your form, count your reps and correct you as you move. In-person training is the better choice if you need hands-on support, a spotter for very heavy lifts or rehabilitation.',
+  },
+  {
+    q: 'How much should I pay for a good personal trainer?',
+    a: 'In-person sessions cost about $40 to $120 in the US and average about £40 in the UK. Live online training usually costs less. Proteinworkk charges about $159 (₹14,999) a month for 12 live one-to-one sessions. A higher price does not guarantee a better coach.',
+  },
+  {
+    q: 'What are the red flags when hiring a personal trainer?',
+    a: 'Be careful if a trainer will not show a certificate, skips questions about your health, promises a set number of kilos by a date, pushes supplements or detoxes, or will not put the price and refund rules in writing.',
+  },
+  {
+    q: 'How long should I try a trainer before deciding?',
+    a: 'Give it about four weeks of regular sessions. By then you should know the main movements, see your workouts being logged and have had at least one plan review. If none of that has happened, ask why or move on.',
+  },
+];
+
+const schema = [
+  blogPosting({
+    headline,
+    description: route.description,
+    path: route.path,
+    datePublished: '2026-12-30',
+    dateModified: '2026-12-30',
+    image,
+    authorName: 'Proteinworkk Coaching Team',
+    inLanguage: 'en',
+    keywords: [
+      'best personal trainer',
+      'how to choose a personal trainer',
+      'best online personal trainer',
+      'best personal trainer near me',
+      ...COUNTRIES.map((c) => `best personal trainer in ${c.hubCity}`),
+    ],
+  }),
+  breadcrumbs(blogPostCrumbs(route)),
+  faqPage(faqs),
+];
+
+const SOURCES: [string, string][] = [
+  ['Gavanda et al., Journal of Strength and Conditioning Research, 2025 (coached vs app vs written plan)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12529976'],
+  ['Better Health Channel, Victoria (Australia): how to choose a personal trainer', 'https://www.betterhealth.vic.gov.au/health/HealthyLiving/personal-trainers-how-to-choose-one'],
+  ['CIMSPA (UK): search verified credentials', 'https://accreditation.cimspa.co.uk/'],
+  ['USREPS (US): verify a certified exercise professional', 'https://usreps.org/resources/consumers/'],
+  ['Khaleej Times: how REPs UAE vets trainers', 'https://www.khaleejtimes.com/uae/reps-uae-champions-trustworthy-exercise-mentors-in-the-age-of-instagram-influencers?amp=1'],
+];
+---
+
+<BaseLayout route={route} schema={schema} ogImage={{ path: image, width: 1600, height: 900, alt: imageAlt }}>
+  <header class="article-header" aria-labelledby="article-h1">
+    <div class="container article-header__inner">
+      <Breadcrumbs items={blogPostCrumbs(route)} />
+      <h1 id="article-h1" class="article-header__title">{headline}</h1>
+      <p class="article-header__sub">
+        What to check, what to ask on the first call, and where to verify a trainer in seven countries.
+      </p>
+      <div class="article-header__meta">
+        <div class="article-author-tag">
+          <div class="article-author-avatar" aria-hidden="true">PW</div>
+          <span>Proteinworkk Coaching Team (K11 Certified)</span>
+        </div>
+        <span>Published: December 2026</span>
+        <span>Reading Time: 7 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <QuickAnswer label="Quick answer: how do I choose the best personal trainer?" updatedOn="December 2026">
+    The best personal trainer for you has a certificate you can verify, has coached people with your goal, watches you train, adjusts your plan as you progress and charges a clear price. There is no official ranking. Shortlist three trainers, ask each the same questions on a free call or trial, and pick the one you would happily see three times a week.
+  </QuickAnswer>
+
+  <div class="container">
+    <figure class="article-hero-media">
+      <img src={image} alt={imageAlt} width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" />
+      <figcaption>A good trainer spends the session watching you, not the clock.</figcaption>
+    </figure>
+
+    <div class="article-layout">
+      <article class="article-main" aria-label="Article content">
+        <div class="article-body">
+          <p>
+            Search for the best personal trainer in any city and you will find plenty of lists. Few explain how the names were picked, and some are written by a company that puts itself first.
+          </p>
+          <p>
+            We run an online coaching company, so we have a stake in this too. That is why this guide gives you checks you can run on any trainer, including us, and says where an in-person coach is the better choice.
+          </p>
+
+          <h2 id="checks">8 Things the Best Personal Trainers Have in Common</h2>
+          <ol>
+            <li><strong>A certificate you can verify.</strong> Ask who issued it and look it up. A good trainer will not mind.</li>
+            <li><strong>Questions before exercises.</strong> They ask about injuries, health conditions, medicines, sleep and past training before they plan a single set.</li>
+            <li><strong>Experience with your goal.</strong> Training a beginner with sore knees is different work from training a powerlifter. Ask for an example close to yours.</li>
+            <li><strong>Eyes on your form.</strong> They watch each set and fix one thing at a time.</li>
+            <li><strong>A plan that changes.</strong> Weights, reps and exercises move with your progress, and somebody is writing it down.</li>
+            <li><strong>Sensible food advice.</strong> They work with the meals you already eat and send medical questions to a doctor or dietitian.</li>
+            <li><strong>A clear price.</strong> You know the monthly total, the session length and the rules for missed sessions and refunds.</li>
+            <li><strong>Honest claims.</strong> They talk about habits and steady progress, not 10 kilos in 30 days.</li>
+          </ol>
+          <p>
+            Being watched matters more than it sounds. In a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12529976" target="_blank" rel="noopener">10-week trial published in 2025</a>, 15 of 17 people with a coach in the room completed at least 26 of their 30 workouts. Among those given the same program as a written plan, 25 of 47 did. The coached group was small and trained in person, so it does not prove a video call works equally well, but it does show how easily a plan on its own gets dropped.
+          </p>
+
+          <h2 id="scorecard">Score Your Trainer</h2>
+          <p>Tick what is true after your first call or trial session.</p>
+          <div class="score" id="trainer-scorecard">
+            <fieldset>
+              <legend>What did this trainer do?</legend>
+              {checks.map(([label, short], i) => (
+                <label class="score__row"><input type="checkbox" name={`check-${i + 1}`} data-short={short} /> <span>{label}</span></label>
+              ))}
+            </fieldset>
+            <div class="score__out" aria-live="polite">
+              <p class="score__n"><strong id="score-n">0</strong> out of {checks.length}</p>
+              <div class="score__bar"><i id="score-bar"></i></div>
+              <p id="score-msg">Tick the boxes to see how your trainer compares.</p>
+            </div>
+          </div>
+
+          <h2 id="questions">10 Questions to Ask on the First Call</h2>
+          <ol>
+            <li>Which certificate do you hold, and how can I check it?</li>
+            <li>Have you coached someone with my goal and starting point?</li>
+            <li>What would my first four weeks look like?</li>
+            <li>Will you be with me for every session?</li>
+            <li>How do you correct form?</li>
+            <li>How do you track progress, and how often do we review it?</li>
+            <li>What do you do if something hurts?</li>
+            <li>What is the full monthly cost, including tax and membership?</li>
+            <li>What happens when I miss a session or want to stop?</li>
+            <li>Can I speak to a current client or read independent reviews?</li>
+          </ol>
+          <p>Listen to how they answer as much as what they say. You will be spending a few hours a week with this person.</p>
+
+          <h2 id="by-city">Finding the Best Personal Trainer in Your City</h2>
+          <p>
+            Each country checks trainers differently. Use this table to verify the names on your shortlist, then open your location to see local prices and session times for live online training.
+          </p>
+          <DataTable
+            caption="How to verify a personal trainer and typical in-person prices by city"
+            headers={['Location', 'How to check a trainer', 'Typical in-person price']}
+            rows={COUNTRIES.map((c) => [
+              { text: `Best personal trainer in ${c.hubCity}`, href: `${COUNTRY_ROUTES[c.slug].path}#best` },
+              c.best.credential,
+              c.best.price,
+            ])}
+          />
+          <p>
+            Local registers mostly cover trainers working in that country. A coach who trains you online from abroad may hold a different certificate, so ask to see it and check with the body that issued it. Price sources are in our <a href={ROUTES.blogTrainerCost.path}>personal trainer cost guide</a>.
+          </p>
+
+          <h2 id="online-or-in-person">Online or In Person: Which Is Better for You?</h2>
+          <DataTable
+            caption="When to choose an in-person trainer and when to choose a live online trainer"
+            headers={['Your situation', 'Better choice', 'Why']}
+            rows={[
+              ['You lift very heavy or need a spotter', 'In person', 'Someone has to be able to catch the bar'],
+              ['You are recovering from surgery or a serious injury', 'Physiotherapist first', 'You need clinical, hands-on care before fitness coaching'],
+              ['You need physical help to balance or get up', 'In person', 'Safety comes before convenience'],
+              ['You travel or work long hours', 'Live online', 'The session moves with you'],
+              ['You want a coach at home without the travel fee', 'Live online', 'You only need a phone or laptop and some floor space'],
+              ['You are a beginner who wants form checks', 'Either', 'Choose the coach who watches every set'],
+            ]}
+          />
+          <p>
+            Check what "online" means before you pay. Some services send a plan and a weekly message. Others put a coach on a live call with you. Our guide on whether <a href={ROUTES.blogWorthIt.path}>online personal training is worth it</a> covers the difference.
+          </p>
+
+          <h2 id="red-flags">Red Flags to Walk Away From</h2>
+          <ul>
+            <li>They cannot name the body that certified them.</li>
+            <li>They never ask about injuries or health conditions.</li>
+            <li>Everybody gets the same workout.</li>
+            <li>They guarantee a number on the scale by a date.</li>
+            <li>They tell you to stop a prescribed medicine, or sell a detox to go with training.</li>
+            <li>They push you through sharp pain.</li>
+            <li>The price only appears after a long sales call, or "today only."</li>
+          </ul>
+
+          <h2 id="proteinworkk">How Proteinworkk Measures Up</h2>
+          <figure class="inline-figure">
+            <img src="/media/group-session.jpg" alt="Proteinworkk coach watching two clients row dumbbells on a live Zoom session" width="1280" height="720" loading="lazy" decoding="async" />
+            <figcaption>A real Proteinworkk session: two clients, one coach, live on Zoom.</figcaption>
+          </figure>
+          <p>Here are our answers to the same checks, so you can compare us with anyone else on your list.</p>
+          <DataTable
+            caption="Proteinworkk answers to the personal trainer checks"
+            headers={['Check', 'Our answer']}
+            rows={[
+              [{ text: 'Certificate', href: ROUTES.coaches.path }, 'Head coach Shubham Kumar is K11 certified. Ask to see the certificate on your first call.'],
+              ['Experience', 'Five years of coaching and 50+ clients trained'],
+              ['Live feedback', `Every session is ${SESSION_MINUTES} minutes, live on Zoom, with your form corrected as you move`],
+              ['Plan reviews', 'Your progress is reviewed every week'],
+              ['Price', `${PRICES.oneToOne12.label} (about $159), including all taxes`],
+              ['Missed sessions', 'Missed one-to-one sessions are rescheduled'],
+              ['Refunds', 'None once a program has started, so use the free call to decide first'],
+              ['What we do not do', 'In-person sessions, spotting or medical rehabilitation'],
+            ]}
+          />
+
+          <div class="callout callout--takeaway">
+            <p class="callout__title"><strong>Put Us on Your Shortlist</strong></p>
+            <p>Book a free call, ask us the 10 questions and fill in the scorecard. There is no obligation to join.</p>
+            <div class="cta-row">
+              <Button href={book} variant="primary" location="blog-best-trainer-inline-book">Book a Free Consultation</Button>
+              <Button href={waAsk} variant="secondary" location="blog-best-trainer-inline-wa">Ask on WhatsApp</Button>
+            </div>
+          </div>
+
+          <h2 id="sources">Sources</h2>
+          <ul class="source-list">
+            {SOURCES.map(([t, u]) => <li><a href={u} target="_blank" rel="noopener nofollow">{t}</a></li>)}
+          </ul>
+
+          <MedicalNote>
+            This guide is general information, not medical advice. If you are pregnant, managing a health condition or recovering from an injury, speak with your doctor before starting a training program.
+          </MedicalNote>
+
+          <div class="author-card">
+            <div class="author-card__avatar">PW</div>
+            <div>
+              <p class="author-card__name">Proteinworkk Coaching Team</p>
+              <p class="author-card__role">K11 Certified Personal Trainers and Nutrition Coaches</p>
+              <p class="author-card__bio">
+                Based in Bengaluru, India, and coaching clients live over Zoom worldwide. <a href={ROUTES.coaches.path}>Meet our coaches</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <aside class="article-sidebar" aria-label="Article navigation and programs">
+        <div class="sidebar-box sidebar-toc">
+          <p class="sidebar-box__title">In This Guide</p>
+          <ul>
+            <li><a href="#checks">8 Checks</a></li>
+            <li><a href="#scorecard">Trainer Scorecard</a></li>
+            <li><a href="#questions">Questions to Ask</a></li>
+            <li><a href="#by-city">Trainers by City</a></li>
+            <li><a href="#online-or-in-person">Online or In Person</a></li>
+            <li><a href="#red-flags">Red Flags</a></li>
+            <li><a href="#proteinworkk">How We Measure Up</a></li>
+            <li><a href="#faq">FAQs</a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-box" style="background: var(--olive-100); border-color: var(--olive-700);">
+          <p class="sidebar-box__title" style="color: var(--olive-700);">Try a Live Coach</p>
+          <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+            12 live 1:1 sessions a month from ₹14,999 (about $159). The first call is free.
+          </p>
+          <Button href={book} variant="primary" location="sidebar-blog-best-trainer">Book a Free Call</Button>
+        </div>
+
+        <div class="sidebar-box">
+          <p class="sidebar-box__title">Related Guides</p>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem;">
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.blogTrainerCost.path}>How Much Does a Personal Trainer Cost?</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.blogWorthIt.path}>Is Online Personal Training Worth It?</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.blogBeginnerGuide.path}>Fitness Guide for Beginners</a></li>
+            <li><a href={ROUTES.globalPresence.path}>Online Personal Trainer by Country</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="faq">
+    <FAQ items={faqs} tone="light" title="Choosing the best personal trainer: your questions answered" />
+  </div>
+
+  <CtaBand
+    headline="Ask us the 10 questions"
+    primary={{ label: 'Book a Free Consultation', href: book }}
+    secondary={{ label: 'Meet Our Coaches', href: ROUTES.coaches.path }}
+  >
+    Tell us your goal and your schedule on a free call, then decide whether we are the right trainer for you.
+  </CtaBand>
+</BaseLayout>
+
+<style>
+  .inline-figure { margin: 2rem 0; }
+  .inline-figure img { width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--line); display: block; }
+  .inline-figure figcaption { margin-top: 0.6rem; font-size: 0.88rem; color: var(--muted); }
+  .article-header :global(nav a) { color: #d2d35a; }
+  .article-body :global(.table-wrap) { margin-bottom: 1.5rem; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+  .source-list { font-size: 0.92rem; }
+  .source-list a { overflow-wrap: anywhere; }
+  .score { display: grid; gap: 1.5rem; margin: 1.5rem 0 2.5rem; padding: clamp(1.1rem, 3vw, 1.75rem); border-radius: var(--radius-lg); background: var(--olive-100); border: 1px solid var(--line); }
+  .score fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .score legend { font-family: var(--font-head); font-weight: 700; margin-bottom: 0.6rem; padding: 0; }
+  .score__row { display: flex; gap: 0.7rem; align-items: center; min-height: 44px; padding: 0.35rem 0; cursor: pointer; }
+  .score__row input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--forest); }
+  .score__out { align-self: start; padding: 1.25rem; border-radius: var(--radius-lg); background: var(--paper); border: 1px solid var(--line); }
+  .score__out p { margin: 0; }
+  .score__n strong { font-family: var(--font-head); font-size: 2.6rem; line-height: 1; }
+  .score__bar { height: 14px; margin: 0.9rem 0; border-radius: 8px; background: var(--olive-100); overflow: hidden; }
+  .score__bar i { display: block; width: 0; height: 100%; border-radius: 8px; background: var(--forest); transition: width 0.3s ease; }
+  @media (min-width: 720px) { .score { grid-template-columns: 1.4fr 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .score__bar i { transition: none; } }
+</style>
+
+<script>
+  const root = document.getElementById('trainer-scorecard');
+  if (root) {
+    const boxes = [...root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
+    const update = () => {
+      const n = boxes.filter((b) => b.checked).length;
+      const missing = boxes.filter((b) => !b.checked).map((b) => (b.dataset.short ?? '').toLowerCase());
+      document.getElementById('score-n')!.textContent = String(n);
+      document.getElementById('score-bar')!.style.width = `${(n / boxes.length) * 100}%`;
+      document.getElementById('score-msg')!.textContent =
+        n === 0
+          ? 'Tick the boxes to see how your trainer compares.'
+          : n === boxes.length
+            ? 'A strong match. Agree a four-week start and review it together.'
+            : n >= 6
+              ? `Promising. Ask about: ${missing.join(', ')}.`
+              : n >= 4
+                ? `Mixed. Get clear answers before you pay on: ${missing.join(', ')}.`
+                : 'Not enough yet. Ask more questions or speak to another trainer.';
+    };
+    root.addEventListener('change', update);
+    update();
+  }
+</script>
