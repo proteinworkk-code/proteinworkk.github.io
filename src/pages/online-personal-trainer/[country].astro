@@ -276,7 +276,7 @@ const schema = [serviceLd, breadcrumbs(crumbs), faqPage(faqs)];
         </div>
         <div class="cards3">
           <div class="rc"><h3>Verify the certificate</h3><p>{c.best.credential} Our coaches work from Bangalore and are K11 certified. Ask to see the certificate on your first call.</p></div>
-          <div class="rc"><h3>Compare the monthly price</h3><p>In-person training typically costs {c.best.price}. Our live 1:1 training is {P.exact ? '' : 'about '}{money(P.oneToOne12)} a month for 12 sessions of 45 minutes, taxes included.</p></div>
+          <div class="rc"><h3>Compare the monthly price</h3><p>In-person training typically costs {c.best.price}. Our live 1:1 training is {money(P.oneToOne12)} a month for 12 sessions of 45 minutes, taxes included.</p></div>
           <div class="rc"><h3>Test the coaching</h3><p>Ask how they correct form, how often your plan is reviewed and what happens when you miss a session. A trainer who watches every set beats one who only sends a plan.</p></div>
         </div>
         <p class="fine"><a href={ROUTES.blogBestTrainer.path} style="color:var(--green);font-weight:600">Read the full guide and score your trainer</a></p>
