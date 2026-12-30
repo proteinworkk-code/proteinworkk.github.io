@@ -303,7 +303,7 @@ export const ROUTES = {
     description:
       'How Proteinworkk uses the details you send us, and how cookies, Google Analytics and the Meta Pixel are used on this website.',
     indexable: true,
-    lastModified: '2026-12-07',
+    lastModified: '2026-12-30',
   },
   nutrition: {
     path: '/online-nutrition-coaching/',

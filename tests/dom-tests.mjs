@@ -53,12 +53,12 @@ const good = { name: 'Asha Rao', email: 'asha@example.com', phone: '+91 98765 43
 
 console.log('1. Empty submit shows accessible errors and sends nothing');
 { const { w, doc, calls } = load('contact/index.html', { endpoint: 'https://formspree.io/f/test', fetchImpl: async () => ({ ok: true }) });
-  await submit(w, doc);
+  doc.getElementById('f-method').value = 'Email'; await submit(w, doc);
   for (const id of ['f-name', 'f-email', 'f-consent']) {
     ok(doc.getElementById(id).getAttribute('aria-invalid') === 'true', `${id} aria-invalid`);
     ok(visible(doc.getElementById(id + '-error')) && doc.getElementById(id + '-error').textContent.length > 5, `${id} error text`);
   }
-  ok(!doc.getElementById('f-phone').hasAttribute('aria-invalid'), 'optional phone not flagged');
+  ok(!doc.getElementById('f-phone').hasAttribute('aria-invalid'), 'phone not flagged when Email is chosen');
   ok(doc.activeElement.id === 'f-name', 'focus moves to first invalid field');
   ok(calls.length === 0, 'no network call'); ok(!visible(doc.getElementById('form-success')) === true, 'no success'); }
 
@@ -113,6 +113,22 @@ console.log('5b. Google Sheet (Apps Script) endpoint: URL-encoded body, success 
   fill(doc, { ...good }); await submit(w, doc);
   ok(visible(doc.getElementById('form-error')) && /valid email/.test(doc.getElementById('form-error-text').textContent), 'Apps Script rejection shown as error');
   ok(!visible(doc.getElementById('form-success')) === true, 'no success'); ok(!tracked.some((t) => t[1] === 'enquiry_submitted'), 'no conversion event'); }
+
+console.log('5c. WhatsApp handoff: full enquiry prefilled to the business number');
+{ const send = async (vals, fetchImpl) => { const x = load('contact/index.html', { endpoint: 'https://script.google.com/macros/s/TEST/exec', fetchImpl }); x.nav = 0; x.w.setTimeout = (fn, ms) => { if (ms === 1200) x.nav++; }; fill(x.doc, { ...good, ...vals }); await submit(x.w, x.doc); return x; };
+  const saved = async () => ({ ok: true, json: async () => ({ ok: true }) });
+  const a = await send({ contact_method: 'WhatsApp', message: 'Tea & rice?\nMondays' }, saved);
+  const u = new URL(a.doc.getElementById('form-wa').href); const text = u.searchParams.get('text');
+  ok(u.host === 'wa.me' && u.pathname === '/919831153184', 'goes to the business number');
+  ok(['Asha Rao', '+91 98765 43210', 'asha@example.com', 'Bengaluru', 'Fat loss', 'Tea & rice?\nMondays'].every((v) => text.includes(v)), 'all details in the message');
+  ok(a.calls.length === 1 && a.nav === 1, 'saved first, then WhatsApp opens');
+  ok(!JSON.stringify(a.tracked).includes('Asha'), 'no personal data in analytics');
+  const b = await send({ contact_method: 'Email', phone: '' }, saved);
+  ok(b.calls.length === 1 && b.nav === 0, 'Email choice: saved, WhatsApp does not open by itself');
+  const c = await send({ contact_method: 'WhatsApp', phone: '' }, saved);
+  ok(c.calls.length === 0 && visible(c.doc.getElementById('f-phone-error')), 'WhatsApp choice needs a number');
+  const d = await send({ contact_method: 'WhatsApp' }, async () => { throw new Error('offline'); });
+  ok(d.nav === 0 && decodeURIComponent(d.doc.getElementById('form-wa-error').href).includes('Asha Rao'), 'failed save still offers WhatsApp with the details'); }
 
 console.log('6. Network failure -> error, no success');
 { const { w, doc, tracked } = load('contact/index.html', { endpoint: 'https://formspree.io/f/test', fetchImpl: async () => { throw new Error('offline'); } });

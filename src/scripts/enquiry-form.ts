@@ -12,6 +12,10 @@ if (form) {
   const errorBox = document.getElementById('form-error') as HTMLElement;
   const errorText = document.getElementById('form-error-text') as HTMLElement;
   const mailto = document.getElementById('form-mailto') as HTMLAnchorElement;
+  const waNumber = form.dataset.whatsapp ?? '';
+  const waLink = document.getElementById('form-wa') as HTMLAnchorElement;
+  const waNote = document.getElementById('form-wa-note') as HTMLElement;
+  const waErrorLink = document.getElementById('form-wa-error') as HTMLAnchorElement;
   const notice = document.getElementById('form-config-notice');
   const submitLabel = submit.textContent ?? 'Request a Free Consultation';
 
@@ -69,6 +73,10 @@ if (form) {
       setError(phone, 'Enter a valid phone number, or leave this blank.');
       bad.push(phone);
     }
+    if (!phone.value.trim() && field('contact_method').value === 'WhatsApp') {
+      setError(phone, 'Enter your WhatsApp number so we can reply, or choose Email as your contact method.');
+      bad.push(phone);
+    }
     if (!consent.checked) {
       setError(consent, 'Tick the box to agree before sending your enquiry.');
       bad.push(consent);
@@ -90,8 +98,26 @@ if (form) {
     return `mailto:${email}?subject=${encodeURIComponent('Proteinworkk enquiry')}&body=${encodeURIComponent(lines.join('\n'))}`;
   };
 
+  /** wa.me link that opens a chat with Proteinworkk with the whole enquiry already typed in. */
+  const buildWhatsApp = (data: FormData) => {
+    const get = (key: string) => String(data.get(key) ?? '').trim();
+    const lines = [
+      'Hi Proteinworkk, I have just filled in the enquiry form on your website.',
+      '',
+      `Name: ${get('name')}`,
+      get('phone') && `Phone: ${get('phone')}`,
+      `Email: ${get('email')}`,
+      get('city') && `City: ${get('city')}`,
+      `Program: ${programSelect?.selectedOptions[0]?.text ?? ''}`,
+      get('goal') && `Goal: ${get('goal')}`,
+      get('message') && `Message: ${get('message').slice(0, 1200)}`,
+    ].filter((line, i) => i === 1 || line);
+    return `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+  };
+
   const showError = (message: string, data: FormData) => {
     errorText.textContent = message;
+    waErrorLink.href = buildWhatsApp(data);
     mailto.href = buildMailto(data);
     mailto.textContent = 'Open an email with my details';
     errorBox.hidden = false;
@@ -105,6 +131,7 @@ if (form) {
   };
 
   // Clear a field's error as soon as the person starts fixing it.
+  field('contact_method').addEventListener('change', () => clearError(field('phone')));
   ['name', 'email', 'phone', 'consent'].forEach((n) => {
     const el = field(n);
     el.addEventListener('input', () => clearError(el));
@@ -129,7 +156,7 @@ if (form) {
     // Not configured: be honest. Nothing was sent.
     if (!endpoint) {
       showError(
-        'This form is not connected yet, so nothing has been sent. Please email us instead; the button below opens an email with the details you entered.',
+        'This form is not connected yet, so nothing has been sent. Please use the WhatsApp or email button below; your details are already filled in.',
         data,
       );
       return;
@@ -164,7 +191,7 @@ if (form) {
           ? json!.errors!.map((e) => e.message).filter(Boolean).join(' ')
           : '';
         showError(
-          `Your enquiry could not be sent${detail ? ` (${detail})` : ''}. Please try again, or email us instead.`,
+          `Your enquiry could not be sent${detail ? ` (${detail})` : ''}. Please send it on WhatsApp or by email instead.`,
           data,
         );
         return;
@@ -173,6 +200,9 @@ if (form) {
       // Real success: the server accepted it.
       form.hidden = true;
       notice?.setAttribute('hidden', '');
+      waLink.href = buildWhatsApp(data);
+      const viaWhatsApp = data.get('contact_method') === 'WhatsApp';
+      if (viaWhatsApp) waNote.textContent = 'WhatsApp is opening with your message ready. Tap Send there and we will reply in the chat. If it does not open, use the button below.';
       successBox.hidden = false;
       successBox.focus();
       // Only non-personal details go to analytics.
@@ -180,8 +210,10 @@ if (form) {
         program: String(data.get('program') ?? ''),
         goal: String(data.get('goal') ?? ''),
       });
+      // The enquiry is already saved. Same-tab navigation, because pop-ups are blocked after a network request.
+      if (viaWhatsApp) window.setTimeout(() => window.location.assign(waLink.href), 1200);
     } catch {
-      showError('Your enquiry could not be sent because of a connection problem. Please try again, or email us instead.', data);
+      showError('Your enquiry could not be sent because of a connection problem. Please send it on WhatsApp or by email instead.', data);
     } finally {
       setLoading(false);
     }

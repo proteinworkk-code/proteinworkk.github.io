@@ -42,7 +42,7 @@ export const SHORT_MEDICAL_NOTE =
  * owner's Google Sheet (see scripts/google-sheet-enquiries.gs). Paste its /exec URL below once deployed.
  * PUBLIC_FORM_ENDPOINT, if set, overrides it. Empty string = form not connected yet.
  */
-const SHEET_FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz78pMZiOoRntS9Ydi7JG_PEvbUyow0t_EDkxll75NFKvef5RLcImjsGyFt_nlNujrW/exec';
+const SHEET_FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzXHJ_cx0ObujcZgBFdFU-AoN1AUW3Qmjfeq-6hqP3yKoKqEQjCTZSd0FazOX7LAyyG/exec';
 export const FORM_ENDPOINT: string = String(import.meta.env.PUBLIC_FORM_ENDPOINT || SHEET_FORM_ENDPOINT).trim();
 
 /** GA4 measurement ID for site analytics. */
@@ -76,7 +76,7 @@ export const BOOKING_URL = 'https://calendly.com/proteinworkk/30min';
 /**
  * Contact methods the business has CONFIRMED it can support.
  */
-export const CONTACT_METHODS: string[] = ['Email', 'WhatsApp'];
+export const CONTACT_METHODS: string[] = ['WhatsApp', 'Email'];
 
 /** Opens the Proteinworkk Google Business Profile straight on its Reviews tab. */
 export const GOOGLE_REVIEWS_URL =
