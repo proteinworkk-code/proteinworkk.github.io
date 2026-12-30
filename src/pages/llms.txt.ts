@@ -41,7 +41,7 @@ export const GET: APIRoute = () => {
 ## Free resources
 
 - [Resources](${abs(ROUTES.resources.path)}): Free ebooks, the blog and a BMI calculator.
-${EBOOKS.map((e) => `- [${e.title} (free ebook, ${e.pages} pages, PDF)](${abs(EBOOK_ROUTES[e.slug].path)}): ${e.subtitle}. ${e.cardText}`).join('\n')}
+${EBOOKS.map((e) => `- [${e.topic} (free ebook, ${e.pages} pages, PDF)](${abs(EBOOK_ROUTES[e.slug].path)}): ${e.quickAnswer} Includes ${e.cardText}`).join('\n')}
 
 ## Online personal trainer by location
 

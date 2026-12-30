@@ -414,7 +414,7 @@ export const COUNTRY_ROUTES = Object.fromEntries(
 export const EBOOK_ROUTES: Record<string, Route> = Object.fromEntries(
   EBOOKS.map((e) => [
     e.slug,
-    { path: `/resources/${e.slug}/`, name: e.title, title: e.metaTitle, description: e.metaDescription, indexable: true, lastModified: e.published },
+    { path: `/resources/${e.slug}/`, name: e.topic, title: e.metaTitle, description: e.metaDescription, indexable: true, lastModified: e.published },
   ]),
 );
 
@@ -455,7 +455,7 @@ export const COMPANY_LINKS: SubNavItem[] = [
 
 /** Resources dropdown: free ebooks, blog and tools. */
 export const RESOURCE_LINKS: SubNavItem[] = [
-  { label: 'Free Ebooks', path: ROUTES.resources.path, desc: `Download ${EBOOKS[0].title}, our beginner strength guide` },
+  { label: 'Free Ebooks', path: ROUTES.resources.path, desc: 'Strength training for beginners: free workout plan PDF' },
   { label: 'Blog', path: ROUTES.blog.path, desc: 'Training, nutrition and fat loss guides' },
   { label: 'BMI Calculator', path: ROUTES.bmiCalculator.path, desc: 'Check your BMI with Indian and WHO ranges' },
 ];

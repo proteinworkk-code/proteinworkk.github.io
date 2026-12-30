@@ -106,7 +106,7 @@ const PAGES = {
   '/blog/are-carbohydrates-bad-for-weight-loss/': { jsonLd: ['BlogPosting', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/bmi-calculator/': { jsonLd: ['WebPage', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/resources/': { jsonLd: ['CollectionPage', 'BreadcrumbList'] },
-  '/resources/strong-from-scratch/': { jsonLd: ['Book', 'BreadcrumbList', 'FAQPage'] },
+  '/resources/strength-training-for-beginners/': { jsonLd: ['WebPage', 'BreadcrumbList', 'FAQPage'], quick: true },
   '/start/': { jsonLd: [] },
   '/terms-and-conditions/': { jsonLd: ['BreadcrumbList'] },
   '/shipping-and-delivery-policy/': { jsonLd: ['BreadcrumbList'] },

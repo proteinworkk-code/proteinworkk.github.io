@@ -8,7 +8,7 @@ import FAQ from '../../components/FAQ.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Button from '../../components/Button.astro';
-import { ROUTES, blogPostCrumbs } from '../../config/routes';
+import { ROUTES, blogPostCrumbs, EBOOK_ROUTES } from '../../config/routes';
 import { BRAND } from '../../config/site';
 import { blogPosting, breadcrumbs, faqPage, type FaqItem } from '../../lib/schema';
 import { programs, PRICES, GROUP_CAP, enquiryHref } from '../../data/programs';
@@ -185,6 +185,8 @@ const schema = [
           <p>
             Cardio mainly improves cardiorespiratory endurance. Strength training mainly improves force production, muscle mass, and bone density. Both belong in a well-rounded routine, but cardio alone cannot replace the unique stimulus that resistance places on muscle and bone.
           </p>
+
+          <p>Want the plans on paper? Download our free ebook on <a href={EBOOK_ROUTES['strength-training-for-beginners'].path}>strength training for beginners</a>, with home and gym workouts and a printable log.</p>
 
           <h2 id="benefits">Why Strength Training Is Important for Women</h2>
           <p>

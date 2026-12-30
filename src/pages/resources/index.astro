@@ -25,7 +25,7 @@ const reads = [ROUTES.blogBestTrainer, ROUTES.blogProteinPerDay, ROUTES.blogTrai
           <article class="book">
             <a class="cov" href={EBOOK_ROUTES[e.slug].path} tabindex="-1" aria-hidden="true"><img src={`/images/ebooks/${e.slug}/cover.webp`} alt="" width="760" height="1076" decoding="async" /></a>
             <div>
-              <h3>{e.title}</h3>
+              <h3>{e.topic}</h3>
               <p class="sub">{e.subtitle}</p>
               <p>{e.cardText}</p>
               <p class="meta">Free PDF, {e.pages} pages</p>

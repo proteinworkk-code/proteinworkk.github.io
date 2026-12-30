@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PwBase from '../../components/home/PwBase.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import StrengthGuide from '../../components/ebooks/StrengthGuide.astro';
 import FAQ from '../../components/FAQ.astro';
 import { ROUTES, EBOOK_ROUTES } from '../../config/routes';
 import { BRAND, FORM_ENDPOINT, WHATSAPP, abs } from '../../config/site';
@@ -13,34 +15,49 @@ const { e } = Astro.props as { e: Ebook };
 const route = EBOOK_ROUTES[e.slug];
 const dir = `/images/ebooks/${e.slug}`;
 const crumbs = [ROUTES.home, ROUTES.resources, route].map((r) => ({ name: r.name, path: r.path }));
-const book = {
+const page = {
   '@context': 'https://schema.org',
-  '@type': 'Book',
-  name: e.title,
+  '@type': 'WebPage',
+  name: e.metaTitle,
   description: e.metaDescription,
-  bookFormat: 'https://schema.org/EBook',
-  numberOfPages: e.pages,
-  inLanguage: 'en',
-  isAccessibleForFree: true,
-  datePublished: e.published,
-  image: abs(`${dir}/cover.jpg`),
   url: abs(route.path),
+  inLanguage: 'en',
+  datePublished: e.published,
+  dateModified: route.lastModified,
+  primaryImageOfPage: abs(`${dir}/share.jpg`),
   publisher: { '@type': 'Organization', name: BRAND.name, url: abs('/') },
+  mainEntity: {
+    '@type': 'Book',
+    name: e.title,
+    about: e.topic,
+    bookFormat: 'https://schema.org/EBook',
+    numberOfPages: e.pages,
+    inLanguage: 'en',
+    isAccessibleForFree: true,
+    datePublished: e.published,
+    image: abs(`${dir}/cover.jpg`),
+    author: { '@type': 'Organization', name: BRAND.name, url: abs('/') },
+    publisher: { '@type': 'Organization', name: BRAND.name, url: abs('/') },
+  },
 };
 const waAsk = WHATSAPP.buildUrl(`Hi Proteinworkk, please send me the free ebook "${e.title}".`);
 ---
-<BaseLayout route={route} schema={[book, breadcrumbs(crumbs), faqPage(e.faqs)]} ogImage={{ path: `${dir}/share.jpg`, width: 1200, height: 630, alt: `Cover of the free ebook ${e.title}` }}>
+<BaseLayout route={route} schema={[page, breadcrumbs(crumbs), faqPage(e.faqs)]} ogImage={{ path: `${dir}/share.jpg`, width: 1200, height: 630, alt: `${e.topic}: free workout plan PDF` }}>
   <PwBase />
   <div class="pw">
     <section class="phero top" aria-labelledby="eb-h1">
       <div class="wrap grid">
-        <div class="cov"><img src={`${dir}/cover.webp`} alt={`Cover of ${e.title}`} width="760" height="1076" fetchpriority="high" decoding="async" /></div>
         <div class="copy">
-          <h1 id="eb-h1">{e.title}</h1>
+          <h1 id="eb-h1">{e.h1[0]} <span class="hl">{e.h1[1]}</span></h1>
           <p class="lead">{e.intro}</p>
-
+        </div>
+        <div class="offer">
+          <img src={`${dir}/cover.webp`} alt={`Free ${e.topic} ebook cover`} width="760" height="1076" fetchpriority="high" decoding="async" />
+          <ul>{e.points.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div class="formcol">
           <div class="card" id="get">
-            <h2 id="eb-head">Get your free copy</h2>
+            <h2 id="eb-head">Download the free ebook</h2>
             <div id="eb-done" class="done" role="status" tabindex="-1" hidden>
               <h3>Your download has started</h3>
               <p>If it hasn’t, use the button below.</p>
@@ -80,7 +97,7 @@ const waAsk = WHATSAPP.buildUrl(`Hi Proteinworkk, please send me the free ebook 
                 <label for="eb-wa">You can message me on WhatsApp too. <span class="opt">(optional)</span></label>
               </div>
               <div class="wide">
-                <button id="eb-submit" class="pbtn go" type="submit">Download the free ebook</button>
+                <button id="eb-submit" class="pbtn go" type="submit">Get my free PDF</button>
                 <div id="eb-failed" class="failed" role="alert" hidden>
                   <p>We couldn’t send your details just now. Try again, or ask for the ebook on WhatsApp and we’ll send it there.</p>
                   <p><a href={waAsk} target="_blank" rel="noopener">Ask on WhatsApp</a></p>
@@ -92,7 +109,10 @@ const waAsk = WHATSAPP.buildUrl(`Hi Proteinworkk, please send me the free ebook 
       </div>
     </section>
 
-    <section class="look" aria-labelledby="look-h">
+  </div>
+  <QuickAnswer label="How should beginners start strength training?" updatedOn="December 2026">{e.quickAnswer}</QuickAnswer>
+  <div class="pw">
+    <section class="phero look" aria-labelledby="look-h">
       <div class="wrap">
         <div class="head"><h2 id="look-h">Have a <span class="g">look inside</span></h2></div>
         <div class="pages" tabindex="0" role="region" aria-label="Sample pages">
@@ -111,7 +131,22 @@ const waAsk = WHATSAPP.buildUrl(`Hi Proteinworkk, please send me the free ebook 
     </section>
   </div>
 
-  <div id="faq"><FAQ items={e.faqs} tone="light" title="Questions about the ebook" /></div>
+  {e.slug === 'strength-training-for-beginners' && <StrengthGuide />}
+
+  <FAQ items={e.faqs} tone="light" title="Strength training for beginners: common questions" />
+
+  <div class="pw">
+    <section class="phero last" aria-labelledby="last-h">
+      <div class="wrap head">
+        <h2 id="last-h">Start with a plan you can follow</h2>
+        <p>Download the ebook, or talk to a coach about your goal on a free 30-minute call.</p>
+        <div class="btns">
+          <a class="pbtn go" href="#get">Get my free PDF</a>
+          <a class="pbtn ghost" href={ROUTES.consultation.path} data-cta="primary" data-cta-location="ebook-end">Book a free call</a>
+        </div>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
 
 <script>
@@ -119,13 +154,18 @@ const waAsk = WHATSAPP.buildUrl(`Hi Proteinworkk, please send me the free ebook 
 </script>
 
 <style>
-  .top { padding: clamp(28px, 4vw, 60px) 0 clamp(36px, 5vw, 64px); }
-  .grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 76px); align-items: center; }
-  .cov { padding: clamp(24px, 4vw, 56px); border-radius: 28px; background: var(--forest); }
-  .cov img { display: block; width: 100%; max-width: 400px; height: auto; margin: auto; border-radius: 6px 12px 12px 6px; box-shadow: 0 30px 60px -18px #000; }
-  .copy h1 { font-size: clamp(36px, 5vw, 66px); }
-  .copy .lead { margin-top: 16px; }
-  .card { margin-top: 26px; padding: clamp(18px, 2.4vw, 30px); border: 1px solid var(--line2); border-radius: 24px; box-shadow: var(--sh2); background: #fff; scroll-margin-top: 90px; }
+  .top { padding: clamp(30px, 4vw, 60px) 0 clamp(34px, 4.6vw, 64px); background: var(--forest); color: #fff; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); grid-template-areas: 'copy form' 'offer form'; grid-template-rows: auto 1fr; gap: 28px clamp(28px, 5vw, 72px); }
+  .copy { grid-area: copy; } .offer { grid-area: offer; } .formcol { grid-area: form; }
+  .copy h1 { font-size: clamp(33px, 4.4vw, 60px); line-height: 1.06; }
+  .hl { color: #ff9a1a; }
+  .copy .lead { margin-top: 18px; color: rgba(255, 255, 255, .84); max-width: 52ch; }
+  .offer { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: clamp(20px, 3vw, 38px); align-items: center; align-self: start; }
+  .offer img { display: block; width: 100%; height: auto; border-radius: 5px 10px 10px 5px; box-shadow: 0 24px 50px -14px #000; }
+  .offer ul { list-style: none; padding: 0; display: grid; gap: 11px; }
+  .offer li { position: relative; padding-left: 28px; font-weight: 500; }
+  .offer li::before { content: ''; position: absolute; left: 3px; top: .38em; width: 13px; height: 7px; border: solid var(--lime); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
+  .card { color: var(--ink); padding: clamp(18px, 2.4vw, 30px); border: 1px solid var(--line2); border-radius: 24px; box-shadow: var(--sh2); background: #fff; scroll-margin-top: 90px; }
   .card h2 { font-size: 24px; margin-bottom: 16px; }
   .form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
   .form[hidden] { display: none; }
@@ -149,14 +189,19 @@ const waAsk = WHATSAPP.buildUrl(`Hi Proteinworkk, please send me the free ebook 
   .in dt { font-family: var(--font-head); font-weight: 600; font-size: 20px; padding-top: 14px; border-top: 3px solid #ff9a1a; }
   .in dd { margin: 6px 0 0; color: var(--mute); }
   .in { padding-bottom: clamp(36px, 5vw, 64px); }
-  .look { padding-bottom: 30px; }
+  .look { padding: clamp(40px, 5vw, 64px) 0 30px; }
+  .last { padding: clamp(44px, 6vw, 80px) 0 !important; background: var(--forest); color: #fff; }
+  .last p { color: rgba(255, 255, 255, .84); }
+  .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+  .ghost { border: 1px solid rgba(255, 255, 255, .5); }
+  .ghost:hover { color: #fff !important; border-color: #fff; }
   .ctr, .small { max-width: none; }
   .ctr { text-align: center; margin-top: 38px !important; }
   .small { text-align: center; margin-top: 16px !important; font-size: 13.5px; color: var(--mute); }
   @media (max-width: 900px) {
-    .grid { grid-template-columns: minmax(0, 1fr); }
-    .cov { padding: 22px; } .cov img { max-width: 190px; }
-    .pages { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'form' 'offer'; grid-template-rows: none; gap: 24px; }
+    .offer { grid-template-columns: minmax(0, 132px) minmax(0, 1fr); }
+      .pages { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
     .pages img { flex: 0 0 72%; width: 72%; scroll-snap-align: center; }
     .in dl { grid-template-columns: 1fr 1fr; }
   }

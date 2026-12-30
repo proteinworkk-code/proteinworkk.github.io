@@ -1,0 +1,99 @@
+---
+/** Readable guide on the strength ebook page. Every plan and figure here matches the PDF. */
+import DataTable from '../DataTable.astro';
+import { ROUTES } from '../../config/routes';
+
+const gym = [
+  ['Legs', 'Squat 3 × 6–10', 'Romanian deadlift 3 × 8–10', 'Leg press 3 × 10–12'],
+  ['Push', 'Dumbbell bench press 3 × 8–12', 'Overhead press 3 × 8–10', 'Push-up or chest press 3 × 8–15'],
+  ['Pull', 'Lat pulldown 3 × 8–12', 'Dumbbell row 3 × 8–12', 'Cable row 3 × 10–12'],
+  ['Legs again', 'Leg curl 2 × 10–15', 'Split squat 2 × 8–12 per leg', 'Hip thrust 3 × 8–12'],
+  ['Arms and shoulders', 'Lateral raise 2 × 12–20', 'Biceps curl 2 × 10–15', 'Triceps pushdown 2 × 10–15'],
+  ['Core and calves', 'Plank 2 × 20–45 sec', 'Calf raise 3 × 10–15', 'Suitcase carry 2 × 30 m per side'],
+];
+const home = [
+  ['Legs', 'Goblet squat 3 × 8–12', 'Romanian deadlift 3 × 8–12'],
+  ['Push', 'Push-up, any version 3 × 6–15', 'Overhead press 3 × 8–12'],
+  ['Pull', 'Dumbbell row 3 × 8–12 per side', 'Band row 3 × 10–15'],
+  ['Glutes and legs', 'Glute bridge 2 × 12–20', 'Split squat 3 × 8–12 per leg'],
+  ['Arms and shoulders', 'Lateral raise 2 × 12–20', 'Biceps curl 2 × 10–15'],
+  ['Core', 'Plank 2 × 20–45 sec', 'Dead bug 2 × 8–10 per side'],
+];
+const food = [
+  ['Chicken breast, cooked', '100 g', '30 g'],
+  ['Soya chunks', '50 g dry', '25 g'],
+  ['Paneer', '100 g', '18–20 g'],
+  ['Chickpeas or rajma, cooked', '1 cup', '13–15 g'],
+  ['Eggs', '2 large', '12 g'],
+  ['Dal, cooked, medium thick', '1 cup', '9–12 g'],
+  ['Curd', '200 g', '7 g'],
+];
+---
+<div class="guide">
+  <article class="container">
+    <h2 id="how-to-start">How to start strength training as a beginner</h2>
+    <p>You don’t need to be fit first. You need a few basic movements, a way to make them slowly harder, and enough food and sleep to recover.</p>
+    <ol>
+      <li><strong>Pick your days.</strong> Choose two or three days with a rest day between them. The World Health Organization advises muscle-strengthening work on <a href="https://www.ncbi.nlm.nih.gov/books/NBK566048/" rel="noopener" target="_blank">at least two days a week</a>.</li>
+      <li><strong>Cover six movements.</strong> Squat, hinge, lunge, push, pull and brace. Together they train your whole body.</li>
+      <li><strong>Do two or three hard sets.</strong> Use 6 to 12 repetitions on big lifts and 10 to 20 on small ones. Rest two to three minutes after big lifts.</li>
+      <li><strong>Stop before your form breaks.</strong> Finish most sets with one to three good repetitions still possible.</li>
+      <li><strong>Write it down.</strong> Note the weight and repetitions each time. That is how you know when to add weight.</li>
+    </ol>
+    <p>The biggest gain comes from starting. The American College of Sports Medicine’s <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/" rel="noopener" target="_blank">2026 review</a> found that going from no training to some training matters most.</p>
+    <p class="note"><strong>Check with a doctor first</strong> if you have heart, kidney or lung disease, uncontrolled blood pressure, diabetes medicine that can lower blood sugar, a recent injury or operation, or if you are pregnant or recently gave birth. Stop and get urgent help for chest pain or fainting.</p>
+
+    <h2 id="gym-workout-plan">3-day gym workout plan for beginners</h2>
+    <p>This suits most beginners who have a gym. Train on alternate days, such as Monday, Wednesday and Friday. “3 × 8–12” means three sets of 8 to 12 repetitions.</p>
+    <DataTable caption="3-day gym workout plan for beginners" headers={['Body part', 'Day 1', 'Day 2', 'Day 3']} rows={gym} />
+
+    <h2 id="home-workout-plan">2-day dumbbell workout plan at home</h2>
+    <p>You need a pair of adjustable dumbbells and a resistance band. Leave at least one day between sessions, for example Tuesday and Saturday.</p>
+    <DataTable caption="2-day dumbbell workout plan at home for beginners" headers={['Body part', 'Day 1', 'Day 2']} rows={home} />
+    <p class="mid"><a class="pbtn go2" href="#get" data-cta="primary" data-cta-location="ebook-mid">Get both plans as a free PDF</a></p>
+
+    <h2 id="add-weight">When should a beginner add weight?</h2>
+    <p>Use a repetition range such as 8 to 12. Start with a weight you can lift for about 8 repetitions in every set. Keep it the same and add repetitions from session to session. When all your sets reach 12, add the smallest weight you can and begin again at about 8.</p>
+    <p>This is called progressive overload. Some sessions will go backwards, so look at your progress over a month, not a day.</p>
+
+    <h2 id="results">What to expect in your first 12 weeks</h2>
+    <DataTable
+      caption="What beginners can expect in the first 12 weeks of strength training"
+      headers={['When', 'How to train', 'What you may notice']}
+      rows={[
+        ['Weeks 1–2', 'Learn the movements. Two sets of everything.', 'Some soreness, which fades'],
+        ['Weeks 3–6', 'Do all the sets. Add repetitions, then weight.', 'Movements feel natural and weights go up'],
+        ['Week 7', 'Easy week. Same weights, about half the sets.', 'Fresher joints and more energy'],
+        ['Weeks 8–12', 'Work a little harder, then compare your log with week 3.', 'Daily tasks feel easier'],
+      ]}
+    />
+
+    <h2 id="protein">How much protein do beginners need?</h2>
+    <p>An <a href="https://bjsm.bmj.com/content/52/6/376" rel="noopener" target="_blank">analysis of 49 studies</a> found that the muscle-building benefit of extra protein levels off at around 1.6 g per kg of body weight a day. For someone who weighs 60 kg that is about 96 g, and for 75 kg about 120 g. If you have kidney disease, ask your doctor before eating more protein.</p>
+    <DataTable caption="Protein in everyday Indian foods, approximate" headers={['Food', 'Portion', 'Protein (approx.)']} rows={food} />
+    <p>Want your own number? Use the calculator in our guide to <a href={ROUTES.blogProteinPerDay.path}>how much protein you need per day</a>.</p>
+
+    <h2 id="more">Keep reading</h2>
+    <ul>
+      <li><a href={ROUTES.blogBeginnerGuide.path}>Fitness guide for beginners</a>, with an 8-week plan</li>
+      <li><a href={ROUTES.blogWomensStrength.path}>Women’s strength training guide</a></li>
+      <li><a href={ROUTES.oneToOne.path}>Live 1:1 online personal training</a>, if you want a coach to check your form</li>
+    </ul>
+  </article>
+</div>
+
+<style>
+  .guide { padding: clamp(36px, 5vw, 68px) 0; background: #fff; }
+  .guide article { max-width: 900px; }
+  h2 { font-size: clamp(26px, 3vw, 38px); margin: clamp(38px, 5vw, 60px) 0 12px; }
+  h2:first-child { margin-top: 0; }
+  p, li { font-size: 17px; line-height: 1.65; }
+  p { margin: 0 0 16px; max-width: 72ch; }
+  ol, ul { margin: 0 0 18px; padding-left: 24px; }
+  li { margin-bottom: 10px; }
+  .note { padding: 16px 20px; border-radius: 14px; background: #fff3e2; }
+  .guide :global(.table-wrap) { margin: 18px 0; }
+  .mid { margin-top: 26px; }
+  .go2 { display: inline-block; padding: 15px 26px; border-radius: 999px; background: #ff9a1a; color: #1b2316; font-weight: 600; text-decoration: none; }
+  .go2:hover { background: #ffab42; }
+</style>

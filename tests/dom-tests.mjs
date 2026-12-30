@@ -242,7 +242,7 @@ console.log('12. BMI Calculator interactivity, formulas, ranges and validation')
 }
 
 console.log('13. Ebook download form');
-{ const page = 'resources/strong-from-scratch/index.html', url = 'https://proteinworkk.com/resources/strong-from-scratch/';
+{ const page = 'resources/strength-training-for-beginners/index.html', url = 'https://proteinworkk.com/resources/strength-training-for-beginners/';
   const send = async (w, doc) => { doc.getElementById('ebook-form').dispatchEvent(new w.Event('submit', { cancelable: true, bubbles: true })); await new Promise((r) => setTimeout(r, 30)); };
   const vals = { name: 'Asha Rao', email: 'asha@example.com', phone: '+91 98765 43210', consent: true };
   const a = load(page, { url, fetchImpl: async () => ({ ok: true, json: async () => ({ ok: true }) }) });

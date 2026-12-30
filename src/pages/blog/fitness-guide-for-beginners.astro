@@ -7,7 +7,7 @@ import FAQ from '../../components/FAQ.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Button from '../../components/Button.astro';
-import { ROUTES, blogPostCrumbs } from '../../config/routes';
+import { ROUTES, blogPostCrumbs, EBOOK_ROUTES } from '../../config/routes';
 import { WHATSAPP } from '../../config/site';
 import { blogPosting, breadcrumbs, faqPage, type FaqItem } from '../../lib/schema';
 import { PRICES, SMALL_GROUP_CAP, enquiryHref } from '../../data/programs';
@@ -247,6 +247,8 @@ const schema = [
               <Button href={ROUTES.oneToOne.path} variant="secondary" location="beginner-blog-inline-1-programs">See Personal Training</Button>
             </div>
           </aside>
+
+          <p>Want the plans on paper? Download our free ebook on <a href={EBOOK_ROUTES['strength-training-for-beginners'].path}>strength training for beginners</a>, with home and gym workouts and a printable log.</p>
 
           <h2 id="nutrition">Nutrition: Eat to Support Your Training</h2>
           <p>
