@@ -1,5 +1,5 @@
 /** Pricing page: currency switch, WhatsApp links that carry the chosen plan and price, and the short lead form. */
-type Market = { code: string; country: string; exact: boolean; tz: string[]; amounts: Record<string, string> };
+type Market = { code: string; country: string; slug: string; tz: string[]; amounts: Record<string, string> };
 const root = document.getElementById('pricing-page');
 
 if (root) {
@@ -15,11 +15,14 @@ if (root) {
     if (!m) return;
     root.querySelectorAll<HTMLElement>('[data-amt]').forEach((el) => { el.textContent = m.amounts[el.dataset.amt ?? ''] ?? el.textContent; });
     root.querySelectorAll<HTMLButtonElement>('[data-cur]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cur === code)));
-    root.querySelectorAll<HTMLElement>('[data-approx]').forEach((el) => { el.hidden = m.exact; });
     root.querySelectorAll<HTMLAnchorElement>('a[data-plan]').forEach((a) => {
       const key = a.dataset.key;
-      const price = key ? ` (${m.exact ? '' : 'about '}${m.amounts[key]})` : '';
-      a.href = waUrl(`Hi Proteinworkk, I'd like to know more about ${a.dataset.plan}${price}. I'm in ${m.country}.`);
+      const price = key ? ` (${m.amounts[key]})` : '';
+      a.href = waUrl(
+        a.dataset.plan === 'single'
+          ? `Hi Proteinworkk, I'd like to book one live session${price}. I'm in ${m.country}. What times are available?`
+          : `Hi Proteinworkk, I'd like to know more about ${a.dataset.plan}${price}. I'm in ${m.country}.`,
+      );
     });
     if (pickCountry) country.value = m.country;
   };
@@ -31,11 +34,13 @@ if (root) {
     }),
   );
 
-  // Start in the visitor's own currency when their time zone matches a country we price for.
+  // A country picked on the homepage (?country=uk) comes first. Otherwise start in the visitor's own currency when their time zone matches a country we price for.
   let tz = '';
   try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone ?? ''; } catch { /* keep rupees */ }
   const home = markets.find((m) => m.tz.some((z) => (z.endsWith('/') ? tz.startsWith(z) : tz === z)));
-  if (home && home.code !== 'INR') show(home.code, true);
+  const asked = markets.find((m) => m.slug === new URLSearchParams(window.location.search).get('country'));
+  if (asked) show(asked.code, true);
+  else if (home && home.code !== 'INR') show(home.code, true);
   else show('INR', home?.code === 'INR');
 
   // "Choose" buttons fill in the program and take people to the form.

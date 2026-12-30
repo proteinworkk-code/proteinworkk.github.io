@@ -380,7 +380,7 @@ export const ROUTES = {
     nav: 'Pricing',
     title: 'Online Personal Training Prices: 1:1, Group & Classes',
     description:
-      'Online personal trainer prices from ₹9,600 (about $102) a month. Compare 1:1, couples and group class prices for India, USA, UK, UAE and more.',
+      'Online personal trainer prices by country: ₹9,999 a month in India, $129 in the USA, £99 in the UK. Single sessions, 1:1, couples and group classes.',
     indexable: true,
     lastModified: '2026-12-30',
   },

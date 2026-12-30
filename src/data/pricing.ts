@@ -1,46 +1,31 @@
 /**
- * Every price on /pricing/ in each currency. Rupee prices come from programs.ts and local 1:1, dual and
- * nutrition amounts from countries.ts, so this page cannot drift from the country pages.
- * Group prices start from the confirmed $49 / ₹3,999 (GROUP_PRICES). Package amounts are rounded
- * conversions at the rates noted in countries.ts; the was amounts are the prices charged until 30 December 2026.
+ * Country prices (agreed 30 December 2026).
+ * India: ₹999 for one session, ₹9,999 a month for 12, ₹17,999 a month for 20 (5 a week), ₹14,999 for dual.
+ * Every other country: the India price plus 20%, converted at 30 December 2026 rates and rounded to a tidy local
+ * price (INR per unit: USD 93.7, GBP 119.2, AED 25.5, CAD 65, AUD 60.8, SGD 72). These are set prices: they do
+ * not move with the exchange rate. Group and nutrition prices are the ones already shown on the homepage, which
+ * are already about 15% to 20% above the rupee price; CAD, AUD and SGD follow the same rule.
+ * `w` amounts are the prices shown until 30 December 2026.
  */
 import { COUNTRIES, type CountrySlug } from './countries';
-import { GROUP_PRICES } from './programs';
 
-type PackageSet = { q: string; hy: string; y: string };
-const PACKAGES: Record<CountrySlug, PackageSet> = {
-  india: { q: '25,200', hy: '50,400', y: '99,000' },
-  uk: { q: '207', hy: '413', y: '809' },
-  usa: { q: '269', hy: '539', y: '1,065' },
-  uae: { q: '995', hy: '1,991', y: '3,911' },
-  australia: { q: '403', hy: '806', y: '1,584' },
-  canada: { q: '388', hy: '775', y: '1,523' },
-  singapore: { q: '345', hy: '690', y: '1,356' },
-};
-const GROUP: Record<CountrySlug, string> = {
-  india: GROUP_PRICES.INR.month,
-  uk: GROUP_PRICES.GBP.month,
-  usa: GROUP_PRICES.USD.month,
-  uae: GROUP_PRICES.AED.month,
-  australia: GROUP_PRICES.AUD.month,
-  canada: GROUP_PRICES.CAD.month,
-  singapore: '62',
-};
-const ORDER: CountrySlug[] = ['india', 'usa', 'uk', 'uae', 'canada', 'australia', 'singapore'];
+const A = {
+  india: { s1: '999', o12: '9,999', o12w: '14,999', o20: '17,999', du: '14,999', duw: '20,000', gr: '3,999', nu: '2,999' },
+  usa: { s1: '13', o12: '129', o12w: '159', o20: '229', du: '189', duw: '215', gr: '49', nu: '36' },
+  uk: { s1: '10', o12: '99', o12w: '125', o20: '179', du: '149', duw: '165', gr: '39', nu: '29' },
+  uae: { s1: '47', o12: '469', o12w: '589', o20: '849', du: '709', duw: '789', gr: '179', nu: '129' },
+  canada: { s1: '18', o12: '185', o12w: '229', o20: '329', du: '279', duw: '309', gr: '70', nu: '55' },
+  australia: { s1: '20', o12: '199', o12w: '239', o20: '355', du: '299', duw: '319', gr: '74', nu: '59' },
+  singapore: { s1: '17', o12: '169', o12w: '205', o20: '299', du: '249', duw: '274', gr: '62', nu: '49' },
+} satisfies Record<CountrySlug, Record<string, string>>;
 
-export const MARKETS = ORDER.map((slug) => {
+export type AmountKey = keyof (typeof A)['india'];
+
+/** Rupee amounts for structured data. */
+export const INR = { single: 999, month12: 9999, month20: 17999, dual: 14999, group: 3999, nutrition: 2999 } as const;
+
+export const MARKETS = (Object.keys(A) as CountrySlug[]).map((slug) => {
   const c = COUNTRIES.find((x) => x.slug === slug)!;
-  const p = c.prices;
-  const m = (v: string) => `${p.sym}${v}`;
-  return {
-    slug,
-    c,
-    code: p.code,
-    exact: !!p.exact,
-    amounts: {
-      o12: m(p.oneToOne12), o12w: m(p.was12), o16: m(p.oneToOne16), o16w: m(p.was16), du: m(p.dual), duw: m(p.wasDual),
-      gr: m(GROUP[slug]), nu: m(p.nutrition), q: m(PACKAGES[slug].q), hy: m(PACKAGES[slug].hy), y: m(PACKAGES[slug].y),
-    },
-  };
+  const amounts = Object.fromEntries(Object.entries(A[slug]).map(([k, v]) => [k, `${c.prices.sym}${v}`])) as Record<AmountKey, string>;
+  return { slug, c, code: c.prices.code, amounts };
 });
-export type AmountKey = keyof (typeof MARKETS)[number]['amounts'];

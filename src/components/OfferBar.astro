@@ -1,13 +1,10 @@
 ---
-/**
- * Slim price-drop bar at the top of every page. The struck price is the one charged until
- * 30 December 2026. Remove this bar once the lower price is simply the normal price.
- */
-import { PRICES } from '../data/programs';
-const p = PRICES.oneToOne12;
+/** Slim price bar at the top of every page. The struck price is the one charged until 30 December 2026. */
+import { MARKETS } from '../data/pricing';
+const p = MARKETS[0].amounts;
 ---
 <a class="offer-bar" href="/pricing/" data-cta="offer-bar">
-  <span>New lower price: live 1:1 coaching <s>{p.was}</s> <strong>₹{p.amount.toLocaleString('en-IN')}</strong> a month (about $102) for 12 sessions.</span> <u>See all prices</u>
+  <span>Live 1:1 coaching <s>{p.o12w}</s> <strong>{p.o12}</strong> a month in India, 12 sessions.</span> <u>See prices for your country</u>
 </a>
 
 <style>
