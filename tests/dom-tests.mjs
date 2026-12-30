@@ -241,5 +241,22 @@ console.log('12. BMI Calculator interactivity, formulas, ranges and validation')
   ok(doc.getElementById('ph').hidden === false, 'Placeholder shown after reset');
 }
 
+console.log('13. Ebook download form');
+{ const page = 'resources/strong-from-scratch/index.html', url = 'https://proteinworkk.com/resources/strong-from-scratch/';
+  const send = async (w, doc) => { doc.getElementById('ebook-form').dispatchEvent(new w.Event('submit', { cancelable: true, bubbles: true })); await new Promise((r) => setTimeout(r, 30)); };
+  const vals = { name: 'Asha Rao', email: 'asha@example.com', phone: '+91 98765 43210', consent: true };
+  const a = load(page, { url, fetchImpl: async () => ({ ok: true, json: async () => ({ ok: true }) }) });
+  await send(a.w, a.doc);
+  ok(a.calls.length === 0 && a.doc.getElementById('eb-name').getAttribute('aria-invalid') === 'true', 'empty form sends nothing and shows errors');
+  fill(a.doc, vals); let clicked = 0; a.doc.getElementById('eb-file').addEventListener('click', (e) => { clicked++; e.preventDefault(); });
+  await send(a.w, a.doc);
+  const body = a.calls[0]?.opts.body;
+  ok(body?.get('program') === 'Free ebook: Strong From Scratch' && body.get('contact_method') === 'Email' && /WhatsApp: No/.test(body.get('message')), 'lead is labelled and WhatsApp permission recorded');
+  ok(clicked === 1 && !a.doc.getElementById('eb-done').hidden && a.doc.getElementById('ebook-form').hidden, 'download starts and thank-you shows');
+  ok(!JSON.stringify(a.tracked).includes('asha'), 'no personal details in analytics');
+  const b = load(page, { url, fetchImpl: async () => ({ ok: true, json: async () => ({ ok: false }) }) });
+  fill(b.doc, vals); await send(b.w, b.doc);
+  ok(b.doc.getElementById('eb-done').hidden && !b.doc.getElementById('eb-failed').hidden, 'failed save shows an honest error'); }
+
 console.log(`\n${pass} passed, ${failN} failed`);
 process.exit(failN ? 1 : 0);

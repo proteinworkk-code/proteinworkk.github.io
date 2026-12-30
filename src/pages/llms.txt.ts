@@ -4,6 +4,8 @@ import { ROUTES, COUNTRY_ROUTES } from '../config/routes';
 import { COUNTRIES } from '../data/countries';
 import { programs, PRICES, GROUP_CAP, SMALL_GROUP_CAP, SESSION_MINUTES, SCHEDULE, POLICIES } from '../data/programs';
 import { trainers } from '../data/trainers';
+import { EBOOKS } from '../data/ebooks';
+import { EBOOK_ROUTES } from '../config/routes';
 
 /**
  * Optional llms.txt (a proposed convention; no search engine has confirmed it affects results).
@@ -35,6 +37,11 @@ export const GET: APIRoute = () => {
 - Refunds: ${POLICIES.refund} Policy: ${abs(ROUTES.policies.path)}
 - Coaches: ${trainers.filter((t) => t.verified).map((t) => `${t.name} (${t.role}; ${t.credentials.join(', ')}; ${t.experience}; specialities: ${t.specialities.join(', ')})`).join('; ')}. Profile: ${abs(ROUTES.coaches.path)}
 - 5 years in business, 50+ clients trained, 30+ documented results.
+
+## Free resources
+
+- [Resources](${abs(ROUTES.resources.path)}): Free ebooks, the blog and a BMI calculator.
+${EBOOKS.map((e) => `- [${e.title} (free ebook, ${e.pages} pages, PDF)](${abs(EBOOK_ROUTES[e.slug].path)}): ${e.subtitle}. ${e.cardText}`).join('\n')}
 
 ## Online personal trainer by location
 

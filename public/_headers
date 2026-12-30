@@ -6,6 +6,10 @@ https://:project.pages.dev/*
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
 
+# Ebook PDFs are offered through /resources/, so keep the files themselves out of search results.
+/downloads/*
+  X-Robots-Tag: noindex
+
 # Long-lived caching. /_astro files have content hashes, so they can be cached forever.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable

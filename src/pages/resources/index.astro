@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PwBase from '../../components/home/PwBase.astro';
+import { ROUTES, EBOOK_ROUTES, crumbsFor } from '../../config/routes';
+import { EBOOKS } from '../../data/ebooks';
+import { breadcrumbs, collectionPage } from '../../lib/schema';
+
+const route = ROUTES.resources;
+const reads = [ROUTES.blogBestTrainer, ROUTES.blogProteinPerDay, ROUTES.blogTrainerCost, ROUTES.blogBeginnerGuide];
+---
+<BaseLayout route={route} schema={[collectionPage(route.path, route.title, route.description), breadcrumbs(crumbsFor(route))]}>
+  <PwBase />
+  <div class="pw res">
+    <section class="phero top">
+      <div class="wrap head">
+        <h1>Free resources to <span class="g">get you started</span></h1>
+        <p class="lead">Ebooks to download, guides to read and a quick tool to check where you stand. Everything here is free.</p>
+      </div>
+    </section>
+
+    <section id="ebooks" aria-labelledby="eb-h" style="padding-top:0">
+      <div class="wrap">
+        <h2 id="eb-h" class="sr">Free ebooks</h2>
+        {EBOOKS.map((e) => (
+          <article class="book">
+            <a class="cov" href={EBOOK_ROUTES[e.slug].path} tabindex="-1" aria-hidden="true"><img src={`/images/ebooks/${e.slug}/cover.webp`} alt="" width="760" height="1076" decoding="async" /></a>
+            <div>
+              <h3>{e.title}</h3>
+              <p class="sub">{e.subtitle}</p>
+              <p>{e.cardText}</p>
+              <p class="meta">Free PDF, {e.pages} pages</p>
+              <a class="pbtn go" href={EBOOK_ROUTES[e.slug].path} data-cta="primary" data-cta-location="resources-ebook">Get the free ebook</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="more-h" class="more">
+      <div class="wrap">
+        <div class="head"><h2 id="more-h">Read and <span class="g">check</span></h2></div>
+        <div class="two">
+          <div class="box">
+            <h3>From the blog</h3>
+            <ul>{reads.map((r) => <li><a href={r.path}>{r.name}</a></li>)}</ul>
+            <a class="pbtn pbtn-g" href={ROUTES.blog.path}>See all articles</a>
+          </div>
+          <div class="box">
+            <h3>BMI calculator</h3>
+            <p>Enter your height and weight to see your BMI against both Indian and WHO ranges, with a plain explanation of what it can and can’t tell you.</p>
+            <a class="pbtn pbtn-g" href={ROUTES.bmiCalculator.path}>Check your BMI</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .top { padding: clamp(36px, 5vw, 72px) 0 clamp(28px, 4vw, 48px); }
+  .top h1 { font-size: clamp(34px, 5vw, 66px); max-width: 16ch; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .book { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center; padding: clamp(22px, 4vw, 56px); border-radius: 28px; background: var(--forest); color: #fff; }
+  .book + .book { margin-top: 22px; }
+  .cov img { display: block; width: min(330px, 100%); height: auto; margin-inline: auto; border-radius: 6px 12px 12px 6px; box-shadow: 0 30px 60px -18px #000; }
+  .book h3 { font-size: clamp(30px, 4vw, 54px); line-height: 1.05; }
+  .book p { margin-top: 16px; color: rgba(255, 255, 255, .8); max-width: 48ch; }
+  .book .sub { font-size: clamp(17px, 1.5vw, 20px); color: #fff; }
+  .book .meta { font-weight: 600; color: var(--lime); }
+  .book .go { margin-top: 24px; background: #ff9a1a; color: #1b2316; }
+  .book .go:hover { background: #ffab42; color: #1b2316; }
+  .more { padding-bottom: clamp(56px, 7vw, 100px); }
+  .more .head { margin-top: 24px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 32px; }
+  .box { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: clamp(22px, 3vw, 36px); border: 1px solid var(--line2); border-radius: 24px; }
+  .box h3 { font-size: 24px; }
+  .box p { color: var(--mute); }
+  .box ul { list-style: none; padding: 0; width: 100%; }
+  .box li a { display: block; padding: 11px 0; border-bottom: 1px solid var(--line); font-weight: 600; }
+  .box li a:hover { color: var(--green); }
+  .box .pbtn { margin-top: auto; }
+  @media (max-width: 760px) { .book, .two { grid-template-columns: minmax(0, 1fr); } .cov img { width: 210px; } }
+</style>

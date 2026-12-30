@@ -6,6 +6,7 @@
 import { BRAND, abs } from './site';
 import { programs, PRICES, GROUP_CAP, SMALL_GROUP_CAP, enquiryHref } from '../data/programs';
 import { COUNTRIES, type CountrySlug } from '../data/countries';
+import { EBOOKS } from '../data/ebooks';
 
 export interface Route {
   path: string;
@@ -373,6 +374,16 @@ export const ROUTES = {
     description: 'Pay securely online for your Proteinworkk 1:1, dual, group training or nutrition program.',
     indexable: false,
   },
+  resources: {
+    path: '/resources/',
+    name: 'Resources',
+    nav: 'Resources',
+    title: 'Free Fitness Resources: Ebooks, Guides & Tools | Proteinworkk',
+    description:
+      'Free fitness ebooks, training and nutrition guides, and a BMI calculator from the Proteinworkk coaching team. Download a beginner strength training ebook.',
+    indexable: true,
+    lastModified: '2026-12-30',
+  },
   globalPresence: {
     path: '/online-personal-trainer/',
     name: 'Global Presence',
@@ -399,9 +410,17 @@ export const COUNTRY_ROUTES = Object.fromEntries(
   ]),
 ) as Record<CountrySlug, Route>;
 
+/** One download page per ebook, built from src/data/ebooks.ts */
+export const EBOOK_ROUTES: Record<string, Route> = Object.fromEntries(
+  EBOOKS.map((e) => [
+    e.slug,
+    { path: `/resources/${e.slug}/`, name: e.title, title: e.metaTitle, description: e.metaDescription, indexable: true, lastModified: e.published },
+  ]),
+);
+
 export type RouteKey = keyof typeof ROUTES;
 
-export const routeList: Route[] = [...Object.values(ROUTES), ...Object.values(COUNTRY_ROUTES)];
+export const routeList: Route[] = [...Object.values(ROUTES), ...Object.values(COUNTRY_ROUTES), ...Object.values(EBOOK_ROUTES)];
 
 export interface SubNavItem {
   label: string;
@@ -423,7 +442,6 @@ export const TRAINING_SERVICES: SubNavItem[] = [
   { label: 'Girl Power (Women’s Training)', path: ROUTES.girlPower.path, desc: 'Women-only online group training & strength' },
   { label: 'Men’s Online Training', path: ROUTES.mens.path, desc: 'Hypertrophy, strength & conditioning for men' },
   { label: 'Nutrition Support', path: ROUTES.nutrition.path, desc: 'Certified nutritionist · diet for any cuisine · daily WhatsApp' },
-  { label: 'BMI Calculator (Free Tool)', path: ROUTES.bmiCalculator.path, desc: 'Calculate BMI with Indian & WHO reference ranges' },
 ];
 
 /** Company dropdown: about, global presence (country pages), client reviews, contact. */
@@ -433,6 +451,13 @@ export const COMPANY_LINKS: SubNavItem[] = [
   { label: 'Global Presence', path: ROUTES.globalPresence.path, desc: 'UK, Australia, Canada, USA, UAE, Singapore and India' },
   { label: 'Client Reviews', path: '/#reviews', desc: '5-star reviews from our clients on Google' },
   { label: 'Contact Us', path: ROUTES.contact.path, desc: 'WhatsApp, email or send an enquiry' },
+];
+
+/** Resources dropdown: free ebooks, blog and tools. */
+export const RESOURCE_LINKS: SubNavItem[] = [
+  { label: 'Free Ebooks', path: ROUTES.resources.path, desc: `Download ${EBOOKS[0].title}, our beginner strength guide` },
+  { label: 'Blog', path: ROUTES.blog.path, desc: 'Training, nutrition and fat loss guides' },
+  { label: 'BMI Calculator', path: ROUTES.bmiCalculator.path, desc: 'Check your BMI with Indian and WHO ranges' },
 ];
 
 /** Main navigation, in display order with Training and Company dropdowns. */
@@ -446,8 +471,10 @@ export const NAV_ITEMS: NavItem[] = [
     label: 'Company',
     children: COMPANY_LINKS,
   },
-  { label: ROUTES.bmiCalculator.nav as string, path: ROUTES.bmiCalculator.path },
-  { label: ROUTES.blog.nav as string, path: ROUTES.blog.path },
+  {
+    label: 'Resources',
+    children: RESOURCE_LINKS,
+  },
 ];
 
 export interface Crumb {

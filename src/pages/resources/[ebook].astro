@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PwBase from '../../components/home/PwBase.astro';
+import FAQ from '../../components/FAQ.astro';
+import { ROUTES, EBOOK_ROUTES } from '../../config/routes';
+import { BRAND, FORM_ENDPOINT, WHATSAPP, abs } from '../../config/site';
+import { EBOOKS, type Ebook } from '../../data/ebooks';
+import { FORM_GOALS } from '../../data/programs';
+import { breadcrumbs, faqPage } from '../../lib/schema';
+
+export const getStaticPaths = () => EBOOKS.map((e) => ({ params: { ebook: e.slug }, props: { e } }));
+const { e } = Astro.props as { e: Ebook };
+const route = EBOOK_ROUTES[e.slug];
+const dir = `/images/ebooks/${e.slug}`;
+const crumbs = [ROUTES.home, ROUTES.resources, route].map((r) => ({ name: r.name, path: r.path }));
+const book = {
+  '@context': 'https://schema.org',
+  '@type': 'Book',
+  name: e.title,
+  description: e.metaDescription,
+  bookFormat: 'https://schema.org/EBook',
+  numberOfPages: e.pages,
+  inLanguage: 'en',
+  isAccessibleForFree: true,
+  datePublished: e.published,
+  image: abs(`${dir}/cover.jpg`),
+  url: abs(route.path),
+  publisher: { '@type': 'Organization', name: BRAND.name, url: abs('/') },
+};
+const waAsk = WHATSAPP.buildUrl(`Hi Proteinworkk, please send me the free ebook "${e.title}".`);
+---
+<BaseLayout route={route} schema={[book, breadcrumbs(crumbs), faqPage(e.faqs)]} ogImage={{ path: `${dir}/share.jpg`, width: 1200, height: 630, alt: `Cover of the free ebook ${e.title}` }}>
+  <PwBase />
+  <div class="pw">
+    <section class="phero top" aria-labelledby="eb-h1">
+      <div class="wrap grid">
+        <div class="cov"><img src={`${dir}/cover.webp`} alt={`Cover of ${e.title}`} width="760" height="1076" fetchpriority="high" decoding="async" /></div>
+        <div class="copy">
+          <h1 id="eb-h1">{e.title}</h1>
+          <p class="lead">{e.intro}</p>
+
+          <div class="card" id="get">
+            <h2 id="eb-head">Get your free copy</h2>
+            <div id="eb-done" class="done" role="status" tabindex="-1" hidden>
+              <h3>Your download has started</h3>
+              <p>If it hasn’t, use the button below.</p>
+              <p><a id="eb-file" class="pbtn go" href={e.file} download>Download the PDF ({e.size})</a></p>
+              <p class="next">Want help putting it into practice? Head coach Shubham Kumar can go through your goal and suggest a plan on a free 30-minute call.</p>
+              <p><a class="pbtn alt" href={ROUTES.consultation.path} data-cta="primary" data-cta-location="ebook-thanks">Book a free call</a></p>
+            </div>
+
+            <form id="ebook-form" class="form" novalidate method="post" data-endpoint={FORM_ENDPOINT} data-title={e.title}>
+              <div class="field">
+                <label for="eb-name">Your name</label>
+                <input id="eb-name" name="name" type="text" autocomplete="name" required aria-describedby="eb-name-error" />
+                <p class="field__error" id="eb-name-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="eb-phone">WhatsApp number</label>
+                <input id="eb-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" required aria-describedby="eb-phone-error" />
+                <p class="field__error" id="eb-phone-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="eb-email">Email address</label>
+                <input id="eb-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="eb-email-error" />
+                <p class="field__error" id="eb-email-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="eb-goal">Main goal <span class="opt">(optional)</span></label>
+                <select id="eb-goal" name="goal"><option value="">Choose one</option>{FORM_GOALS.map((g) => <option value={g}>{g}</option>)}</select>
+              </div>
+              <div class="hp" aria-hidden="true"><label for="eb-gotcha">Leave this field empty</label><input id="eb-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" /></div>
+              <div class="field field--check wide">
+                <input id="eb-consent" name="consent" type="checkbox" required aria-describedby="eb-consent-error" />
+                <label for="eb-consent">I agree to Proteinworkk using my details to give me this ebook and follow up about it by email, as described in the <a href={ROUTES.privacy.path}>Privacy Policy</a>.</label>
+                <p class="field__error" id="eb-consent-error" hidden></p>
+              </div>
+              <div class="field field--check wide">
+                <input id="eb-wa" name="wa_ok" type="checkbox" />
+                <label for="eb-wa">You can message me on WhatsApp too. <span class="opt">(optional)</span></label>
+              </div>
+              <div class="wide">
+                <button id="eb-submit" class="pbtn go" type="submit">Download the free ebook</button>
+                <div id="eb-failed" class="failed" role="alert" hidden>
+                  <p>We couldn’t send your details just now. Try again, or ask for the ebook on WhatsApp and we’ll send it there.</p>
+                  <p><a href={waAsk} target="_blank" rel="noopener">Ask on WhatsApp</a></p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="look" aria-labelledby="look-h">
+      <div class="wrap">
+        <div class="head"><h2 id="look-h">Have a <span class="g">look inside</span></h2></div>
+        <div class="pages" tabindex="0" role="region" aria-label="Sample pages">
+          {e.previews.map((p) => <img src={p.src} alt={p.alt} width="760" height="1076" loading="lazy" decoding="async" />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="in" aria-labelledby="in-h">
+      <div class="wrap">
+        <div class="head"><h2 id="in-h">What you’ll <span class="g">get</span></h2></div>
+        <dl>{e.inside.map((x) => <div><dt>{x.title}</dt><dd>{x.text}</dd></div>)}</dl>
+        <p class="ctr"><a class="pbtn pbtn-p" href="#get">Get the free ebook</a></p>
+        <p class="small">General education, not medical advice. The book has not been reviewed by a doctor or dietitian.</p>
+      </div>
+    </section>
+  </div>
+
+  <div id="faq"><FAQ items={e.faqs} tone="light" title="Questions about the ebook" /></div>
+</BaseLayout>
+
+<script>
+  import '../../scripts/ebook-form.ts';
+</script>
+
+<style>
+  .top { padding: clamp(28px, 4vw, 60px) 0 clamp(36px, 5vw, 64px); }
+  .grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 76px); align-items: center; }
+  .cov { padding: clamp(24px, 4vw, 56px); border-radius: 28px; background: var(--forest); }
+  .cov img { display: block; width: 100%; max-width: 400px; height: auto; margin: auto; border-radius: 6px 12px 12px 6px; box-shadow: 0 30px 60px -18px #000; }
+  .copy h1 { font-size: clamp(36px, 5vw, 66px); }
+  .copy .lead { margin-top: 16px; }
+  .card { margin-top: 26px; padding: clamp(18px, 2.4vw, 30px); border: 1px solid var(--line2); border-radius: 24px; box-shadow: var(--sh2); background: #fff; scroll-margin-top: 90px; }
+  .card h2 { font-size: 24px; margin-bottom: 16px; }
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+  .form[hidden] { display: none; }
+  .form :global(.field) { margin: 0; }
+  .wide { grid-column: 1 / -1; }
+  .field--check { font-size: 14.5px; }
+  .field--check a, .failed a { color: var(--green); text-decoration: underline; }
+  .go { background: #ff9a1a !important; color: #1b2316 !important; }
+  .go:hover { background: #ffab42 !important; }
+  button.go { width: 100%; justify-content: center; font-size: 16.5px; }
+  button.go:disabled { opacity: .7; }
+  .failed { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: #fff0ec; }
+  .done:focus { outline: none; }
+  .done p { margin-top: 12px; }
+  .done h3 { font-size: 26px; }
+  .next { padding-top: 18px; border-top: 1px solid var(--line2); }
+  .alt { border: 1px solid var(--line2); }
+  .pages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 32px; padding-bottom: 12px; }
+  .pages img { width: 100%; height: auto; border: 1px solid var(--line2); border-radius: 10px; box-shadow: var(--sh); }
+  .in dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 36px; margin: 34px 0 0; }
+  .in dt { font-family: var(--font-head); font-weight: 600; font-size: 20px; padding-top: 14px; border-top: 3px solid #ff9a1a; }
+  .in dd { margin: 6px 0 0; color: var(--mute); }
+  .in { padding-bottom: clamp(36px, 5vw, 64px); }
+  .look { padding-bottom: 30px; }
+  .ctr, .small { max-width: none; }
+  .ctr { text-align: center; margin-top: 38px !important; }
+  .small { text-align: center; margin-top: 16px !important; font-size: 13.5px; color: var(--mute); }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .cov { padding: 22px; } .cov img { max-width: 190px; }
+    .pages { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .pages img { flex: 0 0 72%; width: 72%; scroll-snap-align: center; }
+    .in dl { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) { .form, .in dl { grid-template-columns: minmax(0, 1fr); } }
+</style>
