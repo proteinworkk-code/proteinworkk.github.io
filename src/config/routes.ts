@@ -135,6 +135,15 @@ export const ROUTES = {
     indexable: true,
     lastModified: '2026-12-19',
   },
+  blogGlp1Strength: {
+    path: '/blog/strength-training-on-glp-1/',
+    name: 'Strength Training on GLP-1',
+    title: 'Strength Training on GLP-1: How to Keep Muscle (2027 Guide)',
+    description:
+      'Losing muscle on a GLP-1? See what the 2026 T-REx trial found, plus a 3-day home workout plan, protein targets and tips for low-energy days.',
+    indexable: true,
+    lastModified: '2026-12-30',
+  },
   blogBiomechanics: {
     path: '/blog/exercise-biomechanics-exercise-selection/',
     name: 'Exercise Biomechanics and Exercise Selection',

@@ -62,15 +62,15 @@ const upcomingArticles = [
   <Section id="featured-guide" tone="white" labelledby="featured-title">
     <div class="section__lead">
       <h2 id="featured-title">Featured Training Guide</h2>
-      <p class="lede">Our new price guide: what personal trainers charge in seven countries, and how to get more coaching for your money.</p>
+      <p class="lede">New research and a simple plan for keeping your strength while you lose weight on GLP-1 medication.</p>
     </div>
 
     <div class="blog-grid blog-grid--featured">
       <article class="blog-card blog-card--featured" aria-labelledby="featured-post-title">
         <div class="blog-card__media">
           <img
-            src="/images/blog/personal-trainer-cost/live-online-personal-training-setup-at-home.jpg"
-            alt="Home training space with a live coaching call on a laptop, dumbbells and a kettlebell on a green mat"
+            src="/images/blog/strength-training-glp-1/strength-training-on-glp-1.jpg"
+            alt="Bathroom scale, dumbbells, a kettlebell and a measuring tape on a green exercise mat at home"
             class="blog-card__img"
             width="1600"
             height="900"
@@ -81,21 +81,21 @@ const upcomingArticles = [
         <div class="blog-card__body">
           <div class="blog-card__tags">
             <span class="tag-badge tag-badge--accent">Latest Guide</span>
-            <span class="tag-badge">Cost Guide</span>
+            <span class="tag-badge">Strength Training</span>
           </div>
           <h3 id="featured-post-title" class="blog-card__title">
-            <a href={ROUTES.blogTrainerCost.path}>How Much Does a Personal Trainer Cost? 2026–27 Prices by Country and Format</a>
+            <a href={ROUTES.blogGlp1Strength.path}>Strength Training on GLP-1: How to Keep Muscle While You Lose Weight</a>
           </h3>
           <p class="blog-card__excerpt">
-            Typical prices per session and per month in seven countries, a cost calculator, hidden fees to ask about and seven ways to pay less.
+            What the first trial of lifting on tirzepatide found, a three-day home workout plan, and how to eat enough protein when you are not hungry.
           </p>
           <div class="blog-card__meta">
             <span>By Proteinworkk Coaches</span>
-            <span>10 min read</span>
+            <span>9 min read</span>
             <span>December 2026</span>
           </div>
           <div style="margin-top: 1.25rem;">
-            <Button href={ROUTES.blogTrainerCost.path} variant="primary" location="blog-featured-card">
+            <Button href={ROUTES.blogGlp1Strength.path} variant="primary" location="blog-featured-card">
               Read Full Guide
             </Button>
           </div>
@@ -112,6 +112,42 @@ const upcomingArticles = [
     </div>
 
     <div class="blog-grid">
+      <!-- Card: Personal Trainer Cost -->
+      <article class="blog-card" aria-labelledby="card-trainer-cost-title">
+        <div class="blog-card__media">
+          <img
+            src="/images/blog/personal-trainer-cost/live-online-personal-training-setup-at-home.jpg"
+            alt="Home training space with a live coaching call on a laptop, dumbbells and a kettlebell on a green mat"
+            class="blog-card__img"
+            width="1600"
+            height="900"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="blog-card__body">
+          <div class="blog-card__tags">
+            <span class="tag-badge tag-badge--accent">New</span>
+            <span class="tag-badge">Cost Guide</span>
+          </div>
+          <h3 id="card-trainer-cost-title" class="blog-card__title">
+            <a href={ROUTES.blogTrainerCost.path}>How Much Does a Personal Trainer Cost? 2026–27 Prices by Country and Format</a>
+          </h3>
+          <p class="blog-card__excerpt">
+            Typical prices per session and per month in seven countries, a cost calculator, hidden fees to ask about and seven ways to pay less.
+          </p>
+          <div class="blog-card__meta">
+            <span>10 min read</span>
+            <span>December 2026</span>
+          </div>
+          <div style="margin-top: 1rem;">
+            <Button href={ROUTES.blogTrainerCost.path} variant="secondary" location="blog-card-trainer-cost">
+              Read Guide
+            </Button>
+          </div>
+        </div>
+      </article>
+
       <!-- Card: Online Personal Training for Muscle Building -->
       <article class="blog-card" aria-labelledby="card-muscle-building-title">
         <div class="blog-card__media">

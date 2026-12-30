@@ -1,0 +1,422 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import DataTable from '../../components/DataTable.astro';
+import MedicalNote from '../../components/MedicalNote.astro';
+import FAQ from '../../components/FAQ.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Button from '../../components/Button.astro';
+import { ROUTES, COUNTRY_ROUTES, blogPostCrumbs } from '../../config/routes';
+import { WHATSAPP } from '../../config/site';
+import { blogPosting, breadcrumbs, faqPage, type FaqItem } from '../../lib/schema';
+import { PRICES, SESSION_MINUTES, GROUP_CAP } from '../../data/programs';
+import { COUNTRIES, type CountrySlug } from '../../data/countries';
+
+const route = ROUTES.blogGlp1Strength;
+const headline = 'Strength Training on GLP-1: How to Keep Muscle While You Lose Weight';
+const dir = '/images/blog/strength-training-glp-1';
+const image = `${dir}/strength-training-on-glp-1.jpg`;
+const imageAlt = 'Bathroom scale, dumbbells, a kettlebell and a measuring tape on a green exercise mat at home';
+const book = ROUTES.consultation.path;
+
+const waAsk = WHATSAPP.buildUrl(
+  'Hi Proteinworkk, I read your guide to strength training on GLP-1 medication and would like to ask about a plan.',
+);
+
+/** Converted prices come from countries.ts so this guide never drifts from the country pages. */
+const pw12 = (slug: CountrySlug) => {
+  const p = COUNTRIES.find((c) => c.slug === slug)!.prices;
+  return `${p.sym}${p.oneToOne12}`;
+};
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Do you lose muscle on GLP-1 medication?',
+    a: 'Usually some, yes. In a body-scan study of tirzepatide, about 26% of the weight lost was lean mass and 74% was fat. Lean mass includes water and organs as well as muscle, so actual muscle loss is smaller. Some lean loss happens with any method of losing weight.',
+  },
+  {
+    q: 'Can you build muscle while taking a GLP-1?',
+    a: 'You can clearly get stronger. In the 2026 T-REx trial, people who lifted three times a week gained strength while losing about 22 kg. They still lost some lean tissue, so keeping muscle is a more realistic goal than adding a lot of it during rapid weight loss.',
+  },
+  {
+    q: 'How many days a week should I lift on a GLP-1?',
+    a: 'Three days is a good target. The T-REx trial used three supervised sessions a week, and a 2025 joint advisory from four US medical and nutrition societies also recommends at least three. If you are new to lifting, start with two and add the third after a few weeks.',
+  },
+  {
+    q: 'Is cardio or strength training better on a GLP-1?',
+    a: 'Strength training is the priority for keeping muscle. Cardio still matters for your heart and fitness, and the 2025 advisory suggests at least 150 minutes of moderate activity a week as well. If you only have time for one thing at first, lift, and walk when you can.',
+  },
+  {
+    q: 'How much protein do I need on a GLP-1?',
+    a: 'Experts have proposed 1.2 to 1.6 g per kg of body weight a day during active weight loss, or a simpler 80 to 120 g a day. Body-weight formulas can overestimate for people with a lot of weight to lose, so ask your doctor or dietitian to set your number.',
+  },
+  {
+    q: 'What is the best time to exercise after a GLP-1 injection?',
+    a: 'There is no proven best day. Many people feel most nauseous in the day or two after a dose or a dose increase, so plan your harder sessions for the days you usually feel best and keep the others light.',
+  },
+  {
+    q: 'Can an online personal trainer help me while I am on a GLP-1?',
+    a: 'Yes, with the training side. A live coach can plan your sessions, correct your form and adjust the work on low-energy days. A trainer cannot prescribe, change or advise on your medication. That stays with your doctor.',
+  },
+];
+
+const schema = [
+  blogPosting({
+    headline,
+    description: route.description,
+    path: route.path,
+    datePublished: '2026-12-30',
+    dateModified: '2026-12-30',
+    image,
+    authorName: 'Proteinworkk Coaching Team',
+    inLanguage: 'en',
+    keywords: [
+      'strength training on GLP-1',
+      'GLP-1 muscle loss',
+      'how to prevent muscle loss on GLP-1',
+      'GLP-1 workout plan',
+      'resistance training tirzepatide semaglutide',
+      'online personal trainer for GLP-1 users',
+    ],
+  }),
+  breadcrumbs(blogPostCrumbs(route)),
+  faqPage(faqs),
+];
+---
+
+<BaseLayout route={route} schema={schema} ogImage={{ path: image, width: 1600, height: 900, alt: imageAlt }}>
+  <header class="article-header" aria-labelledby="article-h1">
+    <div class="container article-header__inner">
+      <Breadcrumbs items={blogPostCrumbs(route)} />
+      <h1 id="article-h1" class="article-header__title">Strength Training on <span class="nb">GLP-1</span>: How to Keep Muscle While You Lose Weight</h1>
+      <p class="article-header__sub">
+        What the first trial of lifting on tirzepatide found, and a three-day plan you can do at home, even on low-appetite days.
+      </p>
+      <div class="article-header__meta">
+        <div class="article-author-tag">
+          <div class="article-author-avatar" aria-hidden="true">PW</div>
+          <span>Proteinworkk Coaching Team (K11 Certified)</span>
+        </div>
+        <span>Published: December 2026</span>
+        <span>Reading Time: 9 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <QuickAnswer label="Quick answer: should you lift weights on a GLP-1?" updatedOn="December 2026">
+    Yes, if your doctor agrees. Weight lost on GLP-1 medication includes some lean tissue as well as fat. In a 2026 trial, adults who lifted three times a week while taking tirzepatide lost about 24% less lean tissue than those on the medication alone, and they got stronger. Aim for three full-body sessions a week and enough protein.
+  </QuickAnswer>
+
+  <div class="container">
+    <figure class="article-hero-media">
+      <img src={image} alt={imageAlt} width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" />
+      <figcaption>The scale shows how much you have lost. It cannot show how much of it was muscle.</figcaption>
+    </figure>
+
+    <div class="article-layout">
+      <article class="article-main" aria-label="Article content">
+        <div class="article-body">
+          <p>
+            Your clothes are looser and the number on the scale keeps dropping. But the shopping bags feel heavier than they used to, and the stairs are harder than they should be at your new weight.
+          </p>
+          <p>
+            That can be a sign that some strength has gone along with the fat. It is a common worry among people taking GLP-1 weight-loss medication, such as semaglutide (Wegovy, Ozempic) or tirzepatide (Zepbound, Mounjaro). In the US alone, <strong>11% of adults</strong> told Gallup in 2026 that they currently take one for weight loss, up from 3% in 2024.
+          </p>
+          <p>
+            Until recently, advice to "just lift weights" rested on studies of ordinary dieting. In November 2026 that changed, when researchers in Australia published the first randomised trial of lifting alongside tirzepatide. Here is what they found and how to use it.
+          </p>
+
+          <div class="callout callout--takeaway">
+            <p class="callout__title"><strong>Key Takeaways</strong></p>
+            <ul>
+              <li>Lifting three times a week reduced lean tissue loss by about 24%. It did not stop it completely.</li>
+              <li>The bigger win was strength. Lifters got stronger while the medication-only group got weaker.</li>
+              <li>Lifting did not slow fat loss. Both groups lost about 22 kg (49 lb).</li>
+              <li>Protein matters, but eating enough is hard when you are not hungry. Plan it.</li>
+              <li>Your doctor manages the medication. A coach manages the training. Neither replaces the other.</li>
+            </ul>
+          </div>
+
+          <h2 id="muscle-loss">How Much Muscle Do You Lose on a GLP-1?</h2>
+          <p>
+            <strong>Roughly a quarter to two-fifths of the weight lost in the main trials was lean mass</strong>, depending on the medicine and the study. In a body-scan study of tirzepatide, about 26% of the weight lost was lean and 74% was fat. In the best-known semaglutide trial, the lean share was about 38%.
+          </p>
+          <p>
+            Those numbers sound alarming, so read them with care. "Lean mass" means everything that is not fat or bone mineral. It includes water and organs, and muscle is only about half of it. In the tirzepatide study, people who took a placebo and lost less weight had almost the same split: 25% lean, 75% fat.
+          </p>
+          <p>
+            So the medicine does not seem to attack muscle. You are losing a lot of weight quickly, and some lean tissue comes with it. The faster and larger the loss, the more there is to protect. This matters most after 50, when muscle is already harder to keep.
+          </p>
+
+          <h2 id="trial">What the 2026 <span class="nb">T-REx</span> Trial Found</h2>
+          <p>
+            Researchers at the University of Western Australia gave tirzepatide to 120 inactive adults aged 50 to 70 for 40 weeks. Half also did three supervised, one-hour lifting sessions a week. The results appeared in <em>Nature Medicine</em>.
+          </p>
+
+          <figure class="inline-figure">
+            <img
+              src={`${dir}/glp-1-lean-mass-loss-with-lifting.jpg`}
+              alt="Two stacks of discs comparing lean tissue lost over 40 weeks: 4.7 kg on medication only and 3.6 kg on medication plus lifting"
+              width="1600"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Average lean tissue lost over 40 weeks. Smaller is better. Source: T-REx trial, <em>Nature Medicine</em>, 2026.</figcaption>
+          </figure>
+
+          <DataTable
+            caption="T-REx trial results after 40 weeks, medication only compared with medication plus lifting"
+            headers={['After 40 weeks', 'Medication only', 'Medication + lifting']}
+            rows={[
+              ['Total weight lost', '22.6 kg (50 lb)', '22.3 kg (49 lb)'],
+              ['Fat lost', '17.2 kg (38 lb)', '18.0 kg (40 lb)'],
+              ['Lean tissue lost', '4.7 kg (10.3 lb)', '3.6 kg (7.9 lb)'],
+              ['Strength (chest press, pulldown, leg extension)', 'Went down on all three', 'Went up on all three'],
+              ['Blood pressure, cholesterol, blood sugar', 'Improved', 'Improved by a similar amount'],
+            ]}
+          />
+          <p>
+            <strong>Look at the strength row.</strong> By the end, the lifters were ahead by about 9 kg (20 lb) on the chest press and 13 kg (29 lb) on the pulldown. That is the gap between struggling with a suitcase and lifting it into the overhead locker.
+          </p>
+          <p>
+            The trial has limits. It took place at one centre, in a gym, with exercise physiologists in the room. Everyone was 50 to 70, and people with diabetes or heart disease were left out. We do not yet know how well the results carry over to younger adults, other medicines or training at home. Lilly supplied the tirzepatide but, according to the report, did not run or analyse the study.
+          </p>
+
+          <h2 id="workout-plan">A 3-Day GLP-1 Workout Plan You Can Do at Home</h2>
+          <p>
+            You do not need a gym to follow the same idea: train the whole body, three times a week, and slowly make it harder. Leave at least one day between sessions. Our coaches would start most beginners with something like this.
+          </p>
+
+          <figure class="inline-figure">
+            <img
+              src={`${dir}/home-strength-training-kit.jpg`}
+              alt="Home strength training kit: a sturdy wooden chair, two dumbbells, a kettlebell, two resistance bands and a water bottle"
+              width="1600"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>A sturdy chair, two dumbbells and a band cover every exercise below. The kettlebell is optional.</figcaption>
+          </figure>
+
+          <DataTable
+            caption="Beginner three-day strength plan for home"
+            headers={['Movement', 'Start here', 'Progress to', 'Sets and reps']}
+            rows={[
+              ['Squat', 'Sit to stand from a chair', 'Goblet squat with a dumbbell', '2–3 sets of 8–12'],
+              ['Hip hinge', 'Glute bridge on the floor', 'Dumbbell Romanian deadlift', '2–3 sets of 8–12'],
+              ['Push', 'Push-up against a wall', 'Dumbbell floor press', '2–3 sets of 8–12'],
+              ['Pull', 'Seated band row', 'One-arm dumbbell row', '2–3 sets of 8–12 each side'],
+              ['Overhead', 'Seated light dumbbell press', 'Standing dumbbell press', '2 sets of 8–12'],
+              ['Carry', 'Hold one dumbbell and walk', 'Two heavier dumbbells', '2 walks of 30 seconds'],
+            ]}
+          />
+
+          <h3>How hard should it feel?</h3>
+          <p>
+            Finish each set feeling that you could do two or three more good reps, but not ten. If you could chat through the last rep, the weight is too light to give your muscles a reason to stay.
+          </p>
+
+          <h3>Your first 12 weeks</h3>
+          <ol>
+            <li><strong>Weeks 1–4, learn:</strong> two sessions a week, two sets each, light weights. Get the movements right.</li>
+            <li><strong>Weeks 5–8, build:</strong> add the third session. When you reach 12 reps on every set, use a slightly heavier weight.</li>
+            <li><strong>Weeks 9–12, push:</strong> move to three sets on the main lifts and try the harder version of each exercise.</li>
+          </ol>
+          <p>
+            On other days, walk. A 2025 joint advisory from four US medical and nutrition societies suggests at least 150 minutes of moderate activity a week on top of strength work three times a week. For more on choosing movements that suit your body, see our <a href={ROUTES.blogBiomechanics.path}>guide to exercise selection</a>.
+          </p>
+
+          <h2 id="protein">How to Eat Enough Protein When You Are Not Hungry</h2>
+          <p>
+            Lifting tells your body to keep muscle. Protein gives it the material. The trouble is that these medicines work by cutting your appetite, so protein is often the first thing to slip.
+          </p>
+          <p>
+            Experts have proposed <strong>1.2 to 1.6 g of protein per kg of body weight a day</strong> during active weight loss, or a simpler <strong>80 to 120 g a day</strong>. The body-weight formula can overshoot if you have a lot to lose, so ask your doctor or dietitian for your own number, especially if you have kidney problems.
+          </p>
+          <p>These habits make the target easier to reach:</p>
+          <ul>
+            <li><strong>Eat the protein first.</strong> If you fill up halfway through a meal, the important part is done.</li>
+            <li><strong>Go smaller and more often.</strong> Small meals every three to four hours are easier on a queasy stomach than two large ones.</li>
+            <li><strong>Keep soft options ready.</strong> Greek yoghurt, eggs, cottage cheese, tofu, dal and fish usually go down more easily than a steak.</li>
+            <li><strong>Drink some of it.</strong> A shake or a glass of milk counts on days when chewing feels like work.</li>
+            <li><strong>Remember fluids and fibre.</strong> Constipation is a common side effect. Add fibre slowly.</li>
+          </ul>
+          <p>
+            Our <a href={ROUTES.blogProteinPerDay.path}>protein guide</a> has a calculator and food lists, including vegetarian options.
+          </p>
+
+          <h2 id="low-energy">What to Do on Nausea and Low-Energy Days</h2>
+          <p>
+            About half the people in the T-REx trial had nausea at some point, and lifting did not make side effects more frequent. Bad days are normal. Have a smaller version of the session ready so that one bad day does not become a lost week.
+          </p>
+          <DataTable
+            caption="How to adjust a strength session to how you feel"
+            headers={['How you feel', 'What to do']}
+            rows={[
+              ['Fine', 'Do the full session.'],
+              ['Tired or slightly queasy', 'Do one or two sets of each exercise with the same weight. Rest longer.'],
+              ['Nauseous', 'Swap the session for a slow walk or gentle mobility, then lift on your next good day.'],
+              ['Vomiting, dizzy or unable to keep fluids down', 'Do not train. Rest, and contact your doctor or pharmacist.'],
+            ]}
+          />
+          <div class="callout callout--research">
+            <p class="callout__title"><strong>Talk to your doctor before you start</strong></p>
+            <p>
+              This matters most if you take medicine that lowers blood pressure or blood sugar, you have a heart, kidney or joint condition, you are pregnant, or you have been inactive for a long time. Stop exercising and get urgent medical help for chest pain, fainting or severe breathlessness. Severe stomach pain that does not go away also needs urgent care.
+            </p>
+          </div>
+
+          <h2 id="after">What Happens When You Stop the Medication?</h2>
+          <p>
+            Many people regain weight. In one follow-up study of semaglutide, people regained about two-thirds of what they had lost within a year of stopping. Training habits seem to help.
+          </p>
+          <p>
+            A Danish trial compared supervised exercise with an older GLP-1 medicine, liraglutide. In the year after both ended, the medication-only group regained about <strong>6 kg more</strong> than the exercise-only group. People who had combined the two were also more likely to have kept off at least 10% of their starting weight than those who had taken a placebo.
+          </p>
+          <p>
+            So the best time to build a lifting habit is while the medication is making weight loss easier. Never stop or change a dose on your own. Plan that with your prescriber.
+          </p>
+
+          <h2 id="track">What to Track Besides the Scale</h2>
+          <p>Once a month, write down four things:</p>
+          <ul>
+            <li><strong>Your working weights.</strong> If your dumbbells are getting heavier while you are getting lighter, you are on the right path.</li>
+            <li><strong>Chair stands in 30 seconds.</strong> Sit, stand, repeat, and count. It is a quick check on leg strength.</li>
+            <li><strong>Your waist measurement.</strong> It tells you more about fat than body weight does.</li>
+            <li><strong>How daily life feels.</strong> Stairs, shopping, getting up off the floor.</li>
+          </ul>
+          <p>
+            Smart scales can estimate muscle, but their readings move with how much water you have had. Treat them as a trend, not a verdict.
+          </p>
+
+          <h2 id="coach">Do You Need a Personal Trainer on a GLP-1?</h2>
+          <p>
+            Not always. If you have lifted before and you turn up without being reminded, the plan above may be all you need.
+          </p>
+          <p>
+            A coach is worth paying for if you are new to weights, keep skipping sessions, or do not know how to adjust when you feel rough. In the T-REx trial every session was supervised, and people attended 91% of them. We cannot promise the same results from online training, because nobody has tested that yet. What live coaching does give you is someone who is expecting you, watches your form and changes the session on the day.
+          </p>
+
+          <h3>How we would work with you</h3>
+          <p>
+            Our 12-session plan works out at about three live sessions a week, the same frequency the trial used. Each one is {SESSION_MINUTES} minutes on Zoom with a certified coach.
+          </p>
+          <DataTable
+            caption="Proteinworkk programs for people using GLP-1 medication"
+            headers={['Program', 'Good for', 'Price']}
+            rows={[
+              [{ text: 'Virtual 1:1, 12 sessions a month', href: ROUTES.oneToOne.path }, 'Beginners, and anyone whose energy changes from week to week', `${PRICES.oneToOne12.label} (about ${pw12('usa')}, ${pw12('uk')}, ${pw12('australia')} or ${pw12('canada')})`],
+              [{ text: 'Dual 2:1', href: ROUTES.dual.path }, 'Couples or friends training together', PRICES.dualTraining.label],
+              [{ text: 'Online group training', href: ROUTES.group.path }, `Lower cost, up to ${GROUP_CAP} people a class`, PRICES.group.label],
+              [{ text: 'Nutrition support', href: ROUTES.nutrition.path }, 'Meals that fit a small appetite and your own cuisine', PRICES.nutrition.label],
+            ]}
+          />
+          <p>
+            Prices are set in Indian rupees, so other currencies are rounded and move a little with exchange rates. We coach clients in the <a href={COUNTRY_ROUTES.usa.path}>US</a>, <a href={COUNTRY_ROUTES.uk.path}>UK</a>, <a href={COUNTRY_ROUTES.australia.path}>Australia</a>, <a href={COUNTRY_ROUTES.canada.path}>Canada</a> and beyond. We do not sell, prescribe or advise on medication.
+          </p>
+
+          <div class="callout callout--takeaway">
+            <p class="callout__title"><strong>Start with a free call</strong></p>
+            <p>
+              Tell us where you are in your weight loss, what your doctor has said about exercise and which days you feel best. We will suggest a plan. There is no obligation to join.
+            </p>
+            <div class="cta-row">
+              <Button href={book} variant="primary" location="blog-glp1-inline">Book a Free Consultation</Button>
+              <Button href={waAsk} variant="secondary" location="blog-glp1-inline-wa">Ask on WhatsApp</Button>
+            </div>
+          </div>
+
+          <MedicalNote>
+            This article is general education, not medical advice. Brand names are mentioned only so readers can recognise their medicine, and Proteinworkk has no link with any drug company. Follow your prescriber’s advice, and check with them before starting a new exercise or nutrition plan.
+          </MedicalNote>
+
+          <div class="author-card">
+            <div class="author-card__avatar">PW</div>
+            <div>
+              <p class="author-card__name">Proteinworkk Coaching Team</p>
+              <p class="author-card__role">Personal Trainers &amp; Nutrition Coaches</p>
+              <p class="author-card__bio">
+                Based in Bengaluru, India, and coaching clients live online around the world. We focus on strength training and practical nutrition for real life.
+              </p>
+            </div>
+          </div>
+
+          <section id="sources" class="article-references" aria-labelledby="references-heading">
+            <h3 id="references-heading">Sources</h3>
+            <ul class="source-list">
+              <li>Green DJ, et al. Resistance exercise to attenuate lean mass loss during tirzepatide therapy for obesity: a randomized controlled trial. <em>Nature Medicine</em>, November 2026. <a href="https://doi.org/10.1038/s41591-026-04752-5" target="_blank" rel="noopener noreferrer">doi.org/10.1038/s41591-026-04752-5</a>. Summaries: <a href="https://www.uwa.edu.au/news/article/2026/november/resistance-training-key-to-maintaining-muscle-function-during-glp1-weight-loss" target="_blank" rel="noopener noreferrer">University of Western Australia</a>, <a href="https://www.news-medical.net/news/20261112/Muscle-benefits-of-lifting-weights-while-taking-tirzepatide.aspx" target="_blank" rel="noopener noreferrer">News-Medical</a>.</li>
+              <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11965027/" target="_blank" rel="noopener noreferrer">Body composition changes with tirzepatide in the SURMOUNT-1 trial</a>, 2025.</li>
+              <li>Mozaffarian D, et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12125019/" target="_blank" rel="noopener noreferrer">Nutritional priorities to support GLP-1 therapy for obesity: a joint advisory</a>, 2025. Used for the semaglutide lean mass figure, protein ranges, meal timing and activity targets.</li>
+              <li>Jensen SBK, et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10965408/" target="_blank" rel="noopener noreferrer">Healthy weight loss maintenance with exercise, GLP-1 receptor agonist, or both combined</a>. <em>eClinicalMedicine</em>, 2024.</li>
+              <li>Gallup. <a href="https://news.gallup.com/poll/712157/glp-usage-reaches-new-high.aspx" target="_blank" rel="noopener noreferrer">In U.S., GLP-1 usage reaches new high</a>, 2026.</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <aside class="article-sidebar" aria-label="Article navigation and programs">
+        <div class="sidebar-box sidebar-toc">
+          <p class="sidebar-box__title">In This Guide</p>
+          <ul>
+            <li><a href="#muscle-loss">How Much Muscle You Lose</a></li>
+            <li><a href="#trial">The T-REx Trial</a></li>
+            <li><a href="#workout-plan">3-Day Workout Plan</a></li>
+            <li><a href="#protein">Protein With a Low Appetite</a></li>
+            <li><a href="#low-energy">Nausea and Low Energy</a></li>
+            <li><a href="#after">After You Stop</a></li>
+            <li><a href="#track">What to Track</a></li>
+            <li><a href="#coach">Do You Need a Trainer?</a></li>
+            <li><a href="#faq">FAQs</a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-box" style="background: var(--olive-100); border-color: var(--olive-700);">
+          <p class="sidebar-box__title" style="color: var(--olive-700);">Lift Three Times a Week, Live</p>
+          <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+            12 live 1:1 sessions a month on Zoom, about {pw12('usa')} (₹14,999). The first call is free.
+          </p>
+          <Button href={book} variant="primary" location="sidebar-blog-glp1">Book a Free Consultation</Button>
+        </div>
+
+        <div class="sidebar-box">
+          <p class="sidebar-box__title">Related Guides</p>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem;">
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.blogProteinPerDay.path}>How Much Protein Per Day?</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.blogMuscleBuilding.path}>Building Muscle From Home</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.blogWeightLoss.path}>Best Weight Loss Programs</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href={ROUTES.blogTrainerCost.path}>Personal Trainer Cost Guide</a></li>
+            <li><a href={ROUTES.blog.path}>All Fitness Articles</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="faq">
+    <FAQ items={faqs} tone="light" title="GLP-1 and strength training: your questions answered" />
+  </div>
+
+  <CtaBand
+    headline="Lose the weight and keep your strength"
+    primary={{ label: 'Book a Free Consultation', href: book }}
+    secondary={{ label: 'See 1:1 Training', href: ROUTES.oneToOne.path }}
+  >
+    Get a live coach, a plan that bends around your good and bad days, and someone who notices when you miss a session.
+  </CtaBand>
+</BaseLayout>
+
+<style>
+  .nb { white-space: nowrap; }
+  .inline-figure { margin: 2rem 0; }
+  .inline-figure img { width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--line); display: block; }
+  .inline-figure figcaption { margin-top: 0.6rem; font-size: 0.88rem; color: var(--muted); }
+  .article-header :global(nav a) { color: #d2d35a; }
+  .article-body :global(.table-wrap) { margin-bottom: 1.5rem; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+  .article-references { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .source-list { font-size: 0.92rem; }
+  .source-list a { overflow-wrap: anywhere; }
+</style>
