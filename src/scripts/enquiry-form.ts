@@ -101,15 +101,14 @@ if (form) {
   /** wa.me link that opens a chat with Proteinworkk with the whole enquiry already typed in. */
   const buildWhatsApp = (data: FormData) => {
     const get = (key: string) => String(data.get(key) ?? '').trim();
+    const goal = get('goal');
     const lines = [
-      'Hi Proteinworkk, I have just filled in the enquiry form on your website.',
+      `Hi Shubham, I'm ${get('name')}. ${goal ? `I'm looking for help with: ${goal}.` : "I'd like to start training."} I just filled in the form on your website.`,
       '',
-      `Name: ${get('name')}`,
       get('phone') && `Phone: ${get('phone')}`,
       `Email: ${get('email')}`,
       get('city') && `City: ${get('city')}`,
       `Program: ${programSelect?.selectedOptions[0]?.text ?? ''}`,
-      get('goal') && `Goal: ${get('goal')}`,
       get('message') && `Message: ${get('message').slice(0, 1200)}`,
     ].filter((line, i) => i === 1 || line);
     return `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join('\n'))}`;

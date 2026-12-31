@@ -79,7 +79,7 @@ if (root) {
 
     const program = document.getElementById('pf-program') as HTMLSelectElement;
     const programName = program.options[program.selectedIndex].text;
-    const text = `Hi Proteinworkk, I just asked about prices on your website. I'm interested in: ${programName}. I'm in ${country.value}.`;
+    const text = `Hi Shubham, I'm ${field('name').value.trim()}. I just asked about prices on your website. I'm interested in: ${programName}. I'm in ${country.value}.`;
     ['pf-wa-done', 'pf-wa-failed'].forEach((id) => { ($(id) as HTMLAnchorElement).href = waUrl(text); });
     const body = new URLSearchParams({
       name: field('name').value.trim(),
@@ -104,6 +104,8 @@ if (root) {
       $('pf-done').hidden = false;
       $('pf-done').focus();
       window.pwTrack?.('generate_lead', { form: 'pricing', program: program.value });
+      // The lead is already saved. Open WhatsApp with the message ready, so the coach is notified once they tap Send.
+      window.setTimeout(() => window.location.assign(waUrl(text)), 1200);
     } catch {
       $('pf-failed').hidden = false;
     } finally {

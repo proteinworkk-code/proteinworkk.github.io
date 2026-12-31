@@ -121,6 +121,7 @@ console.log('5c. WhatsApp handoff: full enquiry prefilled to the business number
   const u = new URL(a.doc.getElementById('form-wa').href); const text = u.searchParams.get('text');
   ok(u.host === 'wa.me' && u.pathname === '/919831153184', 'goes to the business number');
   ok(['Asha Rao', '+91 98765 43210', 'asha@example.com', 'Bengaluru', 'Fat loss', 'Tea & rice?\nMondays'].every((v) => text.includes(v)), 'all details in the message');
+  ok(text.startsWith("Hi Shubham, I'm Asha Rao. I'm looking for help with: Fat loss."), 'message opens with who they are and their goal');
   ok(a.calls.length === 1 && a.nav === 1, 'saved first, then WhatsApp opens');
   ok(!JSON.stringify(a.tracked).includes('Asha'), 'no personal data in analytics');
   const b = await send({ contact_method: 'Email', phone: '' }, saved);
@@ -268,11 +269,14 @@ console.log('14. Pricing page: currency switch and lead form');
   ok(decodeURIComponent(a.doc.querySelector('a[data-key="o12"]').href).includes('£99'), 'WhatsApp message carries the price');
   ok(a.doc.getElementById('pf-country').value === 'UK', 'country follows currency');
   await send(a.w, a.doc); ok(a.calls.length === 0, 'empty form sends nothing');
+  let opened = 0; a.w.setTimeout = (fn, ms) => { if (ms === 1200) opened++; };
   put(a.doc); await send(a.w, a.doc);
+  ok(opened === 1 && decodeURIComponent(a.doc.getElementById('pf-wa-done').href).includes("Hi Shubham, I'm Asha Rao"), 'saved lead opens WhatsApp');
   ok(a.calls[0]?.opts.body.get('city') === 'UK' && a.calls[0].opts.body.get('page') === '/pricing/', 'lead has country and page');
   ok(!a.doc.getElementById('pf-done').hidden, 'thank-you shown');
   const b = load(page, { url, fetchImpl: async () => ({ ok: true, json: async () => ({ ok: false }) }) });
-  put(b.doc); await send(b.w, b.doc); ok(b.doc.getElementById('pf-done').hidden && !b.doc.getElementById('pf-failed').hidden, 'failed save shows an honest error'); }
+  let opened2 = 0; b.w.setTimeout = (fn, ms) => { if (ms === 1200) opened2++; };
+  put(b.doc); await send(b.w, b.doc); ok(opened2 === 0, 'failed save does not open WhatsApp'); ok(b.doc.getElementById('pf-done').hidden && !b.doc.getElementById('pf-failed').hidden, 'failed save shows an honest error'); }
 
 console.log(`\n${pass} passed, ${failN} failed`);
 process.exit(failN ? 1 : 0);
