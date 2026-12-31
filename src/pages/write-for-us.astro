@@ -1,0 +1,133 @@
+---
+/** Guest article page: rules plus a pitch form. Nothing publishes by itself; the team reviews every pitch. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PwBase from '../components/home/PwBase.astro';
+import QuickAnswer from '../components/QuickAnswer.astro';
+import FAQ from '../components/FAQ.astro';
+import { ROUTES, crumbsFor } from '../config/routes';
+import { FORM_ENDPOINT, WHATSAPP, BRAND } from '../config/site';
+import { breadcrumbs, faqPage, webPage, type FaqItem } from '../lib/schema';
+
+const route = ROUTES.writeForUs;
+const roles = ['Personal trainer or coach', 'Nutritionist or dietitian', 'Yoga or meditation teacher', 'Physiotherapist or doctor', 'Fitness writer', 'Someone with a fitness story'];
+const topics = [
+  ['Strength training', 'Home workouts, lifting technique, plans for beginners'],
+  ['Food and nutrition', 'Everyday meals, protein, eating well in any cuisine'],
+  ['Women’s fitness', 'Training through different stages of life'],
+  ['Yoga and recovery', 'Mobility, breathing, sleep and rest days'],
+  ['Busy lives', 'Staying active with office hours, travel or children'],
+  ['Real stories', 'What you changed, what was hard and what helped'],
+];
+const yes = ['800 to 1,500 words in clear, simple English', 'Your own experience, with examples', 'A link to the study or health body behind each health claim', 'Photos only if you own them or have permission', 'A two-line bio with one link to your website or profile'];
+const no = ['Articles published anywhere else, including your own blog', 'Unedited AI text or copied work', 'Promises such as “lose 10 kg in 10 days”', 'Advice to stop medicine, or cures for a condition', 'Steroids, unsafe diets, gambling, adult or supplement sales content'];
+const faqs: FaqItem[] = [
+  { q: 'Does it cost anything to publish an article?', a: 'No. Guest articles are free. We do not charge writers, sell links or pay for guest articles.' },
+  { q: 'Will I get a link to my website?', a: 'Yes, one link in your author bio. It is marked nofollow, so it can bring you readers but is not meant to pass search ranking.' },
+  { q: 'Who decides what gets published?', a: 'Our team reads every idea, and our coach checks the training and nutrition advice. We may edit your article for safety, length and clarity, and we ask you to approve major changes.' },
+  { q: 'Can I publish the same article on my own site?', a: 'Please do not. We only publish original articles. You are welcome to share the link to your article anywhere you like.' },
+];
+const schema = [
+  webPage({ path: route.path, name: route.title, description: route.description, dateModified: route.lastModified }),
+  breadcrumbs(crumbsFor(route)),
+  faqPage(faqs),
+];
+---
+<BaseLayout route={route} schema={schema}>
+  <PwBase />
+  <div class="pw">
+    <section class="phero top" aria-labelledby="w-h1">
+      <div class="wrap head">
+        <h1 id="w-h1">Write for the <span class="hl">Proteinworkk blog</span></h1>
+        <p class="lead">Are you a trainer, nutritionist, yoga teacher or someone with a fitness story? Share what you know with our readers.</p>
+        <p class="btns"><a class="pbtn go" href="#pitch">Send your idea</a></p>
+      </div>
+    </section>
+  </div>
+
+  <QuickAnswer label="How do I write for Proteinworkk?" updatedOn="December 2026">
+    Send us your article idea with the form on this page. You do not need to write the full article first. If your idea suits our readers, we will email you to agree the outline. Guest articles are free, must be original, and are checked by our team before they go live.
+  </QuickAnswer>
+
+  <div class="pw">
+    <section class="sec" aria-labelledby="t-h">
+      <div class="wrap">
+        <div class="head"><h2 id="t-h">Topics our <span class="g">readers want</span></h2></div>
+        <ul class="topics">{topics.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+      </div>
+    </section>
+
+    <section class="sec tint" aria-labelledby="ru-h">
+      <div class="wrap">
+        <div class="head"><h2 id="ru-h">What we <span class="g">accept</span></h2></div>
+        <div class="rules">
+          <div><h3>Please send</h3><ul class="y">{yes.map((x) => <li>{x}</li>)}</ul></div>
+          <div><h3>We don’t publish</h3><ul class="n">{no.map((x) => <li>{x}</li>)}</ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="pitch" aria-labelledby="pi-h">
+      <div class="wrap narrow">
+        <div id="wf-head" class="head"><h2 id="pi-h">Send your <span class="g">article idea</span></h2><p class="lead">A few lines are enough. We’ll reply by email if it’s a good fit.</p></div>
+        <div id="wf-done" class="done" role="status" tabindex="-1" hidden>
+          <h2>Thank you, we have your idea</h2>
+          <p>We’ll email you if it suits our readers. Want to tell us sooner? Send it on WhatsApp too.</p>
+          <p><a id="wf-wa-done" class="pbtn wa" href={WHATSAPP.buildUrl()} target="_blank" rel="noopener" data-cta="whatsapp" data-cta-location="write-for-us-done">Send on WhatsApp</a></p>
+        </div>
+        <form id="write-form" class="form" novalidate method="post" data-endpoint={FORM_ENDPOINT} data-wa={WHATSAPP.numberDigits}>
+          <div class="field"><label for="wf-name">Your name</label><input id="wf-name" name="name" type="text" maxlength="100" autocomplete="name" required aria-describedby="wf-name-error" /><p class="field__error" id="wf-name-error" hidden></p></div>
+          <div class="field"><label for="wf-email">Email address</label><input id="wf-email" name="email" type="email" maxlength="150" inputmode="email" autocomplete="email" required aria-describedby="wf-email-error" /><p class="field__error" id="wf-email-error" hidden></p></div>
+          <div class="field"><label for="wf-role">I am a</label><select id="wf-role" name="role">{roles.map((x) => <option>{x}</option>)}</select></div>
+          <div class="field"><label for="wf-link">Website or profile <span class="opt">(optional)</span></label><input id="wf-link" name="link" type="text" maxlength="200" inputmode="url" placeholder="instagram.com/yourname" /></div>
+          <div class="field wide"><label for="wf-title">Article title or topic</label><input id="wf-title" name="title" type="text" maxlength="150" required aria-describedby="wf-title-error" /><p class="field__error" id="wf-title-error" hidden></p></div>
+          <div class="field wide"><label for="wf-idea">What will readers learn, and what is your experience with it?</label><textarea id="wf-idea" name="idea" rows="6" maxlength="1500" required aria-describedby="wf-idea-error"></textarea><p class="field__error" id="wf-idea-error" hidden></p></div>
+          <div class="hp" aria-hidden="true"><label for="wf-gotcha">Leave this field empty</label><input id="wf-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" /></div>
+          <div class="field field--check wide"><input id="wf-consent" name="consent" type="checkbox" required aria-describedby="wf-consent-error" /><label for="wf-consent">My article will be original and unpublished. I agree to Proteinworkk using my details to reply, as described in the <a href={ROUTES.privacy.path}>Privacy Policy</a>.</label><p class="field__error" id="wf-consent-error" hidden></p></div>
+          <div class="wide">
+            <button id="wf-submit" class="pbtn go full" type="submit">Send my idea</button>
+            <div id="wf-failed" class="failed" role="alert" hidden><p>We couldn’t send your idea just now. Try again, <a id="wf-wa-failed" href={WHATSAPP.buildUrl()} target="_blank" rel="noopener">send it on WhatsApp</a> or email <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>.</p></div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <FAQ items={faqs} tone="light" title="Guest article questions" />
+</BaseLayout>
+
+<script>
+  import '../scripts/write-for-us.ts';
+</script>
+
+<style>
+  .top { padding: clamp(44px, 6vw, 84px) 0; background: var(--forest); color: #fff; }
+  h1 { font-size: clamp(34px, 5vw, 66px); line-height: 1.05; max-width: 16ch; }
+  .hl { color: #ff9a1a; }
+  .top .lead { color: rgba(255, 255, 255, .84); }
+  .btns { margin-top: 12px !important; }
+  .go { background: #ff9a1a !important; color: #1b2316 !important; } .go:hover { background: #ffab42 !important; } .go:disabled { opacity: .7; }
+  .full { width: 100%; justify-content: center; }
+  .wa { background: #1fae58; color: #06210f !important; }
+  .sec { padding: clamp(48px, 6vw, 84px) 0 !important; scroll-margin-top: 60px; }
+  .tint { background: var(--bg2); }
+  .topics { list-style: none; padding: 0; margin: 38px 0 0 !important; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 40px; }
+  .topics li { padding-top: 16px; border-top: 2px solid var(--green); }
+  .topics p { margin-top: 6px; color: var(--mute); }
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; max-width: 1000px; margin: 38px auto 0; }
+  .rules > div { padding: clamp(22px, 2.6vw, 34px); border-radius: 22px; background: #fff; border: 1px solid var(--line); }
+  .rules h3 { font-size: 22px; }
+  .rules ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 12px; }
+  .rules li { position: relative; padding-left: 28px; }
+  .rules li::before { position: absolute; left: 0; font-weight: 700; }
+  .y li::before { content: '✓'; color: var(--green); } .n li::before { content: '✕'; color: #b3401f; }
+  .narrow { max-width: 860px; }
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; margin-top: 34px; }
+  .form[hidden], #wf-head[hidden] { display: none; }
+  .form .field { margin: 0; }
+  .wide { grid-column: 1 / -1; }
+  .field--check a, .failed a { color: var(--green); text-decoration: underline; }
+  .failed { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: #fff0ec; }
+  .done { text-align: center; } .done:focus { outline: none; } .done p { margin-top: 14px; }
+  @media (max-width: 900px) { .topics { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .topics, .rules, .form { grid-template-columns: minmax(0, 1fr); } }
+</style>

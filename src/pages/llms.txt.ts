@@ -55,6 +55,8 @@ ${COUNTRIES.map((c) => `- [${COUNTRY_ROUTES[c.slug].name}](${abs(COUNTRY_ROUTES[
 ## About and contact
 
 - [Client Results, Live Sessions and Prices](${abs(ROUTES.start.path)}): Client results, session videos and current prices in INR, GBP, USD and AED.
+- [Client Results and Google Reviews](${abs(ROUTES.results.path)}): Before and after photos and Google reviews from clients.
+- [Write for Us](${abs(ROUTES.writeForUs.path)}): Topics, rules and pitch form for free guest articles on fitness, nutrition and yoga.
 - [About ${BRAND.name}](${abs(ROUTES.about.path)}): Key facts about the brand.
 - [BMI Calculator for Adults: Calculate Your Body Mass Index](${abs(ROUTES.bmiCalculator.path)}): Free evidence-based BMI tool with Indian adult consensus ranges (18.5–22.9 kg/m²) and WHO international classifications.
 - [Contact ${BRAND.name}](${abs(ROUTES.contact.path)}): Email ${BRAND.email} or send an enquiry.

@@ -3,7 +3,7 @@
  * Google reviews section: a swipeable carousel of real Google reviews with previous/next buttons, each with a screenshot as proof.
  * It moves on by itself every few seconds until the visitor uses the buttons, swipes or scrolls it.
  * Used on the homepage and country pages (inside a .pw wrapper).
- * To add a review: save its screenshot in /public/images/reviews/ and add one entry to `reviews` below.
+ * To add a review: save its screenshot in /public/images/reviews/ and add one entry to `reviews` below. Clients only: no reviews from people who work on Proteinworkk.
  * Text is kept exactly as posted on Google.
  */
 import { GOOGLE_REVIEWS_URL } from '../../config/site';
@@ -36,11 +36,6 @@ const reviews: Review[] = [
     name: 'Kruthin Kashyap', initials: 'KK', date: 'December 2026', tag: 'Reasonable price',
     details: 'Services: Nutrition consulting, Crossfit. Class time: Evening.',
     proof: { src: '/images/reviews/google-review-kruthin.webp', w: 736, h: 584 },
-  },
-  {
-    name: 'Prachi William', initials: 'PW', date: 'April 2026', shortened: true,
-    text: 'This website really helped me in my weight loss journey. The diet and workout plans were simple, practical, and easy to…',
-    proof: { src: '/images/reviews/google-review-prachi-w.webp', w: 1330, h: 263 },
   },
   {
     name: 'Prachi Parashar', initials: 'PP', date: 'October 2026',

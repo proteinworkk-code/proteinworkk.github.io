@@ -384,6 +384,25 @@ export const ROUTES = {
     indexable: true,
     lastModified: '2026-12-30',
   },
+  results: {
+    path: '/client-results/',
+    name: 'Client Results',
+    nav: 'Results',
+    title: 'Client Results & Google Reviews | Proteinworkk',
+    description:
+      'See before and after photos of Proteinworkk clients and read their Google reviews, shown word for word with a screenshot of each original.',
+    indexable: true,
+    lastModified: '2026-12-30',
+  },
+  writeForUs: {
+    path: '/write-for-us/',
+    name: 'Write for Us',
+    title: 'Write for Us: Fitness & Nutrition Guest Posts | Proteinworkk',
+    description:
+      'Trainers, nutritionists and yoga teachers: pitch a free guest article to the Proteinworkk blog. See the topics we want, our rules and how to send your idea.',
+    indexable: true,
+    lastModified: '2026-12-30',
+  },
   resources: {
     path: '/resources/',
     name: 'Resources',
@@ -454,12 +473,11 @@ export const TRAINING_SERVICES: SubNavItem[] = [
   { label: 'Nutrition Support', path: ROUTES.nutrition.path, desc: 'Certified nutritionist · diet for any cuisine · daily WhatsApp' },
 ];
 
-/** Company dropdown: about, global presence (country pages), client reviews, contact. */
+/** Company dropdown: about, global presence (country pages), contact. */
 export const COMPANY_LINKS: SubNavItem[] = [
   { label: 'About Us', path: ROUTES.about.path, desc: 'Our story and how we work' },
   { label: 'Our Coaches', path: ROUTES.coaches.path, desc: 'Meet head coach Shubham Kumar' },
   { label: 'Global Presence', path: ROUTES.globalPresence.path, desc: 'UK, Australia, Canada, USA, UAE, Singapore and India' },
-  { label: 'Client Reviews', path: '/#reviews', desc: '5-star reviews from our clients on Google' },
   { label: 'Contact Us', path: ROUTES.contact.path, desc: 'WhatsApp, email or send an enquiry' },
 ];
 
@@ -468,6 +486,7 @@ export const RESOURCE_LINKS: SubNavItem[] = [
   { label: 'Free Ebooks', path: ROUTES.resources.path, desc: 'Strength training for beginners: free workout plan PDF' },
   { label: 'Blog', path: ROUTES.blog.path, desc: 'Training, nutrition and fat loss guides' },
   { label: 'BMI Calculator', path: ROUTES.bmiCalculator.path, desc: 'Check your BMI with Indian and WHO ranges' },
+  { label: 'Write for Us', path: ROUTES.writeForUs.path, desc: 'Pitch a guest article for our blog' },
 ];
 
 /** Main navigation, in display order with Training and Company dropdowns. */
@@ -478,6 +497,7 @@ export const NAV_ITEMS: NavItem[] = [
     children: TRAINING_SERVICES,
   },
   { label: ROUTES.pricing.nav as string, path: ROUTES.pricing.path },
+  { label: ROUTES.results.nav as string, path: ROUTES.results.path },
   {
     label: 'Company',
     children: COMPANY_LINKS,

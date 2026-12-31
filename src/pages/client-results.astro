@@ -1,0 +1,80 @@
+---
+/** Client results: before/after photos (clients agreed to their use) and Google reviews. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PwBase from '../components/home/PwBase.astro';
+import QuickAnswer from '../components/QuickAnswer.astro';
+import GoogleReviews from '../components/home/GoogleReviews.astro';
+import { ROUTES, crumbsFor } from '../config/routes';
+import { WHATSAPP } from '../config/site';
+import { breadcrumbs, webPage } from '../lib/schema';
+
+const route = ROUTES.results;
+const wa = WHATSAPP.buildUrl("Hi Proteinworkk, I saw your client results and I'd like to know what's realistic for me.");
+const pairs = [
+  { id: 'a', before: 'Client in a pink polo shirt, before training', after: 'The same client in a black polo shirt, visibly leaner, after training' },
+  { id: 'b', before: 'Client in a pink kurta, before training', after: 'The same client in gym clothes, visibly leaner, after training' },
+  { id: 'c', before: 'Client at the beach, before training', after: 'The same client in a gym changing room with more muscle definition, after training' },
+];
+const schema = [
+  webPage({ path: route.path, name: route.title, description: route.description, dateModified: route.lastModified }),
+  breadcrumbs(crumbsFor(route)),
+];
+---
+<BaseLayout route={route} schema={schema}>
+  <PwBase />
+  <div class="pw">
+    <section class="phero top" aria-labelledby="r-h1">
+      <div class="wrap head">
+        <h1 id="r-h1">Client results, <span class="hl">in their own words</span></h1>
+        <p class="lead">Read what clients wrote about us on Google, then see how three of them changed.</p>
+        <p class="btns"><a class="pbtn wa" href={wa} target="_blank" rel="noopener" data-cta="whatsapp" data-cta-location="results-hero">Ask what’s realistic for you</a><a class="pbtn ghost" href="#photos">See the photos</a></p>
+      </div>
+    </section>
+
+    <GoogleReviews />
+
+    <section class="photos" id="photos" aria-labelledby="ph-h">
+      <div class="wrap">
+        <div class="head"><h2 id="ph-h">Before and after <span class="g">training with us</span></h2><p class="lead">Three clients who trained consistently with their coach. Photos are shared with their permission.</p></div>
+        <div class="pairs">
+          {pairs.map((p) => (
+            <div class="pair">
+              <figure><img src={`/images/results/${p.id}-before.webp`} width="550" height="1000" loading="lazy" alt={p.before} /><figcaption>Before</figcaption></figure>
+              <figure><img src={`/images/results/${p.id}-after.webp`} width="550" height="1000" loading="lazy" alt={p.after} /><figcaption class="af">After</figcaption></figure>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <QuickAnswer label="What results can I expect?" updatedOn="December 2026">
+    Results differ from person to person. They depend on your starting point, how often you train, your food, sleep and health. In a free consultation, your coach asks about your goal and routine, then tells you what is realistic for you. We do not promise a fixed amount of weight loss or a fixed date.
+  </QuickAnswer>
+
+  <div class="pw">
+    <section class="phero last" aria-labelledby="rl-h">
+      <div class="wrap head"><h2 id="rl-h">Ready to start your own?</h2><p class="lead">Talk to your coach first. The call is free and you don’t have to join.</p>
+        <p class="btns"><a class="pbtn go" href={ROUTES.consultation.path} data-cta="primary" data-cta-location="results-end">Book a free call</a><a class="pbtn ghost" href={ROUTES.pricing.path}>See prices</a></p></div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .top, .last { padding: clamp(44px, 6vw, 84px) 0; background: var(--forest); color: #fff; }
+  h1 { font-size: clamp(34px, 5vw, 66px); line-height: 1.05; max-width: 18ch; }
+  .hl { color: #ff9a1a; }
+  .top .lead, .last .lead { color: rgba(255, 255, 255, .84); }
+  .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px !important; }
+  .wa { background: #1fae58; color: #06210f !important; } .wa:hover { background: #25c465; }
+  .go { background: #ff9a1a; color: #1b2316 !important; } .go:hover { background: #ffab42; }
+  .ghost { border: 1px solid rgba(255, 255, 255, .5); } .ghost:hover { color: #fff !important; border-color: #fff; }
+  .photos { padding: clamp(48px, 6vw, 84px) 0; background: var(--bg2); scroll-margin-top: 70px; }
+  .pairs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 38px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; overflow: hidden; border-radius: 22px; }
+  figure { position: relative; margin: 0; }
+  figure img { display: block; width: 100%; height: 100%; aspect-ratio: 11 / 20; object-fit: cover; }
+  figcaption { position: absolute; left: 10px; bottom: 10px; padding: 4px 12px; border-radius: 999px; background: #fff; color: #142010; font-size: 14px; font-weight: 600; }
+  .af { background: #c8ff4d; }
+  @media (max-width: 900px) { .pairs { grid-template-columns: minmax(0, 1fr); max-width: 460px; margin-inline: auto; } }
+</style>
