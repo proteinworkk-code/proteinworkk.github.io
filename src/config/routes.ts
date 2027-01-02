@@ -75,6 +75,15 @@ export const ROUTES = {
       'Couples, friends or family: train together with one certified coach on Zoom. ₹14,999 for two people, 12 live sessions ($189 · £149).',
     indexable: true,
   },
+  weightLoss: {
+    path: '/online-weight-loss-trainer/',
+    name: 'Weight Loss Trainer & Nutrition Guides',
+    lastModified: '2027-01-02',
+    title: 'Online Weight Loss Trainer & Nutrition Guides | Proteinworkk',
+    description:
+      'Lose weight with a live online weight loss trainer and nutrition guides built on food you like. 1:1 fat loss coaching on Zoom from ₹9,999 a month.',
+    indexable: true,
+  },
   yoga: {
     path: '/online-yoga-classes/',
     name: 'Online Yoga & Meditation Classes',
@@ -465,6 +474,7 @@ export interface NavItem {
 
 export const TRAINING_SERVICES: SubNavItem[] = [
   { label: 'Virtual 1:1 Personal Training', path: ROUTES.oneToOne.path, desc: '12 or 20 live sessions a month, custom plan & 1:1 coaching' },
+  { label: 'Weight Loss Trainer & Nutrition', path: ROUTES.weightLoss.path, desc: 'Live fat loss coaching with food guidance' },
   { label: 'Dual Training for Two (2:1)', path: ROUTES.dual.path, desc: '₹14,999 for 2 people · 12 live sessions together' },
   { label: 'Yoga & Meditation (Online)', path: ROUTES.yoga.path, desc: 'Live yoga, breathwork & meditation · 3+2 strength-and-yoga combo' },
   { label: 'Online Group Training', path: ROUTES.group.path, desc: `Small groups capped at ${GROUP_CAP} members` },

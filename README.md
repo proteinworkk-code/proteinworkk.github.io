@@ -12,6 +12,7 @@ Static, multi-page marketing site for **Proteinworkk**, an online fitness coachi
 | About Proteinworkk | `/about/` |
 | Online One-to-One Personal Training | `/online-personal-training/` |
 | Dual Personal Training for Two (₹14,999 / 2 people / 12 sessions) | `/dual-personal-training/` |
+| Weight Loss Trainer & Nutrition Guides | `/online-weight-loss-trainer/` |
 | Online Group Training | `/online-group-training/` |
 | Girl Power, women's online group training | `/girl-power-womens-online-fitness/` |
 | Men's Online Group Training | `/mens-online-fitness-training/` |

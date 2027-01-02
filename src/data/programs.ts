@@ -221,6 +221,7 @@ export const programList: Program[] = [
 export const FORM_PROGRAMS: { value: string; label: string }[] = [
   { value: 'one-to-one', label: 'Virtual 1:1 Personal Training' },
   { value: 'dual-training', label: 'Virtual Dual Personal Training (2:1)' },
+  { value: 'weight-loss', label: 'Weight Loss Training & Nutrition' },
   { value: 'yoga', label: 'Online Yoga & Meditation' },
   { value: 'yoga-combo', label: 'Strength + Yoga Combo (3 + 2 days)' },
   { value: 'group', label: 'Online Group Training' },

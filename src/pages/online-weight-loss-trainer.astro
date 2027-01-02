@@ -1,0 +1,333 @@
+---
+/**
+ * Weight Loss Trainer & Nutrition Guides (January 2027): a goal-based service page under Training.
+ * It sells existing plans (1:1, group, Nutrition Support) for one goal. It adds no new prices: every
+ * amount comes from countries.ts through pricing.ts, and the monthly total is a plain sum of the two.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PwBase from '../components/home/PwBase.astro';
+import GoogleReviews from '../components/home/GoogleReviews.astro';
+import QuickAnswer from '../components/QuickAnswer.astro';
+import DataTable from '../components/DataTable.astro';
+import MedicalNote from '../components/MedicalNote.astro';
+import FAQ from '../components/FAQ.astro';
+import { ROUTES, crumbsFor } from '../config/routes';
+import { BRAND, WHATSAPP, AREA_SERVED, abs } from '../config/site';
+import { MARKETS, INR } from '../data/pricing';
+import { SESSION_MINUTES, GROUP_CAP, SCHEDULE, enquiryHref } from '../data/programs';
+import { breadcrumbs, faqPage, webPage, type FaqItem } from '../lib/schema';
+
+const route = ROUTES.weightLoss;
+const inr = MARKETS[0].amounts;
+const usa = MARKETS.find((m) => m.slug === 'usa')!.amounts;
+const uk = MARKETS.find((m) => m.slug === 'uk')!.amounts;
+const wa = WHATSAPP.buildUrl("Hi Proteinworkk, I'd like help with weight loss. Can you suggest a training and nutrition plan for me?");
+const CDC_WEIGHT = 'https://www.cdc.gov/healthy-weight-growth/losing-weight';
+
+/** Amounts as numbers, for the plan builder */
+const num = (s: string) => Number(s.replace(/,/g, ''));
+const markets = MARKETS.map((m) => ({
+  code: m.code, country: m.c.short, sym: m.c.prices.sym, locale: m.code === 'INR' ? 'en-IN' : 'en-US',
+  o12: num(m.c.prices.oneToOne12), o20: num(m.c.prices.oneToOne20), gr: num(m.c.prices.group), nu: num(m.c.prices.nutrition),
+}));
+
+const plans = [
+  { key: 'o12', label: '1:1, three days a week', small: '12 live sessions a month', name: '1:1 training, 12 sessions a month', note: 'A good place to start if you work full time. Your plan is built for you and reviewed every week.',
+    days: [['Train', 'Lower body strength'], ['Move', 'Easy walk'], ['Train', 'Upper body strength'], ['Move', 'Easy walk'], ['Train', 'Full body strength'], ['Move', 'Your choice']] },
+  { key: 'o20', label: '1:1, five days a week', small: '20 live sessions a month', name: '1:1 training, 20 sessions a month', note: 'For people who do better with a coach on most days. Hard and easy sessions are spread across the week.',
+    days: [['Train', 'Lower body strength'], ['Train', 'Upper body strength'], ['Train', 'Cardio and core'], ['Train', 'Glutes and back'], ['Train', 'Full body strength'], ['Move', 'Easy walk']] },
+  { key: 'gr', label: 'Small group, four days a week', small: `Up to ${GROUP_CAP} people on a call`, name: 'online group training', note: `The lowest-cost way to train live. Class is at ${SCHEDULE.group.time}, ${SCHEDULE.group.days}.`,
+    days: [['Train', 'Group class'], ['Train', 'Group class'], ['Train', 'Group class'], ['Train', 'Group class'], ['Move', 'Easy walk'], ['Move', 'Your choice']] },
+] as const;
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+const faqs: FaqItem[] = [
+  { q: 'What does an online weight loss trainer do?', a: `An online weight loss trainer plans your workouts, coaches them live on a video call and corrects your form as you move. At Proteinworkk, each session lasts ${SESSION_MINUTES} minutes on Zoom. Your coach also reviews your progress every week and changes the plan when you need it.` },
+  { q: 'How much does an online weight loss trainer cost?', a: `One-to-one training costs ${inr.o12} a month for 12 live sessions in India, ${usa.o12} in the USA and ${uk.o12} in the UK. Twenty sessions cost ${inr.o20}, ${usa.o20} or ${uk.o20}. Group training is ${inr.gr}, ${usa.gr} or ${uk.gr} a month. You can add Nutrition Support for ${inr.nu}, ${usa.nu} or ${uk.nu} a month. All prices include tax.` },
+  { q: 'Do I get a diet plan for weight loss?', a: 'One-to-one training includes nutrition guidance from your coach. For a full personal diet plan, add Nutrition Support: a certified nutritionist builds it around your cuisine and food choices, reviews it every Sunday and answers questions on WhatsApp every day.' },
+  { q: 'What is the difference between weight loss and fat loss?', a: 'Weight loss is any drop on the scale, including water, fat and muscle. Fat loss means losing body fat while keeping as much muscle as you can. Strength training and enough protein help you lose mostly fat.' },
+  { q: 'How much weight can I lose in a month?', a: 'Public health advice from the CDC is to lose weight gradually, at about 1 to 2 pounds (0.5 to 1 kg) a week. That works out at roughly 2 to 4 kg a month. Your own pace depends on your starting point, food, sleep and health, so we do not promise a number.' },
+  { q: 'Can I lose belly fat with online training?', a: 'You can lose belly fat as your overall body fat comes down, but no exercise removes fat from one chosen area. Your coach uses full-body strength training, daily movement and food changes, and tracks your waist as well as your weight.' },
+  { q: 'Can I lose weight at home without a gym?', a: 'Yes. Your coach plans around the space and equipment you have. Many people start with body weight, a mat and a pair of dumbbells, and add more only when they need it.' },
+  { q: 'Can I eat rice and roti and still lose weight?', a: 'Yes. Weight loss depends on how much you eat overall, not on one food. You learn portions that suit your goal and how to add protein and vegetables to the meals your family already cooks.' },
+  { q: 'Can you help if I have PCOS, a thyroid condition or fatty liver?', a: 'We can plan training and food around a diagnosed condition, alongside your doctor’s care. We do not diagnose or treat medical conditions. Please speak to your doctor before you start, and share their advice with your coach.' },
+  { q: 'How do I start?', a: 'Book a free consultation or message us on WhatsApp. Your coach asks about your goal, routine, food and health, then suggests a plan. You do not have to join.' },
+];
+
+const schema = [
+  webPage({ path: route.path, name: route.title, description: route.description, dateModified: route.lastModified }),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: route.name,
+    alternateName: ['Online weight loss trainer', 'Online weight loss coach', 'Fat loss coaching'],
+    serviceType: 'Online weight loss and fat loss coaching',
+    description: 'Live online weight loss training on Zoom with a certified coach, plus nutrition guidance and an optional personal diet plan from a certified nutritionist.',
+    provider: { '@type': 'Organization', name: BRAND.name, url: abs('/') },
+    areaServed: AREA_SERVED.map((c) => ({ '@type': 'Country', name: c.name })),
+    url: abs(route.path),
+    offers: ([
+      ['1:1 weight loss training, 12 sessions a month', INR.month12],
+      ['1:1 weight loss training, 20 sessions a month', INR.month20],
+      ['Online group training, monthly', INR.group],
+      ['Nutrition Support, monthly', INR.nutrition],
+    ] as [string, number][]).map(([name, price]) => ({ '@type': 'Offer', name, price: String(price), priceCurrency: 'INR', url: abs(route.path) })),
+  },
+  breadcrumbs(crumbsFor(route)),
+  faqPage(faqs),
+];
+
+const guides = [
+  { href: ROUTES.blogProteinPerDay.path, t: 'How much protein do you need?', d: 'A calculator, a chart by body weight and protein-rich Indian foods.' },
+  { href: ROUTES.blogCarbsWeightLoss.path, t: 'Are carbs bad for weight loss?', d: 'What the research says about rice, roti, oats and fruit.' },
+  { href: ROUTES.blogDietPlan.path, t: 'Training with a diet plan', d: 'How food and exercise work together, with a sample day of eating.' },
+  { href: ROUTES.blogWeightLoss.path, t: 'Best weight loss programs', d: 'Compare the main types and see which suits your life.' },
+];
+
+const weeks = [
+  ['Week 1', 'Learn your starting point', 'You talk through your goal, food, sleep and any injuries. Your coach checks how you move and teaches the first exercises.'],
+  ['Weeks 2 to 4', 'Build the routine', 'You train on fixed days and change one or two meals at a time. The aim is to turn up, not to be perfect.'],
+  ['Weeks 5 to 8', 'Get stronger', 'Weights and reps go up as your form improves. Your coach compares your weight, waist and photos with week one.'],
+  ['Weeks 9 to 12', 'Make it last', 'You adjust for plateaus, travel and eating out, so you can keep going after the first three months.'],
+];
+
+const people = [
+  { href: ROUTES.oneToOne.path, t: 'You want your own coach', d: 'Private 1:1 training, a plan made for you and a coach who notices when you go quiet.' },
+  { href: ROUTES.dual.path, t: 'You’re losing weight together', d: 'One coach trains you and your partner, friend or parent on the same call.' },
+  { href: ROUTES.girlPower.path, t: 'You’d like a women-only group', d: `Girl Power is a small class of up to ${GROUP_CAP} women. Beginners are welcome.` },
+  { href: ROUTES.mens.path, t: 'You’d like a men’s group', d: 'Strength and conditioning in a small group, four evenings a week (IST).' },
+];
+---
+<BaseLayout route={route} schema={schema}>
+  <PwBase />
+  <div class="pw">
+    <section class="phero top" aria-labelledby="wl-h1">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Weight loss</span></nav>
+        <div class="head">
+          <h1 id="wl-h1">Online weight loss trainer <span class="g">and nutrition guides</span></h1>
+          <p class="lead">Train live on Zoom with a certified coach, and learn to eat for fat loss with the food you already cook at home.</p>
+          <p class="btns"><a class="pbtn wa" href={wa} target="_blank" rel="noopener" data-cta="whatsapp" data-cta-location="weight-loss-hero">Ask for a weight loss plan</a><a class="pbtn pbtn-g" href="#week">Plan my week</a></p>
+        </div>
+        <div class="duo">
+          <figure>
+            <video id="wl-video" muted loop playsinline preload="none" poster="/media/home-workout.webp" data-src="/media/home-workout.mp4" width="1280" height="720" aria-label="A client training at home while her coach watches on a live video call"></video>
+            <figcaption><b>Your trainer</b> watches and corrects you live</figcaption>
+          </figure>
+          <figure>
+            <img src="/images/weight-loss/balanced-plate.webp" width="1000" height="666" fetchpriority="high" alt="A plate of grilled chicken, brown rice, avocado, tomatoes and greens" />
+            <figcaption><b>Your meals</b> are planned around food you like</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <QuickAnswer label="What is an online weight loss trainer?" updatedOn="January 2027">
+    An online weight loss trainer coaches your workouts live on a video call and helps you eat for fat loss. At Proteinworkk, a certified coach trains you on Zoom for {SESSION_MINUTES} minutes a session, from {inr.o12} a month for 12 one-to-one sessions. You can add a personal diet plan from a certified nutritionist for {inr.nu} a month.
+  </QuickAnswer>
+
+  <div class="pw">
+    <section class="phero sec" aria-labelledby="do-h">
+      <div class="wrap">
+        <div class="head"><h2 id="do-h">What you get from your trainer <span class="g">and your nutrition guide</span></h2><p class="lead">Exercise helps you keep muscle and get fitter. Food does most of the work on the scale. You need a plan for both.</p></div>
+        <div class="two">
+          <div>
+            <h3>Weight loss training</h3>
+            <ul class="ticks">
+              <li>Live sessions where your coach can see every rep</li>
+              <li>Strength work and conditioning matched to your fitness level</li>
+              <li>Workouts that fit your home, your gym or a hotel room</li>
+              <li>A weekly review of your weight, waist and energy</li>
+              <li>A new time for any 1:1 session you miss</li>
+            </ul>
+            <a class="tl" href={ROUTES.oneToOne.path}>About 1:1 online training</a>
+          </div>
+          <div>
+            <h3>Nutrition for fat loss</h3>
+            <ul class="ticks">
+              <li>Nutrition guidance from your coach with 1:1 training</li>
+              <li>A personal diet plan when you add Nutrition Support</li>
+              <li>Any cuisine: vegetarian, vegan, eggetarian or non-vegetarian</li>
+              <li>A Sunday review with a certified nutritionist</li>
+              <li>Answers on WhatsApp when you’re eating out or travelling</li>
+            </ul>
+            <a class="tl" href={ROUTES.nutrition.path}>About Nutrition Support</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="phero sec tint" id="week" aria-labelledby="wk-h" data-markets={JSON.stringify(markets)} data-plans={JSON.stringify(plans)} data-wa={WHATSAPP.numberDigits}>
+      <div class="wrap">
+        <div class="head"><h2 id="wk-h">Plan your <span class="g">weight loss week</span></h2><p class="lead">Choose how often you want to train. You’ll see a sample week and what it costs where you live.</p></div>
+        <div class="build">
+          <div class="pick">
+            <div class="opts" role="group" aria-label="Training plan">
+              {plans.map((p, i) => <button type="button" data-plan={i} aria-pressed={i === 0 ? 'true' : 'false'}><b>{p.label}</b><span>{p.small}</span></button>)}
+            </div>
+            <label class="nut"><input type="checkbox" id="wl-nut" checked /><span><b>Add Nutrition Support</b>A diet plan from a certified nutritionist</span></label>
+            <label class="ctry">Your country
+              <select id="wl-country">{markets.map((m) => <option value={m.code}>{m.country}</option>)}</select>
+            </label>
+          </div>
+          <div class="out" aria-live="polite">
+            <ol class="days" id="wl-days">
+              {DAYS.map((d, i) => {
+                const [k, t] = plans[0].days[i] ?? ['Food', 'Nutrition review'];
+                return <li data-k={k}><span>{d}</span><b>{k}</b><small>{t}</small></li>;
+              })}
+            </ol>
+            <p class="note2" id="wl-note">{plans[0].note}</p>
+            <div class="sum">
+              <div><p class="tot"><b id="wl-total">₹{(INR.month12 + INR.nutrition).toLocaleString('en-IN')}</b> a month</p><p class="brk" id="wl-break">{inr.o12} training + {inr.nu} nutrition, tax included</p></div>
+              <a class="pbtn wa" id="wl-wa" href={wa} target="_blank" rel="noopener" data-cta="whatsapp" data-cta-location="weight-loss-builder">Ask about this plan</a>
+            </div>
+          </div>
+        </div>
+        <p class="fine">This is a sample. Your coach sets your days and exercises with you. Training with someone? See <a href={ROUTES.dual.path}>dual training for two</a> or <a href={ROUTES.pricing.path}>all prices</a>.</p>
+      </div>
+    </section>
+
+    <section class="phero sec" aria-labelledby="vs-h">
+      <div class="wrap narrow">
+        <div class="head"><h2 id="vs-h">Weight loss or fat loss: <span class="g">what’s the difference?</span></h2><p class="lead">Most people who want to lose weight really want to lose fat. The scale can’t tell you which one you’re losing.</p></div>
+        <div class="tb">
+          <DataTable caption="Weight loss compared with fat loss" headers={['', 'Weight loss', 'Fat loss']} rows={[
+            ['What goes down', 'Total weight: fat, water and some muscle', 'Body fat, while you keep muscle'],
+            ['How to track it', 'Bathroom scale', 'Waist, photos, strength and the scale'],
+            ['What drives it', 'Eating less than you burn', 'The same, plus strength training and enough protein'],
+            ['What you notice', 'A lower number', 'Looser clothes and stronger lifts, sometimes before the scale moves'],
+          ]} />
+        </div>
+        <p class="src">How fast is sensible? The <a href={CDC_WEIGHT} target="_blank" rel="noopener">CDC</a> says people who lose about 1 to 2 pounds (0.5 to 1 kg) a week are more likely to keep it off than people who lose it faster. We plan for that kind of pace, and we don’t promise a fixed number.</p>
+      </div>
+    </section>
+
+    <section class="phero sec dark" aria-labelledby="ng-h">
+      <div class="wrap ngrid">
+        <img src="/images/weight-loss/meal-prep-boxes.webp" width="1000" height="571" loading="lazy" alt="Four lunch boxes with eggs, grains, avocado, berries and vegetables" />
+        <div>
+          <h2 id="ng-h">Nutrition guides you can read today</h2>
+          <p>Start with these free guides from our blog. When you want a plan made for you, your nutritionist takes it from there.</p>
+          <ul class="guides">{guides.map((g) => <li><a href={g.href}><b>{g.t}</b><span>{g.d}</span></a></li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="phero sec" aria-labelledby="tw-h">
+      <div class="wrap">
+        <div class="head"><h2 id="tw-h">Your first <span class="g">12 weeks</span></h2><p class="lead">What usually happens, and when. Your coach moves faster or slower depending on you.</p></div>
+        <ol class="weeks">{weeks.map(([w, t, d]) => <li><span>{w}</span><h3>{t}</h3><p>{d}</p></li>)}</ol>
+      </div>
+    </section>
+
+    <section class="phero sec tint" aria-labelledby="pp-h">
+      <div class="wrap">
+        <div class="head"><h2 id="pp-h">Pick the format <span class="g">you’ll stick with</span></h2><p class="lead">The goal is the same in each one. What changes is who trains beside you.</p></div>
+        <ul class="ppl">{people.map((p) => <li><a href={p.href}><h3>{p.t}</h3><p>{p.d}</p></a></li>)}</ul>
+      </div>
+    </section>
+
+    <GoogleReviews />
+  </div>
+
+  <FAQ items={faqs} tone="light" title="Weight loss training questions" />
+  <div class="mn"><div class="container"><MedicalNote /></div></div>
+
+  <div class="pw">
+    <section class="phero sec dark last" aria-labelledby="en-h">
+      <div class="wrap head"><h2 id="en-h">Tell us where you’d like to start</h2><p class="lead">Talk to a coach about your goal, your week and what you like to eat. The call is free and you don’t have to join.</p>
+        <p class="btns"><a class="pbtn wa" href={wa} target="_blank" rel="noopener" data-cta="whatsapp" data-cta-location="weight-loss-end">Message us on WhatsApp</a><a class="pbtn ghost" href={ROUTES.consultation.path} data-cta="primary" data-cta-location="weight-loss-end">Book a free call</a></p>
+        <p class="alt">Prefer a form? <a href={enquiryHref('weight-loss')}>Send an enquiry</a>.</p></div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../scripts/weight-loss.ts';
+</script>
+
+<style>
+  .top { padding: 26px 0 clamp(40px, 5vw, 68px); }
+  .crumbs { display: flex; gap: 8px; font-size: 14px; color: var(--mute); margin-bottom: clamp(20px, 3vw, 36px); }
+  .crumbs a { text-decoration: underline; text-underline-offset: 3px; }
+  h1 { font-size: clamp(36px, 5.4vw, 74px); line-height: 1.05; }
+  h1 .g { display: block; padding-bottom: .1em; }
+  .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px !important; }
+  .wa { background: #1fae58; color: #06210f !important; justify-content: center; } .wa:hover { background: #25c465; }
+  .ghost { border: 1px solid rgba(255, 255, 255, .5); } .ghost:hover { border-color: #fff; color: #fff !important; }
+  .duo { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; margin-top: clamp(30px, 4vw, 52px); }
+  .duo figure { margin: 0; display: flex; flex-direction: column; }
+  .duo video, .duo img { display: block; width: 100%; border-radius: 22px; object-fit: cover; background: var(--forest); }
+  .duo video { aspect-ratio: 16 / 9; height: auto; }
+  .duo img { flex: 1; height: 0; min-height: 0; }
+  .duo figcaption { padding: 12px 4px 0; font-size: 16px; color: var(--mute); } .duo figcaption b { color: var(--ink); }
+
+  .sec { padding: clamp(48px, 6vw, 88px) 0; scroll-margin-top: 70px; }
+  .tint { background: var(--bg2); }
+  .narrow { max-width: 1000px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 88px); margin-top: clamp(30px, 4vw, 50px); max-width: 1040px; margin-inline: auto; }
+  .two h3 { font-size: clamp(22px, 2.2vw, 28px); padding-bottom: 14px; border-bottom: 2px solid var(--green); }
+  .two > div:last-child h3 { border-color: #ff9a1a; }
+  .ticks { list-style: none; padding: 0; margin: 18px 0 20px !important; display: grid; gap: 12px; }
+  .ticks li { position: relative; padding-left: 28px; font-size: 17px; line-height: 1.5; }
+  .ticks li::before { content: ''; position: absolute; left: 2px; top: .4em; width: 13px; height: 7px; border: solid var(--green); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+  .tl, .fine a, .src a, .alt a { text-decoration: underline !important; text-underline-offset: 3px; } .tl { font-weight: 600; color: var(--green) !important; }
+
+  .build { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 18px; margin-top: clamp(28px, 4vw, 46px); }
+  .pick, .out { padding: clamp(18px, 2.2vw, 28px); border-radius: 24px; background: #fff; border: 1px solid var(--line); }
+  .pick { display: flex; flex-direction: column; gap: 18px; }
+  .opts { display: grid; gap: 10px; }
+  .opts button { text-align: left; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line2); transition: border-color .2s, background .2s; }
+  .opts b, .opts span { display: block; } .opts span { font-size: 14.5px; color: var(--mute); }
+  .opts button:hover { border-color: var(--green); }
+  .opts button[aria-pressed='true'] { background: var(--forest); border-color: var(--forest); color: #fff; } .opts button[aria-pressed='true'] span { color: rgba(255, 255, 255, .8); }
+  .nut { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; color: var(--mute); cursor: pointer; }
+  .nut input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--green); flex: none; } .nut b { display: block; font-size: 16px; color: var(--ink); }
+  .ctry { font-weight: 600; font-size: 15px; } .ctry select { display: block; width: 100%; height: 48px; margin-top: 6px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line2); background: #fff; font: inherit; font-weight: 500; font-size: 16px; color: var(--ink); }
+  .out { display: flex; flex-direction: column; gap: 20px; }
+  .days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; flex: 1; }
+  .days :global(li) { display: flex; flex-direction: column; gap: 4px; min-height: 176px; padding: 14px 10px; border-radius: 14px; background: var(--bg2); transition: background .35s var(--ease), color .35s var(--ease); }
+  .days :global(span) { font-size: 14px; color: var(--mute); } .days :global(b) { margin-top: auto; font-family: var(--font-head); font-size: 19px; font-weight: 600; } .days :global(small) { font-size: 14px; line-height: 1.3; min-height: 3.9em; }
+  .days :global(li[data-k='Train']) { background: var(--forest); color: #fff; } .days :global(li[data-k='Train'] span) { color: rgba(255, 255, 255, .75); } .days :global(li[data-k='Train'] b) { color: var(--lime); }
+  .days :global(li[data-k='Food']) { background: #ffe3bd; } .days :global(li[data-k='Food'] span) { color: #6b4a1c; }
+  .note2 { color: var(--mute); }
+  .sum { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-top: 20px; border-top: 1px solid var(--line2); }
+  .tot b { font-family: var(--font-head); font-size: clamp(30px, 3.4vw, 42px); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+  .brk { font-size: 15px; color: var(--mute); }
+  .fine { margin: 20px auto 0 !important; text-align: center; font-size: 15px; color: var(--mute); }
+
+  .tb { margin-top: 32px; } .src { margin: 22px auto 0 !important; max-width: 70ch; font-size: 17px; }
+
+  .dark { background: var(--forest); color: #fff; } .dark p, .dark .lead { color: rgba(255, 255, 255, .84); }
+  .ngrid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .ngrid img { display: block; width: 100%; height: 100%; max-height: 560px; object-fit: cover; border-radius: 22px; }
+  .ngrid h2 { font-size: clamp(28px, 3.4vw, 44px); } .ngrid h2 + p { margin-top: 14px; font-size: 17px; }
+  .guides { list-style: none; padding: 0; margin: 22px 0 0 !important; }
+  .guides a { display: block; padding: 15px 0; border-top: 1px solid rgba(255, 255, 255, .2); }
+  .guides b { display: block; font-size: 18px; font-weight: 600; } .guides span { font-size: 15.5px; color: rgba(255, 255, 255, .78); } .guides a:hover b { color: var(--lime); text-decoration: underline; text-underline-offset: 4px; }
+
+  .weeks { list-style: none; padding: 0; margin: clamp(30px, 4vw, 50px) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; }
+  .weeks li { padding-top: 18px; border-top: 3px solid var(--line2); } .weeks li:first-child { border-color: var(--green); }
+  .weeks span { font-weight: 600; color: var(--green); } .weeks h3 { margin: 6px 0 8px; font-size: 21px; } .weeks p { color: var(--mute); }
+
+  .ppl { list-style: none; padding: 0; margin: clamp(28px, 4vw, 46px) 0 0 !important; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .ppl a { display: block; height: 100%; padding: 24px 26px; border-radius: 18px; background: #fff; border: 1px solid var(--line); transition: border-color .2s; } .ppl a:hover { border-color: var(--green); } .ppl a:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+  .ppl h3 { font-size: 21px; } .ppl p { margin-top: 6px; color: var(--mute); }
+  .mn { background: var(--surface-light, #f5f8f2); padding-bottom: 48px; }
+  .last .head { gap: 16px; } .alt { font-size: 15.5px; }
+
+  @media (max-width: 980px) {
+    .build, .ngrid { grid-template-columns: minmax(0, 1fr); }
+    .ngrid img { max-height: 320px; }
+    .weeks { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 720px) {
+    .duo, .two, .ppl, .weeks { grid-template-columns: minmax(0, 1fr); }
+    .duo img { flex: none; height: auto; aspect-ratio: 16 / 9; }
+    .days { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .days :global(li) { display: grid; grid-template-columns: 44px 60px 1fr; align-items: center; min-height: 0; padding: 11px 14px; } .days :global(b) { margin: 0; font-size: 17px; } .days :global(small) { min-height: 0; font-size: 15px; }
+    .sum .pbtn { width: 100%; }
+  }
+</style>

@@ -21,6 +21,7 @@ const year = new Date().getFullYear();
         <h2 class="footer__title">Programs</h2>
         <ul>
           {programList.map((p) => <li><a href={p.href}>{p.name}</a></li>)}
+          <li><a href={ROUTES.weightLoss.path}>Weight Loss Trainer &amp; Nutrition Guides</a></li>
           <li><a href={ROUTES.dual.path}>Dual Personal Training for Two</a></li>
           <li><a href={ROUTES.yoga.path}>Online Yoga &amp; Meditation Classes</a></li>
           <li><a href={ROUTES.nutrition.path}>Nutrition Support (Online Nutritionist)</a></li>
